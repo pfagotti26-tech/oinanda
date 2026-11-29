@@ -151,6 +151,15 @@ async def get_capi(user=Depends(current_user)):
             'stats': {'sent': len(sent), 'value': round(sum(r.get('total') or 0 for r in sent), 2), 'failed': len(failed), 'qualified': ql},
             'last_sent': last, 'last_error': cfg.get('last_error') if failed else None}
 
+@router.post('/capi/retry')
+async def retry(request: Request, user=Depends(managers)):
+    """Depois de corrigir o motivo (permissão, conexão), as vendas que falharam voltam para a fila."""
+    cid = user['company_id']
+    r = await db.sales.update_many({'company_id': cid, 'status': 'ok', 'created_at': {'$gte': now() - WINDOW}, 'capi.status': 'failed'}, {'$unset': {'capi': ''}})
+    await db.companies.update_one({'id': cid}, {'$unset': {'capi.last_error': '', 'capi.last_error_at': ''}})
+    await audit(request, user, 'Reenviou vendas para a Meta', str(r.modified_count))
+    return {'n': r.modified_count}
+
 @router.put('/capi')
 async def put_capi(body: CapiIn, request: Request, user=Depends(managers)):
     cid = user['company_id']
