@@ -57,7 +57,7 @@ async def ig(method, path, token=None, params=None, data=None, payload=None, bas
     if r.status_code >= 400:
         e = d.get('error') or {}
         msg = e.get('error_user_msg') or e.get('message') or d.get('error_message') or f'erro {r.status_code}'
-        x = HTTPException(400, 'O Instagram recusou: ' + str(msg)[:300])
+        x = HTTPException(400, 'A Meta recusou: ' + str(msg)[:300])
         x.revoked = e.get('code') == 190
         raise x
     return d

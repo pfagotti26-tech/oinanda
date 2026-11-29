@@ -70,3 +70,23 @@ def test_so_admin_ate_liberar(monkeypatch):
         d = c.get('/api/capi').json()
         assert d['available'] is False
         r = c.put('/api/capi', json={'on': True}); assert r.status_code == 400 and 'liberando' in r.json()['detail']
+
+def test_reenviar(monkeypatch):
+    async def fake_ig(method, path, token=None, params=None, data=None, payload=None, base=None):
+        return {'id': 'DSPG'} if path.endswith('/dataset') else {'events_received': 1}
+    monkeypatch.setattr(instagram, 'ig', fake_ig)
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Dona R', 'email': 'dr@x.com', 'password': 'senha-forte-1', 'company': 'Loja R', 'segment': 'loja'})
+        cid = c.get('/api/auth/me').json()['company']['id']
+        async def prep():
+            from whatsapp import encrypt
+            await db.ig_accounts.insert_one({'company_id': cid, 'ig_id': 'IGR', 'page_id': 'PGR', 'mode': 'page', 'token_enc': encrypt('t'), 'status': 'connected'})
+            await db.contacts.insert_one({'id': 'cr', 'company_id': cid, 'name': 'r', 'fb_id': 'PSR', 'created_at': now()})
+            await db.sales.insert_one({'id': 'sr', 'company_id': cid, 'contact_id': 'cr', 'status': 'ok', 'total': 10.0, 'created_at': now(), 'capi': {'status': 'failed', 'tries': 3, 'error': 'sem permissão'}})
+        asyncio.run(prep())
+        c.put('/api/capi', json={'on': True})
+        asyncio.run(capi.tick())
+        assert asyncio.run(db.sales.find_one({'id': 'sr'}))['capi']['status'] == 'failed'  # esgotou as tentativas
+        assert c.post('/api/capi/retry').json()['n'] == 1
+        asyncio.run(capi.tick())
+        assert asyncio.run(db.sales.find_one({'id': 'sr'}))['capi']['status'] == 'sent'
