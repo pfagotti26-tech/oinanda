@@ -71,7 +71,7 @@ arts: [
   '<b>Pausada:</b> não responde nem sugere. Só o time atende.']],
  ['p', 'O modo padrão vale para todas as conversas novas e fica no topo da tela Nanda (IA). Dentro de uma conversa, dá para mudar só para aquele cliente.'],
  ['p', 'Quando o cliente pede para falar com uma pessoa, a Nanda avisa que vai chamar alguém e para de responder naquela conversa. A conversa vai para "Precisa de você". Depois que o time resolver, dá para devolver para a Nanda com um toque.'],
- ['tip', 'No plano Essencial, a Nanda trabalha como Copiloto (sugere as respostas). Para ela responder sozinha, é a partir do Profissional.'],
+ ['tip', 'A Nanda responde sozinha em todos os planos, até o limite de clientes do mês (200 já vêm no plano). Passou do limite, ela segue como Copiloto, sugerindo as respostas.'],
  ['go', 'Escolher o modo', 'nanda']]},
 
 {id: 'instagram', cat: 'comecar', title: 'Conectar o Instagram Direct', sum: 'Responda o Direct no mesmo lugar do WhatsApp, com a Nanda ajudando.', min: 2, to: 'empresa', body: [
@@ -93,7 +93,7 @@ arts: [
   'Em Equipe, toque em Convidar, coloque nome, e-mail e papel.',
   'A pessoa recebe um e-mail para criar a senha (vale por 3 dias).',
   'No primeiro acesso, ela liga o aviso no celular em "Seu status e avisos" (canto de baixo do menu).']],
- ['h', 'Equipes, fila e rodízio (plano Equipe)'],
+ ['h', 'Equipes, fila e rodízio (Pacote Time)'],
  ['p', 'Dá para separar o time em equipes (ex.: Pré-vendas, Vendas, Suporte). Cada equipe tem fila própria. No rodízio, as conversas novas são distribuídas entre quem está disponível e abaixo do limite de conversas abertas. Se o cliente esperar mais que o tempo combinado, a gerência recebe um alerta.'],
  ['h', 'Turnos e comissão'],
  ['p', 'Em Equipe › <b>Comissão e turno</b>, defina para cada pessoa os dias e o horário em que ela trabalha (ex.: SDR da manhã, seg a sex, 8h às 14h). Fora do turno, o rodízio não entrega conversa para ela. No mesmo lugar fica o percentual de comissão, que aparece calculado em Vendas › Comissões.'],
@@ -152,7 +152,7 @@ arts: [
   '<b>Etapa de venda</b> (ex.: Fechou, Matriculou, Comprou): ao mover para ela com valor, a venda é registrada na hora e a pessoa passa a contar como cliente.',
   '<b>Perdido:</b> guarde o motivo. Em Relatórios você vê onde mais perde.']],
  ['tip', 'Use o filtro "Parados" para achar negociação esquecida. É dinheiro quase fechado.'],
- ['h', 'Funil de pós-venda (plano Equipe)'],
+ ['h', 'Funil de pós-venda (Pacote Time)'],
  ['p', 'Um segundo funil só para renovação e próxima compra: quem vai vencer, quem já foi contatado, quem renovou.'],
  ['go', 'Abrir o Funil', 'funil']]},
 
@@ -241,7 +241,7 @@ arts: [
   'O desconto entra certo no registro da venda e nos relatórios.']],
  ['go', 'Abrir Promoções', 'vendas']]},
 
-{id: 'metas', cat: 'vender', title: 'Metas, prêmios e ranking (plano Equipe)', sum: 'Meta por pessoa ou equipe, com ritmo diário e prêmio ao bater.', min: 2, to: 'metas', body: [
+{id: 'metas', cat: 'vender', title: 'Metas, prêmios e ranking (Pacote Time)', sum: 'Meta por pessoa ou equipe, com ritmo diário e prêmio ao bater.', min: 2, to: 'metas', body: [
  ['list', [
   '<b>Metas</b> para a empresa, uma equipe ou uma pessoa, com degraus (mínimo, meta, supermeta) e o ritmo: "faltam R$ X por dia".',
   '<b>Prêmios</b> ficam conquistados ao bater a meta. O gestor marca quando entregar.',
@@ -324,7 +324,7 @@ segs: {
   watch: 'Clientes que voltaram em 30 a 45 dias (Clientes) e horários vazios na semana (Agenda).'},
  imobiliaria: {t: 'Imobiliária ou corretor', goal: 'qualificar o lead rápido e levar para a visita.',
   flow: ['Novo lead', 'Qualificado', 'Visita marcada', 'Proposta', 'Negócio fechado'],
-  day: ['Use as perguntas de qualificação da Nanda (compra ou aluguel, bairro, faixa de preço, financiamento). O card chega ao corretor já com isso anotado.', 'Distribua os leads por rodízio entre os corretores (plano Equipe).', 'Depois da visita, marque "Compareceu" para sair o "Depois da visita".'],
+  day: ['Use as perguntas de qualificação da Nanda (compra ou aluguel, bairro, faixa de preço, financiamento). O card chega ao corretor já com isso anotado.', 'Distribua os leads por rodízio entre os corretores (Pacote Time).', 'Depois da visita, marque "Compareceu" para sair o "Depois da visita".'],
   autos: ['Sem resposta no mesmo dia', 'Lembrete 1 dia antes', 'Depois da visita'],
   nanda: 'Ensine as regiões, a faixa de valores e que ela não confirma disponibilidade de imóvel nem negocia valor: chama o corretor.',
   watch: 'Tempo da primeira resposta (lead de imóvel esfria em horas) e quantas visitas viram proposta.'},
@@ -372,7 +372,7 @@ faq: [
  ['O cliente percebe que é uma IA?', 'Ela escreve curto e natural, como no WhatsApp. Se o cliente perguntar, ela diz com naturalidade que é a assistente virtual da empresa e oferece chamar alguém.'],
  ['Responder clientes tem custo da Meta?', 'Não. Responder quem te chamou é grátis. A Meta só cobra quando a empresa inicia a conversa depois de 24 horas (lembretes, campanhas), e o Oi Nanda mostra o valor antes.'],
  ['Meu número pode ser bloqueado?', 'O risco existe em qualquer WhatsApp e vem quase sempre de disparo para quem não conhece a empresa. O Oi Nanda usa a API oficial, envia campanhas aos poucos e com freios. Siga o guia de conexão e não importe listas frias para disparar.'],
- ['Quantas pessoas podem atender ao mesmo tempo?', 'Depende do plano: 2 no Essencial, 5 no Profissional e 12 no Equipe. Todas no mesmo número, cada uma com o seu acesso.'],
+ ['Quantas pessoas podem atender ao mesmo tempo?', 'Quantas precisar. O plano vem com 1 pessoa e cada pessoa a mais custa R$ 39 (a 2ª e a 3ª) ou R$ 29 (a partir da 4ª). Todas no mesmo número, cada uma com o seu acesso.'],
  ['Funciona fora do horário comercial?', 'A Nanda responde 24 horas. Automações e campanhas só saem das 8h às 21h, para não incomodar.'],
  ['E se eu cancelar, perco tudo?', 'Não. A conta fica só para consulta, com conversas, contatos e vendas guardados. Dá para reativar quando quiser.'],
  ['Integra com Hotmart, Kiwify, Eduzz, Cakto, Asaas, Vindi, iugu, Mercado Pago, Pagar.me, PagBank ou Stripe?', 'Sim. Vendas aprovadas e cobranças pagas entram sozinhas, e boleto, Pix, cartão recusado e carrinho abandonado viram recuperação automática pelo WhatsApp. Liga em Empresa › Plataformas de venda.'],

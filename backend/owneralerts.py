@@ -20,7 +20,7 @@ router = APIRouter()
 SP = ZoneInfo('America/Sao_Paulo')
 SEG = {'clinica': 'Clínica e estética', 'salao': 'Salão e barbearia', 'studio': 'Studio e academia', 'escola': 'Escola e cursos', 'servicos': 'Serviços',
        'imobiliaria': 'Imobiliária', 'loja': 'Loja', 'restaurante': 'Restaurante', 'lancamento': 'Infoproduto e lançamento', 'outro': 'Outro'}
-PLAN = {'essencial': 'Essencial', 'profissional': 'Profissional', 'equipe': 'Equipe'}
+PLAN = {'essencial': 'Essencial', 'profissional': 'Profissional', 'equipe': 'Equipe', 'oinanda': 'Oi Nanda'}
 
 # chave, grupo, nome, quando, ligado de saída
 EVENTS = [

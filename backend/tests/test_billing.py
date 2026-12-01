@@ -46,9 +46,9 @@ def test_planos(monkeypatch):
         # limites do plano
         for i in range(2): assert c.post('/api/team', json={'name': f'P{i}', 'email': f'p{i}@x.com', 'role': 'agent'}).status_code == 200
         r = c.post('/api/team', json={'name': 'P3', 'email': 'p3@x.com', 'role': 'agent'})
-        assert r.status_code == 402 and 'permite 3 pessoas' in r.json()['detail']
+        assert r.status_code == 402 and 'tem 3 pessoas' in r.json()['detail']
         r = c.post('/api/teams', json={'name': 'Vendas', 'member_ids': []})
-        assert r.status_code == 402 and 'plano Equipe' in r.json()['detail']
+        assert r.status_code == 402 and 'Pacote Time' in r.json()['detail']
         assert c.post('/api/goals', json={'name': 'Meta X', 'metric': 'revenue', 'scope': 'company', 'target': 10}).status_code == 402
         co = c.portal.call(lambda: db.companies.find_one({'name': 'Loja B'}, {'_id': 0}))
         assert not billing.has(co, 'auto') and billing.has(co, 'automacoes') and billing.limits(co)['ai'] == 1000

@@ -785,7 +785,7 @@ async def company_file(company_id: str, start: Optional[str] = None, end: Option
 
 class CompanyPatch(BaseModel):
     status: Optional[Literal['active', 'suspended']] = None
-    plan: Optional[Literal['trial', 'oferta', 'completo', 'rede', 'essencial', 'profissional', 'equipe']] = None
+    plan: Optional[Literal['trial', 'oferta', 'completo', 'rede', 'essencial', 'profissional', 'equipe', 'oinanda']] = None
     courtesy_days: Optional[int] = Field(default=None, ge=1, le=730)
     extend_trial_days: Optional[int] = Field(default=None, ge=1, le=60)
     note: Optional[str] = Field(default=None, max_length=500)

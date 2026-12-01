@@ -1,6 +1,9 @@
 """Planos, limites e assinatura (cobrança recorrente pelo Mercado Pago, conta da Fagotti Marketing Direto).
 
-Planos: Essencial, Profissional e Equipe. Cada um tem número de usuários, atendimentos da Nanda por mês e módulos.
+Plano atual (dez/2026): "Oi Nanda" a partir de R$ 89/mês, montado pelo cliente, igual ao site: 1 pessoa e a Nanda
+atendendo 200 clientes por mês inclusos; + R$ 39 por pessoa (2ª e 3ª) e + R$ 29 a partir da 4ª; Nanda 500 (+ R$ 79) ou
+1.500 (+ R$ 179); Pacote Time (+ R$ 79) libera equipes, rodízio, metas, ranking e pós-venda. Anual: paga 10, leva 12.
+Essencial, Profissional e Equipe continuam valendo para quem já assinou ou ganhou cortesia (não aparecem mais para assinar).
 
 Entrada: a conta nasce em modo demonstração (conversa com a Nanda, explora o sistema, mas não conecta o WhatsApp).
 Para atender de verdade, ativa os 7 dias grátis cadastrando o cartão no Mercado Pago (assinatura com free_trial):
@@ -51,6 +54,25 @@ PLANS = {
     'equipe': {'name': 'Equipe', 'price': 597, 'users': 12, 'atend': 2000, 'sug': 8000, 'features': list(FEATURES),
                'pitch': 'Para operação com time: equipes, rodízio, metas, ranking e pós-venda.'},
 }
+# plano montado (o site vende este)
+BASE = 89
+NANDA = {200: 0, 500: 79, 1500: 179}
+TEAM = 79
+TEAM_FEATURES = ('equipes', 'metas', 'posvenda')
+PLANS['oinanda'] = {'name': 'Oi Nanda', 'price': BASE, 'users': 1, 'atend': 200, 'sug': 3000, 'features': [f for f in FEATURES if f not in TEAM_FEATURES],
+                    'pitch': 'Monte do seu jeito: pessoas, quantos clientes a Nanda atende e o Pacote Time.'}
+OLD = ('essencial', 'profissional', 'equipe')
+
+def people_price(p): return min(max(p, 1) - 1, 2) * EXTRA_USER + max(0, p - 3) * 29
+
+def cfg_price(people=1, nanda=200, team=False): return BASE + people_price(people) + NANDA.get(nanda, 0) + (TEAM if team else 0)
+
+def cfg_of(company):
+    """Como o cliente montou o plano Oi Nanda (pessoas, clientes da Nanda por mês, Pacote Time)."""
+    b = company.get('billing') or {}; ct = company.get('courtesy') or {}
+    src = b if b.get('plan') == 'oinanda' else ct if ct.get('plan') == 'oinanda' else {}
+    n = src.get('nanda') if src.get('nanda') in NANDA else 200
+    return {'people': max(1, int(src.get('people') or 1)), 'nanda': n, 'team': bool(src.get('team'))}
 for _p in PLANS.values(): _p['ai'] = _p['atend'] or _p['sug']  # cota principal: atendimentos (ou sugestões, no Essencial)
 assert PACK['price'] / PACK['size'] >= FLOOR
 
@@ -102,6 +124,10 @@ def limits(company):
     st, p = plan_of(company)
     if st == 'readonly': return {'state': st, 'plan': None, 'users': 0, 'ai': 0, 'atend': 0, 'sug': 0, 'features': []}
     P = PLANS[p]; b = company.get('billing') or {}; extra = b.get('extra_users') or 0
+    if p == 'oinanda' and st != 'demo':
+        cf = cfg_of(company)
+        return {'state': st, 'plan': p, 'users': cf['people'], 'ai': cf['nanda'], 'atend': cf['nanda'], 'sug': max(3000, cf['nanda'] * 10),
+                'features': P['features'] + (list(TEAM_FEATURES) if cf['team'] else []), 'cfg': cf}
     if st == 'demo': return {'state': st, 'plan': p, 'users': 1, 'ai': 0, 'atend': 0, 'sug': 0, 'tests': DEMO_TESTS, 'features': P['features']}
     legacy = st == 'trial' and not card_trial(company)  # teste antigo, sem cartão: tudo liberado com a cota de antes
     atend, sug = (min(P['atend'], TRIAL_ATEND), TRIAL_AI) if legacy else (P['atend'], P['sug'])
@@ -114,8 +140,8 @@ def require(user, feature):
     if not has(user['company'], feature):
         st = limits(user['company'])['state']
         if st == 'readonly': raise HTTPException(402, 'Sua conta está só para leitura. Assine um plano para voltar a usar.')
-        need = next(PLANS[k]['name'] for k in ('essencial', 'profissional', 'equipe') if feature in PLANS[k]['features'])
-        raise HTTPException(402, f'{FEATURES.get(feature, feature)} faz parte do plano {need}. Mude de plano em Configurações › Plano e cobrança.')
+        if feature in TEAM_FEATURES: raise HTTPException(402, f'{FEATURES.get(feature, feature)} faz parte do Pacote Time (+ R$ {TEAM}/mês). Adicione em Configurações › Sua conta › Plano.')
+        raise HTTPException(402, f'{FEATURES.get(feature, feature)} não está no seu plano. Veja em Configurações › Sua conta › Plano.')
 
 def month(): return now().strftime('%Y-%m')
 
@@ -163,7 +189,7 @@ def can_buy_pack(company):
     b = company.get('billing') or {}
     if not b.get('sub_id') or b.get('status') != 'active': return 'Os pacotes extras ficam disponíveis com a assinatura ativa.'
     if b.get('cycle') == 'annual': return 'No plano anual, fale com o suporte para pacotes extras.'
-    if not limits(company)['atend']: return 'Os pacotes são para a Nanda atendendo sozinha, que começa no plano Profissional.'
+    if not limits(company)['atend']: return 'Os pacotes são para a Nanda atendendo sozinha. Mude para o plano Oi Nanda em Configurações › Sua conta › Plano.'
     return None
 
 async def add_pack(company, how):
@@ -210,7 +236,7 @@ async def check_seat(user):
     if lim['state'] == 'readonly': raise HTTPException(402, 'Sua conta está só para leitura. Assine um plano para voltar a usar.')
     require_live(user, 'chamar o seu time')
     if await users_used(user['company_id']) >= lim['users']:
-        raise HTTPException(402, f'Seu plano permite {lim["users"]} {"pessoa" if lim["users"] == 1 else "pessoas"}. Adicione usuários ou mude de plano em Configurações › Plano e cobrança.')
+        raise HTTPException(402, f'Seu plano tem {lim["users"]} {"pessoa" if lim["users"] == 1 else "pessoas"}. Adicione mais pessoas em Configurações › Sua conta › Plano.')
 
 # só leitura: o que ainda funciona sem assinatura
 READONLY_OK = ('/api/auth/', '/api/billing', '/api/me/', '/api/push/', '/api/wa/webhook', '/api/admin', '/api/l/')
@@ -232,8 +258,8 @@ async def mp(method, path, body=None):
         raise HTTPException(400, 'O Mercado Pago recusou: ' + (d.get('message') or f'erro {r.status_code}'))
     return d
 
-def price_of(plan, cycle, extra):
-    m = PLANS[plan]['price'] + EXTRA_USER * extra
+def price_of(plan, cycle, extra, people=1, nanda=200, team=False):
+    m = cfg_price(people, nanda, team) if plan == 'oinanda' else PLANS[plan]['price'] + EXTRA_USER * extra
     return round(m * (ANNUAL_MONTHS if cycle == 'annual' else 1), 2)
 
 def app_url(request):
@@ -241,9 +267,12 @@ def app_url(request):
     return o or str(request.base_url).rstrip('/')
 
 class SubIn(BaseModel):
-    plan: Literal['essencial', 'profissional', 'equipe']
+    plan: Literal['oinanda', 'essencial', 'profissional', 'equipe'] = 'oinanda'
     cycle: Literal['monthly', 'annual'] = 'monthly'
     extra_users: int = Field(default=0, ge=0, le=50)
+    people: int = Field(default=1, ge=1, le=200)
+    nanda: Literal[200, 500, 1500] = 200
+    team: bool = False
     email: EmailStr
 
 @router.get('/billing')
@@ -259,7 +288,9 @@ async def status(user=Depends(current_user)):
             'card_trial': ct, 'trial_offer': c.get('plan') == 'demo' and not c.get('trial_used') and not b.get('since'), 'trial_days': TRIAL_DAYS_CARD,
             'usage': {'users': await users_used(c['id']), 'ai': await ai_used(c['id']), **u, 'quota': await quota(c)},
             'billing': {k: b.get(k) for k in ('plan', 'cycle', 'extra_users', 'status', 'amount', 'next_payment', 'paid_until', 'email', 'pending_url', 'trial_until')},
-            'plans': PLANS, 'features': FEATURES, 'extra_user': EXTRA_USER, 'annual_months': ANNUAL_MONTHS, 'pack': PACK, 'ready': bool(os.environ.get('MP_ACCESS_TOKEN'))}
+            'plans': PLANS, 'features': FEATURES, 'extra_user': EXTRA_USER, 'annual_months': ANNUAL_MONTHS, 'pack': PACK, 'ready': bool(os.environ.get('MP_ACCESS_TOKEN')),
+            'model': {'base': BASE, 'ppl': [EXTRA_USER, 29], 'nanda': NANDA, 'team': TEAM, 'team_features': TEAM_FEATURES}, 'cfg': cfg_of(c),
+            'billing_cfg': {k: b.get(k) for k in ('people', 'nanda', 'team')}}
 
 @router.post('/billing/subscribe')
 async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
@@ -267,7 +298,7 @@ async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
     if b.get('status') == 'active' and b.get('sub_id'):
         try: await mp('PUT', f'/preapproval/{b["sub_id"]}', {'status': 'cancelled'})  # troca de plano: encerra a anterior
         except HTTPException: pass
-    amount = price_of(body.plan, body.cycle, body.extra_users)
+    amount = price_of(body.plan, body.cycle, body.extra_users, body.people, body.nanda, body.team)
     base = app_url(request)
     trial = c.get('plan') == 'demo' and not c.get('trial_used') and not b.get('since')  # 7 dias grátis uma vez, ao sair do modo demonstração
     days = TRIAL_DAYS_CARD
@@ -277,21 +308,22 @@ async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
     rec = {'frequency': 12 if body.cycle == 'annual' else 1, 'frequency_type': 'months', 'transaction_amount': amount, 'currency_id': 'BRL'}
     if trial: rec['free_trial'] = {'frequency': days, 'frequency_type': 'days'}
     sub = await mp('POST', '/preapproval', {
-        'reason': f'Oi Nanda · plano {PLANS[body.plan]["name"]}' + (' (anual)' if body.cycle == 'annual' else '') + (f' · {days} dias grátis' if trial else ''),
+        'reason': (f'Oi Nanda · {body.people} {"pessoa" if body.people == 1 else "pessoas"} · Nanda {body.nanda}' + (' · Pacote Time' if body.team else '') if body.plan == 'oinanda'
+                   else f'Oi Nanda · plano {PLANS[body.plan]["name"]}') + (' (anual)' if body.cycle == 'annual' else '') + (f' · {days} dias grátis' if trial else ''),
         'external_reference': c['id'], 'payer_email': body.email, 'back_url': f'{base}/empresa/assinatura', 'status': 'pending', 'auto_recurring': rec})
     nb = {**b, 'pending': {'sub_id': sub['id'], 'plan': body.plan, 'cycle': body.cycle, 'extra_users': body.extra_users, 'amount': amount, 'email': body.email, 'at': now(),
-                           'trial': trial},
+                           'trial': trial, 'people': body.people, 'nanda': body.nanda, 'team': body.team},
           'pending_url': sub.get('init_point')}
     if b.get('status') != 'active': nb.update(status='pending')
     await db.companies.update_one({'id': c['id']}, {'$set': {'billing': nb}})
-    await audit(request, user, 'Iniciou assinatura', f'{PLANS[body.plan]["name"]} · {body.cycle} · R$ {amount:.2f}')
+    await audit(request, user, 'Iniciou assinatura', f'{PLANS[body.plan]["name"]} · {body.cycle} · R$ {amount:.2f}' + (f' · {body.people} pessoas · Nanda {body.nanda}' + (' · Time' if body.team else '') if body.plan == 'oinanda' else ''))
     return {'url': sub.get('init_point'), 'amount': amount, 'trial': trial}
 
 async def apply(company, sub):
     """Atualiza a empresa a partir da assinatura no Mercado Pago (fonte da verdade)."""
     b = company.get('billing') or {}
     pend = b.get('pending') or {}
-    cur = pend if pend.get('sub_id') == sub.get('id') else ({'sub_id': b.get('sub_id'), **{k: b.get(k) for k in ('plan', 'cycle', 'extra_users', 'amount', 'email')}}
+    cur = pend if pend.get('sub_id') == sub.get('id') else ({'sub_id': b.get('sub_id'), **{k: b.get(k) for k in ('plan', 'cycle', 'extra_users', 'amount', 'email', 'people', 'nanda', 'team')}}
                                                             if b.get('sub_id') == sub.get('id') else None)
     if not cur: return False
     st = sub.get('status')
@@ -305,7 +337,7 @@ async def apply(company, sub):
             ok = await db.payments.find({'sub_id': sub['id'], 'status': 'paid'}, {'_id': 0}).sort('due', -1).to_list(1)
             if not ok or aware(ok[0]['due']) < aware(bad[0]['due']): paid_until = min(paid_until, aware(bad[0]['due']) + timedelta(days=GRACE_DAYS))
         upd.update(sub_id=sub['id'], plan=cur['plan'], cycle=cur['cycle'], extra_users=cur.get('extra_users') or 0, amount=cur['amount'], email=cur.get('email'),
-                   status='active', next_payment=nxt_dt, paid_until=paid_until)
+                   status='active', next_payment=nxt_dt, paid_until=paid_until, people=cur.get('people'), nanda=cur.get('nanda'), team=bool(cur.get('team')))
         if not b.get('since') or b.get('sub_id') != sub['id']: upd['since'] = b.get('since') or now()
         extra = {}
         if cur.get('trial') and b.get('sub_id') != sub['id']:  # assinatura nova com dias grátis: a primeira mensalidade entra no fim do teste
