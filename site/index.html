@@ -218,7 +218,20 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
 .pq-roi{margin-top:16px;background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;font-size:13px;color:#C9D2DB;position:relative;line-height:1.45}.pq-roi b{color:#fff}
 .pq-cta{display:grid;gap:10px;margin-top:22px;position:relative}.pq-cta .btn{width:100%;border-radius:16px}.pq-cta .pq-g{background:#fff;color:var(--ink);border-color:#fff}
 .pq-tr{display:grid;gap:7px;margin-top:18px;font-size:13px;color:#C9D2DB;position:relative}.pq-tr span{display:flex;gap:8px;align-items:center}.pq-tr svg{width:15px!important;height:15px!important;color:#7EE0B8}
-.pq-vs{margin-top:64px;text-align:left}.pq-vs h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.1;max-width:640px}.pq-vs>div>p{font-size:16px;color:var(--ink2);margin-top:10px;max-width:600px;line-height:1.5}
+.pq-vs{margin-top:64px;text-align:left}
+.cx{margin-top:56px;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:left}
+.cx-t h3{font-size:24px;margin:6px 0 4px}.cx-t p{color:var(--ink2);margin:0 0 18px}
+.cx-b{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;align-items:stretch}
+.cx-b label{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.cx-b label small{font-weight:500;color:var(--ink3);font-size:12.5px}
+.cx-in{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px}.cx-in:focus-within{border-color:var(--coral)}
+.cx-in i{font-style:normal;color:var(--ink3);font-weight:700}.cx-in input{border:0;outline:0;font:inherit;font-size:22px;font-weight:800;width:100%;color:var(--ink);background:transparent;min-width:0}
+.cx-r{background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.cx-r span{font-size:13px;color:#C9D2DB;font-weight:600}.cx-r b{font-size:30px;font-weight:800;color:#FF9A7A;line-height:1.15}.cx-r small{color:#C9D2DB;font-size:13px}
+.cx-in input::-webkit-inner-spin-button,.cx-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cx-in input{-moz-appearance:textfield}
+.cx-f{margin:16px 0 0;font-size:15px;color:var(--ink2)}.cx-f b{color:var(--ink)}
+@media(max-width:760px){.cx{padding:20px}.cx-b{grid-template-columns:1fr}}
+.pq-vs h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.1;max-width:640px}.pq-vs>div>p{font-size:16px;color:var(--ink2);margin-top:10px;max-width:600px;line-height:1.5}
 .pq-cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .pq-cmp .cc{border-radius:24px;padding:26px;border:1px solid var(--line)}.pq-cmp .them{background:#FBF8F5}.pq-cmp .us{background:var(--soft);border-color:#F6CBBB}
 .pq-cmp h4{font-size:15px;font-weight:800}.pq-cmp small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
@@ -241,10 +254,10 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
 
 <header class="hero"><div class="wrap">
  <span class="badge"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="#fff"/></svg></i>WhatsApp e Instagram · API oficial da Meta</span>
- <h1>Seu cliente respondido <span class="hl">em segundos.</span> <br>Até no sábado à noite.</h1>
- <p class="lead">A Nanda atende no seu WhatsApp e no Instagram, tira dúvidas, marca o horário e chama o seu time na hora de fechar. Você para de perder venda por demora.</p>
+ <h1>Nenhum cliente <span class="hl">sem resposta.</span> <br>Nem no sábado à noite.</h1>
+ <p class="lead">A Nanda atende no seu WhatsApp e no Instagram, tira dúvidas, marca o horário e chama o seu time na hora de fechar. Um cliente que você deixa de perder já paga o mês.</p>
  <div class="acts"><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a><a class="btn wa" href="https://wa.me/5511939425660?text=Oi%2C%20Nanda!%20Quero%20te%20conhecer"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg>Conversar com a Nanda</a></div>
- <div class="chk"><span>7 dias grátis</span><span>Sem cartão</span><span>Pronto em 15 minutos</span></div>
+ <div class="chk"><span>A partir de R$ 89/mês</span><span>7 dias grátis, sem cartão</span><span>Pronto em 15 minutos</span></div>
 
  <div class="stage" id="nichos">
   <div class="tabs" role="tablist" aria-label="Veja a Nanda no seu tipo de negócio" id="tabs"></div>
@@ -359,6 +372,11 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
    <div class="pq-tr"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Nada é cobrado nos 7 dias</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Sem fidelidade, sem taxa de implantação</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Cancele com um clique, quando quiser</span></div>
   </aside>
  </div>
+ <div class="cx" id="cx"><div class="cx-t"><span class="eyb">Faça a conta</span><h3>Quanto custa um cliente sem resposta?</h3><p>Coloque os números do seu negócio. A conta é sua, não nossa.</p></div>
+  <div class="cx-b"><label>Quanto vale um cliente para você?<span class="cx-in"><i>R$</i><input id="cxV" type="number" min="1" step="10" inputmode="numeric"></span><small id="cxS">valor médio de uma venda</small></label>
+   <label>Quantos ficam sem resposta por semana?<span class="cx-in"><input id="cxN" type="number" min="1" step="1" inputmode="numeric"></span><small>demorou, não viu, era fora do horário</small></label>
+   <div class="cx-r"><span>Você deixa na mesa</span><b id="cxM"></b><small id="cxY"></small></div></div>
+  <p class="cx-f">A Nanda custa a partir de <b>R$ 89 por mês</b>. <b id="cxP"></b></p></div>
  <div class="pq-vs"><div><span class="eyb">Por que sai mais barato</span><h3>Outras ferramentas cobram por atendente. E a IA vem à parte.</h3><p>Exemplo de um negócio com 3 pessoas atendendo no WhatsApp e no Instagram, com uma IA respondendo os clientes.</p></div>
   <div class="pq-cmp"><div class="cc them"><h4>Cobrança por atendente</h4><small>Preços públicos de ferramentas do mercado, nov/2026</small><ul><li>3 atendentes × R$ 90<b>R$ 270</b></li><li>Canal extra (Instagram)<b>R$ 120</b></li><li>Robô / IA respondendo<b>R$ 400</b></li></ul><div class="ct"><span>Por mês</span><b>R$ 790</b></div></div>
    <div class="cc us"><h4>Oi Nanda</h4><small>Tudo incluso, sem surpresa</small><ul><li>Plano com 1 pessoa<b>R$ 89</b></li><li>+ 2 pessoas<b>R$ 78</b></li><li>Nanda 500 atendendo sozinha<b>R$ 79</b></li></ul><div class="ct"><span>Por mês</span><b>R$ 246</b></div></div></div>
@@ -430,7 +448,7 @@ const $=s=>document.querySelector(s),ini=n=>n.split(' ').map(x=>x[0]).slice(0,2)
 $('#tabs').innerHTML=K.map(k=>`<button role="tab" data-k="${k}" aria-selected="false">${N[k].t}</button>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{auto=false;play(b.dataset.k)});
 let auto=true;
-function play(k){timers.forEach(clearTimeout);timers=[];cur=k;const d=N[k];
+function play(k){timers.forEach(clearTimeout);timers=[];cur=k;const d=N[k];if(typeof cxSeg==='function')cxSeg(k);
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
  $('#cav').textContent=ini(d.who[0]);$('#cav').style.background=d.c;$('#cnm').textContent=d.who[0];$('#cch').textContent='pelo '+d.who[1]+' · '+d.h;$('#kh').textContent=d.h;
  $('#list').innerHTML=d.l.map((x,i)=>`<div class="ci ${i?'':'on'}"><span class="av" style="background:${i?'#C9BFB6':d.c}">${ini(x[0])}</span><b>${x[0]}</b><small>${x[2]}</small><span>${x[1]}</span></div>`).join('');
@@ -475,6 +493,14 @@ $('#play').onclick=()=>{const v=document.createElement('video');v.src='video/his
  R.querySelectorAll('#pqPs button').forEach(b=>b.onclick=()=>{const [p,n,t]=b.dataset.p.split(',').map(Number);Object.assign(S,{p,n,t:!!t});draw()});
  const bar=document.getElementById('pqBar');if('IntersectionObserver' in window&&bar){new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('on',e.isIntersecting)),{threshold:.08}).observe($('.pq-bd'))}
  draw()})();
+
+/* calculadora: quanto custa um cliente sem resposta (valores de exemplo por segmento; a pessoa ajusta) */
+var CX={clinica:[300,'uma avaliação ou procedimento'],salao:[90,'um atendimento no salão'],imob:[2000,'a comissão de um negócio'],rest:[60,'um pedido ou mesa'],loja:[150,'uma compra na loja']};var cxTouched=false;
+var brl0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function cxCalc(){const v=+$('#cxV').value||0,n=+$('#cxN').value||0,m=v*n*4.3;$('#cxM').textContent=brl0(m)+' por mês';$('#cxY').textContent=brl0(m*12)+' por ano';
+ $('#cxP').textContent=v>=89?'Se ela salvar 1 cliente por mês, já se pagou.':`Ela se paga com ${Math.ceil(89/Math.max(v,1))} clientes por mês.`}
+function cxSeg(k){if(cxTouched||!CX||!CX[k])return;$('#cxV').value=CX[k][0];$('#cxS').textContent='ex.: '+CX[k][1];cxCalc()}
+if($('#cx')){$('#cxN').value=2;cxSeg('clinica');['cxV','cxN'].forEach(id=>$('#'+id).addEventListener('input',()=>{cxTouched=true;cxCalc()}));}
 </script>
 </body>
 </html>
