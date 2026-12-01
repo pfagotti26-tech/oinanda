@@ -633,8 +633,9 @@ td>.sure,tr+.sure{margin:4px}
 .wc-out small{font-size:12.5px;color:var(--ink3)}.wc-out>b{font-size:30px;letter-spacing:-.03em}.wc-ln{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
 .wc-cmp{margin-top:auto;font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
 .wc-q{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid #D9CEC4;color:var(--ink3);font-size:11px;font-weight:700;line-height:1;margin-left:5px;vertical-align:1px;cursor:help;background:#fff}.wc-q:hover{border-color:var(--c);color:var(--c2)}
-.wc-faq{margin-top:26px}.wc-faq details{border-top:1px solid var(--line)}.wc-faq details:first-of-type{border-top:0}.wc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:14px 20px;font-weight:600;font-size:14px}.wc-faq summary::-webkit-details-marker{display:none}
-.wc-faq summary:after{content:'+';color:var(--ink3);font-weight:500;font-size:18px;line-height:1}.wc-faq details[open] summary:after{content:'–'}.wc-faq details p{padding:0 20px 14px;margin:0;font-size:13.5px;color:var(--ink2);line-height:1.55;max-width:760px}
+.wc-faq{max-width:760px}.wc-faq details{border-bottom:1px solid var(--line)}.wc-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;font-size:13.5px;font-weight:500;color:var(--ink)}.wc-faq summary::-webkit-details-marker{display:none}.wc-faq summary:hover{color:var(--c2)}
+.wc-faq summary:after{content:'';width:7px;height:7px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s;flex:none}.wc-faq details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+.wc-faq details p{padding:0 28px 14px 2px;margin:0;font-size:13px;color:var(--ink2);line-height:1.55}.wc-faq-h h3{font-size:15px}
 @media (max-width:860px){.wc-top,.wc-sim{grid-template-columns:1fr}.wc-tot{border-right:0;border-bottom:1px solid var(--line)}.wc-out{border-left:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}.wc-sh .seg{margin-left:0}}.igx-gap{height:26px}.igx-sel{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
 .igx-sh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}.igx-sh h3{margin:0;font-size:16px}.igx-sh .btn{margin-left:auto}
 .igx-l{overflow:hidden}.igx-it+.igx-it,.igx-it+.igx-em{border-top:1px solid var(--line)}
@@ -5572,8 +5573,8 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
      ${F('team','Mensagens do time para quem sumiu','Quando alguém do time chama de volta depois das 24 h.',500,5)}
      <p class="mini">Valores aproximados pela tabela da Meta de ${esc(R.checked)}. <a href="${esc(R.source)}" target="_blank" rel="noopener">Tabela oficial</a></p></div>
     <div class="wc-out" id="wcOut">${sim()}</div></div>
-   <div class="wc-sh wc-faq-h" style="margin-top:26px"><h3>Perguntas frequentes</h3></div>
-   <div class="igx-bx wc-faq">${[
+   <div class="wc-sh wc-faq-h" style="margin-top:30px;margin-bottom:2px"><h3>Perguntas frequentes</h3></div>
+   <div class="wc-faq">${[
     ['Quem cobra e quando?','A Meta, direto no cartão cadastrado na sua conta Meta (Business Suite › Cobrança e pagamentos), seguindo as regras de cobrança dela. A Oi Nanda não cobra nada por mensagem: o seu plano já inclui tudo.'],
     ['Responder clientes custa alguma coisa?','Não. Quando o cliente escreve, abre uma janela de 24 h em que você, o time e a Nanda respondem quanto quiserem, sem custo. É aí que nasce a maioria das vendas.'],
     ['O que é mensagem de utilidade e de marketing?','Utilidade é aviso sobre algo que o cliente já fez ou pediu: lembrete de horário, confirmação, pagamento. Custa centavos e sai grátis dentro das 24 h. Marketing é promoção, novidade ou chamar de volta quem sumiu, e é o tipo mais caro. Quem decide o tipo de cada modelo é a Meta, na aprovação.'],
