@@ -21,7 +21,7 @@ FALLBACK_MODEL = 'eleven_multilingual_v2'
 SETTINGS = {'stability': float(os.environ.get('VOICE_STABILITY', '0.3')), 'similarity_boost': 0.75, 'style': float(os.environ.get('VOICE_STYLE', '0.45')),
             'use_speaker_boost': True, 'speed': float(os.environ.get('VOICE_SPEED', '1.1'))}
 MAX_CHARS = 600            # resposta maior que isso vai em texto (áudio longo cansa e custa mais)
-QUOTA = {'essencial': 100, 'profissional': 300, 'equipe': 1000, 'trial': 30}
+QUOTA = {'essencial': 100, 'profissional': 300, 'equipe': 1000, 'oinanda': 300, 'trial': 30}
 # vozes em português do Brasil (biblioteca da ElevenLabs); a amostra é a prévia pública da própria voz, sem custo
 VOICES = [
     {'id': 'GDzHdQOi6jjf8zaXhCYD', 'name': 'Raquel', 'g': 'f', 'desc': 'Jovem, simpática e clara', 'preview': 'https://storage.googleapis.com/eleven-public-prod/database/user/t1nBFVlw8ahi8WVJ0bXtyohGNAI2/voices/GDzHdQOi6jjf8zaXhCYD/LCt0ufE4oVO5zb1QbhsQ.mp3'},
