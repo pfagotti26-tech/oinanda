@@ -635,7 +635,7 @@ td>.sure,tr+.sure{margin:4px}
 .wc-q{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid #D9CEC4;color:var(--ink3);font-size:11px;font-weight:700;line-height:1;margin-left:5px;vertical-align:1px;cursor:help;background:#fff}.wc-q:hover{border-color:var(--c);color:var(--c2)}
 .wc-faq{max-width:760px}.wc-faq details{border-bottom:1px solid var(--line)}.wc-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;font-size:13.5px;font-weight:500;color:var(--ink)}.wc-faq summary::-webkit-details-marker{display:none}.wc-faq summary:hover{color:var(--c2)}
 .wc-faq summary:after{content:'';width:7px;height:7px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s;flex:none}.wc-faq details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
-.wc-faq details p{padding:0 28px 14px 2px;margin:0;font-size:13px;color:var(--ink2);line-height:1.55}.wc-faq-h h3{font-size:15px}
+.wc-faq details p{padding:0 28px 14px 2px;margin:0;font-size:13px;color:var(--ink2);line-height:1.55}.wc-faq details p b{color:var(--ink);font-weight:600}.wc-help{margin:14px 2px 0;font-size:12.5px;color:var(--ink3)}.wc-help a{color:var(--c2);font-weight:600;text-decoration:none}.wc-help a:hover{text-decoration:underline}.wc-faq-h h3{font-size:15px}
 @media (max-width:860px){.wc-top,.wc-sim{grid-template-columns:1fr}.wc-tot{border-right:0;border-bottom:1px solid var(--line)}.wc-out{border-left:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}.wc-sh .seg{margin-left:0}}.igx-gap{height:26px}.igx-sel{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
 .igx-sh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}.igx-sh h3{margin:0;font-size:16px}.igx-sh .btn{margin-left:auto}
 .igx-l{overflow:hidden}.igx-it+.igx-it,.igx-it+.igx-em{border-top:1px solid var(--line)}
@@ -5575,13 +5575,15 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
     <div class="wc-out" id="wcOut">${sim()}</div></div>
    <div class="wc-sh wc-faq-h" style="margin-top:30px;margin-bottom:2px"><h3>Perguntas frequentes</h3></div>
    <div class="wc-faq">${[
-    ['Quem cobra e quando?','A Meta, direto no cartão cadastrado na sua conta Meta (Business Suite › Cobrança e pagamentos), seguindo as regras de cobrança dela. A Oi Nanda não cobra nada por mensagem: o seu plano já inclui tudo.'],
-    ['Responder clientes custa alguma coisa?','Não. Quando o cliente escreve, abre uma janela de 24 h em que você, o time e a Nanda respondem quanto quiserem, sem custo. É aí que nasce a maioria das vendas.'],
-    ['O que é mensagem de utilidade e de marketing?','Utilidade é aviso sobre algo que o cliente já fez ou pediu: lembrete de horário, confirmação, pagamento. Custa centavos e sai grátis dentro das 24 h. Marketing é promoção, novidade ou chamar de volta quem sumiu, e é o tipo mais caro. Quem decide o tipo de cada modelo é a Meta, na aprovação.'],
-    ['Por que o valor aqui pode ser diferente da fatura da Meta?','A Meta atualiza o gasto ao longo do dia e a fatura pode incluir impostos e ajustes de câmbio. A divisão por origem é proporcional ao que saiu de cada uma, porque a Meta só informa o total por tipo de mensagem. Para conferir centavo a centavo, use o botão Ver fatura na Meta.'],
-    ['Como gastar menos sem vender menos?','Responda rápido para conversar dentro das 24 h, que são grátis. Mande lembretes quando o cliente ainda está na conversa. Nas campanhas, comece por quem falou com você nos últimos 90 dias: custam o mesmo e trazem mais resposta.'],
-    ['E se eu não cadastrar cartão na Meta?','A Nanda e o time continuam respondendo normalmente. Só param o que a empresa começa: lembretes, campanhas, mensagens do time fora das 24 h e conversas com contatos do número antigo.']]
-    .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
+    ['Responder clientes custa alguma coisa?','Não.','Quando o cliente escreve, abre uma janela de 24 h em que você, o time e a Nanda respondem quanto quiserem, de graça.'],
+    ['Quem cobra, e onde vejo a fatura?','A Meta, no seu cartão.','A cobrança aparece no Business Suite › Cobrança e pagamentos. A Oi Nanda não cobra nada por mensagem.'],
+    ['Qual a diferença entre utilidade e marketing?','Utilidade é aviso; marketing é oferta.','Lembrete, confirmação e pagamento custam centavos e saem grátis dentro das 24 h. Promoção e chamar quem sumiu custam mais. Quem classifica cada modelo é a Meta.'],
+    ['Como gastar menos sem vender menos?','Converse dentro das 24 h.','Responda rápido, mande o lembrete enquanto o cliente ainda está na conversa e comece as campanhas por quem falou com você nos últimos 90 dias.'],
+    ['E se eu não cadastrar cartão na Meta?','As respostas continuam.','Só param lembretes, campanhas e mensagens fora das 24 h.'],
+    ['Por que o valor pode ser diferente da fatura?','A fatura da Meta é a palavra final.','A Meta atualiza o gasto ao longo do dia, e a fatura pode ter impostos e câmbio. A divisão por origem aqui é proporcional, porque a Meta só informa o total por tipo.']]
+    .map(q=>`<details><summary>${q[0]}</summary><p><b>${q[1]}</b> ${q[2]}</p></details>`).join('')}
+    <p class="wc-help">Ficou alguma dúvida? <a target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Tenho uma dúvida sobre o custo do WhatsApp na '+ME.company.name+'.')}">Fale com a gente no WhatsApp</a></p></div>`;
+  host.querySelectorAll('.wc-faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)host.querySelectorAll('.wc-faq details[open]').forEach(x=>{if(x!==d)x.open=false})}));
   host.querySelectorAll('.wc-q').forEach(b=>b.onclick=e=>{e.preventDefault();tipShow(b)});
   host.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{WC.m=+b.dataset.wm;waCost(anchor)});
   const upd=(k,v,src)=>{WC.sim[k]=Math.max(0,Math.min(100000,Math.round(+v||0)));if(src!=='r')host.querySelector(`[data-wr="${k}"]`).value=WC.sim[k];if(src!=='n')host.querySelector(`[data-wn="${k}"]`).value=WC.sim[k];$('#wcOut').innerHTML=sim()};
