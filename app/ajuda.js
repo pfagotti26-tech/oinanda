@@ -1,6 +1,6 @@
 /* Central de ajuda do Oi Nanda: artigos, guias por segmento e perguntas frequentes.
    Carregado só quando a pessoa abre a Ajuda (window.HELP). Blocos de cada artigo:
-   ['p', texto] · ['h', subtítulo] · ['steps', [..]] · ['list', [..]] · ['tip', texto] · ['warn', texto] · ['go', rótulo, tela]
+   ['p', texto] · ['h', subtítulo] · ['steps', [..], começa_em?] · ['shot', imagem, legenda] · ['video', mp4, capa] · ['list', [..]] · ['tip', texto] · ['warn', texto] · ['go', rótulo, tela]
    Texto pode ter <b> e <i>. Nada de promessa que o sistema não cumpre: se mudar a tela, mude aqui. */
 window.HELP = {
 cats: [
@@ -269,6 +269,24 @@ arts: [
  ['go', 'Abrir Origens', 'vendas']]},
 
 /* ---------------- Conta ---------------- */
+{id: 'cartao-meta', cat: 'conta', title: 'Cadastrar o cartão na Meta para o WhatsApp', sum: 'Para lembretes, campanhas e mensagens fora das 24 h saírem. Leva uns 3 minutos.', min: 3, to: 'empresa/whatsapp', body: [
+ ['p', 'A Meta cobra as mensagens que <b>a empresa inicia</b> (lembretes, campanhas, chamar de volta quem sumiu) direto no cartão da sua conta Meta. Sem cartão, essas mensagens ficam paradas. <b>Responder quem te chamou continua grátis</b>, com ou sem cartão.'],
+ ['video', '/guia/cartao-meta/video.mp4', '/guia/cartao-meta/capa.jpg'],
+ ['h', 'Passo a passo'],
+ ['steps', ['Entre em <b>business.facebook.com</b> com o login da empresa e abra <b>Configurações › Cobrança e pagamentos</b>. Clique na aba <b>Contas de mensagens</b>.']],
+ ['shot', '/guia/cartao-meta/passo1.jpg', 'Aba Contas de mensagens'],
+ ['steps', ['Na linha da conta com o nome do seu negócio, clique em <b>Adicionar forma de pagamento</b>. Se aparecer mais de uma conta, escolha a do número que está no Oi Nanda.'], 2],
+ ['shot', '/guia/cartao-meta/passo2.jpg', 'Adicionar forma de pagamento'],
+ ['steps', ['Confira <b>Brasil</b>, <b>Real brasileiro</b> e o fuso de <b>São Paulo</b>, e clique em <b>Avançar</b>. A Meta não deixa trocar isso depois.'], 3],
+ ['shot', '/guia/cartao-meta/passo3.jpg', 'País, moeda e fuso'],
+ ['steps', ['Digite os dados do cartão (número, validade, código e nome) e salve. O banco pode pedir uma confirmação no app ou por SMS.'], 4],
+ ['steps', ['Informe o <b>CNPJ</b> da empresa (ou o CPF, se não tiver CNPJ), deixe marcado <b>Sim, para fins comerciais</b> e clique em <b>Salvar</b>. A ordem de compra pode ficar em branco.'], 5],
+ ['shot', '/guia/cartao-meta/passo5.jpg', 'CNPJ e fins comerciais'],
+ ['steps', ['Pronto: a conta passa a mostrar o cartão. Em alguns minutos o aviso vermelho some do Oi Nanda, e lembretes e campanhas voltam a sair.'], 6],
+ ['shot', '/guia/cartao-meta/passo6.jpg', 'Conta com o cartão cadastrado'],
+ ['tip', 'Quanto a Meta cobrou no mês, e uma simulação do custo, ficam em <b>Configurações › Canais › WhatsApp</b>, logo abaixo do número.'],
+ ['go', 'Ver o custo do WhatsApp', 'empresa/whatsapp'],
+]},
 {id: 'assinatura', cat: 'conta', title: 'Planos, teste grátis e cobrança', sum: 'Como funcionam os 7 dias grátis, os planos e o pacote extra da Nanda.', min: 3, to: 'assinatura', body: [
  ['list', [
   '<b>Teste grátis de 7 dias, sem cartão</b>, com tudo liberado. Os 7 dias começam quando você liga o WhatsApp. Se cadastrar o cartão no meio do teste, a primeira mensalidade só entra no dia em que o teste acaba; sem cartão, a conta fica só para leitura depois dos 7 dias.',
