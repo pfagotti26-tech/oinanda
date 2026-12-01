@@ -632,6 +632,9 @@ td>.sure,tr+.sure{margin:4px}
 .wc-out{padding:18px 20px;background:var(--tint);border-left:1px solid var(--line);border-radius:0 18px 18px 0;display:flex;flex-direction:column;gap:8px}
 .wc-out small{font-size:12.5px;color:var(--ink3)}.wc-out>b{font-size:30px;letter-spacing:-.03em}.wc-ln{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
 .wc-cmp{margin-top:auto;font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.wc-q{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid #D9CEC4;color:var(--ink3);font-size:11px;font-weight:700;line-height:1;margin-left:5px;vertical-align:1px;cursor:help;background:#fff}.wc-q:hover{border-color:var(--c);color:var(--c2)}
+.wc-faq{margin-top:26px}.wc-faq details{border-top:1px solid var(--line)}.wc-faq details:first-of-type{border-top:0}.wc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:14px 20px;font-weight:600;font-size:14px}.wc-faq summary::-webkit-details-marker{display:none}
+.wc-faq summary:after{content:'+';color:var(--ink3);font-weight:500;font-size:18px;line-height:1}.wc-faq details[open] summary:after{content:'–'}.wc-faq details p{padding:0 20px 14px;margin:0;font-size:13.5px;color:var(--ink2);line-height:1.55;max-width:760px}
 @media (max-width:860px){.wc-top,.wc-sim{grid-template-columns:1fr}.wc-tot{border-right:0;border-bottom:1px solid var(--line)}.wc-out{border-left:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}.wc-sh .seg{margin-left:0}}.igx-gap{height:26px}.igx-sel{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
 .igx-sh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}.igx-sh h3{margin:0;font-size:16px}.igx-sh .btn{margin-left:auto}
 .igx-l{overflow:hidden}.igx-it+.igx-it,.igx-it+.igx-em{border-top:1px solid var(--line)}
@@ -5538,6 +5541,8 @@ function wzError(msg){const m=String(msg||'').toLowerCase();
  return{t:'A Meta não concluiu a conexão',d:msg?('O aviso que veio de lá: '+msg):'Não veio uma explicação da Meta.',s:['Tente de novo em alguns minutos.','Se repetir, peça ajuda e a gente conecta com você.']}}
 // ---------- custo do WhatsApp: o que a Meta cobrou no mês e quanto vai custar ----------
 const WC={m:0,sim:null};
+const wcQ=t=>`<button type="button" class="wc-q" data-tip="${esc(t)}" aria-label="${esc(t)}">?</button>`;
+const WCT={UTILITY:'Utilidade: mensagem ligada a algo que o cliente já fez ou pediu, como lembrete de horário, confirmação de pedido ou aviso de pagamento. É a mais barata, e sai grátis se o cliente falou com você nas últimas 24 h.',MARKETING:'Marketing: promoção, novidade, convite ou chamar de volta quem sumiu. É o tipo mais caro, e a Meta cobra sempre que a mensagem é entregue.'};
 async function waCost(anchor){let host=$('#wacost');if(!host){host=document.createElement('div');host.id='wacost';host.className='wc';anchor.after(host)}
   const d0=new Date(),d=new Date(d0.getFullYear(),d0.getMonth()-WC.m,1),ym=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
   const mn=d.toLocaleDateString('pt-BR',{month:'long'});
@@ -5545,17 +5550,18 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
   const R=s.rates,o=Object.fromEntries(s.origins.map(x=>[x.id,x]));
   if(!WC.sim)WC.sim={auto:Math.max(50,o.auto.messages*(WC.m?1:2)),camp:Math.max(0,o.camp.messages),team:Math.max(10,o.team.messages)};
   const mx=Math.max(...s.origins.map(x=>x.cost),0.01),sent=s.origins.reduce((a,x)=>a+x.messages,0);
-  const rows=s.origins.map(x=>`<div class="wc-r"><span>${x.label}</span><em>${x.messages?`${num(x.messages)} ${x.messages===1?'mensagem':'mensagens'}`:'nenhuma no mês'}</em><b>${brl2(x.cost)}</b><i><u style="width:${Math.round(100*x.cost/mx)}%"></u></i></div>`).join('');
+  const OT={auto:'Mensagens que o sistema manda sozinho com modelo aprovado: lembrete de horário, confirmação, aviso de pagamento, recuperação de quem sumiu.',camp:'Campanhas enviadas pela tela de Clientes, incluindo os lembretes da própria campanha.',team:'Quando alguém do time escolhe um modelo na conversa para chamar de volta um cliente fora das 24 h.'};
+  const rows=s.origins.map(x=>`<div class="wc-r"><span>${x.label}${wcQ(OT[x.id])}</span><em>${x.messages?`${num(x.messages)} ${x.messages===1?'mensagem':'mensagens'}`:'nenhuma no mês'}</em><b>${brl2(x.cost)}</b><i><u style="width:${Math.round(100*x.cost/mx)}%"></u></i></div>`).join('');
   const sim=()=>{const S=WC.sim,a=S.auto*R.UTILITY,c=S.camp*R.MARKETING,t=S.team*R.MARKETING;
-    return `<small>Por mês, aproximadamente</small><b>${brl2(a+c+t)}</b>
+    return `<small>Por mês, aproximadamente${wcQ('Conta feita com a tabela da Meta para o Brasil. O valor real depende de quantas mensagens são entregues e de quantas saem dentro das 24 h (que são grátis).')}</small><b>${brl2(a+c+t)}</b>
      <div class="wc-ln"><span>Lembretes · ${num(S.auto)} × ${brl2(R.UTILITY)}</span><span>${brl2(a)}</span></div>
      <div class="wc-ln"><span>Campanhas · ${num(S.camp)} × ${brl2(R.MARKETING)}</span><span>${brl2(c)}</span></div>
      <div class="wc-ln"><span>Time chamando · ${num(S.team)} × ${brl2(R.MARKETING)}</span><span>${brl2(t)}</span></div>
      <div class="wc-cmp">Responder quem te chama continua grátis, em qualquer quantidade. Uma venda de ${brl2(a+c+t)} já paga o mês inteiro.</div>`};
-  const F=(k,l,h,max,step)=>`<div class="wc-f"><label>${l}<em>${k==='auto'?'utilidade':'marketing'}</em></label><small>${h}</small><div class="wc-iv"><input type="range" min="0" max="${max}" step="${step}" value="${Math.min(WC.sim[k],max)}" data-wr="${k}"><input type="number" min="0" max="100000" value="${WC.sim[k]}" data-wn="${k}"></div></div>`;
+  const F=(k,l,h,max,step)=>`<div class="wc-f"><label>${l}<em>${k==='auto'?'utilidade':'marketing'}${wcQ(WCT[k==='auto'?'UTILITY':'MARKETING'])}</em></label><small>${h}</small><div class="wc-iv"><input type="range" min="0" max="${max}" step="${step}" value="${Math.min(WC.sim[k],max)}" data-wr="${k}"><input type="number" min="0" max="100000" value="${WC.sim[k]}" data-wn="${k}"></div></div>`;
   host.innerHTML=`<div class="wc-sh"><h3>Custo do WhatsApp</h3><span class="hint">O que a Meta cobra no seu cartão. A Oi Nanda não cobra por mensagem.</span><div class="seg">${['Este mês','Mês passado'].map((l,i)=>`<button class="${WC.m===i?'on':''}" data-wm="${i}">${l}</button>`).join('')}</div></div>
    <div class="igx-bx"><div class="wc-top"><div class="wc-tot"><small>Cobrado em ${mn}</small><b>${brl2(s.total)}</b>
-     <span class="wc-src ${s.real?'':'est'}">${s.real?'✓ valor informado pela Meta':'estimativa pela tabela da Meta'}</span>
+     <span class="wc-src ${s.real?'':'est'}">${s.real?'✓ valor informado pela Meta':'estimativa pela tabela da Meta'}</span>${wcQ(s.real?'Lido direto da sua conta do WhatsApp na Meta. A Meta atualiza ao longo do dia, então o número pode subir até o fim do mês. A fatura da Meta é sempre a referência final.':'A Meta ainda não informou o valor do mês. Calculamos pela tabela de preços dela; quando o valor real chegar, ele substitui a estimativa.')}
      ${s.free_replies?`<div class="wc-free">💬<span><b>${num(s.free_replies)} ${s.free_replies===1?'resposta':'respostas'}</b> a clientes no mês, sem custo.</span></div>`:'<div class="wc-free">💬<span>Responder clientes é sempre <b>grátis</b>.</span></div>'}</div>
     <div class="wc-rows">${sent||s.total?rows:`<p class="hint" style="padding:14px 0">Nada cobrado em ${mn}. Lembretes, campanhas e mensagens do time para quem sumiu aparecem aqui.</p>`}</div></div>
     <div class="wc-ft"><span>${s.real?'A Meta atualiza ao longo do dia. A divisão por origem é proporcional ao que saiu de cada uma.':'Assim que a Meta liberar o valor do mês, ele substitui a estimativa.'}</span><a class="btn sm" href="${META_CARD}" target="_blank" rel="noopener">Ver fatura na Meta</a></div></div>
@@ -5565,7 +5571,17 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
      ${F('camp','Pessoas em campanhas','Promoções e novidades enviadas no mês.',5000,50)}
      ${F('team','Mensagens do time para quem sumiu','Quando alguém do time chama de volta depois das 24 h.',500,5)}
      <p class="mini">Valores aproximados pela tabela da Meta de ${esc(R.checked)}. <a href="${esc(R.source)}" target="_blank" rel="noopener">Tabela oficial</a></p></div>
-    <div class="wc-out" id="wcOut">${sim()}</div></div>`;
+    <div class="wc-out" id="wcOut">${sim()}</div></div>
+   <div class="wc-sh wc-faq-h" style="margin-top:26px"><h3>Perguntas frequentes</h3></div>
+   <div class="igx-bx wc-faq">${[
+    ['Quem cobra e quando?','A Meta, direto no cartão cadastrado na sua conta Meta (Business Suite › Cobrança e pagamentos), seguindo as regras de cobrança dela. A Oi Nanda não cobra nada por mensagem: o seu plano já inclui tudo.'],
+    ['Responder clientes custa alguma coisa?','Não. Quando o cliente escreve, abre uma janela de 24 h em que você, o time e a Nanda respondem quanto quiserem, sem custo. É aí que nasce a maioria das vendas.'],
+    ['O que é mensagem de utilidade e de marketing?','Utilidade é aviso sobre algo que o cliente já fez ou pediu: lembrete de horário, confirmação, pagamento. Custa centavos e sai grátis dentro das 24 h. Marketing é promoção, novidade ou chamar de volta quem sumiu, e é o tipo mais caro. Quem decide o tipo de cada modelo é a Meta, na aprovação.'],
+    ['Por que o valor aqui pode ser diferente da fatura da Meta?','A Meta atualiza o gasto ao longo do dia e a fatura pode incluir impostos e ajustes de câmbio. A divisão por origem é proporcional ao que saiu de cada uma, porque a Meta só informa o total por tipo de mensagem. Para conferir centavo a centavo, use o botão Ver fatura na Meta.'],
+    ['Como gastar menos sem vender menos?','Responda rápido para conversar dentro das 24 h, que são grátis. Mande lembretes quando o cliente ainda está na conversa. Nas campanhas, comece por quem falou com você nos últimos 90 dias: custam o mesmo e trazem mais resposta.'],
+    ['E se eu não cadastrar cartão na Meta?','A Nanda e o time continuam respondendo normalmente. Só param o que a empresa começa: lembretes, campanhas, mensagens do time fora das 24 h e conversas com contatos do número antigo.']]
+    .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
+  host.querySelectorAll('.wc-q').forEach(b=>b.onclick=e=>{e.preventDefault();tipShow(b)});
   host.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{WC.m=+b.dataset.wm;waCost(anchor)});
   const upd=(k,v,src)=>{WC.sim[k]=Math.max(0,Math.min(100000,Math.round(+v||0)));if(src!=='r')host.querySelector(`[data-wr="${k}"]`).value=WC.sim[k];if(src!=='n')host.querySelector(`[data-wn="${k}"]`).value=WC.sim[k];$('#wcOut').innerHTML=sim()};
   host.querySelectorAll('[data-wr]').forEach(i=>i.oninput=()=>upd(i.dataset.wr,i.value,'r'));host.querySelectorAll('[data-wn]').forEach(i=>i.oninput=()=>upd(i.dataset.wn,i.value,'n'))}
