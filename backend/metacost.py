@@ -144,3 +144,83 @@ async def confirm_cost(company, camp, delivered):
     r = await rates()
     brl = per * (r['usd_brl'] if cur == 'USD' else 1)
     return {'value': round(delivered * brl, 2), 'per': round(brl, 4), 'currency': cur, 'at': now()}
+
+
+# ---------- extrato do mês ----------
+ORIGINS = (('auto', 'Lembretes e automações'), ('camp', 'Campanhas'), ('team', 'Mensagens do time'))
+STATEMENT_TTL = timedelta(hours=1)
+
+
+def month_range(ym):
+    try: y, m = (int(x) for x in ym.split('-'))
+    except (ValueError, AttributeError): raise HTTPException(400, 'Mês inválido.')
+    if not (2020 <= y <= 2100 and 1 <= m <= 12): raise HTTPException(400, 'Mês inválido.')
+    a = datetime(y, m, 1, tzinfo=timezone.utc)
+    b = datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=timezone.utc)
+    return a, b
+
+
+def origin_of(m):
+    by = m.get('by') or ''
+    if by.startswith('Campanha') or by.startswith('Teste de campanha'): return 'camp'
+    return 'team' if m.get('by_id') else 'auto'
+
+
+async def meta_costs(company_id, a, b):
+    """Custo real por categoria, lido da Meta (pricing_analytics), em reais. None se não deu para ler."""
+    key = f'{company_id}:{a.date().isoformat()}'
+    hit = await db.meta_statements.find_one({'id': key}, {'_id': 0})
+    if hit and now() - (hit['at'] if hit['at'].tzinfo else hit['at'].replace(tzinfo=timezone.utc)) < STATEMENT_TTL: return hit['data']
+    n = await db.wa_numbers.find_one({'company_id': company_id}, {'_id': 0})
+    if not n or not n.get('waba_id'): return None
+    import whatsapp
+    end = min(b, now() + timedelta(days=1))
+    field = f'pricing_analytics.start({int(a.timestamp())}).end({int(end.timestamp())}).granularity(DAILY).dimensions(["PRICING_CATEGORY"])'
+    try: info = await whatsapp.graph('GET', f'/{n["waba_id"]}', whatsapp.decrypt(n['token_enc']), params={'fields': field + ',currency'})
+    except Exception as e:
+        log.info('extrato da Meta indisponível: %s', getattr(e, 'detail', e)); return None
+    fx = (await rates())['usd_brl'] if (info.get('currency') or 'USD').upper() == 'USD' else 1
+    cats = {}
+    for d in ((info.get('pricing_analytics') or {}).get('data') or []):
+        for p in d.get('data_points') or []:
+            c = (p.get('pricing_category') or 'OTHER').upper()
+            x = cats.setdefault(c, {'volume': 0, 'cost': 0.0})
+            x['volume'] += p.get('volume') or 0; x['cost'] += (p.get('cost') or 0) * fx
+    data = {k: {'volume': v['volume'], 'cost': round(v['cost'], 2)} for k, v in cats.items()}
+    await db.meta_statements.update_one({'id': key}, {'$set': {'id': key, 'data': data, 'at': now()}}, upsert=True)
+    return data
+
+
+@router.get('/meta/statement')
+async def statement(month: Optional[str] = None, user=Depends(current_user)):
+    """Quanto a Meta cobrou no mês e de onde veio: lembretes e automações, campanhas, mensagens do time. Respostas são grátis."""
+    if user['role'] not in ('owner', 'manager') and not user.get('is_admin'): raise HTTPException(403, 'Só o dono e gerentes veem o custo.')
+    cid = user['company_id']
+    a, b = month_range(month or now().strftime('%Y-%m'))
+    r = await rates()
+    cat_of = {t['name']: (t.get('category') or 'MARKETING').upper() async for t in db.templates.find({'company_id': cid}, {'_id': 0, 'name': 1, 'category': 1})}
+    local = {}  # (origem, categoria) -> mensagens
+    async for m in db.messages.find({'company_id': cid, 'dir': 'out', 'type': 'template', 'at': {'$gte': a, '$lt': b}},
+                                    {'_id': 0, 'by': 1, 'by_id': 1, 'template': 1}):
+        k = (origin_of(m), cat_of.get(m.get('template'), 'MARKETING'))
+        local[k] = local.get(k, 0) + 1
+    free = await db.messages.count_documents({'company_id': cid, 'dir': 'out', 'type': {'$ne': 'template'}, 'at': {'$gte': a, '$lt': b}})
+    real = await meta_costs(cid, a, b)
+    cats = sorted({c for _, c in local} | set((real or {}).keys()) - {'SERVICE', 'OTHER'})
+    by_cat = {}
+    for c in cats:
+        n_local = sum(v for (o, cc), v in local.items() if cc == c)
+        if real is not None: cost = (real.get(c) or {}).get('cost', 0.0); vol = (real.get(c) or {}).get('volume', n_local)
+        else: cost = n_local * rate_of(r, c); vol = n_local
+        by_cat[c] = {'messages': vol, 'cost': round(cost, 2), 'local': n_local}
+    rows = []
+    for o, label in ORIGINS:
+        cost = 0.0; msgs = 0
+        for c, x in by_cat.items():
+            n = local.get((o, c), 0); msgs += n
+            if x['local']: cost += x['cost'] * n / x['local']
+        rows.append({'id': o, 'label': label, 'messages': msgs, 'cost': round(cost, 2)})
+    total = round(sum(x['cost'] for x in by_cat.values()), 2)
+    return {'month': a.strftime('%Y-%m'), 'total': total, 'real': real is not None, 'free_replies': free,
+            'categories': [{'id': c, **x} for c, x in by_cat.items()], 'origins': rows,
+            'rates': {'MARKETING': r['MARKETING'], 'UTILITY': r['UTILITY'], 'checked': r['checked_label'], 'source': r['source']}}
