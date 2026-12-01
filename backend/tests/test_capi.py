@@ -90,3 +90,10 @@ def test_reenviar(monkeypatch):
         assert c.post('/api/capi/retry').json()['n'] == 1
         asyncio.run(capi.tick())
         assert asyncio.run(db.sales.find_one({'id': 'sr'}))['capi']['status'] == 'sent'
+
+def test_evento_instagram_usa_ig_account_id():
+    from datetime import datetime, timezone
+    from capi import event
+    e = event('Purchase', 'instagram', {'ig_id': '555'}, None, {'ig_id': '178'}, datetime(2026, 12, 1, tzinfo=timezone.utc), 89, 'sale_x')
+    assert e['user_data'] == {'ig_account_id': '178', 'ig_sid': '555'}
+    assert e['messaging_channel'] == 'instagram' and e['custom_data'] == {'currency': 'BRL', 'value': 89.0}

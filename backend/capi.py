@@ -65,7 +65,7 @@ async def dataset(cid, ch, wa, ig):
 def event(name, ch, contact, wa, ig, at, value=None, eid=None):
     ud = {'whatsapp': lambda: {'whatsapp_business_account_id': wa['waba_id'], 'ctwa_clid': contact['ad']['ctwa_clid']},
           'messenger': lambda: {'page_id': ig['page_id'], 'page_scoped_user_id': contact['fb_id']},
-          'instagram': lambda: {'instagram_business_account_id': ig['ig_id'], 'ig_sid': contact['ig_id']}}[ch]()
+          'instagram': lambda: {'ig_account_id': ig['ig_id'], 'ig_sid': contact['ig_id']}}[ch]()
     e = {'event_name': name, 'event_time': int(aware(at).timestamp()), 'action_source': 'business_messaging', 'messaging_channel': ch, 'user_data': ud}
     if eid: e['event_id'] = eid
     if value is not None: e['custom_data'] = {'currency': 'BRL', 'value': round(float(value), 2)}
