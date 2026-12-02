@@ -117,6 +117,10 @@ async def on_inbound(company_id, contact_id, text):
     """Chegou mensagem de cliente. Se a Nanda está respondendo sozinha, só avisa quando ela chamar o time."""
     c = await db.contacts.find_one({'id': contact_id}, {'_id': 0})
     if not c: return
+    try:
+        from teams import rescue_orphan
+        c = await rescue_orphan(company_id, c)  # dono desativado: a conversa não fica sem ninguém
+    except Exception: log.exception('falha ao liberar conversa de quem saiu')
     from ai import settings_for
     mode = c.get('ai_mode') or (await settings_for(company_id)).get('default_mode')
     if mode == 'auto' and not c.get('needs_human'): return

@@ -469,7 +469,12 @@ async def set_channels(body: ChannelsIn, request: Request, user=Depends(managers
 # ---------- equipe ----------
 @app.get('/api/team')
 async def team(user=Depends(current_user)):
-    return await db.users.find({'company_id': user['company_id']}, {'_id': 0, 'password_hash': 0, 'mfa_secret': 0, 'mfa_pending': 0, 'mfa_recovery': 0, 'mfa_last_step': 0}).sort('created_at', 1).to_list(500)
+    rows = await db.users.find({'company_id': user['company_id']}, {'_id': 0, 'password_hash': 0, 'mfa_secret': 0, 'mfa_pending': 0, 'mfa_recovery': 0, 'mfa_last_step': 0}).sort('created_at', 1).to_list(500)
+    if user['role'] in ('owner', 'manager'):  # quantas conversas cada um carrega (para reatribuir quando alguém sai)
+        from teams import wallet_counts
+        w = await wallet_counts(user['company_id'])
+        for r in rows: r['wallet'] = w.get(r['id'], {'open': 0, 'total': 0, 'lent': 0})
+    return rows
 
 @app.post('/api/team')
 async def invite(body: Invite, request: Request, user=Depends(managers)):
@@ -496,6 +501,9 @@ async def update_member(member_id: str, body: MemberUpdate, request: Request, us
     if changes:
         await db.users.update_one({'id': member_id}, {'$set': changes})
         if changes.get('active') is False: await db.sessions.delete_many({'user_id': member_id})
+        if changes.get('active') is True and not member.get('active', True):
+            from teams import give_back
+            await give_back(user['company_id'], {**member, 'active': True}, user['name'])
         await audit(request, user, 'Alterou o acesso de ' + member['name'], ', '.join(f'{k}={v}' for k, v in changes.items()))
     return out({**member, **changes})
 
