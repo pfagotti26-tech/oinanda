@@ -618,16 +618,35 @@ td>.sure,tr+.sure{margin:4px}
 .hp-shot{margin:6px 0 18px}.hp-shot img{max-width:100%;max-height:460px;width:auto;border-radius:14px;border:1px solid var(--line);display:block}.hp-vid{margin:6px 0 18px}.hp-vid video{width:100%;border-radius:14px;border:1px solid var(--line);background:#FBF8F5;display:block}
 
 /* verificação da empresa */
-.wv{margin-top:14px}.wv-c{border:1px solid #EFD9A6;background:#FFFBF0;border-radius:16px;padding:16px 18px}.wv-c.sent{border-color:var(--line);background:#F7FAFC}
-.wv-h{display:flex;gap:12px}.wv-i{font-size:20px;line-height:1.2}.wv-h>div>b{display:block;font-size:14.5px;color:var(--ink)}.wv-h p b{color:var(--ink)}.wv-h p{margin:3px 0 0;font-size:13px;color:var(--ink2);line-height:1.5;max-width:720px}
-.wv-u{margin:14px 0 2px;max-width:420px}.wv-u div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3)}.wv-u b{color:var(--ink);font-weight:600}.wv-u i{display:block;height:6px;border-radius:9px;background:#F1E7D0;margin-top:5px;overflow:hidden}.wv-u u{display:block;height:100%;background:#D9A21B;border-radius:9px}
-.wv-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.wv-a a.btn{text-decoration:none;color:var(--ink)}.wv-a .lnk{font-size:13px}
-.wv-p{margin-top:14px;border-top:1px solid #EFD9A6;padding-top:14px}.wv-st{margin:0;padding-left:20px;display:grid;gap:12px;font-size:13.5px;color:var(--ink2)}.wv-st b{color:var(--ink)}
-.wv-in{display:flex;gap:8px;margin-top:8px;max-width:360px}.wv-in input{flex:1;border:1px solid #DCD2C9;border-radius:10px;padding:8px 10px;font:inherit;background:#fff}
-.wv-fi{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;max-width:640px}.wv-f{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px}.wv-f+.wv-f{border-top:1px solid var(--line)}
-.wv-f span{color:var(--ink3)}.wv-f b{font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}.wv-cp{font-size:12px;font-weight:600;color:var(--c2);padding:4px 8px;border-radius:8px}.wv-cp:hover{background:var(--soft)}
-.wv-fi .mini{margin:6px 0 4px}.wv-bad{margin:6px 0;font-size:13px;color:var(--bad)}
-@media(max-width:700px){.wv-f{grid-template-columns:1fr auto}.wv-f span{grid-column:1/-1}}
+.wv{margin-top:14px}.wv-c{border:1px solid #EADFC6;background:linear-gradient(180deg,#FFFBF2,#FFFDF8);border-radius:16px;padding:16px 18px}.wv-c.sent{border-color:#DCE6EE;background:#F7FAFC}
+.wv-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}.wv-i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#FBEBC5;color:#8A6100}.wv-i.s{background:#E3EEF7;color:#2C5F86}.wv-i svg{width:20px;height:20px}
+.wv-t b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.01em}.wv-t p{margin:3px 0 0;font-size:13px;color:var(--ink2);line-height:1.5;max-width:640px}
+.wv-m{min-width:150px;text-align:right;font-size:12px;color:var(--ink3)}.wv-m b{color:var(--ink);font-size:14px}.wv-m i{display:block;height:5px;border-radius:9px;background:#EFE6D2;margin-top:6px;overflow:hidden}.wv-m u{display:block;height:100%;background:#D9A21B;border-radius:9px}
+.wv-ft{margin-top:14px;padding-top:12px;border-top:1px solid #EFE6D2}.wv-c.sent .wv-ft{border-color:#E3EAF0}
+.wv-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wv-a a.btn{text-decoration:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center}.wv-a a.btn.p{color:#fff}.wv-a a.btn svg{width:14px;height:14px}
+.wv-c a.wv-hl{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:500;color:var(--ink2);text-decoration:none}.wv-c a.wv-hl:hover{color:var(--ink);text-decoration:underline}.wv-hl svg{width:15px;height:15px;color:#1E9E57}.wv-hl:hover{color:var(--ink)}
+.wv-st{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.wv-s{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}.wv-s:not(:last-child):before{content:'';position:absolute;left:13.5px;top:30px;bottom:2px;width:1.5px;background:#EADFC6}
+.wv-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:#fff;border:1.5px solid #E2D6BC;color:var(--ink3)}.wv-n svg{width:15px;height:15px}
+.wv-s.cur .wv-n{border-color:var(--c);color:var(--c2);background:#fff}.wv-s.done .wv-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.wv-sb{padding-top:4px;min-width:0}.wv-sb>b{display:block;font-size:14px;color:var(--ink)}.wv-s:not(.cur):not(.done) .wv-sb>b{color:var(--ink3)}.wv-sb p{margin:3px 0 0;font-size:13px;color:var(--ink2);line-height:1.5;max-width:620px}.wv-sb p b{color:var(--ink)}
+.wv-s:not(.cur) .wv-in,.wv-s:not(.cur):not(.done) .wv-a,.wv-s:not(.cur):not(.done) .wv-ck{opacity:.55}
+.wv-in{display:flex;gap:8px;margin-top:10px;max-width:380px}.wv-in input{flex:1;min-width:0;border:1px solid #DCD2C9;border-radius:10px;padding:8px 11px;font:inherit;background:#fff;letter-spacing:.02em}.wv-in input:focus{outline:2px solid var(--soft);border-color:var(--c)}
+.wv-ok{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 8px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--ok);max-width:620px}.wv-ok svg{width:15px;height:15px}.wv-ok .lnk{font-size:12.5px;white-space:nowrap}
+.wv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.wv-f{background:#fff;border:1px solid #ECE3D4;border-radius:11px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}.wv-f.w{grid-column:span 2}
+.wv-f span{font-size:11px;color:var(--ink3);grid-column:1}.wv-f b{font-size:13px;font-weight:600;color:var(--ink);grid-column:1;overflow-wrap:anywhere}.wv-cp{grid-column:2;grid-row:1/3;display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:600;color:var(--c2);padding:6px 8px;border-radius:8px;white-space:nowrap}.wv-cp svg{width:14px;height:14px}.wv-cp em{font-style:normal}.wv-cp:hover{background:var(--soft)}.wv-cp.on{color:var(--ok);background:var(--oksoft)}
+.wv-h2{margin:8px 0 0!important;font-size:12px!important;color:var(--ink3)!important}.wv-bad{margin:6px 0 0!important;color:var(--bad)!important}
+.wv-ck{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--ink);cursor:pointer}.wv-ck input{accent-color:var(--ok);width:16px;height:16px}
+.wv-s .wv-a{margin-top:10px}
+@media(max-width:760px){.wv-c{padding:14px;border-radius:14px}.wv-h{grid-template-columns:auto minmax(0,1fr);gap:10px}.wv-i{width:34px;height:34px;border-radius:10px}.wv-t b{font-size:14.5px}.wv-t p{font-size:12.5px}
+ .wv-m{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EFE6D2;border-radius:10px;padding:8px 10px}.wv-m span{white-space:nowrap}.wv-m i{flex:1;margin:0}
+ .wv-st{margin-top:14px}.wv-s{grid-template-columns:24px minmax(0,1fr);gap:10px;padding-bottom:14px}.wv-n{width:24px;height:24px;font-size:11.5px}.wv-s:not(:last-child):before{left:11.5px;top:26px}
+ .wv-sb>b{font-size:13.5px}.wv-sb p{font-size:12.5px}.wv-ok{font-size:12px;align-items:start}.wv-ok svg{margin-top:1px}.wv-ok .lnk{font-size:12px}
+ .wv-in{max-width:none;flex-direction:column}.wv-in input{padding:10px 12px;font-size:16px}.wv-in .btn{justify-content:center;width:100%;padding:10px}
+ .wv-g{grid-template-columns:1fr;gap:0;background:#fff;border:1px solid #ECE3D4;border-radius:12px;overflow:hidden}.wv-f,.wv-f.w{grid-column:auto;border:0;border-radius:0;padding:8px 6px 8px 12px}.wv-f+.wv-f{border-top:1px solid #F1EAE0}
+ .wv-f b{font-size:12.5px}.wv-cp em{display:none}.wv-cp{padding:8px;border-radius:9px}.wv-cp svg{width:16px;height:16px}
+ .wv-s .wv-a{flex-direction:column;align-items:stretch}.wv-s .wv-a .btn{justify-content:center;width:100%}
+ .wv-ft .wv-a,.wv-a.wv-ft{flex-direction:column;align-items:stretch}.wv-a.wv-ft .btn{justify-content:center}.wv-a.wv-ft .wv-hl{justify-content:center;padding:4px 0}.wv-c a.wv-hl{font-size:12.5px;line-height:1.4}.wv-c a.wv-hl svg{flex:none}}
 .h2-alert.warn{background:#FFF8E6;border-color:#EFD9A6}.h2-alert.warn .h2-ai{background:#D9A21B}.h2-alert.warn b{color:#6B4E00}.h2-alert.warn small{color:#7A5E1A}.h2-alert.warn .btn{background:#fff;color:#6B4E00;border-color:#E3CB8C}
 /* custo do WhatsApp: extrato do mês e simulador */
 .wc{margin-top:26px}.wc-sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.wc-sh h3{font-size:17px}.wc-sh .seg{margin-left:auto}
@@ -5555,35 +5574,42 @@ function wzError(msg){const m=String(msg||'').toLowerCase();
  if(/não devolveu o número|so a conta|só a conta/.test(m))return{t:'Faltou escolher o número',d:'A conta foi escolhida, mas o número não. Para concluir:',s:['Abra a tela da Meta de novo.','Na segunda tela, escolha também o número de telefone.']};
  return{t:'A Meta não concluiu a conexão',d:msg?('O aviso que veio de lá: '+msg):'Não veio uma explicação da Meta.',s:['Tente de novo em alguns minutos.','Se repetir, peça ajuda e a gente conecta com você.']}}
 // ---------- verificação da empresa na Meta: aviso calmo, ficha pelo CNPJ e andamento ----------
-const WV={open:false,d:null,err:''};
+const WV={open:false,d:null,err:'',doc:false};
 const META_VERIF='https://business.facebook.com/settings/security';
+const WVI={shield:'<path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',out:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'};
+const wvi=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WVI[k]}</svg>`;
 async function waVerif(host){const [v,h]=await Promise.all([api('/meta/verificacao').catch(()=>({status:'todo'})),api('/meta/health').catch(()=>null)]);
-  const lim=h&&h.limit||250,used=h&&h.used||0,pct=Math.min(100,Math.round(100*used/lim)),sent=v.status==='sent';
-  const cp=(l,val)=>val?`<div class="wv-f"><span>${l}</span><b>${esc(val)}</b><button type="button" class="wv-cp" data-cp="${esc(val)}">Copiar</button></div>`:'';
-  const fmtC=c=>String(c||'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
-  const fmtCep=c=>String(c||'').replace(/^(\d{5})(\d{3})$/,'$1-$2');
-  const ficha=d=>`<div class="wv-fi">${d.situacao&&d.situacao!=='ATIVA'?`<p class="wv-bad">Na Receita, este CNPJ está <b>${esc(d.situacao.toLowerCase())}</b>. A Meta só aprova CNPJ ativo.</p>`:''}
-     ${cp('Nome legal da empresa',d.razao)}${cp('CNPJ',fmtC(d.cnpj))}${cp('Endereço',d.endereco)}${cp('Cidade',d.cidade)}${cp('Estado',d.uf)}${cp('CEP',fmtCep(d.cep))}${cp('Telefone da empresa',d.telefone)}
-     <p class="mini">Copie exatamente assim. Nome ou endereço diferente do que está na Receita é o motivo mais comum de recusa.</p></div>`;
-  host.innerHTML=`<div class="wv-c ${sent?'sent':''}">
-    <div class="wv-h"><span class="wv-i">${sent?'⏳':'🪪'}</span><div><b>${sent?'Verificação em análise pela Meta':'Falta verificar sua empresa na Meta'}</b>
-     <p>${sent?`Enviada em ${day(v.sent_at)}. A Meta costuma responder entre 2 dias e 2 semanas. Quando aprovar, este aviso some sozinho.`:'Seu WhatsApp funciona normalmente e responder clientes não tem limite. Até verificar, a empresa pode chamar <b>até '+num(lim)+' pessoas novas por dia</b>. Verificar libera mais envios e mostra o nome da empresa no lugar do número.'}</p></div></div>
-    <div class="wv-u"><div><span>Pessoas novas hoje</span><b>${num(used)} de ${num(lim)}</b></div><i><u style="width:${pct}%"></u></i></div>
-    ${sent?`<div class="wv-a"><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">Ver andamento na Meta</a><button type="button" class="lnk" id="wvUndo">Ainda não enviei</button></div>`
-    :`<div class="wv-a"><button type="button" class="btn sm p" id="wvGo">${WV.open?'Fechar a ficha':'Montar a ficha da verificação'}</button><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">Abrir a verificação na Meta</a>
-      <a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">Quero ajuda para verificar</a></div>
-     ${WV.open?`<div class="wv-p"><ol class="wv-st"><li><b>Digite o CNPJ.</b> A gente busca os dados como estão na Receita.<div class="wv-in"><input id="wvC" inputmode="numeric" placeholder="00.000.000/0000-00" value="${esc(fmtC(v.cnpj||''))}"><button type="button" class="btn sm" id="wvB">Buscar</button></div>${WV.err?`<p class="err">${esc(WV.err)}</p>`:''}${WV.d?ficha(WV.d):''}</li>
-       <li><b>Separe um documento</b> com o nome e o CNPJ: cartão CNPJ ou contrato social (PDF ou foto).</li>
-       <li><b>Use um contato da empresa.</b> A Meta confirma por e-mail com o domínio do seu site, por telefone ou por SMS.</li>
-       <li><b>Na Meta</b>, escolha o portfólio do seu WhatsApp e vá em <b>Central de segurança › Verificação da empresa › Iniciar</b>. Cole os dados da ficha e envie.</li></ol>
-       <div class="wv-a"><button type="button" class="btn sm p" id="wvSent">Já enviei para a Meta</button></div></div>`:''}`}</div>`;
+  const lim=h&&h.limit||250,used=h&&h.used||0,pct=Math.max(2,Math.min(100,Math.round(100*used/lim))),sent=v.status==='sent';
+  const fmtC=c=>String(c||'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'),fmtCep=c=>String(c||'').replace(/^(\d{5})(\d{3})$/,'$1-$2');
+  const d=WV.d,f1=!!(d&&d.situacao==='ATIVA'||d&&!d.situacao),f2=WV.doc;
+  const F=(l,val,w)=>val?`<div class="wv-f ${w?'w':''}"><span>${l}</span><b>${esc(val)}</b><button type="button" class="wv-cp" data-cp="${esc(val)}" aria-label="Copiar ${l}">${wvi('copy')}<em>Copiar</em></button></div>`:'';
+  const meter=`<div class="wv-m" title="Pessoas novas que a empresa chamou nas últimas 24 h. Responder quem chamou não entra na conta."><span><b>${num(used)}</b> de ${num(lim)} hoje</span><i><u style="width:${pct}%"></u></i></div>`;
+  const head=`<div class="wv-h"><span class="wv-i ${sent?'s':''}">${wvi(sent?'clock':'shield')}</span><div class="wv-t"><b>${sent?'Verificação em análise pela Meta':'Verifique sua empresa na Meta'}</b>
+     <p>${sent?`Enviada em ${day(v.sent_at)}. A Meta costuma responder entre 2 dias e 2 semanas. Quando aprovar, este aviso some sozinho.`:`Seu WhatsApp já funciona e responder clientes não tem limite. Até verificar, a empresa pode chamar ${num(lim)} pessoas novas por dia. Verificada, passa para 2.000 e sobe sozinho com bom uso.`}</p></div>${meter}</div>`;
+  const step=(n,st,t,body)=>`<li class="wv-s ${st}"><span class="wv-n">${st==='done'?wvi('ok'):n}</span><div class="wv-sb"><b>${t}</b>${body}</div></li>`;
+  const s1=d?`<div class="wv-ok">${wvi('ok')}<span>Dados conferidos na Receita${d.situacao?` · situação ${esc(d.situacao.toLowerCase())}`:''}</span><button type="button" class="lnk" id="wvRe">Trocar CNPJ</button></div>
+      ${d.situacao&&d.situacao!=='ATIVA'?`<p class="wv-bad">A Meta só aprova CNPJ ativo na Receita. Regularize antes de enviar.</p>`:''}
+      <div class="wv-g">${F('Nome legal',d.razao,1)}${F('CNPJ',fmtC(d.cnpj))}${F('Telefone',d.telefone)}${F('Endereço',d.endereco,1)}${F('Cidade',d.cidade)}${F('Estado',d.uf)}${F('CEP',fmtCep(d.cep))}</div>
+      <p class="wv-h2">Copie igualzinho. Dado diferente da Receita é o motivo mais comum de recusa.</p>`
+    :`<p>Digite o CNPJ e a gente traz os dados exatamente como estão na Receita.</p><div class="wv-in"><input id="wvC" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" value="${esc(fmtC(v.cnpj||''))}"><button type="button" class="btn sm p" id="wvB">Buscar dados</button></div>${WV.err?`<p class="err">${esc(WV.err)}</p>`:''}`;
+  const s2=`<p>Cartão CNPJ ou contrato social (PDF ou foto), com o mesmo nome e CNPJ da ficha. Tenha à mão também um e-mail com o domínio do site ou um telefone da empresa, para o código da Meta.</p>
+      <label class="wv-ck"><input type="checkbox" id="wvDoc" ${f2?'checked':''}> Já separei o documento</label>`;
+  const s3=`<p>Na Meta, escolha o portfólio do seu WhatsApp, abra <b>Central de segurança › Verificação da empresa</b> e clique em <b>Iniciar</b>. Cole os dados da ficha e anexe o documento.</p>
+      <div class="wv-a"><a class="btn sm ${f1&&f2?'p':''}" href="${META_VERIF}" target="_blank" rel="noopener">${wvi('out')}Abrir a verificação na Meta</a><button type="button" class="btn sm" id="wvSent">Já enviei</button></div>`;
+  host.innerHTML=`<div class="wv-c ${sent?'sent':''}">${head}
+    ${sent?`<div class="wv-a wv-ft"><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">${wvi('out')}Ver andamento na Meta</a><button type="button" class="lnk" id="wvUndo">Ainda não enviei</button></div>`
+    :WV.open?`<ol class="wv-st">${step(1,f1?'done':'cur','Dados da empresa',s1)}${step(2,f2?'done':f1?'cur':'',`Documento`,s2)}${step(3,f1&&f2?'cur':'','Enviar na Meta',s3)}</ol>
+      <div class="wv-ft"><a class="wv-hl" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">${wvi('chat')}Prefere fazer com a gente? Chame no WhatsApp e verificamos juntos.</a></div>`
+    :`<div class="wv-a wv-ft"><button type="button" class="btn sm p" id="wvGo">Verificar agora · 15 min</button><a class="wv-hl" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">${wvi('chat')}Fazer com ajuda</a></div>`}</div>`;
   const draw=()=>waVerif(host);
-  if($('#wvGo'))$('#wvGo').onclick=()=>{WV.open=!WV.open;draw()};
-  if($('#wvB'))$('#wvB').onclick=async()=>{const c=$('#wvC').value.replace(/\D/g,'');WV.err='';WV.d=null;if(c.length!==14){WV.err='Digite os 14 números do CNPJ.';return draw()}
+  if($('#wvGo'))$('#wvGo').onclick=()=>{WV.open=true;draw()};
+  if($('#wvRe'))$('#wvRe').onclick=()=>{WV.d=null;draw()};
+  if($('#wvB'))$('#wvB').onclick=async()=>{const c=$('#wvC').value.replace(/\D/g,'');WV.err='';if(c.length!==14){WV.err='Digite os 14 números do CNPJ.';return draw()}
     $('#wvB').disabled=true;$('#wvB').textContent='Buscando…';try{WV.d=await api('/meta/cnpj/'+c)}catch(e){WV.err=e.message}draw()};
   if($('#wvC'))$('#wvC').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wvB').click()}};
-  host.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}catch(e){toast('Não deu para copiar. Selecione o texto.')}});
-  if($('#wvSent'))$('#wvSent').onclick=async()=>{try{await api('/meta/verificacao',{method:'POST',body:{status:'sent'}});WV.open=false;toast('Anotado. A gente acompanha com você.');draw()}catch(e){toast(e.message)}};
+  if($('#wvDoc'))$('#wvDoc').onchange=e=>{WV.doc=e.target.checked;draw()};
+  host.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);const em=b.querySelector('em');b.classList.add('on');if(em)em.textContent='Copiado';setTimeout(()=>{b.classList.remove('on');if(em)em.textContent='Copiar'},1500)}catch(e){toast('Não deu para copiar. Selecione o texto.')}});
+  if($('#wvSent'))$('#wvSent').onclick=async()=>{try{await api('/meta/verificacao',{method:'POST',body:{status:'sent'}});WV.open=false;toast('Anotado. Avisamos quando a Meta aprovar.');draw()}catch(e){toast(e.message)}};
   if($('#wvUndo'))$('#wvUndo').onclick=async()=>{try{await api('/meta/verificacao',{method:'POST',body:{status:'todo'}});draw()}catch(e){toast(e.message)}}}
 // ---------- custo do WhatsApp: o que a Meta cobrou no mês e quanto vai custar ----------
 const WC={m:0,sim:null};
