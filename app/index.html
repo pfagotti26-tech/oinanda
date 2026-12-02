@@ -3996,6 +3996,21 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .side .avw.suring::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#FF7A55 var(--su),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
 .side .avw{position:relative}
 
+
+.hq .h2-hi{margin:4px 0 14px}.hq .h2-hi h1{font-size:24px}
+.hq-al{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #F3C4BA;background:#FFF1EE;color:#8E2A17;border-radius:14px;padding:11px 14px;font:inherit;text-align:left;margin-bottom:14px;cursor:pointer}.hq-al.warn{background:#FFF8EC;border-color:#F3DDB5;color:#7A4E00}
+.hq-al i{display:grid;flex:none}.hq-al i svg{width:20px;height:20px}.hq-al b{flex:1;min-width:0;font-size:14px;line-height:1.3}.hq-al span{font-weight:800;font-size:13.5px;white-space:nowrap}
+.hq-c{padding:16px;border-radius:20px;margin-bottom:12px}
+.hq-big{display:flex;align-items:baseline;gap:10px}.hq-big b{font-size:40px;line-height:1;letter-spacing:-.04em;color:var(--c2)}.hq-big span{font-size:16px;font-weight:700}
+.hq-big i{display:grid;width:30px;height:30px;border-radius:50%;background:var(--oksoft);color:var(--ok);place-items:center;align-self:center}.hq-big i svg{width:17px;height:17px}
+.hq-why{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}.hq-why.hot{color:#9A3412}
+.hq-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.hq-avs{display:flex;align-items:center}.hq-avs .av{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:11px;display:grid;place-items:center;border:2px solid #fff;margin-left:-6px}.hq-avs .av:first-child{margin-left:0}.hq-avs em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink2);margin-left:6px}
+.hq-nh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer}.hq-nh>span:nth-child(2){flex:1;min-width:0}.hq-nh b{display:block;font-size:15px}.hq-nh small{display:block;font-size:12.5px;color:var(--ink2)}.hq-nh em{font-style:normal;font-size:22px;color:var(--ink3)}
+.hq-td{display:flex;align-items:center;gap:10px;margin-top:12px;background:#FFF8EC;border:1px solid #F3DDB5;border-radius:12px;padding:10px 12px}.hq-td>span{flex:1;min-width:0;font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hq-td small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9A6400}
+.hq-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hq-k{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:inherit;padding:14px;border-radius:18px;cursor:pointer;min-width:0}.hq-k small{font-size:12px;color:var(--ink2);font-weight:600}.hq-k b{font-size:24px;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hq-k span{font-size:12px;color:var(--ink3)}.hq-k em{font-style:normal;font-weight:700}.hq-k em.up{color:var(--ok)}.hq-k em.dn{color:#B4361F}
+.hq .h2-stl{margin-bottom:12px;border:1px solid #F3DDB5;border-radius:16px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5379,7 +5394,25 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     <div class="h2-qt"><b>${esc(r.name||'Cliente')}</b>${t?`<span class="h2-tag ${t[0]}">${t[1]}</span>`:''}<small>${t&&t[0]==='t'&&r.transfer_reason?esc(r.transfer_reason):esc((r.last_text||'').slice(0,120))?'“'+esc((r.last_text||'').slice(0,120))+'”':''}</small></div>
     <span class="h2-w ${late(r)||m>=1440?'late':''}" ${m>=1440?'title="No WhatsApp, só com modelo aprovado pela Meta. No Instagram, só se a pessoa escrever de novo."':''}>${tm(m)}<small>${m>=1440?'janela fechou':late(r)?'atrasada':'esperando'}</small></span>${i===0?'':`<button type="button" class="btn sm" data-open="${r.id}">Responder</button>`}
     ${i===0&&innerWidth>860?`<div class="h2-sg" id="h2Sg"><i>✨</i><div><small>A ${nm} sugere responder</small><p id="h2SgT" class="h2-ld">Pensando numa resposta…</p></div></div><div class="h2-sga" id="h2SgA"><button type="button" class="btn sm p" id="h2Send" disabled>Enviar sugestão</button><button type="button" class="btn sm" id="h2Edit" disabled>Editar e enviar</button><button type="button" class="lnk" data-open="${r.id}">Abrir conversa</button></div>`:''}</div>`};
-  $('#page').innerHTML=`<div class="h2">
+  // celular: o Início só resume (quantos, quão urgente, para onde ir); listas ficam nas telas de cada coisa
+  const hmMob=()=>{const hum=Q.filter(r=>r.needs_human).length,old=Q.length?Math.max(...Q.map(mins)):0,lt=Q.filter(late).length;
+    const why=[hum?`${hum} ${hum===1?'pediu':'pediram'} para falar com uma pessoa`:'',lt&&!hum?`${lt} ${lt===1?'passou':'passaram'} do tempo de resposta`:'',Q.length?`o mais antigo espera há ${old<60?old+' min':old<1440?Math.round(old/60)+(Math.round(old/60)===1?' hora':' horas'):Math.round(old/1440)+(Math.round(old/1440)===1?' dia':' dias')}`:''].filter(Boolean).join(' · ');
+    const avs=Q.slice(0,3).map(r=>`<span class="av" style="background:${avc(r.name||'?')}">${initials(r.name||'?')}</span>`).join('')+(Q.length>3?`<em>+${Q.length-3}</em>`:'');
+    const todo=[noCat?{t:'Ela ainda não sabe seus preços',b:'Cadastrar',id:'h2Cat'}:null,gp?{t:`Não soube responder: “${esc(gp.q)}”`,b:'Ensinar',to:'nanda'}:null].filter(Boolean);
+    const nx=up[0],stTxt=paused?'Pausada':mode==='auto'?'Atendendo sozinha':mode==='copilot'?'Em copiloto':'Desligada';
+    return `<div class="h2 hq">
+   ${wa?`<button type="button" class="hq-al ${wa.tone==='warn'?'warn':''}" id="h2Fix"><i>${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</i><b>${esc(wa.title)}</b><span>${wa.tone==='warn'?'Verificar':'Resolver'} →</span></button>`:''}
+   <div class="h2-hi"><small>${esc(dia)}</small><h1>${hi}, ${first}</h1></div>
+   <div id="inPush"></div>
+   <section class="card hq-c hq-w ${Q.length?'':'ok'}">${Q.length?`<div class="hq-big"><b>${Q.length}</b><span>${Q.length===1?'cliente esperando você':'clientes esperando você'}</span></div>
+     ${why?`<p class="hq-why ${hum||lt?'hot':''}">${why}</p>`:''}<div class="hq-ft"><span class="hq-avs">${avs}</span><button type="button" class="btn sm p" data-to="conversas">Responder agora →</button></div>`
+     :`<div class="hq-big"><i>${I('<path d="m5 12 5 5 9-10"/>')}</i><span>Ninguém esperando você</span></div><p class="hq-why">${nzToday?`A ${nm} cuidou de ${nzToday} ${nzToday===1?'cliente':'clientes'} hoje.`:'Quando alguém pedir uma pessoa, aparece aqui.'}</p>`}</section>
+   ${stLine}
+   <section class="card hq-c hq-n"><button type="button" class="hq-nh" data-to="nanda"><span class="h2-na">N<i class="${paused||mode==='off'?'off':mode==='copilot'?'cp':''}"></i></span><span><b>A ${nm}</b><small>${stTxt}${nzToday?` · ${nzToday} hoje`:''}${N.people?` · ${nf(N.people)} no mês`:''}</small></span><em>›</em></button>
+     ${todo.length?`<div class="hq-td"><span><small>${todo.length===1?'1 coisa para ajustar':todo.length+' coisas para ajustar'}</small>${todo[0].t}</span><button type="button" class="btn sm" ${todo[0].id?`id="${todo[0].id}"`:`data-to="${todo[0].to}"`}>${todo[0].b}</button></div>`:''}</section>
+   <div class="hq-2"><button type="button" class="card hq-k" data-to="agenda"><small>Hoje na agenda</small><b>${up.length}</b><span>${nx?'próximo às '+hm(nx.start):up.length===0?'nenhum horário':''}</span></button>
+     <button type="button" class="card hq-k" data-to="${gl?'metas':'vendas'}"><small>${gl?'Meta do mês':'Vendas · 30 dias'}</small><b>${gl?Math.round(gl.pct)+'%':cur?brl(cur):'R$ 0'}</b><span>${gl?'de '+brl(gl.target):dlt!=null?`<em class="${dlt>=0?'up':'dn'}">${dlt>=0?'↑':'↓'} ${Math.abs(dlt)}%</em> vs antes`:rp&&rp.totals&&rp.totals.won!=null?nf(rp.totals.won)+(rp.totals.won===1?' venda':' vendas'):''}</span></button></div></div>`};
+  $('#page').innerHTML=innerWidth<=860?hmMob():`<div class="h2">
    ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
    <div class="h2-hi"><small>${esc(dia)}</small><h1>${hi}, ${first}</h1><p>${sub}</p></div>
    <div id="inPush"></div>
