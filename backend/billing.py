@@ -275,6 +275,13 @@ class SubIn(BaseModel):
     team: bool = False
     email: EmailStr
 
+def inapp_pk(user):
+    """Chave pública do Mercado Pago para o cartão dentro do app. Com MP_INAPP=1 vale para todos; antes disso, só o admin
+    da plataforma vê (para conferir o formulário de verdade antes de ligar para os clientes)."""
+    pk = os.environ.get('MP_PUBLIC_KEY') or None
+    if not pk: return None
+    return pk if os.environ.get('MP_INAPP') == '1' or user.get('is_admin') else None
+
 @router.get('/billing')
 async def status(user=Depends(current_user)):
     c = user['company']; lim = limits(c); b = c.get('billing') or {}
@@ -289,17 +296,14 @@ async def status(user=Depends(current_user)):
             'usage': {'users': await users_used(c['id']), 'ai': await ai_used(c['id']), **u, 'quota': await quota(c)},
             'billing': {k: b.get(k) for k in ('plan', 'cycle', 'extra_users', 'status', 'amount', 'next_payment', 'paid_until', 'email', 'pending_url', 'trial_until')},
             'plans': PLANS, 'features': FEATURES, 'extra_user': EXTRA_USER, 'annual_months': ANNUAL_MONTHS, 'pack': PACK, 'ready': bool(os.environ.get('MP_ACCESS_TOKEN')),
+            'pk': inapp_pk(user),
             'model': {'base': BASE, 'ppl': [EXTRA_USER, 29], 'nanda': NANDA, 'team': TEAM, 'team_features': TEAM_FEATURES}, 'cfg': cfg_of(c),
             'billing_cfg': {k: b.get(k) for k in ('people', 'nanda', 'team')}}
 
-@router.post('/billing/subscribe')
-async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
-    c = user['company']; b = c.get('billing') or {}
-    if b.get('status') == 'active' and b.get('sub_id'):
-        try: await mp('PUT', f'/preapproval/{b["sub_id"]}', {'status': 'cancelled'})  # troca de plano: encerra a anterior
-        except HTTPException: pass
+def sub_plan(c, body):
+    """Valor, dias grátis e o corpo da assinatura no Mercado Pago (igual para o checkout no app e para a página do Mercado Pago)."""
+    b = c.get('billing') or {}
     amount = price_of(body.plan, body.cycle, body.extra_users, body.people, body.nanda, body.team)
-    base = app_url(request)
     trial = c.get('plan') == 'demo' and not c.get('trial_used') and not b.get('since')  # 7 dias grátis uma vez, ao sair do modo demonstração
     days = TRIAL_DAYS_CARD
     te = aware(c.get('trial_ends_at'))
@@ -307,17 +311,69 @@ async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
         trial, days = True, max(1, math.ceil((te - now()).total_seconds() / 86400))
     rec = {'frequency': 12 if body.cycle == 'annual' else 1, 'frequency_type': 'months', 'transaction_amount': amount, 'currency_id': 'BRL'}
     if trial: rec['free_trial'] = {'frequency': days, 'frequency_type': 'days'}
-    sub = await mp('POST', '/preapproval', {
-        'reason': (f'Oi Nanda · {body.people} {"pessoa" if body.people == 1 else "pessoas"} · Nanda {body.nanda}' + (' · Pacote Time' if body.team else '') if body.plan == 'oinanda'
-                   else f'Oi Nanda · plano {PLANS[body.plan]["name"]}') + (' (anual)' if body.cycle == 'annual' else '') + (f' · {days} dias grátis' if trial else ''),
-        'external_reference': c['id'], 'payer_email': body.email, 'back_url': f'{base}/empresa/assinatura', 'status': 'pending', 'auto_recurring': rec})
-    nb = {**b, 'pending': {'sub_id': sub['id'], 'plan': body.plan, 'cycle': body.cycle, 'extra_users': body.extra_users, 'amount': amount, 'email': body.email, 'at': now(),
-                           'trial': trial, 'people': body.people, 'nanda': body.nanda, 'team': body.team},
-          'pending_url': sub.get('init_point')}
+    reason = (f'Oi Nanda · {body.people} {"pessoa" if body.people == 1 else "pessoas"} · Nanda {body.nanda}' + (' · Pacote Time' if body.team else '') if body.plan == 'oinanda'
+              else f'Oi Nanda · plano {PLANS[body.plan]["name"]}') + (' (anual)' if body.cycle == 'annual' else '') + (f' · {days} dias grátis' if trial else '')
+    return amount, trial, rec, reason
+
+async def close_old(c):
+    b = c.get('billing') or {}
+    if b.get('status') == 'active' and b.get('sub_id'):
+        try: await mp('PUT', f'/preapproval/{b["sub_id"]}', {'status': 'cancelled'})  # troca de plano: encerra a anterior
+        except HTTPException: pass
+
+def pending_of(body, sub, amount, trial):
+    return {'sub_id': sub['id'], 'plan': body.plan, 'cycle': body.cycle, 'extra_users': body.extra_users, 'amount': amount, 'email': body.email, 'at': now(),
+            'trial': trial, 'people': body.people, 'nanda': body.nanda, 'team': body.team}
+
+def audit_txt(body, amount):
+    return f'{PLANS[body.plan]["name"]} · {body.cycle} · R$ {amount:.2f}' + (f' · {body.people} pessoas · Nanda {body.nanda}' + (' · Time' if body.team else '') if body.plan == 'oinanda' else '')
+
+@router.post('/billing/subscribe')
+async def subscribe(body: SubIn, request: Request, user=Depends(owners)):
+    """Plano B (sem a chave pública do Mercado Pago): leva o cliente para pagar na página do Mercado Pago."""
+    c = user['company']; b = c.get('billing') or {}
+    await close_old(c)
+    amount, trial, rec, reason = sub_plan(c, body)
+    sub = await mp('POST', '/preapproval', {'reason': reason, 'external_reference': c['id'], 'payer_email': body.email,
+                                           'back_url': f'{app_url(request)}/empresa/assinatura', 'status': 'pending', 'auto_recurring': rec})
+    nb = {**b, 'pending': pending_of(body, sub, amount, trial), 'pending_url': sub.get('init_point')}
     if b.get('status') != 'active': nb.update(status='pending')
     await db.companies.update_one({'id': c['id']}, {'$set': {'billing': nb}})
-    await audit(request, user, 'Iniciou assinatura', f'{PLANS[body.plan]["name"]} · {body.cycle} · R$ {amount:.2f}' + (f' · {body.people} pessoas · Nanda {body.nanda}' + (' · Time' if body.team else '') if body.plan == 'oinanda' else ''))
+    await audit(request, user, 'Iniciou assinatura', audit_txt(body, amount))
     return {'url': sub.get('init_point'), 'amount': amount, 'trial': trial}
+
+class CardIn(SubIn):
+    card_token_id: str = Field(min_length=8, max_length=200)
+
+CARD_ERR = {'cc_rejected_insufficient_amount': 'O cartão não tem limite para esse valor.', 'cc_rejected_bad_filled_security_code': 'O código de segurança não confere.',
+            'cc_rejected_bad_filled_date': 'A validade não confere.', 'cc_rejected_bad_filled_card_number': 'O número do cartão não confere.',
+            'cc_rejected_call_for_authorize': 'O banco pediu para você autorizar essa compra. Ligue para o banco ou aprove no app dele e tente de novo.',
+            'cc_rejected_card_disabled': 'O cartão está bloqueado. Ative no app do banco ou use outro.', 'cc_rejected_high_risk': 'O Mercado Pago recusou por segurança. Tente outro cartão.'}
+
+@router.post('/billing/card')
+async def subscribe_card(body: CardIn, request: Request, user=Depends(owners)):
+    """Checkout dentro do app: o cartão vai do navegador direto para o Mercado Pago, que devolve um código de uso único (card_token).
+    Com ele a assinatura já nasce autorizada, sem o cliente sair do Oi Nanda. O número do cartão nunca passa pelo nosso servidor."""
+    c = user['company']; b = c.get('billing') or {}
+    amount, trial, rec, reason = sub_plan(c, body)
+    try:
+        sub = await mp('POST', '/preapproval', {'reason': reason, 'external_reference': c['id'], 'payer_email': body.email, 'card_token_id': body.card_token_id,
+                                               'back_url': f'{app_url(request)}/empresa/assinatura', 'status': 'authorized', 'auto_recurring': rec})
+    except HTTPException as e:
+        d = str(e.detail); hit = next((v for k, v in CARD_ERR.items() if k in d), None)
+        await audit(request, user, 'Cartão recusado na assinatura', d[:150])
+        raise HTTPException(400, hit or 'O cartão não foi aceito. Confira os dados ou use outro cartão.')
+    old = b.get('sub_id') if b.get('status') == 'active' else None
+    nb = {**b, 'pending': pending_of(body, sub, amount, trial)}; nb.pop('pending_url', None)
+    await db.companies.update_one({'id': c['id']}, {'$set': {'billing': nb}})
+    c = await db.companies.find_one({'id': c['id']}, {'_id': 0})
+    ok = await apply(c, sub)
+    if ok and old and old != sub['id']:  # troca de plano: a assinatura anterior só é encerrada depois que a nova foi aceita
+        try: await mp('PUT', f'/preapproval/{old}', {'status': 'cancelled'})
+        except HTTPException: log.warning('não deu para encerrar a assinatura anterior %s', old)
+    await audit(request, user, 'Assinou com cartão no app', audit_txt(body, amount) + (' · com dias grátis' if trial else ''))
+    c = await db.companies.find_one({'id': c['id']}, {'_id': 0})
+    return {**(await status_for(c, user)), 'trial': trial, 'confirmed': ok}
 
 async def apply(company, sub):
     """Atualiza a empresa a partir da assinatura no Mercado Pago (fonte da verdade)."""
@@ -433,6 +489,7 @@ async def packs_paid(company):
 # ---------- cobranças (cada fatura da assinatura no Mercado Pago) ----------
 def invoice_status(inv):
     p = (inv.get('payment') or {}).get('status')
+    if p in ('refunded', 'charged_back'): return 'refunded'
     if p == 'approved': return 'paid'
     if inv.get('status') in ('canceled', 'cancelled'): return 'cancelled'
     if p in ('rejected', 'cancelled'): return 'refused'
@@ -464,12 +521,27 @@ async def record_payment(inv, company=None):
         if not aware(b.get('paid_until')) or aware(b['paid_until']) < until:
             await db.companies.update_one({'id': company['id']}, {'$set': {'billing.paid_until': until}})
         if b.get('extra_due') and aware(b.get('extra_for')) and due >= aware(b['extra_for']) - timedelta(days=3): await packs_paid(company)
+    if st == 'refunded' and (old or {}).get('status') != 'refunded':
+        await refunded(company, doc)
     if (old or {}).get('status') != st and st in ('paid', 'refused'):
         try:
             import mailer
             await mailer.payment_notice(company, doc)
         except Exception: log.exception('falha no aviso de cobrança')
     return doc
+
+async def refunded(company, doc):
+    """Mensalidade devolvida (reembolso ou chargeback): encerra a assinatura para não cobrar de novo, o acesso pago acaba agora
+    e o admin fica sabendo. A conta não é apagada: fica só para leitura até assinar de novo."""
+    b = company.get('billing') or {}
+    if b.get('sub_id') == doc.get('sub_id') and b.get('status') in ('active', 'paused'):
+        try: await mp('PUT', f'/preapproval/{b["sub_id"]}', {'status': 'cancelled'})
+        except HTTPException: log.warning('não deu para encerrar a assinatura reembolsada %s', b.get('sub_id'))
+    upd = {'billing.refunded_at': now(), 'billing.paid_until': now()}
+    if b.get('sub_id') == doc.get('sub_id'): upd.update({'billing.status': 'cancelled', 'billing.cancelled_at': b.get('cancelled_at') or now()})
+    await db.companies.update_one({'id': company['id']}, {'$set': upd})
+    await audit(None, {'name': 'Mercado Pago'}, 'Mensalidade reembolsada', f'R$ {doc["amount"]:.2f}', company_id=company['id'], detail=doc.get('detail'))
+    log.warning('mensalidade reembolsada: %s (%s)', company.get('name'), doc.get('id'))
 
 async def sync_invoices(company):
     b = company.get('billing') or {}
