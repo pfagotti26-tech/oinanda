@@ -14,6 +14,8 @@ from core import db, now
 
 log = logging.getLogger('oinanda')
 CHECK_EVERY = timedelta(hours=1)
+VERIFY_TX = ('Seu WhatsApp funciona normalmente: responder quem chamou não tem limite. Até a empresa ser verificada, a Meta deixa chamar até 250 pessoas novas por dia '
+             '(lembretes, campanhas, mensagens fora das 24 h). Verificar leva uns 15 minutos e libera mais envios e o nome da empresa no lugar do número.')
 APPEAL = 'Peça a análise pelo próprio app (botão "Pedir análise") ou no Gerenciador do WhatsApp em business.facebook.com. Enquanto isso, não desinstale o app, não troque de aparelho e não mande mensagens em massa.'
 
 PAY_FIX = ('Falta uma forma de pagamento válida na conta do WhatsApp na Meta. Respostas para quem chamou continuam saindo; lembretes, '
@@ -46,6 +48,8 @@ def problem_of(status=None, quality=None, can_send=None, errors=None):
         return 'blocked', 'A Meta bloqueou o envio de mensagens deste número', (why[0].upper() + why[1:] + '. ' if why else '') + 'Veja os detalhes no Gerenciador do WhatsApp em business.facebook.com e resolva o que a Meta pede.'
     if st == 'FLAGGED' or (quality or '').upper() == 'RED':
         return 'flagged', 'A nota do número na Meta caiu para vermelho', 'Muita gente bloqueou ou denunciou mensagens recentes. Pause campanhas e automações que iniciam conversa por alguns dias, senão o número pode ser restringido.'
+    if (can_send or '').upper() == 'LIMITED' and any('verif' in (e or '').lower() for e in errors or []):
+        return 'unverified', 'Sua empresa ainda não foi verificada na Meta', VERIFY_TX
     if (can_send or '').upper() == 'LIMITED':
         why = why_pt(errors)
         return 'limited', 'A Meta limitou o envio deste número', (why[0].upper() + why[1:] + '. ' if why else '') + 'Respostas para quem chamou continuam saindo. Veja o motivo no Gerenciador do WhatsApp em business.facebook.com.'
@@ -55,7 +59,7 @@ def problem_of(status=None, quality=None, can_send=None, errors=None):
 async def raise_alert(n, kind, title, detail, source):
     cur = n.get('alert') or {}
     if cur.get('kind') == kind: return False  # já avisado
-    if {cur.get('kind'), kind} == {'blocked', 'payment'}:  # mesmo problema, só com o texto melhor: troca sem avisar de novo
+    if {cur.get('kind'), kind} in ({'blocked', 'payment'}, {'limited', 'unverified'}):  # mesmo problema, só com o texto melhor: troca sem avisar de novo
         await db.wa_numbers.update_one({'company_id': n['company_id']}, {'$set': {'alert.kind': kind, 'alert.title': title, 'alert.detail': detail}})
         return False
     alert = {'kind': kind, 'title': title, 'detail': detail, 'at': now(), 'source': source}
@@ -73,6 +77,8 @@ async def clear_alert(n):
     return True
 
 STEPS = {  # o que fazer, em passos, para o e-mail
+    'unverified': ('Seu WhatsApp funciona normalmente. Até verificar, a Meta deixa a empresa chamar até 250 pessoas novas por dia; responder quem chamou não tem limite.',
+                   [(2, 'Abra Empresa › WhatsApp no Oi Nanda', 'a ficha da verificação já vem preenchida pelo seu CNPJ'), (0, 'Envie a verificação na Meta', 'leva uns 15 minutos'), (0, 'A Meta responde em alguns dias', 'o aviso some sozinho quando aprovar')]),
     'banned': ('A Nanda e o time não conseguem mandar nem receber mensagens por este número até o WhatsApp liberar.',
                [(2, 'Peça a análise no app WhatsApp Business', 'botão "Pedir análise"; a maioria sai em até 24 h'), (0, 'Não desinstale o app nem troque de aparelho', 'isso pode atrasar a análise'), (0, 'Não mande mensagens em massa enquanto isso', 'nem pelo celular, nem por outras ferramentas')]),
     'restricted': ('Por um tempo o número só responde quem chamou e não pode iniciar conversas.',

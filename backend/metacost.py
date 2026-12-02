@@ -224,3 +224,69 @@ async def statement(month: Optional[str] = None, user=Depends(current_user)):
     return {'month': a.strftime('%Y-%m'), 'total': total, 'real': real is not None, 'free_replies': free,
             'categories': [{'id': c, **x} for c, x in by_cat.items()], 'origins': rows,
             'rates': {'MARKETING': r['MARKETING'], 'UTILITY': r['UTILITY'], 'checked': r['checked_label'], 'source': r['source']}}
+
+
+# ---------- verificação da empresa na Meta ----------
+# A Oi Nanda não pode verificar pelo cliente (só Solution Partners Select/Premier). O que dá para fazer: a ficha com os dados
+# exatamente como estão na Receita (a causa mais comum de recusa é dado diferente) e acompanhar o andamento.
+import re as _re
+
+def cnpj_ok(c):
+    d = [int(x) for x in c]
+    if len(d) != 14 or len(set(d)) == 1: return False
+    for n in (12, 13):
+        w = list(range(n - 7, 1, -1)) + list(range(9, 1, -1))
+        s = sum(a * b for a, b in zip(d[:n], w)); v = 0 if s % 11 < 2 else 11 - s % 11
+        if d[n] != v: return False
+    return True
+
+
+async def receita(cnpj):
+    """Dados públicos do CNPJ (BrasilAPI, que espelha a Receita). Guarda em cache por 30 dias."""
+    hit = await db.cnpj_cache.find_one({'cnpj': cnpj}, {'_id': 0})
+    if hit and now() - (hit['at'] if hit['at'].tzinfo else hit['at'].replace(tzinfo=timezone.utc)) < timedelta(days=30): return hit['data']
+    import httpx
+    try:
+        async with httpx.AsyncClient(timeout=12) as c:
+            r = await c.get(f'https://brasilapi.com.br/api/cnpj/v1/{cnpj}')
+    except Exception: raise HTTPException(503, 'A consulta do CNPJ está fora do ar agora. Tente de novo em alguns minutos.')
+    if r.status_code == 404: raise HTTPException(404, 'CNPJ não encontrado na Receita.')
+    if r.status_code != 200: raise HTTPException(503, 'A consulta do CNPJ está fora do ar agora. Tente de novo em alguns minutos.')
+    j = r.json()
+    t = lambda k: (j.get(k) or '').strip() if isinstance(j.get(k), str) else j.get(k)
+    end = ', '.join(x for x in [' '.join(x for x in [t('descricao_tipo_de_logradouro'), t('logradouro')] if x), t('numero'), t('complemento'), t('bairro')] if x)
+    fone = _re.sub(r'\D', '', str(t('ddd_telefone_1') or ''))
+    data = {'cnpj': cnpj, 'razao': t('razao_social'), 'fantasia': t('nome_fantasia'), 'situacao': t('descricao_situacao_cadastral'),
+            'endereco': end, 'cidade': t('municipio'), 'uf': t('uf'), 'cep': t('cep'), 'telefone': fone,
+            'cnae': t('cnae_fiscal_descricao'), 'abertura': t('data_inicio_atividade')}
+    await db.cnpj_cache.update_one({'cnpj': cnpj}, {'$set': {'cnpj': cnpj, 'data': data, 'at': now()}}, upsert=True)
+    return data
+
+
+@router.get('/meta/verificacao')
+async def get_verif(user=Depends(current_user)):
+    c = await db.companies.find_one({'id': user['company_id']}, {'_id': 0, 'biz_verif': 1, 'cnpj': 1, 'site': 1}) or {}
+    v = c.get('biz_verif') or {}
+    return {'status': v.get('status') or 'todo', 'sent_at': v.get('sent_at'), 'cnpj': v.get('cnpj') or c.get('cnpj') or ''}
+
+
+@router.get('/meta/cnpj/{cnpj}')
+async def get_cnpj(cnpj: str, user=Depends(current_user)):
+    c = _re.sub(r'\D', '', cnpj)
+    if not cnpj_ok(c): raise HTTPException(400, 'CNPJ inválido. Confira os 14 números.')
+    d = await receita(c)
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {'biz_verif.cnpj': c}})
+    return d
+
+
+class VerifIn(BaseModel):
+    status: str = Field(pattern='^(todo|sent)$')
+
+
+@router.post('/meta/verificacao')
+async def set_verif(body: VerifIn, request: Request, user=Depends(current_user)):
+    if user['role'] not in ('owner', 'manager'): raise HTTPException(403, 'Só o dono e gerentes.')
+    upd = {'biz_verif.status': body.status, 'biz_verif.sent_at': now() if body.status == 'sent' else None}
+    await db.companies.update_one({'id': user['company_id']}, {'$set': upd})
+    await audit(request, user, 'Marcou a verificação da empresa como enviada' if body.status == 'sent' else 'Desmarcou a verificação enviada', '')
+    return await get_verif(user)

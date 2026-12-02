@@ -616,6 +616,19 @@ td>.sure,tr+.sure{margin:4px}
 .igx-acc .sp{flex:1}
 .igx-kp{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 30px;position:relative}.igx-kp div{padding:14px 16px}.igx-kp div+div{border-left:1px solid var(--line)}.igx-kp small{display:block;font-size:12px;color:var(--ink3)}.igx-kp b{font-size:21px;letter-spacing:-.02em}.igx-kp em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:8px}.igx-kp-p{position:absolute;right:2px;bottom:-20px;font-size:11.5px;color:var(--ink3)}
 .hp-shot{margin:6px 0 18px}.hp-shot img{max-width:100%;max-height:460px;width:auto;border-radius:14px;border:1px solid var(--line);display:block}.hp-vid{margin:6px 0 18px}.hp-vid video{width:100%;border-radius:14px;border:1px solid var(--line);background:#FBF8F5;display:block}
+
+/* verificação da empresa */
+.wv{margin-top:14px}.wv-c{border:1px solid #EFD9A6;background:#FFFBF0;border-radius:16px;padding:16px 18px}.wv-c.sent{border-color:var(--line);background:#F7FAFC}
+.wv-h{display:flex;gap:12px}.wv-i{font-size:20px;line-height:1.2}.wv-h>div>b{display:block;font-size:14.5px;color:var(--ink)}.wv-h p b{color:var(--ink)}.wv-h p{margin:3px 0 0;font-size:13px;color:var(--ink2);line-height:1.5;max-width:720px}
+.wv-u{margin:14px 0 2px;max-width:420px}.wv-u div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3)}.wv-u b{color:var(--ink);font-weight:600}.wv-u i{display:block;height:6px;border-radius:9px;background:#F1E7D0;margin-top:5px;overflow:hidden}.wv-u u{display:block;height:100%;background:#D9A21B;border-radius:9px}
+.wv-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.wv-a a.btn{text-decoration:none;color:var(--ink)}.wv-a .lnk{font-size:13px}
+.wv-p{margin-top:14px;border-top:1px solid #EFD9A6;padding-top:14px}.wv-st{margin:0;padding-left:20px;display:grid;gap:12px;font-size:13.5px;color:var(--ink2)}.wv-st b{color:var(--ink)}
+.wv-in{display:flex;gap:8px;margin-top:8px;max-width:360px}.wv-in input{flex:1;border:1px solid #DCD2C9;border-radius:10px;padding:8px 10px;font:inherit;background:#fff}
+.wv-fi{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;max-width:640px}.wv-f{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px}.wv-f+.wv-f{border-top:1px solid var(--line)}
+.wv-f span{color:var(--ink3)}.wv-f b{font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}.wv-cp{font-size:12px;font-weight:600;color:var(--c2);padding:4px 8px;border-radius:8px}.wv-cp:hover{background:var(--soft)}
+.wv-fi .mini{margin:6px 0 4px}.wv-bad{margin:6px 0;font-size:13px;color:var(--bad)}
+@media(max-width:700px){.wv-f{grid-template-columns:1fr auto}.wv-f span{grid-column:1/-1}}
+.h2-alert.warn{background:#FFF8E6;border-color:#EFD9A6}.h2-alert.warn .h2-ai{background:#D9A21B}.h2-alert.warn b{color:#6B4E00}.h2-alert.warn small{color:#7A5E1A}.h2-alert.warn .btn{background:#fff;color:#6B4E00;border-color:#E3CB8C}
 /* custo do WhatsApp: extrato do mês e simulador */
 .wc{margin-top:26px}.wc-sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.wc-sh h3{font-size:17px}.wc-sh .seg{margin-left:auto}
 .wc-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}.wc-tot{padding:18px 20px;border-right:1px solid var(--line)}
@@ -5226,7 +5239,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     <span class="h2-w ${late(r)||m>=1440?'late':''}" ${m>=1440?'title="No WhatsApp, só com modelo aprovado pela Meta. No Instagram, só se a pessoa escrever de novo."':''}>${tm(m)}<small>${m>=1440?'janela fechou':late(r)?'atrasada':'esperando'}</small></span>${i===0?'':`<button type="button" class="btn sm" data-open="${r.id}">Responder</button>`}
     ${i===0?`<div class="h2-sg" id="h2Sg"><i>✨</i><div><small>A ${nm} sugere responder</small><p id="h2SgT" class="h2-ld">Pensando numa resposta…</p></div></div><div class="h2-sga" id="h2SgA"><button type="button" class="btn sm p" id="h2Send" disabled>Enviar sugestão</button><button type="button" class="btn sm" id="h2Edit" disabled>Editar e enviar</button><button type="button" class="lnk" data-open="${r.id}">Abrir conversa</button></div>`:''}</div>`};
   $('#page').innerHTML=`<div class="h2">
-   ${wa?`<div class="h2-alert"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">Resolver agora</button></div>`:''}
+   ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
    <div class="h2-hi"><small>${esc(dia)}</small><h1>${hi}, ${first}</h1><p>${sub}</p></div>
    <div id="inPush"></div>
    <div class="h2-g"><section class="card h2-c"><div class="h2-ch"><h2>Esperando você</h2>${Q.length?`<span class="h2-n">${Q.length}</span>`:''}<button type="button" class="lnk" data-to="conversas">Ver todas as conversas →</button></div>
@@ -5541,6 +5554,37 @@ function wzError(msg){const m=String(msg||'').toLowerCase();
  if(/cancel|fechad|closed/.test(m)){const w=(String(msg).match(/Você parou[^.]*\./)||[''])[0];return{t:'A conexão parou antes do fim',d:'A janela da Meta foi fechada ou o passo foi cancelado. Nada foi alterado.'+(w?' '+w:''),s:['Clique em Tentar de novo.','Siga as telas da Meta até aparecer a confirmação.']};}
  if(/não devolveu o número|so a conta|só a conta/.test(m))return{t:'Faltou escolher o número',d:'A conta foi escolhida, mas o número não. Para concluir:',s:['Abra a tela da Meta de novo.','Na segunda tela, escolha também o número de telefone.']};
  return{t:'A Meta não concluiu a conexão',d:msg?('O aviso que veio de lá: '+msg):'Não veio uma explicação da Meta.',s:['Tente de novo em alguns minutos.','Se repetir, peça ajuda e a gente conecta com você.']}}
+// ---------- verificação da empresa na Meta: aviso calmo, ficha pelo CNPJ e andamento ----------
+const WV={open:false,d:null,err:''};
+const META_VERIF='https://business.facebook.com/settings/security';
+async function waVerif(host){const [v,h]=await Promise.all([api('/meta/verificacao').catch(()=>({status:'todo'})),api('/meta/health').catch(()=>null)]);
+  const lim=h&&h.limit||250,used=h&&h.used||0,pct=Math.min(100,Math.round(100*used/lim)),sent=v.status==='sent';
+  const cp=(l,val)=>val?`<div class="wv-f"><span>${l}</span><b>${esc(val)}</b><button type="button" class="wv-cp" data-cp="${esc(val)}">Copiar</button></div>`:'';
+  const fmtC=c=>String(c||'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+  const fmtCep=c=>String(c||'').replace(/^(\d{5})(\d{3})$/,'$1-$2');
+  const ficha=d=>`<div class="wv-fi">${d.situacao&&d.situacao!=='ATIVA'?`<p class="wv-bad">Na Receita, este CNPJ está <b>${esc(d.situacao.toLowerCase())}</b>. A Meta só aprova CNPJ ativo.</p>`:''}
+     ${cp('Nome legal da empresa',d.razao)}${cp('CNPJ',fmtC(d.cnpj))}${cp('Endereço',d.endereco)}${cp('Cidade',d.cidade)}${cp('Estado',d.uf)}${cp('CEP',fmtCep(d.cep))}${cp('Telefone da empresa',d.telefone)}
+     <p class="mini">Copie exatamente assim. Nome ou endereço diferente do que está na Receita é o motivo mais comum de recusa.</p></div>`;
+  host.innerHTML=`<div class="wv-c ${sent?'sent':''}">
+    <div class="wv-h"><span class="wv-i">${sent?'⏳':'🪪'}</span><div><b>${sent?'Verificação em análise pela Meta':'Falta verificar sua empresa na Meta'}</b>
+     <p>${sent?`Enviada em ${day(v.sent_at)}. A Meta costuma responder entre 2 dias e 2 semanas. Quando aprovar, este aviso some sozinho.`:'Seu WhatsApp funciona normalmente e responder clientes não tem limite. Até verificar, a empresa pode chamar <b>até '+num(lim)+' pessoas novas por dia</b>. Verificar libera mais envios e mostra o nome da empresa no lugar do número.'}</p></div></div>
+    <div class="wv-u"><div><span>Pessoas novas hoje</span><b>${num(used)} de ${num(lim)}</b></div><i><u style="width:${pct}%"></u></i></div>
+    ${sent?`<div class="wv-a"><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">Ver andamento na Meta</a><button type="button" class="lnk" id="wvUndo">Ainda não enviei</button></div>`
+    :`<div class="wv-a"><button type="button" class="btn sm p" id="wvGo">${WV.open?'Fechar a ficha':'Montar a ficha da verificação'}</button><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">Abrir a verificação na Meta</a>
+      <a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">Quero ajuda para verificar</a></div>
+     ${WV.open?`<div class="wv-p"><ol class="wv-st"><li><b>Digite o CNPJ.</b> A gente busca os dados como estão na Receita.<div class="wv-in"><input id="wvC" inputmode="numeric" placeholder="00.000.000/0000-00" value="${esc(fmtC(v.cnpj||''))}"><button type="button" class="btn sm" id="wvB">Buscar</button></div>${WV.err?`<p class="err">${esc(WV.err)}</p>`:''}${WV.d?ficha(WV.d):''}</li>
+       <li><b>Separe um documento</b> com o nome e o CNPJ: cartão CNPJ ou contrato social (PDF ou foto).</li>
+       <li><b>Use um contato da empresa.</b> A Meta confirma por e-mail com o domínio do seu site, por telefone ou por SMS.</li>
+       <li><b>Na Meta</b>, escolha o portfólio do seu WhatsApp e vá em <b>Central de segurança › Verificação da empresa › Iniciar</b>. Cole os dados da ficha e envie.</li></ol>
+       <div class="wv-a"><button type="button" class="btn sm p" id="wvSent">Já enviei para a Meta</button></div></div>`:''}`}</div>`;
+  const draw=()=>waVerif(host);
+  if($('#wvGo'))$('#wvGo').onclick=()=>{WV.open=!WV.open;draw()};
+  if($('#wvB'))$('#wvB').onclick=async()=>{const c=$('#wvC').value.replace(/\D/g,'');WV.err='';WV.d=null;if(c.length!==14){WV.err='Digite os 14 números do CNPJ.';return draw()}
+    $('#wvB').disabled=true;$('#wvB').textContent='Buscando…';try{WV.d=await api('/meta/cnpj/'+c)}catch(e){WV.err=e.message}draw()};
+  if($('#wvC'))$('#wvC').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wvB').click()}};
+  host.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}catch(e){toast('Não deu para copiar. Selecione o texto.')}});
+  if($('#wvSent'))$('#wvSent').onclick=async()=>{try{await api('/meta/verificacao',{method:'POST',body:{status:'sent'}});WV.open=false;toast('Anotado. A gente acompanha com você.');draw()}catch(e){toast(e.message)}};
+  if($('#wvUndo'))$('#wvUndo').onclick=async()=>{try{await api('/meta/verificacao',{method:'POST',body:{status:'todo'}});draw()}catch(e){toast(e.message)}}}
 // ---------- custo do WhatsApp: o que a Meta cobrou no mês e quanto vai custar ----------
 const WC={m:0,sim:null};
 const wcQ=t=>`<button type="button" class="wc-q" data-tip="${esc(t)}" aria-label="${esc(t)}">?</button>`;
@@ -5592,15 +5636,16 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
 async function renderWa(own){
   const n=await api('/wa/number');const box=$('#wa');if(!box)return;
   if(n&&!WZ.just){const Q={GREEN:['ok','boa'],YELLOW:['warn','média'],RED:['bad','baixa']}[String(n.quality||'').toUpperCase()];
-    box.innerHTML=`<div class="em-ch"><span class="ic wa">${WAI}</span><div class="nm"><div><h3>WhatsApp</h3>${n.alert?(k=>`<span class="pill ${k[0]}">${k[1]}</span>`)({payment:['warn','sem cartão na Meta'],banned:['bad','bloqueado'],restricted:['bad','com restrição'],flagged:['warn','com restrição'],limited:['warn','com restrição'],blocked:['bad','envio bloqueado'],disconnected:['bad','desconectado']}[n.alert.kind]||['warn','atenção']):'<span class="pill ok">conectado</span>'}</div><b>${esc(n.display_phone||'')}</b>${n.verified_name?`<small>${esc(n.verified_name)}</small>`:''}</div>${own?'<button class="btn sm danger" id="waOff">Desconectar</button>':''}</div>
+    box.innerHTML=`<div class="em-ch"><span class="ic wa">${WAI}</span><div class="nm"><div><h3>WhatsApp</h3>${n.alert?(k=>`<span class="pill ${k[0]}">${k[1]}</span>`)({payment:['warn','sem cartão na Meta'],unverified:['warn','limite inicial'],banned:['bad','bloqueado'],restricted:['bad','com restrição'],flagged:['warn','com restrição'],limited:['warn','com restrição'],blocked:['bad','envio bloqueado'],disconnected:['bad','desconectado']}[n.alert.kind]||['warn','atenção']):'<span class="pill ok">conectado</span>'}</div><b>${esc(n.display_phone||'')}</b>${n.verified_name?`<small>${esc(n.verified_name)}</small>`:''}</div>${own?'<button class="btn sm danger" id="waOff">Desconectar</button>':''}</div>
     <div class="em-chips">${Q?`<span class="${Q[0]}" title="Nota que a Meta dá ao número pelo jeito que ele é usado">Qualidade ${Q[1]}</span>`:''}${n.connected_at?`<span>Conectado em ${day(n.connected_at)}</span>`:''}${n.mode==='coexistence'?'<span>Funciona junto com o app do celular</span>':''}</div>
     ${n.token_kind==='business'&&n.token_expires_at&&(new Date(n.token_expires_at)-Date.now())<10*864e5?`<p class="note" style="margin-top:10px">O acesso à Meta vence em ${day(n.token_expires_at)}. Clique em Desconectar e conecte de novo.</p>`:''}
-    ${n.alert?`<div class="wa-al"><b>⚠️ ${esc(n.alert.title)}</b><span>${esc(n.alert.detail)}</span><small>Percebido em ${dt(n.alert.at)}. O aviso some sozinho quando a Meta liberar o número.</small>${n.alert.kind==='payment'?`<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm p" data-hpo="cartao-meta">Ver o passo a passo (3 min)</button><a class="btn sm" href="https://business.facebook.com/billing_hub/accounts" target="_blank" rel="noopener">Abrir Cobrança e pagamentos</a></div>`:`<a class="btn sm" href="https://business.facebook.com/latest/whatsapp_manager/" target="_blank" rel="noopener">Abrir o Gerenciador do WhatsApp</a>`}</div>`:''}
+    ${n.alert&&n.alert.kind==='unverified'?'<div class="wv" id="wv"></div>':n.alert?`<div class="wa-al"><b>⚠️ ${esc(n.alert.title)}</b><span>${esc(n.alert.detail)}</span><small>Percebido em ${dt(n.alert.at)}. O aviso some sozinho quando a Meta liberar o número.</small>${n.alert.kind==='payment'?`<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm p" data-hpo="cartao-meta">Ver o passo a passo (3 min)</button><a class="btn sm" href="https://business.facebook.com/billing_hub/accounts" target="_blank" rel="noopener">Abrir Cobrança e pagamentos</a></div>`:`<a class="btn sm" href="https://business.facebook.com/latest/whatsapp_manager/" target="_blank" rel="noopener">Abrir o Gerenciador do WhatsApp</a>`}</div>`:''}
     ${n.register_error?`<p class="note" style="margin-top:10px">A Meta não ativou o número na API (${esc(n.register_error)}). Fale com o suporte.</p>`:''}
     ${n.webhook&&n.webhook!=='ok'?`<p class="note" style="margin-top:10px">Aviso: não foi possível inscrever o recebimento de mensagens (${esc(n.webhook)}). Fale com o suporte.</p>`:''}
 `;
     if(['owner','manager'].includes(ME.user.role))waCost(box);
     box.querySelectorAll('[data-hpo]').forEach(b=>b.onclick=()=>hpOpen(b.dataset.hpo));
+    if($('#wv'))waVerif($('#wv'));
     if(own)$('#waOff').onclick=async()=>{if(!await sure('Desconectar o WhatsApp? As mensagens novas deixam de chegar no painel.'))return;await api('/wa/number',{method:'DELETE'});Object.assign(WZ,{step:1,pick:null,err:null,just:false});renderWa(own)};return}
   const es=await api('/wa/signup-config').catch(()=>({enabled:false}));
   const manual=`<form id="waf" class="form2"><div class="field"><label>ID do número de telefone</label><input name="phone_number_id" required inputmode="numeric"></div>
