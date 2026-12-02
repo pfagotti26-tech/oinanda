@@ -4019,6 +4019,13 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .hq-r>i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#FFF4E0;color:#9A6400;flex:none}.hq-r>i svg{width:17px;height:17px}
 .hq-r>span{flex:1;min-width:0}.hq-r b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq-r small{display:block;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hq-cv{font-size:20px;color:var(--ink3);font-weight:400}
+
+.hq-win{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border-radius:12px;padding:8px 10px;font-size:12.5px;color:#8E2A17;font-weight:600}.hq-win svg{width:15px;height:15px;flex:none}
+.hq-nx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 12px 11px 12px;cursor:pointer}
+.hq-nx time{background:#EEF2FC;color:#3557B7;border-radius:12px;padding:7px 9px;font-weight:800;font-size:14px;text-align:center;line-height:1.1;flex:none}.hq-nx time small{display:block;font-size:10px;font-weight:700}
+.hq-nx>span{flex:1;min-width:0}.hq-nx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq-nx small{font-size:12px;color:var(--ink2)}.hq-nx small .ok{font-style:normal;color:var(--ok);font-weight:600}.hq-nx>em{font-style:normal;font-size:12px;color:var(--ink3);white-space:nowrap}
+.hq-r>i.pk{background:#FDECE8;color:#B4361F}.hq-r>i.b{background:#EEF2FC;color:#3557B7}.hq-r>i.y{background:#FFF4E0;color:#9A6400}
+.hq-more{font-size:12px;color:var(--ink3);margin:2px 14px 8px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5379,7 +5386,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   const u=ME.user,first=esc(u.name.split(' ')[0]),tz=new Date(),h=tz.getHours(),hi=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
   const dia=(x=>x[0].toUpperCase()+x.slice(1))(tz.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
   const nm=esc((ai&&ai.name)||'Nanda'),mode=(ai&&ai.default_mode)||'copilot',paused=ai&&ai.paused;
-  const [need,gaps,board,prods]=await Promise.all([api('/conversations?filter=need').then(r=>r.items||r||[]).catch(()=>[]),mgr?api('/ai/gaps').catch(()=>[]):[],mgr&&gamOn()?api('/goals/board').catch(()=>null):null,mgr?api('/products').catch(()=>null):null]);
+  const MOB=innerWidth<=860;const [need,gaps,board,prods,P,CM]=await Promise.all([api('/conversations?filter=need').then(r=>r.items||r||[]).catch(()=>[]),mgr?api('/ai/gaps').catch(()=>[]):[],mgr&&gamOn()?api('/goals/board').catch(()=>null):null,mgr?api('/products').catch(()=>null):null,MOB?api('/home/pulse').catch(()=>null):null,MOB&&!mgr?api('/commission/summary').catch(()=>null):null]);
   const noCat=Array.isArray(prods)&&!prods.some(p=>p.active!==false&&Number(p.price)>0);
   const mins=r=>{const w=r.wait_from||r.last_in_at||r.transfer_at;return w?Math.max(0,Math.round((Date.now()-new Date(w))/6e4)):0};
   const tagOf=r=>r.needs_human?['h','pediu uma pessoa']:(r.assigned_to===u.id&&r.transfer_seen===false)?['t','passou para você']:null;
@@ -5402,31 +5409,45 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     <div class="h2-qt"><b>${esc(r.name||'Cliente')}</b>${t?`<span class="h2-tag ${t[0]}">${t[1]}</span>`:''}<small>${t&&t[0]==='t'&&r.transfer_reason?esc(r.transfer_reason):esc((r.last_text||'').slice(0,120))?'“'+esc((r.last_text||'').slice(0,120))+'”':''}</small></div>
     <span class="h2-w ${late(r)||m>=1440?'late':''}" ${m>=1440?'title="No WhatsApp, só com modelo aprovado pela Meta. No Instagram, só se a pessoa escrever de novo."':''}>${tm(m)}<small>${m>=1440?'janela fechou':late(r)?'atrasada':'esperando'}</small></span>${i===0?'':`<button type="button" class="btn sm" data-open="${r.id}">Responder</button>`}
     ${i===0&&innerWidth>860?`<div class="h2-sg" id="h2Sg"><i>✨</i><div><small>A ${nm} sugere responder</small><p id="h2SgT" class="h2-ld">Pensando numa resposta…</p></div></div><div class="h2-sga" id="h2SgA"><button type="button" class="btn sm p" id="h2Send" disabled>Enviar sugestão</button><button type="button" class="btn sm" id="h2Edit" disabled>Editar e enviar</button><button type="button" class="lnk" data-open="${r.id}">Abrir conversa</button></div>`:''}</div>`};
-  // celular: o Início só resume (quantos, quão urgente, para onde ir); listas ficam nas telas de cada coisa
-  const hmMob=()=>{const hum=Q.filter(r=>r.needs_human).length,old=Q.length?Math.max(...Q.map(mins)):0,lt=Q.filter(late).length;
+  // celular: o Início só resume (quantos, quão urgente, para onde ir); listas ficam nas telas de cada coisa. Dono vê a empresa; atendente, só o que é dele
+  const hmMob=()=>{const p=P||{},hum=Q.filter(r=>r.needs_human).length,old=Q.length?Math.max(...Q.map(mins)):0,lt=Q.filter(late).length,trf=Q.filter(r=>r.assigned_to===u.id&&r.transfer_seen===false).length;
     const dur=m=>m<60?m+' min':m<1440?Math.round(m/60)+(Math.round(m/60)===1?' hora':' horas'):Math.round(m/1440)+(Math.round(m/1440)===1?' dia':' dias');
-    const why=[hum?`${hum} ${hum===1?'pediu':'pediram'} uma pessoa`:'',lt&&!hum?`${lt} ${lt===1?'atrasada':'atrasadas'}`:'',Q.length?`mais antigo há ${dur(old)}`:''].filter(Boolean).join(' · ');
+    const why=[hum?`${hum} ${hum===1?'pediu':'pediram'} uma pessoa`:'',trf&&!mgr?`${trf} ${trf===1?'passou':'passaram'} para você`:'',lt&&!hum?`${lt} ${lt===1?'atrasada':'atrasadas'}`:'',Q.length?`mais antigo há ${dur(old)}`:''].filter(Boolean).slice(0,2).join(' · ');
     const avs=Q.slice(0,3).map(r=>`<span class="av" style="background:${avc(r.name||'?')}">${initials(r.name||'?')}</span>`).join('')+(Q.length>3?`<em>+${Q.length-3}</em>`:'');
-    const ic=p=>`<i>${I(p)}</i>`,CH='<b class="hq-cv">›</b>';
-    const todo=[noCat?`<button type="button" class="hq-r" id="h2Cat">${ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>')}<span><b>Cadastre seus preços</b><small>Sem isso, a ${nm} não responde quanto custa</small></span>${CH}</button>`:'',
-      gp?`<button type="button" class="hq-r" data-to="nanda">${ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>')}<span><b>Ensine: “${esc(gp.q)}”</b><small>${gp.count>1?gp.count+' clientes perguntaram':'Ela não soube responder'}</small></span>${CH}</button>`:'',
-      stl?`<button type="button" class="hq-r" id="h2Stale">${ic('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>')}<span><b>${esc(stl.title)}</b><small>${esc(stl.sub)}</small></span>${CH}</button>`:''].filter(Boolean);
-    const nx=up[0],st=paused?['off','Pausada']:mode==='auto'?['on','Sozinha']:mode==='copilot'?['cp','Copiloto']:['off','Desligada'];
-    const tile=(to,lb,val,sub,x='')=>`<button type="button" class="hq-t ${x}" data-to="${to}"><small>${lb}</small><b>${val}</b><span>${sub}</span></button>`;
+    const ic=(c,pth)=>`<i class="${c}">${I(pth)}</i>`,CH='<b class="hq-cv">›</b>',row=(x,c,pth,b,sm)=>`<button type="button" class="hq-r" ${x}>${ic(c,pth)}<span><b>${b}</b><small>${sm}</small></span>${CH}</button>`;
+    const IC={stale:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',back:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+      who:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>'};
+    const todo=mgr?[p.pay_n?row('data-hq="pay"','pk',IC.pay,`${p.pay_n} ${p.pay_n===1?'pagamento gerado e não pago':'pagamentos gerados e não pagos'}`,`${p.pay_value?brl(p.pay_value)+' · ':''}lembrar o cliente`):'',
+      p.unassigned?row('data-to="conversas"','y',IC.who,`${p.unassigned} ${p.unassigned===1?'conversa sem dono':'conversas sem dono'}`,p.away?`${p.away} ${p.away===1?'pessoa ausente':'pessoas ausentes'} hoje`:'Pediram uma pessoa e ninguém pegou'):'',
+      p.stale_n?row('data-hq="stale"','pk',IC.stale,`${p.stale_n} ${p.stale_n===1?'negociação parada':'negociações paradas'} há +3 dias`,p.stale_value?`${brl(p.stale_value)} esperando um empurrão`:'Ninguém falou com elas'):'',
+      p.comeback?row('data-hq="back"','b',IC.back,`${p.comeback} ${p.comeback===1?'cliente no momento de voltar':'clientes no momento de voltar'}`,'Pós-venda · chamar de volta'):'',
+      gp?row('data-to="nanda"','y',IC.q,`Ensine: “${esc(gp.q)}”`,gp.count>1?gp.count+' clientes perguntaram':'Ela não soube responder'):'',
+      noCat?row('id="h2Cat"','y',IC.tag,'Cadastre seus preços',`Sem isso, a ${nm} não responde quanto custa`):''].filter(Boolean)
+     :[p.stale_n?row('data-hq="stale"','pk',IC.stale,`${p.stale_n} ${p.stale_n===1?'negociação sua parada':'negociações suas paradas'}`,p.stale_value?`${brl(p.stale_value)} · há 3 dias ou mais sem conversa`:'Há 3 dias ou mais sem conversa'):'',
+      p.comeback?row('data-hq="back"','b',IC.back,`${p.comeback} ${p.comeback===1?'cliente para chamar de volta':'clientes para chamar de volta'}`,'Sua lista de pós-venda'):''].filter(Boolean);
+    const st=paused?['off','Pausada']:mode==='auto'?['on','Sozinha']:mode==='copilot'?['cp','Copiloto']:['off','Desligada'];
+    const tile=(to,lb,val,sub)=>`<button type="button" class="hq-t" data-to="${to}"><small>${lb}</small><b>${val}</b><span>${sub}</span></button>`;
+    const dl=p.sales_delta!=null?`<em class="${p.sales_delta>=0?'up':'dn'}">${p.sales_delta>=0?'↑':'↓'} ${Math.abs(p.sales_delta)}%</em> vs mês passado`:`${nf(p.sales_month_n||0)} ${p.sales_month_n===1?'venda':'vendas'}`;
+    const myC=CM&&CM.rows?CM.rows.find(r=>r.user_id===u.id):null;
+    const tiles=!P?'':mgr?[tile('conversas','Novos hoje',nf(p.new||0),p.new_ad?`${p.new_ad} ${p.new_ad===1?'veio':'vieram'} do anúncio`:'contatos novos'),
+       gl?tile('vendas','Vendas hoje',brl(p.sales_today||0),`${nf(p.sales_today_n||0)} ${p.sales_today_n===1?'venda':'vendas'}`):tile('vendas','Vendas do mês',brl(p.sales_month||0),dl),
+       gl?tile('metas','Meta do mês',Math.round(gl.pct)+'%',`faltam ${brl(Math.max(0,gl.target-gl.value))}${gl.days_left?' · '+gl.days_left+' dias':''}`):tile('nanda',`A ${nm} <em class="hq-d ${st[0]}">${st[1]}</em>`,nf(p.nanda_people||0),`atendidos hoje${p.nanda_appts?' · '+p.nanda_appts+' marcaram':''}`),
+       gl?tile('nanda',`A ${nm} <em class="hq-d ${st[0]}">${st[1]}</em>`,nf(p.nanda_people||0),`atendidos hoje${p.nanda_appts?' · '+p.nanda_appts+' marcaram':''}`):tile('funil','Em negociação',brl(p.open_value||0),`${nf(p.open_n||0)} ${p.open_n===1?'cliente':'clientes'} no funil`)].join('')
+      :[tile('vendas','Minhas vendas',brl(p.sales_month||0),`no mês · ${nf(p.sales_month_n||0)} ${p.sales_month_n===1?'venda':'vendas'}`),
+        myC?tile('vendas','Minha comissão',brl(myC.commission||0),myC.pct?`${myC.pct}% · no mês`:'no mês'):tile('funil','Em negociação',brl(p.open_value||0),`${nf(p.open_n||0)} ${p.open_n===1?'cliente seu':'clientes seus'}`)].join('');
+    const nx=p.next,nxIn=nx?Math.round((new Date(nx.start)-Date.now())/6e4):0;
+    const nxt=nx?`<button type="button" class="hq-nx" data-to="agenda"><time>${hm(nx.start)}<small>${nxIn<=0?'agora':nxIn<60?'em '+nxIn+' min':'em '+Math.round(nxIn/60)+' h'}</small></time><span><b>${esc((nx.name||'').split(' ').slice(0,2).join(' '))}${nx.service?' · '+esc(nx.service):''}</b><small>${nx.pro&&mgr?'com '+esc(nx.pro.split(' ')[0])+' · ':''}${nx.confirmed?'<em class="ok">confirmado ✓</em>':'falta confirmar'}</small></span>${p.appts_left>1?`<em>+${p.appts_left-1} hoje</em>`:''}${CH}</button>`:'';
     return `<div class="h2 hq">
-   ${wa?`<button type="button" class="hq-al ${wa.tone==='warn'?'warn':''}" id="h2Fix">${ic('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}<b>${esc(wa.title)}</b><span>${wa.tone==='warn'?'Verificar':'Resolver'}</span></button>`:''}
+   ${wa?`<button type="button" class="hq-al ${wa.tone==='warn'?'warn':''}" id="h2Fix"><i>${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</i><b>${esc(wa.title)}</b><span>${wa.tone==='warn'?'Verificar':'Resolver'}</span></button>`:''}
    <div class="hq-hi"><h1>${hi}, ${first}</h1><small>${esc(dia)}</small></div>
    <div id="inPush"></div>
    ${Q.length?`<button type="button" class="hq-p" data-to="conversas"><span class="hq-pn"><b>${Q.length}</b><span>${Q.length===1?'cliente esperando você':'clientes esperando você'}<small class="${hum||lt?'hot':''}">${why}</small></span></span>
+     ${p.closing?`<span class="hq-win">${I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}${p.closing} ${p.closing===1?'conversa fecha':'conversas fecham'} a janela do WhatsApp em até 3 h</span>`:''}
      <span class="hq-pf"><span class="hq-avs">${avs}</span><span class="hq-go">Responder ${I(ARW)}</span></span></button>`
-    :`<div class="hq-p ok"><span class="hq-pn"><i>${I('<path d="m5 12 5 5 9-10"/>')}</i><span>Ninguém esperando você<small>${nzToday?`A ${nm} cuidou de ${nzToday} ${nzToday===1?'cliente':'clientes'} hoje`:'Quando alguém pedir uma pessoa, aparece aqui'}</small></span></span></div>`}
-   <div class="hq-g">
-    ${tile('nanda',`A ${nm} <em class="hq-d ${st[0]}">${st[1]}</em>`,nf(nzToday),nzToday===1?'cliente atendido hoje':'clientes atendidos hoje')}
-    ${tile('agenda','Agenda hoje',up.length,nx?'próximo às '+hm(nx.start):'nenhum horário')}
-    ${tile(gl?'metas':'vendas',gl?'Meta do mês':'Vendas · 30 dias',gl?Math.round(gl.pct)+'%':cur?brl(cur):'R$ 0',gl?'de '+brl(gl.target):dlt!=null?`<em class="${dlt>=0?'up':'dn'}">${dlt>=0?'↑':'↓'} ${Math.abs(dlt)}%</em> vs 30 dias antes`:(rp&&rp.totals&&rp.totals.won?nf(rp.totals.won)+(rp.totals.won===1?' venda':' vendas'):'nenhuma venda ainda'))}
-    ${tile('nanda','Fora do horário',nf(N.after_hours),'respostas no mês')}
-   </div>
-   ${todo.length?`<section class="hq-l"><h6>Para melhorar <span>${todo.length}</span></h6>${todo.join('')}</section>`:''}
+    :`<div class="hq-p ok"><span class="hq-pn"><i>${I('<path d="m5 12 5 5 9-10"/>')}</i><span>Ninguém esperando você<small>${nzToday&&mgr?`A ${nm} cuidou de ${nzToday} ${nzToday===1?'cliente':'clientes'} hoje`:'Quando alguém precisar de você, aparece aqui'}</small></span></span></div>`}
+   ${nxt}
+   ${tiles?`<div class="hq-g">${tiles}</div>`:''}
+   ${todo.length?`<section class="hq-l"><h6>${mgr?'Para fazer hoje':'Seus retornos'} <span>${todo.length}</span></h6>${todo.slice(0,4).join('')}${todo.length>4?`<p class="hq-more">E mais ${todo.length-4} no Início do computador</p>`:''}</section>`:''}
   </div>`};
   $('#page').innerHTML=innerWidth<=860?hmMob():`<div class="h2">
    ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
@@ -5452,6 +5473,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   if($('#h2Cat'))$('#h2Cat').onclick=()=>{VD.tab='produtos';go('vendas')};
   if($('#h2Fix'))$('#h2Fix').onclick=()=>{EM.tab='whatsapp';go('empresa')};
   if($('#h2Stale'))$('#h2Stale').onclick=()=>{FN.f='stale';go('funil')};
+  document.querySelectorAll('#page [data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq;if(k==='stale'){FN.pipe='vendas';FN.f='stale';return go('funil')}if(k==='back'){FN.pipe='posvenda';if(!mgr)FN.pf='mine';return go('funil')}if(k==='pay')return go('automacoes')});
   pushNudge&&pushNudge();
   const top=Q[0];if(!top||innerWidth<=860)return;  // celular: o Início só resume; a sugestão da Nanda fica dentro da conversa
   const hide=()=>{$('#h2Sg')?.remove();$('#h2SgA')?.remove();const r=document.querySelector('.h2-q.top');if(r&&!r.querySelector('[data-open].btn')){r.insertAdjacentHTML('beforeend',`<button type="button" class="btn sm p h2-rb" data-open="${top.id}">Responder</button>`);r.querySelector('.h2-rb').onclick=()=>{CV.filter='all';CV.open=top.id;go('conversas')}}};
