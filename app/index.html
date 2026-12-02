@@ -5611,16 +5611,17 @@ async function waVerif(host){const [v,h]=await Promise.all([api('/meta/verificac
       <div class="wv-g">${F('Nome legal',d.razao,1)}${F('CNPJ',fmtC(d.cnpj))}${F('Telefone',d.telefone)}${F('Endereço',d.endereco,1)}${F('Cidade',d.cidade)}${F('Estado',d.uf)}${F('CEP',fmtCep(d.cep))}</div>
       <p class="wv-h2">Copie igualzinho. Dado diferente da Receita é o motivo mais comum de recusa.</p>`
     :`<p>Digite o CNPJ e a gente traz os dados exatamente como estão na Receita.</p><div class="wv-in"><input id="wvC" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" value="${esc(fmtC(v.cnpj||''))}"><button type="button" class="btn sm p" id="wvB">Buscar dados</button></div>${WV.err?`<p class="err">${esc(WV.err)}</p>`:''}`;
-  const s2=`<p>Cartão CNPJ ou contrato social (PDF ou foto), com o mesmo nome e CNPJ da ficha. Tenha à mão também um e-mail com o domínio do site ou um telefone da empresa, para o código da Meta.</p>
+  const s2=`<p>Tenha à mão um telefone da empresa que esteja com você (a Meta manda um código para ele). Se ela não achar sua empresa nos registros públicos, pede o cartão CNPJ ou o contrato social, com o mesmo nome e CNPJ da ficha.</p>
       <label class="wv-ck"><input type="checkbox" id="wvDoc" ${f2?'checked':''}> Já separei o documento</label>`;
-  const s3=`<p>Na Meta, escolha o portfólio do seu WhatsApp, abra <b>Central de segurança › Verificação da empresa</b> e clique em <b>Iniciar</b>. Cole os dados da ficha e anexe o documento.</p>
-      <div class="wv-a"><a class="btn sm ${f1&&f2?'p':''}" href="${META_VERIF}" target="_blank" rel="noopener">${wvi('out')}Abrir a verificação na Meta</a><button type="button" class="btn sm" id="wvSent">Já enviei</button></div>`;
+  const s3=`<p>Na Meta, escolha o portfólio do seu WhatsApp, abra <b>Central de segurança › Verificação da empresa</b> e clique em <b>Iniciar</b>. Cole os dados da ficha. Já tem outro portfólio verificado? O selo dele não vale para o WhatsApp: verifique este com os mesmos dados.</p>
+      <div class="wv-a"><a class="btn sm ${f1&&f2?'p':''}" href="${META_VERIF}" target="_blank" rel="noopener">${wvi('out')}Abrir a verificação na Meta</a><button type="button" class="btn sm" id="wvSent">Já enviei</button><button type="button" class="lnk" data-hpo="verificar-empresa">Ver o passo a passo em vídeo</button></div>`;
   host.innerHTML=`<div class="wv-c ${sent?'sent':''}">${head}
     ${sent?`<div class="wv-a wv-ft"><a class="btn sm" href="${META_VERIF}" target="_blank" rel="noopener">${wvi('out')}Ver andamento na Meta</a><button type="button" class="lnk" id="wvUndo">Ainda não enviei</button></div>`
     :WV.open?`<ol class="wv-st">${step(1,f1?'done':'cur','Dados da empresa',s1)}${step(2,f2?'done':f1?'cur':'',`Documento`,s2)}${step(3,f1&&f2?'cur':'','Enviar na Meta',s3)}</ol>
       <div class="wv-ft"><a class="wv-hl" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">${wvi('chat')}Prefere fazer com a gente? Chame no WhatsApp e verificamos juntos.</a></div>`
-    :`<div class="wv-a wv-ft"><button type="button" class="btn sm p" id="wvGo">Verificar agora · 15 min</button><a class="wv-hl" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">${wvi('chat')}Fazer com ajuda</a></div>`}</div>`;
+    :`<div class="wv-a wv-ft"><button type="button" class="btn sm p" id="wvGo">Verificar agora · 15 min</button><a class="wv-hl" target="_blank" rel="noopener" href="https://wa.me/5511939425660?text=${encodeURIComponent('Oi! Quero ajuda para verificar a empresa '+ME.company.name+' na Meta.')}">${wvi('chat')}Fazer com ajuda</a><button type="button" class="lnk" data-hpo="verificar-empresa">Ver como é (1 min)</button></div>`}</div>`;
   const draw=()=>waVerif(host);
+  host.querySelectorAll('[data-hpo]').forEach(b=>b.onclick=()=>hpOpen(b.dataset.hpo));
   if($('#wvGo'))$('#wvGo').onclick=()=>{WV.open=true;draw()};
   if($('#wvRe'))$('#wvRe').onclick=()=>{WV.d=null;draw()};
   if($('#wvB'))$('#wvB').onclick=async()=>{const c=$('#wvC').value.replace(/\D/g,'');WV.err='';if(c.length!==14){WV.err='Digite os 14 números do CNPJ.';return draw()}
