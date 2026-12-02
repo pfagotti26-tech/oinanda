@@ -15,6 +15,9 @@ bash ensure-env.sh
 chmod +x *.sh
 echo "30 3 * * * root $(pwd)/backup.sh >> /var/log/oinanda-backup.log 2>&1" > /etc/cron.d/oinanda-backup
 echo "*/5 * * * * root $(pwd)/monitor.sh >> /var/log/oinanda-monitor.log 2>&1" > /etc/cron.d/oinanda-monitor
+echo "* * * * * root $(pwd)/saude.sh >/dev/null 2>&1" > /etc/cron.d/oinanda-saude
+printf '/var/log/oinanda-saude.log {\n  weekly\n  rotate 8\n  compress\n  missingok\n  notifempty\n}\n' > /etc/logrotate.d/oinanda-saude
+[ -f /etc/fail2ban/jail.d/oinanda-ssh.local ] || bash protege-ssh.sh || echo "    (proteção do SSH não instalada agora; o resto segue)"
 
 echo "1/3 Testes automáticos..."
 if ! { docker build -q --target test -t oinanda-test -f api.Dockerfile .. >/tmp/oinanda-test.log 2>&1 && docker run --rm oinanda-test >>/tmp/oinanda-test.log 2>&1; }; then
