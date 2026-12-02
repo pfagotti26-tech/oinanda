@@ -158,14 +158,22 @@ nav .sp{flex:1}nav .in{font-weight:700;font-size:15px;text-decoration:none;color
 .pl .btn{margin-top:auto;width:100%}
 .pnote{text-align:center;margin-top:22px;font-size:14.5px;color:var(--ink2)}
 
-/* fundador */
+/* começo acompanhado */
 .fd{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 .qt{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px)}
 .qt blockquote{font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:pretty}
-.qt .who{display:flex;align-items:center;gap:12px;margin-top:26px}.qt .who span{width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800}
+.qt .who{display:flex;align-items:center;gap:12px;margin-top:26px}.qt .who span{flex:none;width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800}
 .qt .who b{display:block}.qt .who small{color:#B9C4CF;font-size:13.5px}
 .fo{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,34px);background:linear-gradient(160deg,#FFF1EA,#fff 70%);display:flex;flex-direction:column;gap:10px}
-.fo p{color:var(--ink2);font-size:15.5px}.fo ul{list-style:none;display:grid;gap:7px;font-size:15px;font-weight:600;margin-bottom:8px}.fo li::before{content:"✓ ";color:var(--ok)}.fo .btn{margin-top:auto}
+.fo p{color:var(--ink2);font-size:15.5px}
+.fo h3{font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.fo-t{list-style:none;display:grid;gap:0;margin:6px 0 12px;position:relative}
+.fo .fo-t li::before{content:none}.fo-t li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;position:relative}
+.fo-t li:not(:last-child)::after{content:"";position:absolute;left:13px;top:38px;bottom:-6px;width:2px;background:#F3D5C8}
+.fo-t i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--coral);color:var(--coral-ink);display:grid;place-items:center;font-weight:800;font-size:13.5px;flex:none;position:relative;z-index:1}
+.fo-t b{display:block;font-size:15px}.fo-t span{display:block;font-size:14px;color:var(--ink2);line-height:1.4;margin-top:1px}
+.fo-w{align-self:center;font-size:14px;font-weight:700;color:var(--coral-ink);text-decoration:none;margin-top:2px}.fo-w:hover{text-decoration:underline}
+.fo ul{list-style:none;display:grid;gap:7px;font-size:15px;font-weight:600;margin-bottom:8px}.fo li::before{content:"✓ ";color:var(--ok)}.fo .btn{margin-top:auto}
 
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;max-width:1000px;margin:0 auto}
@@ -406,9 +414,14 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
 
 <section><div class="wrap fd">
  <div class="qt"><blockquote>"Criei o Oi Nanda depois de ver, em negócio atrás de negócio, a venda escapar na mensagem que ninguém respondeu a tempo. Não é mais um robô de disparo: é o atendimento que eu queria ter no meu time."</blockquote>
-  <div class="who"><span>PF</span><div><b>Paulo Fagotti</b><small>Fundador · mais de 20 anos em marketing e vendas</small></div></div></div>
- <div class="fo"><span class="eyb" style="margin:0">Primeiros clientes</span><h3 style="font-size:24px">Condição de fundador</h3><p>Quem entra agora tem a gente do lado na configuração e ajuda a decidir o que vem a seguir.</p>
-  <ul><li>Configuração junto com você</li><li>Canal direto com o fundador</li></ul><a class="btn p" href="https://app.oinanda.com.br/cadastro">Quero ser fundador</a></div>
+  <div class="who"><span>PF</span><div><b>Paulo Fagotti</b><small>Criador do Oi Nanda · mais de 20 anos em marketing e vendas</small></div></div></div>
+ <div class="fo"><span class="eyb" style="margin:0">Começo acompanhado</span><h3>A gente configura com você</h3><p>Nos primeiros dias, você não coloca nada para funcionar sozinho. Sem custo a mais.</p>
+  <ol class="fo-t">
+   <li><i>1</i><div><b>No primeiro dia</b><span>Chamada para conectar o WhatsApp e ensinar a Nanda junto com você</span></div></li>
+   <li><i>2</i><div><b>Na primeira semana</b><span>Lemos as conversas da Nanda e ajustamos o que ela respondeu</span></div></li>
+   <li><i>3</i><div><b>Sempre</b><span>Suporte no WhatsApp com gente de verdade, não robô</span></div></li>
+  </ol>
+  <a class="btn p" href="https://app.oinanda.com.br/cadastro">Começar acompanhado</a><a class="fo-w" href="https://wa.me/5511939425660?text=Oi!%20Quero%20come%C3%A7ar%20acompanhado%20no%20Oi%20Nanda">ou fale com a gente no WhatsApp</a></div>
 </div></section>
 
 <section id="perguntas" style="padding-top:0"><div class="wrap">
