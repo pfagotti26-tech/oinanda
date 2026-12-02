@@ -3080,6 +3080,25 @@ button.nz-st{cursor:pointer;font:inherit;color:inherit;text-align:left}button.nz
 .wk2-hr input{border:0!important;flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;padding:10px 0;background:transparent;outline:0;box-shadow:none!important;color:var(--ink)}
 .wk2-sum{margin:12px 0 0;font-size:13px;background:var(--oksoft);color:#0A4A41;border-radius:10px;padding:9px 12px;font-weight:600}
 .wk2-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.modal.wk2.ra{max-width:600px;margin-inline:auto}.ra .wk2-h h3{font-size:19px}
+.ra-pl .av,.ra-us .av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;line-height:1}
+.ra-sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.ra-sum>div{flex:1;min-width:140px;background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}.ra-sum>div b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.ra-sum>div span{font-size:12.5px;color:var(--ink2)}
+.ra-sum p{flex-basis:100%;margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#0A4A41;background:var(--oksoft);border-radius:10px;padding:9px 12px;font-weight:600}.ra-sum p svg{width:16px;height:16px;flex:none;margin-top:1px}
+.ra-op{display:flex;flex-direction:column;gap:8px}.ra-op button{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;font:inherit;cursor:pointer}
+.ra-op button i{width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--ink2)}.ra-op button i svg{width:18px;height:18px}
+.ra-op button span{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.ra-op button b{font-size:14.5px}.ra-op button small{font-size:12.5px;color:var(--ink3)}
+.ra-op button em{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}.ra-op button.on{border-color:var(--c);background:var(--tint)}.ra-op button.on i{background:#fff;color:var(--c2)}.ra-op button.on em{border:5px solid var(--c)}.ra-op button:disabled{opacity:.5;cursor:default}
+.ra-det:empty{display:none}.ra-det{margin-top:12px}.ra-pl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ra-pl>div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}.ra-pl>div:first-child{border:0}
+.ra-pl .av,.ra-us .av{width:28px;height:28px;font-size:11px;flex:none}.ra-pl b{flex:1;font-size:14px}.ra-pl em{font-style:normal;font-weight:800;color:var(--ok);font-size:14px}.ra-pl small{font-size:12px;color:var(--ink3);min-width:58px;text-align:right}
+.ra-us{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:240px;overflow:auto}.ra-us button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;font:inherit;cursor:pointer}
+.ra-us .av{grid-row:1/3}.ra-us b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ra-us small{font-size:12px;color:var(--ink3)}.ra-us button.on{border-color:var(--c);background:var(--tint)}
+.ra-q{margin:0;font-size:13px;color:var(--ink2);background:var(--bg);border-radius:10px;padding:10px 12px}
+.ra-all{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:2px 4px 12px;cursor:pointer}.ra-all input{margin-top:2px}.ra-all small{display:block;font-weight:500;color:var(--ink3)}
+.pr-wl{display:inline-flex;align-items:center;gap:6px;margin-top:4px;width:max-content;max-width:100%;border:0;background:var(--bg);border-radius:99px;padding:3px 10px 3px 8px;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}.pr-wl:hover{background:var(--soft);color:var(--c2)}.pr-wl svg{width:13px;height:13px}.pr-wl u{text-decoration:none;color:var(--c2)}
+.pr-wl>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.pr-wl svg{flex:none}
+.pr-wl i.wl-x{font-style:normal}@media(max-width:860px){.pr-wl i.wl-x{display:none}}
+.pr-wl.lent{background:var(--warnsoft);color:var(--warn)}
+@media(max-width:860px){.ra-us{grid-template-columns:1fr}.ra .wk2-ft{flex-direction:column-reverse}.ra .wk2-ft .btn{width:100%;justify-content:center}.ra-sum>div{min-width:0}}
 /* comissões */
 .cm2{max-width:980px}.cm-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .cm-sum{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:14px}.cm-sum>div{border-radius:18px;padding:18px 20px}
@@ -10014,13 +10033,14 @@ const VIEWS={
   const EF=VIEWS._eqf||'all';
   const agUse=PROS.length>0||((acfg&&acfg.services)||[]).length>0;
   const card=({m,p})=>{const nm=(m||p).name,me=m&&m.id===u.id,ag=p&&p.active!==false,r=m?RL[m.role]||['eq-a',m.role]:null,s=m?st(m):null,l=m&&last(m);
-    const menu=canManage&&m&&m.active?[`<button type="button" data-work="${m.id}">Comissão e turno</button>`,m.role!=='owner'&&!me?`<button type="button" data-reset="${m.id}">Mandar nova senha</button>`:'',m.role!=='owner'&&!me?`<button type="button" class="danger" data-act="${m.id}" data-on="0">Desativar acesso</button>`:''].join(''):canManage&&m&&!m.active?`<button type="button" data-act="${m.id}" data-on="1">Reativar acesso</button>`:'';
+    const menu=canManage&&m&&m.active?[`<button type="button" data-work="${m.id}">Comissão e turno</button>`,(m.wallet||{}).open?`<button type="button" data-ra="${m.id}">Passar conversas</button>`:'',m.role!=='owner'&&!me?`<button type="button" data-reset="${m.id}">Mandar nova senha</button>`:'',m.role!=='owner'&&!me?`<button type="button" class="danger" data-act="${m.id}" data-on="0">Desativar acesso</button>`:''].join(''):canManage&&m&&!m.active?`<button type="button" data-act="${m.id}" data-on="1">Reativar acesso</button>`:'';
     const sub=m?`${esc(m.email)} · ${r[1]}`:'sem login';
+    const wa0=(m&&m.wallet)||{},wl=!canManage||!m?'':wa0.lent?`<button type="button" class="pr-wl lent" data-gb="${m.id}" title="Conversas que estão com colegas até ${esc(m.name.split(' ')[0])} voltar">${svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}<span>${wa0.lent} com colegas · <u>${m.active?'Devolver':'reative para devolver'}</u></span></button>`:wa0.open?`<button type="button" class="pr-wl" data-ra="${m.id}" title="Passar as conversas dessa pessoa para o time">${svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>')}<span>${wa0.open} <i class="wl-x">${wa0.open===1?'conversa ':'conversas '}</i>${wa0.open===1?'aberta':'abertas'} · <u>${m.active?'Passar':'Passar para o time'}</u></span></button>`:'';
     const DO=`<span class="pr-do"><span class="pr-b ${m&&m.active?'on':''}" title="${m?'Atende conversas no WhatsApp e Instagram pelo Oi Nanda':'Não atende conversas (não tem login)'}">${svg('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/>')}Conversas</span>${agUse?`<span class="pr-b ${ag?'on':''}" title="${ag?'Atende clientes com horário marcado':'Não atende na agenda'}">${svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}Agenda</span>`:''}</span>`;
     const info=[ag?`<span class="pr-ag" style="--pc:${p.color||'#999'}"><i></i>${esc(svTxt(p))}${p.hours?' · horário próprio':''}</span>`:'',m&&m.commission_pct!=null?`<span class="pr-x">comissão ${String(m.commission_pct).replace('.',',')}%</span>`:''].filter(Boolean).join('');
     const when=m?(s&&s[1]!=='ativo'&&s[1]!=='online agora'?`<span class="pill ${s[0]}">${s[1]}</span>`:online(m)?'<span class="pr-on"><i></i>online</span>':l?`<span class="pr-l">há ${agoShort(l)}</span>`:'<span class="pr-l">nunca entrou</span>'):'';
     return `<div class="pr ${m&&!m.active?'off':''}"><span class="av" style="background:${p&&p.color||avc(nm)}">${initials(nm)}${m&&online(m)?'<i class="dot"></i>':''}</span>
-      <span class="pr-n"><b>${esc(nm)}${me?' <small class="pc-me">você</small>':''}</b><small>${sub}</small></span>
+      <span class="pr-n"><b>${esc(nm)}${me?' <small class="pc-me">você</small>':''}</b><small>${sub}</small>${wl}</span>
       <span class="pr-r">${DO}</span>
       <span class="pr-i">${info}</span><span class="pr-w">${when}</span>
       ${canManage?`<span class="pc-a"><button type="button" class="btn sm" data-ed="${m?'m:'+m.id:'p:'+p.id}">Editar</button>${menu?`<details class="pc-mn"><summary aria-label="Mais opções">⋯</summary><div>${menu}</div></details>`:'<span class="pc-sp"></span>'}</span>`:''}</div>`};
@@ -10076,9 +10096,13 @@ const VIEWS={
       try{const r=await api('/team',{method:'POST',body:{name:f.name.value,email:f.email.value,role}});o.remove();await VIEWS.equipe();showTemp(r.member.name,r.member.email,r.temp_password,r.emailed)}catch(e){o.querySelector('#invE').textContent=e.message;btn.disabled=false}};
     setTimeout(()=>o.querySelector('input[name=name]').focus(),50)};
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const m=team.find(x=>x.id===b.dataset.act);
-    if(b.dataset.on==='0'&&!await sure(`Desativar ${m.name.split(' ')[0]}? A pessoa não entra mais no painel. As conversas e vendas dela continuam.`))return;
+    if(b.dataset.on==='0'&&(m.wallet||{}).open)return raModal(m,{deactivate:true,onDone:()=>VIEWS.equipe()});
+    if(b.dataset.on==='0'&&!await sure(`Desativar ${m.name.split(' ')[0]}? A pessoa não entra mais no painel. O histórico e as vendas dela ficam na empresa.`))return;
     try{await api('/team/'+b.dataset.act,{method:'PATCH',body:{active:b.dataset.on==='1'}});toast(b.dataset.on==='1'?'Acesso reativado.':'Acesso desativado.');VIEWS.equipe()}catch(e){toast(e.message)}});
   document.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>workModal(team.find(x=>x.id===b.dataset.work)));
+  document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>raModal(team.find(x=>x.id===b.dataset.ra),{onDone:()=>VIEWS.equipe()}));
+  document.querySelectorAll('[data-gb]').forEach(b=>b.onclick=async()=>{const m=team.find(x=>x.id===b.dataset.gb);if(!m.active)return toast('Reative o acesso de '+m.name.split(' ')[0]+' e as conversas voltam sozinhas.');
+    try{const r=await api('/team/'+m.id+'/giveback',{method:'POST'});toast(`${r.returned} conversas voltaram para ${m.name.split(' ')[0]}.`);VIEWS.equipe()}catch(e){toast(e.message)}});
   document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const m=team.find(x=>x.id===b.dataset.reset);
     try{const r=await api('/team/'+m.id+'/reset',{method:'POST'});await VIEWS.equipe();showTemp(m.name,m.email,r.temp_password,r.emailed)}catch(e){toast(e.message)}});
  },
@@ -11101,6 +11125,43 @@ async function nzVoice(){const w=$('#nzVoz');if(!w||w.dataset.on)return;w.datase
         const url=URL.createObjectURL(await r.blob());if(VZ_AUD)VZ_AUD.pause();VZ_AUD=new Audio(url);await VZ_AUD.play().catch(()=>{});st.textContent='Assim a '+(v.voices.find(y=>y.id===v.voice_id)||{}).name+' responde os seus clientes.'}
       catch(e){st.innerHTML='<span style="color:var(--bad);font-weight:600">'+esc(e.message)+'</span>'}b.disabled=false};
     w.querySelectorAll('[data-vz]').forEach(b=>b.onclick=async()=>{if(b.dataset.vz===v.voice_id)return;try{v=await api('/ai/voice',{method:'PUT',body:{voice_id:b.dataset.vz}});draw();toast('Voz escolhida: '+v.voices.find(y=>y.id===v.voice_id).name)}catch(x){toast(x.message)}})};
+  draw()}
+/* passar as conversas de alguém (saiu, férias, sobrecarga): a carteira é da empresa */
+async function raModal(m,opt={}){
+  let w;try{w=await api('/team/'+m.id+'/wallet')}catch(e){return toast(e.message)}
+  const fn=m.name.split(' ')[0],off=!!opt.deactivate;
+  const st={mode:w.pool.length?'spread':'queue',to:(w.people.find(p=>!p.away)||w.people[0]||{}).id||'',temp:false,all:false};
+  const n=()=>st.all?w.total:w.open;
+  const plan=()=>{const ld=Object.fromEntries(w.pool.map(p=>[p.id,p.open])),got=Object.fromEntries(w.pool.map(p=>[p.id,0]));
+    for(let i=0;i<n();i++){const p=w.pool.reduce((a,b)=>ld[b.id]<ld[a.id]?b:a);ld[p.id]++;got[p.id]++}return w.pool.map(p=>({...p,got:got[p.id]})).filter(p=>p.got)};
+  const IC={spread:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/>',queue:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
+  const o=overlay(`<div class="modal wk2 ra"><button type="button" class="x" style="float:right" aria-label="Fechar">×</button>
+   <div class="wk2-h"><span class="av" style="background:${avc(m.name)}">${initials(m.name)}</span><div><h3>${off?'Desativar '+esc(fn):'Passar as conversas de '+esc(fn)}</h3><p class="hint">${off?'Antes, escolha quem fica com as conversas abertas.':'Para férias, folga, atestado ou quando alguém está sobrecarregado.'}</p></div></div>
+   <div class="ra-sum"><div><b id="raN"></b><span>conversas abertas</span></div>${w.deals?`<div><b>${w.deals}</b><span>${w.deals===1?'negócio':'negócios'} no funil · ${brl(w.deals_value)}</span></div>`:''}<p>${svg('<path d="M20 6 9 17l-5-5"/>')}O histórico de cada conversa vai junto. Ninguém perde o que já foi falado com o cliente.</p></div>
+   <section class="wk2-s"><div class="wk2-t"><b>Para onde vão</b></div><div class="ra-op" role="radiogroup">
+    ${[['spread','Dividir entre o time',w.pool.length?'Vai primeiro para quem está com menos conversas.':'Não há outra pessoa disponível agora.'],['user','Passar para uma pessoa','Tudo para quem você escolher.'],['queue','Deixar na fila','Ficam sem responsável e quem pegar primeiro atende.']].map(x=>`<button type="button" role="radio" data-ram="${x[0]}" ${x[0]==='spread'&&!w.pool.length?'disabled':''}><i>${svg(IC[x[0]])}</i><span><b>${x[1]}</b><small>${x[2]}</small></span><em></em></button>`).join('')}</div>
+    <div id="raDet" class="ra-det"></div></section>
+   ${off?'':`<section class="wk2-s"><div class="wk2-t wk2-tg"><div><b>É temporário</b><span>Quando ${esc(fn)} voltar, as conversas voltam sozinhas, com tudo o que o colega conversou.</span></div><label class="sw"><input type="checkbox" id="raT" aria-label="Temporário"><i></i></label></div></section>`}
+   ${w.total>w.open?`<label class="ra-all"><input type="checkbox" id="raA"><span>Levar também as ${w.total-w.open} conversas já resolvidas<small>Se o cliente voltar a escrever, cai direto com quem recebeu.</small></span></label>`:''}
+   <div class="wk2-ft"><button type="button" class="btn" data-rax>Cancelar</button><button type="button" class="btn ${off?'danger':'p'}" id="raGo"></button></div><p class="err" id="raE"></p></div>`);
+  const draw=()=>{const k=n();o.querySelector('#raN').textContent=k;
+    o.querySelectorAll('[data-ram]').forEach(b=>{b.classList.toggle('on',b.dataset.ram===st.mode);b.setAttribute('aria-checked',b.dataset.ram===st.mode)});
+    const d=o.querySelector('#raDet');
+    d.innerHTML=st.mode==='spread'?`<div class="ra-pl">${plan().map(p=>`<div><span class="av" style="background:${avc(p.name)}">${initials(p.name)}</span><b>${esc(p.name.split(' ')[0])}</b><em>+${p.got}</em><small>tinha ${p.open}</small></div>`).join('')||'<small>Nenhuma conversa aberta para passar.</small>'}</div>`
+     :st.mode==='user'?`<div class="ra-us">${w.people.map(p=>`<button type="button" data-rau="${p.id}" class="${p.id===st.to?'on':''}"><span class="av" style="background:${avc(p.name)}">${initials(p.name)}</span><b>${esc(p.name)}</b><small>${p.open} abertas${p.away?' · ausente':''}</small></button>`).join('')}</div>`
+     :`<p class="ra-q">Todo mundo do time vê essas conversas em <b>Sem responsável</b>. Bom quando o time é pequeno e todos atendem de tudo.</p>`;
+    d.querySelectorAll('[data-rau]').forEach(b=>b.onclick=()=>{st.to=b.dataset.rau;draw()});
+    const go=o.querySelector('#raGo');go.disabled=(!k&&!off)||(st.mode==='user'&&!st.to);
+    go.textContent=off?(k?`Desativar e passar ${k} conversa${k>1?'s':''}`:'Desativar acesso'):`Passar ${k} conversa${k>1?'s':''}`};
+  o.querySelectorAll('[data-ram]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.ram;draw()});
+  o.querySelector('[data-rax]').onclick=()=>o.remove();
+  if(o.querySelector('#raT'))o.querySelector('#raT').onchange=e=>{st.temp=e.target.checked};
+  if(o.querySelector('#raA'))o.querySelector('#raA').onchange=e=>{st.all=e.target.checked;draw()};
+  o.querySelector('#raGo').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
+    try{const r=await api('/team/'+m.id+'/reassign',{method:'POST',body:{mode:st.mode,to_user_id:st.mode==='user'?st.to:null,scope:st.all?'all':'open',temporary:st.temp,deactivate:off}});
+      o.remove();const who=r.to.map(g=>`${g.name.split(' ')[0]} ${g.n}`).join(', ');
+      toast(off?(r.moved?`Acesso de ${fn} desativado. ${r.moved} conversas passadas: ${who}.`:'Acesso desativado.'):`${r.moved} conversas passadas: ${who}.${st.temp?' Voltam quando '+fn+' voltar.':''}`);
+      opt.onDone&&opt.onDone()}catch(x){o.querySelector('#raE').textContent=x.message;b.disabled=false}};
   draw()}
 function workModal(m){
   const st={pct:m.commission_pct??'',on:!!m.shift,days:[...((m.shift||{}).days||[0,1,2,3,4])],start:(m.shift||{}).start||'08:00',end:(m.shift||{}).end||'18:00'};
