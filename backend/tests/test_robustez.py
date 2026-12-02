@@ -1,0 +1,23 @@
+import os
+os.environ.update(MONGO_URL='mock', ADMIN_EMAIL='admin@oinanda.com.br', META_APP_SECRET='segredo', WA_VERIFY_TOKEN='verif')
+from cryptography.fernet import Fernet
+os.environ.setdefault('SECRET_KEY', Fernet.generate_key().decode())
+from fastapi.testclient import TestClient
+from core import db, uid
+from main import app
+
+def test_conexao_pela_metade_e_agenda_incompleta_nao_quebram():
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Dona Teste', 'email': 'rob@x.com', 'password': 'senha-forte-1', 'company': 'Robusta', 'segment': 'clinica'})
+        cid = c.get('/api/auth/me').json()['company']['id']
+        # número gravado sem a conta da Meta: criar modelo avisa, não dá erro 500
+        c.portal.call(lambda: db.wa_numbers.insert_one({'company_id': cid, 'phone_number_id': 'PN' + uid()[:6], 'status': 'connected'}))
+        a = c.get('/api/automations').json()
+        it = (a.get('items') or [{}])[0] if isinstance(a, dict) else {}
+        if it.get('id'):
+            r = c.post(f'/api/automations/{it["id"]}/template', json={})
+            assert r.status_code in (400, 422)
+        # agenda gravada pela metade: a tela completa com o padrão
+        c.portal.call(lambda: db.agenda_settings.insert_one({'company_id': cid, 'pros': [{'id': 'p1', 'name': 'Fê'}]}))
+        s = c.get('/api/agenda/settings').json()
+        assert s['services'] and s['hours'] and s['pros'][0]['name'] == 'Fê'

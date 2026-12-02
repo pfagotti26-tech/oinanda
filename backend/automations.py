@@ -97,6 +97,8 @@ def from_meta(text):
 async def number_of(company_id):
     n = await db.wa_numbers.find_one({'company_id': company_id}, {'_id': 0})
     if not n: raise HTTPException(400, 'Conecte o WhatsApp da empresa primeiro.')
+    if not n.get('waba_id') or not n.get('token_enc'):  # conexão pela metade: avisa em vez de dar erro 500
+        raise HTTPException(400, 'A conexão do WhatsApp está incompleta. Em Configurações > WhatsApp, conecte de novo para criar modelos.')
     return n
 
 def tpl_out(t):
