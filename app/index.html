@@ -3080,6 +3080,11 @@ button.nz-st{cursor:pointer;font:inherit;color:inherit;text-align:left}button.nz
 .wk2-hr input{border:0!important;flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;padding:10px 0;background:transparent;outline:0;box-shadow:none!important;color:var(--ink)}
 .wk2-sum{margin:12px 0 0;font-size:13px;background:var(--oksoft);color:#0A4A41;border-radius:10px;padding:9px 12px;font-weight:600}
 .wk2-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.mpc{position:relative;min-height:120px}.mpc-load{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;padding:18px 4px}.mpc-load i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--soft);border-top-color:var(--c);animation:mpspin .8s linear infinite}
+@keyframes mpspin{to{transform:rotate(360deg)}}
+.mpc-n{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink3);margin:10px 2px 0;line-height:1.45}.mpc-n svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--ok)}
+.sb-mp{max-width:560px}.sb-mph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}.sb-mph h3{margin:0}
+#mpcB form{margin:0}
 .modal.wk2.ra{max-width:600px;margin-inline:auto}.ra .wk2-h h3{font-size:19px}
 .ra-pl .av,.ra-us .av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;line-height:1}
 .ra-sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.ra-sum>div{flex:1;min-width:140px;background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}.ra-sum>div b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.ra-sum>div span{font-size:12.5px;color:var(--ink2)}
@@ -4875,7 +4880,7 @@ async function ativarView(){
        <div class="row"><span>Oi Nanda · mensal<br><small class="hint">${esc(npDesc(S))}</small></span><b>${obMoney(p.price)}/mês</b></div>
        <div class="row" style="margin-top:8px"><span>${offer?'Hoje você paga':'Primeira cobrança'}</span></div>
        <div class="amt">${offer?'R$ 0,00':obMoney(p.price)}</div>
-       ${own?`<form id="obF"><div class="field"><label>E-mail da sua conta no Mercado Pago</label><input name="email" type="email" required value="${esc(ME.user.email)}"></div>
+       ${own&&b.pk&&b.ready?`<div id="obMP"></div>`:own?`<form id="obF"><div class="field"><label>E-mail da sua conta no Mercado Pago</label><input name="email" type="email" required value="${esc(ME.user.email)}"></div>
         <button class="btn p big" ${b.ready?'':'disabled'}>${offer?'Cadastrar cartão e começar':'Ir para o pagamento'}</button><div class="err" id="obE"></div></form>
         ${b.ready?'':'<p class="hint" style="margin-top:8px">A cobrança está sendo configurada. Em instantes dá para ativar por aqui.</p>'}`
        :'<p class="note">Só o dono da conta ativa o plano.</p>'}
@@ -4885,6 +4890,8 @@ async function ativarView(){
       :`<p class="ob-demo"><button class="ob-lnk" id="obDemo" type="button">Ver minha conta antes</button> (só para consulta enquanto não escolher um plano)</p>`}
     </div></div>`;
     npBind(S,draw);
+    if($('#obMP'))mpCard($('#obMP'),{pk:b.pk,amount:p.price,email:ME.user.email,offer,body:{plan:'oinanda',cycle:'monthly',people:S.people,nanda:S.nanda,team:S.team},
+      onDone:async r=>{toast(r.trial?'Cartão cadastrado. Seus 7 dias grátis começaram!':'Assinatura confirmada. Obrigado!');await refresh();history.replaceState(null,'','/');VIEW='inicio';shell()}});
     $('#obDemo').onclick=()=>{history.replaceState(null,'','/');VIEW='inicio';shell()};
     if($('#obBack'))$('#obBack').onclick=()=>comecarView();
     if($('#obF'))$('#obF').onsubmit=async ev=>{ev.preventDefault();const bt=ev.target.querySelector('.btn');bt.disabled=true;bt.textContent='Abrindo o Mercado Pago...';
@@ -4892,6 +4899,29 @@ async function ativarView(){
       catch(e){$('#obE').textContent=e.message;bt.disabled=false;bt.textContent=offer?'Cadastrar cartão e começar':'Ir para o pagamento'}};};
   draw();
 }
+
+/* checkout com cartão dentro do app: o formulário é do próprio Mercado Pago (Card Payment Brick), o número do cartão vai direto para eles
+   e volta só um código de uso único. Sem a chave pública configurada, cai no plano B (página do Mercado Pago). */
+let MPSDK=null;
+function mpSdk(){return MPSDK||(MPSDK=new Promise((ok,bad)=>{if(window.MercadoPago)return ok();const s=document.createElement('script');s.src='https://sdk.mercadopago.com/js/v2';s.onload=()=>ok();s.onerror=()=>{MPSDK=null;bad(new Error('Não deu para abrir o pagamento. Desative o bloqueador de anúncios e tente de novo.'))};document.head.appendChild(s)}))}
+async function mpCard(host,o){
+  host.innerHTML=`<div class="mpc"><div class="mpc-load" id="mpcL"><i></i>Abrindo o pagamento seguro…</div><div id="mpcB"></div>
+   <p class="mpc-n">${svg('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}<span>${o.offer?'Hoje não cobramos nada. ':''}O Mercado Pago pode fazer uma cobrança de poucos centavos para validar o cartão e devolve na hora. Os dados do cartão vão direto para o Mercado Pago: o Oi Nanda não vê nem guarda.</span></p>
+   <p class="err" id="mpcE"></p></div>`;
+  try{await mpSdk()}catch(e){host.querySelector('#mpcL').remove();host.querySelector('#mpcE').textContent=e.message;return}
+  if(window.__mpBrick){try{await window.__mpBrick.unmount()}catch(e){}window.__mpBrick=null}
+  const mp=new MercadoPago(o.pk,{locale:'pt-BR'});
+  try{window.__mpBrick=await mp.bricks().create('cardPayment','mpcB',{
+    initialization:{amount:o.amount,payer:{email:o.email}},
+    customization:{paymentMethods:{maxInstallments:1,minInstallments:1,types:{excluded:['debit_card','prepaid_card']}},
+      visual:{hidePaymentButton:false,style:{theme:'default',customVariables:{baseColor:'#E8603F',baseColorFirstVariant:'#C44A2C',baseColorSecondVariant:'#FBE6DE',borderRadiusMedium:'12px',borderRadiusLarge:'16px',formPadding:'0px'}},
+        texts:{formTitle:' ',formSubmit:o.offer?'Cadastrar cartão e começar':'Assinar agora'}}},
+    callbacks:{onReady:()=>{const l=host.querySelector('#mpcL');if(l)l.remove()},
+      onError:e=>{console.warn('mp',e);const l=host.querySelector('#mpcL');if(l)l.remove()},
+      onSubmit:fd=>new Promise(async(res,rej)=>{host.querySelector('#mpcE').textContent='';
+        try{const r=await api('/billing/card',{method:'POST',body:{...o.body,email:(fd.payer&&fd.payer.email)||o.email,card_token_id:fd.token}});res();o.onDone&&o.onDone(r)}
+        catch(e){host.querySelector('#mpcE').textContent=e.message;rej()}})}})}
+  catch(e){const l=host.querySelector('#mpcL');if(l)l.remove();host.querySelector('#mpcE').textContent='Não deu para abrir o pagamento. Atualize a página e tente de novo.'}}
 
 /* ---------- casca ---------- */
 const modOn=k=>k==='metas'?(((ME.company.modules||{}).metas!==false)||gamOn()):((ME.company.modules||{})[k]!==false);
@@ -10650,7 +10680,12 @@ VIEWS.assinatura=async function(){
     document.querySelectorAll('[data-cy]').forEach(x=>x.onclick=()=>{S.cycle=x.dataset.cy;draw()});
     npBind(S,draw);
     document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tot=npPrice(M,S)*(S.cycle==='annual'?b.annual_months:1);
-      const box=$('#sbForm');box.innerHTML=`<form class="vd-c sb-f" id="sbF"><h3>Oi Nanda · ${money(tot)} ${S.cycle==='annual'?'por ano':'por mês'}</h3><p class="hint" style="margin:-4px 0 10px">${esc(npDesc(S))}</p>
+      const box=$('#sbForm');
+      if(b.pk){box.innerHTML=`<div class="vd-c sb-f sb-mp"><div class="sb-mph"><div><h3>Oi Nanda · ${money(tot)} ${S.cycle==='annual'?'por ano':'por mês'}</h3><p class="hint">${esc(npDesc(S))}${b.billing.status==='active'?' · o plano atual é encerrado quando este for aceito':''}</p></div><button type="button" class="lnk" id="sbX">Voltar</button></div><div id="sbMP"></div></div>`;
+        box.scrollIntoView({behavior:'smooth',block:'start'});$('#sbX').onclick=()=>box.innerHTML='';
+        mpCard($('#sbMP'),{pk:b.pk,amount:tot,email:b.billing.email||ME.user.email,offer:false,body:{plan:'oinanda',cycle:S.cycle,people:S.people,nanda:S.nanda,team:S.team},
+          onDone:async r=>{toast(r.trial?'Cartão cadastrado. Seus dias grátis começaram!':'Assinatura confirmada. Obrigado!');await refresh();b=await api('/billing');draw()}});return}
+      box.innerHTML=`<form class="vd-c sb-f" id="sbF"><h3>Oi Nanda · ${money(tot)} ${S.cycle==='annual'?'por ano':'por mês'}</h3><p class="hint" style="margin:-4px 0 10px">${esc(npDesc(S))}</p>
         <div class="field"><label>E-mail para o Mercado Pago</label><input name="email" type="email" required value="${esc(b.billing.email||ME.user.email)}"><span class="hint">Use o e-mail da conta do Mercado Pago de quem vai pagar. O recibo chega nele.</span></div>
         <div class="row"><button class="btn p">Ir para o pagamento</button><button type="button" class="btn" id="sbX">Voltar</button><span class="err" id="sbE"></span></div></form>`;
       box.scrollIntoView({behavior:'smooth',block:'center'});$('#sbX').onclick=()=>box.innerHTML='';
