@@ -14,7 +14,9 @@ async def todo(user=Depends(managers)):
     n = await db.wa_numbers.find_one({'company_id': cid}, {'_id': 0, 'alert': 1})
     if n and n.get('alert'):
         a = n['alert']
-        out.append({'k': 'wa_alert', 'tone': 'bad', 'n': 1, 'to': 'empresa', 'cta': 'Ver o que fazer', 'title': a['title'], 'sub': a['detail']})
+        soft = a.get('kind') == 'unverified'
+        sent = soft and ((await db.companies.find_one({'id': cid}, {'_id': 0, 'biz_verif': 1}) or {}).get('biz_verif') or {}).get('status') == 'sent'
+        if not sent: out.append({'k': 'wa_alert', 'kind': a.get('kind'), 'tone': 'warn' if soft else 'bad', 'n': 1, 'to': 'empresa', 'cta': 'Verificar empresa' if soft else 'Ver o que fazer', 'title': a['title'], 'sub': a['detail']})
     # perguntas que a Nanda não soube responder
     gaps = await db.ai_gaps.count_documents({'company_id': cid, 'status': 'open'})
     if gaps:
