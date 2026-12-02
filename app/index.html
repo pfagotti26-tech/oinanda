@@ -5378,7 +5378,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   const row=(r,i)=>{const t=tagOf(r),m=mins(r);return `<div class="h2-q ${i===0?'top':''}" data-q="${r.id}"><span class="av" style="background:${avc(r.name||'?')}">${initials(r.name||'?')}</span>
     <div class="h2-qt"><b>${esc(r.name||'Cliente')}</b>${t?`<span class="h2-tag ${t[0]}">${t[1]}</span>`:''}<small>${t&&t[0]==='t'&&r.transfer_reason?esc(r.transfer_reason):esc((r.last_text||'').slice(0,120))?'“'+esc((r.last_text||'').slice(0,120))+'”':''}</small></div>
     <span class="h2-w ${late(r)||m>=1440?'late':''}" ${m>=1440?'title="No WhatsApp, só com modelo aprovado pela Meta. No Instagram, só se a pessoa escrever de novo."':''}>${tm(m)}<small>${m>=1440?'janela fechou':late(r)?'atrasada':'esperando'}</small></span>${i===0?'':`<button type="button" class="btn sm" data-open="${r.id}">Responder</button>`}
-    ${i===0?`<div class="h2-sg" id="h2Sg"><i>✨</i><div><small>A ${nm} sugere responder</small><p id="h2SgT" class="h2-ld">Pensando numa resposta…</p></div></div><div class="h2-sga" id="h2SgA"><button type="button" class="btn sm p" id="h2Send" disabled>Enviar sugestão</button><button type="button" class="btn sm" id="h2Edit" disabled>Editar e enviar</button><button type="button" class="lnk" data-open="${r.id}">Abrir conversa</button></div>`:''}</div>`};
+    ${i===0&&innerWidth>860?`<div class="h2-sg" id="h2Sg"><i>✨</i><div><small>A ${nm} sugere responder</small><p id="h2SgT" class="h2-ld">Pensando numa resposta…</p></div></div><div class="h2-sga" id="h2SgA"><button type="button" class="btn sm p" id="h2Send" disabled>Enviar sugestão</button><button type="button" class="btn sm" id="h2Edit" disabled>Editar e enviar</button><button type="button" class="lnk" data-open="${r.id}">Abrir conversa</button></div>`:''}</div>`};
   $('#page').innerHTML=`<div class="h2">
    ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
    <div class="h2-hi"><small>${esc(dia)}</small><h1>${hi}, ${first}</h1><p>${sub}</p></div>
@@ -5404,7 +5404,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   if($('#h2Fix'))$('#h2Fix').onclick=()=>{EM.tab='whatsapp';go('empresa')};
   if($('#h2Stale'))$('#h2Stale').onclick=()=>{FN.f='stale';go('funil')};
   pushNudge&&pushNudge();
-  const top=Q[0];if(!top)return;
+  const top=Q[0];if(!top||innerWidth<=860)return;  // celular: o Início só resume; a sugestão da Nanda fica dentro da conversa
   const hide=()=>{$('#h2Sg')?.remove();$('#h2SgA')?.remove();const r=document.querySelector('.h2-q.top');if(r&&!r.querySelector('[data-open].btn')){r.insertAdjacentHTML('beforeend',`<button type="button" class="btn sm p h2-rb" data-open="${top.id}">Responder</button>`);r.querySelector('.h2-rb').onclick=()=>{CV.filter='all';CV.open=top.id;go('conversas')}}};
   let sg;try{sg=await api('/conversations/'+top.id+'/suggest?cached=true',{method:'POST'})}catch(e){return hide()}
   if(VIEW!=='inicio'||!$('#h2SgT'))return;if(!sg||!sg.reply||sg.handoff)return hide();
