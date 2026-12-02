@@ -3083,7 +3083,9 @@ button.nz-st{cursor:pointer;font:inherit;color:inherit;text-align:left}button.nz
 .mpc{position:relative;min-height:120px}.mpc-load{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;padding:18px 4px}.mpc-load i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--soft);border-top-color:var(--c);animation:mpspin .8s linear infinite}
 @keyframes mpspin{to{transform:rotate(360deg)}}
 .mpc-n{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink3);margin:10px 2px 0;line-height:1.45}.mpc-n svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--ok)}
-.sb-mp{max-width:560px}.sb-mph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}.sb-mph h3{margin:0}
+.sb-mp{max-width:560px;margin-left:0!important;margin-right:auto}
+.mpc-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}.mpc-h b{font-size:15.5px}.mpc-fl{display:flex;gap:4px;flex-wrap:wrap}.mpc-fl i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+#mpcB [class*=button-container]{flex:1 1 100%!important;width:100%!important;max-width:none!important}#mpcB button[class*=primary]{width:100%!important;max-width:none!important;justify-content:center}.sb-mph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}.sb-mph h3{margin:0}
 #mpcB form{margin:0}
 .modal.wk2.ra{max-width:600px;margin-inline:auto}.ra .wk2-h h3{font-size:19px}
 .ra-pl .av,.ra-us .av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;line-height:1}
@@ -4905,7 +4907,7 @@ async function ativarView(){
 let MPSDK=null;
 function mpSdk(){return MPSDK||(MPSDK=new Promise((ok,bad)=>{if(window.MercadoPago)return ok();const s=document.createElement('script');s.src='https://sdk.mercadopago.com/js/v2';s.onload=()=>ok();s.onerror=()=>{MPSDK=null;bad(new Error('Não deu para abrir o pagamento. Desative o bloqueador de anúncios e tente de novo.'))};document.head.appendChild(s)}))}
 async function mpCard(host,o){
-  host.innerHTML=`<div class="mpc"><div class="mpc-load" id="mpcL"><i></i>Abrindo o pagamento seguro…</div><div id="mpcB"></div>
+  host.innerHTML=`<div class="mpc"><div class="mpc-h"><b>Cartão de crédito</b><span class="mpc-fl">${['Mastercard','Visa','Elo','Amex'].map(x=>`<i>${x}</i>`).join('')}</span></div><div class="mpc-load" id="mpcL"><i></i>Abrindo o pagamento seguro…</div><div id="mpcB"></div>
    <p class="mpc-n">${svg('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}<span>${o.offer?'Hoje não cobramos nada. ':''}O Mercado Pago pode fazer uma cobrança de poucos centavos para validar o cartão e devolve na hora. Os dados do cartão vão direto para o Mercado Pago: o Oi Nanda não vê nem guarda.</span></p>
    <p class="err" id="mpcE"></p></div>`;
   try{await mpSdk()}catch(e){host.querySelector('#mpcL').remove();host.querySelector('#mpcE').textContent=e.message;return}
@@ -4913,8 +4915,8 @@ async function mpCard(host,o){
   const mp=new MercadoPago(o.pk,{locale:'pt-BR'});
   try{window.__mpBrick=await mp.bricks().create('cardPayment','mpcB',{
     initialization:{amount:o.amount,payer:{email:o.email}},
-    customization:{paymentMethods:{maxInstallments:1,minInstallments:1,types:{excluded:['debit_card','prepaid_card']}},
-      visual:{hidePaymentButton:false,style:{theme:'default',customVariables:{baseColor:'#E8603F',baseColorFirstVariant:'#C44A2C',baseColorSecondVariant:'#FBE6DE',borderRadiusMedium:'12px',borderRadiusLarge:'16px',formPadding:'0px'}},
+    customization:{paymentMethods:{maxInstallments:1,minInstallments:1,types:{included:['credit_card']}},
+      visual:{hidePaymentButton:false,hideFormTitle:true,style:{theme:'default',customVariables:{baseColor:'#E8603F',baseColorFirstVariant:'#C44A2C',baseColorSecondVariant:'#FBE6DE',borderRadiusMedium:'12px',borderRadiusLarge:'16px',formPadding:'0px'}},
         texts:{formTitle:' ',formSubmit:o.offer?'Cadastrar cartão e começar':'Assinar agora'}}},
     callbacks:{onReady:()=>{const l=host.querySelector('#mpcL');if(l)l.remove()},
       onError:e=>{console.warn('mp',e);const l=host.querySelector('#mpcL');if(l)l.remove()},
