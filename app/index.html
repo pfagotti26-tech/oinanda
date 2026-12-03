@@ -4143,12 +4143,16 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .fm-sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:4px 2px 14px}.fm-fc{margin-left:auto;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700}
 .fm-st button{min-width:0!important;display:flex;align-items:center;gap:7px;padding:8px 12px!important;border-radius:999px!important;font-size:13.5px;font-weight:700;white-space:nowrap}.fm-st button b{font-size:12px;background:#F1EBE5;color:var(--ink2);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums}.fm-st button i{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:none}
 .fm-st .on b{background:rgba(255,255,255,.18);color:#fff}.fm-st .z:not(.on){color:var(--ink3)}
-.fm-sh2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:13px}.fm-sh2 .dot{width:9px;height:9px;border-radius:50%}.fm-sh2 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fm-sh2 .n{color:var(--ink3);white-space:nowrap}.fm-sh2 .sp{flex:1}.fm-sh2 .pg{display:flex;gap:4px}.fm-sh2 .pg i{width:6px;height:6px;border-radius:50%;background:#DDD3CA}.fm-sh2 .pg i.on{background:var(--ink);width:16px;border-radius:3px}
+.fm-sh2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:13px}.fm-sh2 .dot{width:9px;height:9px;border-radius:50%}.fm-sh2 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fm-sh2 .n{color:var(--ink3);white-space:nowrap}.fm-sh2 .sp{flex:1}.fm-sh2 .pg{display:flex;gap:4px}.fm-sh2 .pg i{width:6px;height:6px;border-radius:50%;background:#DDD3CA}.fm-sh2 .pg i.on{background:#B5AAA0;width:16px;border-radius:3px}
 .fm-l{gap:0!important;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0!important}
 .fm-l .fm-c{border:0;border-radius:0;border-bottom:1px solid #F3EEE9;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;cursor:pointer;padding:13px 12px 13px 14px}.fm-l .fm-c:last-child{border-bottom:0}.fm-l .fm-c:active{background:#FBF6F2}
 .fm-qc{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ok)}.fm-qc svg{width:17px;height:17px}
 .fm-l .vm-e{background:none}
 .fm-pv .fm-c{grid-template-columns:40px minmax(0,1fr)}
+/* seleção em cinza claro (no lugar do preto) para pílulas do celular */
+.fm-st .on,.vm-per .on,.vm-st .on,.vm-ch .on{background:#E9E3DD!important;border-color:#DCD3CB!important;color:var(--ink)!important}
+.fm-st .on b{background:#fff!important;color:var(--ink)!important}
+.fm-ib.on{background:#E9E3DD;border-color:#DCD3CB;color:var(--ink)}.fm-fc{background:#E9E3DD;color:var(--ink)}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
