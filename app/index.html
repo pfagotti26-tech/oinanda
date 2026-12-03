@@ -4026,6 +4026,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .hq-nx>span{flex:1;min-width:0}.hq-nx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq-nx small{font-size:12px;color:var(--ink2)}.hq-nx small .ok{font-style:normal;color:var(--ok);font-weight:600}.hq-nx>em{font-style:normal;font-size:12px;color:var(--ink3);white-space:nowrap}
 .hq-r>i.pk{background:#FDECE8;color:#B4361F}.hq-r>i.b{background:#EEF2FC;color:#3557B7}.hq-r>i.y{background:#FFF4E0;color:#9A6400}
 .hq-more{font-size:12px;color:var(--ink3);margin:2px 14px 8px}
+.wc-sim-tag{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3557B7;background:#EEF2FC;border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:middle}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5820,7 +5821,7 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
   const OT={auto:'Mensagens que o sistema manda sozinho com modelo aprovado: lembrete de horário, confirmação, aviso de pagamento, recuperação de quem sumiu.',camp:'Campanhas enviadas pela tela de Clientes, incluindo os lembretes da própria campanha.',team:'Quando alguém do time escolhe um modelo na conversa para chamar de volta um cliente fora das 24 h.'};
   const rows=s.origins.map(x=>`<div class="wc-r"><span>${x.label}${wcQ(OT[x.id])}</span><em>${x.messages?`${num(x.messages)} ${x.messages===1?'mensagem':'mensagens'}`:'nenhuma no mês'}</em><b>${brl2(x.cost)}</b><i><u style="width:${Math.round(100*x.cost/mx)}%"></u></i></div>`).join('');
   const sim=()=>{const S=WC.sim,a=S.auto*R.UTILITY,c=S.camp*R.MARKETING,t=S.team*R.MARKETING;
-    return `<small>Por mês, aproximadamente${wcQ('Conta feita com a tabela da Meta para o Brasil. O valor real depende de quantas mensagens são entregues e de quantas saem dentro das 24 h (que são grátis).')}</small><b>${brl2(a+c+t)}</b>
+    return `<small>Estimativa por mês${wcQ('Conta feita com a tabela da Meta para o Brasil. O valor real depende de quantas mensagens são entregues e de quantas saem dentro das 24 h (que são grátis).')}</small><b>≈ ${brl2(a+c+t)}</b>
      <div class="wc-ln"><span>Lembretes · ${num(S.auto)} × ${brl2(R.UTILITY)}</span><span>${brl2(a)}</span></div>
      <div class="wc-ln"><span>Campanhas · ${num(S.camp)} × ${brl2(R.MARKETING)}</span><span>${brl2(c)}</span></div>
      <div class="wc-ln"><span>Time chamando · ${num(S.team)} × ${brl2(R.MARKETING)}</span><span>${brl2(t)}</span></div>
@@ -5832,12 +5833,12 @@ async function waCost(anchor){let host=$('#wacost');if(!host){host=document.crea
      ${s.free_replies?`<div class="wc-free">💬<span><b>${num(s.free_replies)} ${s.free_replies===1?'resposta':'respostas'}</b> a clientes no mês, sem custo.</span></div>`:'<div class="wc-free">💬<span>Responder clientes é sempre <b>grátis</b>.</span></div>'}</div>
     <div class="wc-rows">${sent||s.total?rows:`<p class="hint" style="padding:14px 0">Nada cobrado em ${mn}. Lembretes, campanhas e mensagens do time para quem sumiu aparecem aqui.</p>`}</div></div>
     <div class="wc-ft"><span>${s.real?'A Meta atualiza ao longo do dia. A divisão por origem é proporcional ao que saiu de cada uma.':'Assim que a Meta liberar o valor do mês, ele substitui a estimativa.'}</span><a class="btn sm" href="${META_CARD}" target="_blank" rel="noopener">Ver fatura na Meta</a></div></div>
-   <div class="wc-sh" style="margin-top:26px"><h3>Quanto vou gastar?</h3><span class="hint">${sent?'Começa no ritmo do seu mês. ':''}Mexa nos números e veja o custo</span></div>
+   <div class="wc-sh" style="margin-top:26px"><h3>Simulador de gastos <em class="wc-sim-tag">estimativa</em></h3><span class="hint">Mexa nos números para ver quanto a Meta cobraria por mês. ${sent?'Já começa no ritmo do seu mês. ':''}Não é uma cobrança.</span></div>
    <div class="igx-bx wc-sim"><div class="wc-in">
      ${F('auto','Lembretes e confirmações','Agenda, pagamento, pedido. Dentro das 24 h da última mensagem do cliente sai grátis.',2000,10)}
      ${F('camp','Pessoas em campanhas','Promoções e novidades enviadas no mês.',5000,50)}
      ${F('team','Mensagens do time para quem sumiu','Quando alguém do time chama de volta depois das 24 h.',500,5)}
-     <p class="mini">Valores aproximados pela tabela da Meta de ${esc(R.checked)}. <a href="${esc(R.source)}" target="_blank" rel="noopener">Tabela oficial</a></p></div>
+     <p class="mini">Simulação com a tabela da Meta de ${esc(R.checked)}. Quem cobra é a Meta, na fatura dela. <a href="${esc(R.source)}" target="_blank" rel="noopener">Tabela oficial</a></p></div>
     <div class="wc-out" id="wcOut">${sim()}</div></div>
    <div class="wc-sh wc-faq-h" style="margin-top:30px;margin-bottom:2px"><h3>Perguntas frequentes</h3></div>
    <div class="wc-faq">${[
