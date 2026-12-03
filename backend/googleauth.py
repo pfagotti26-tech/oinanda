@@ -9,7 +9,8 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from core import db, now, digest
-from schemas import Segment
+from schemas import Segment, Acq
+from typing import Optional
 from whatsapp import PUBLIC_URL
 
 router = APIRouter()
@@ -88,6 +89,7 @@ class GoogleSignup(BaseModel):
     phone: str = Field(default='', max_length=30)
     wa_optin: bool = True
     team: str = Field(default='', max_length=6)
+    acq: Optional[Acq] = None
 
 @router.post('/auth/google/signup')
 async def google_signup(body: GoogleSignup, request: Request, response: Response):
@@ -95,6 +97,7 @@ async def google_signup(body: GoogleSignup, request: Request, response: Response
     d = await pending(body.g)
     if await db.users.find_one({'email': d['email']}, {'_id': 1}): raise HTTPException(409, 'Já existe uma conta com este e-mail. Entre com ele.')
     await main.create_account(request, response, name=body.name, email=d['email'], company=body.company, segment=body.segment, phone=body.phone,
-                              wa_optin=body.wa_optin, team=body.team if body.team in ('1', '2-4', '5-10', '11+') else '', google_sub=d['sub'])
+                              wa_optin=body.wa_optin, team=body.team if body.team in ('1', '2-4', '5-10', '11+') else '', google_sub=d['sub'],
+                              acq=body.acq.model_dump() if body.acq else None)
     await db.google_pending.delete_one({'hash': digest(body.g)})
     return {'ok': True}

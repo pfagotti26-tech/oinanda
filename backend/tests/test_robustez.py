@@ -21,3 +21,15 @@ def test_conexao_pela_metade_e_agenda_incompleta_nao_quebram():
         c.portal.call(lambda: db.agenda_settings.insert_one({'company_id': cid, 'pros': [{'id': 'p1', 'name': 'Fê'}]}))
         s = c.get('/api/agenda/settings').json()
         assert s['services'] and s['hours'] and s['pros'][0]['name'] == 'Fê'
+
+def test_cadastro_guarda_de_onde_veio():
+    with TestClient(app, base_url='https://testserver') as c:
+        r = c.post('/api/auth/signup', json={'name': 'Dona Utm', 'email': 'utm@x.com', 'password': 'senha-forte-1', 'company': 'Veio do Anúncio', 'segment': 'clinica',
+                                              'acq': {'source': 'facebook', 'medium': 'cpc', 'campaign': 'lp-clinicas-dez', 'lp': 'clinicas'}})
+        assert r.status_code == 200
+        co = c.portal.call(lambda: db.companies.find_one({'name': 'Veio do Anúncio'}, {'_id': 0}))
+        assert co['acq'] == {'source': 'facebook', 'medium': 'cpc', 'campaign': 'lp-clinicas-dez', 'lp': 'clinicas'}
+        c.cookies.clear()
+        r = c.post('/api/auth/signup', json={'name': 'Sem Utm', 'email': 'sutm@x.com', 'password': 'senha-forte-1', 'company': 'Direto', 'segment': 'loja'})
+        assert r.status_code == 200
+        assert 'acq' not in c.portal.call(lambda: db.companies.find_one({'name': 'Direto'}, {'_id': 0}))

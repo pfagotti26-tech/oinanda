@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oi Nanda para clínicas: agenda cheia e orçamento que fecha pelo WhatsApp</title>
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Oi Nanda para clínicas: agenda cheia e orçamento que fecha pelo WhatsApp">
+<meta property="og:description" content="A Nanda responde a paciente na hora, marca a avaliação, confirma na véspera e retoma o orçamento parado. Para clínicas de estética, odontologia e saúde. A partir de R$ 89/mês.">
+<meta property="og:image" content="/og.png">
+<meta name="description" content="A Nanda responde a paciente na hora, marca a avaliação, confirma na véspera e retoma o orçamento parado. Para clínicas de estética, odontologia e saúde. A partir de R$ 89/mês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Proposta: o produto é o herói. Uma história por nicho, um botão principal, preço à mostra, menos seções. */
+:root{--bg:#fff;--soft:#FFF6F1;--ink:#17212B;--ink2:#4B5968;--ink3:#8593A1;--line:#EFE6DF;--coral:#E8603F;--coral-ink:#C44A2C;--coral-soft:#FCE4DA;
+ --ok:#0A7C62;--ok-soft:#E3F5EE;--wa:#25D366;--lav:#EEE9FF;--lav-ink:#5B47C9;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--w:1160px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--w);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(30px,3.9vw,46px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{text-wrap:pretty}.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2)}
+.eyb{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--coral-ink);margin-bottom:12px}
+.hl{position:relative;white-space:nowrap;z-index:0}.hl::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.38em;background:#FFD9C8;border-radius:.12em;z-index:-1;transform:skew(-6deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:16px;padding:14px 24px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible{outline:3px solid var(--coral-soft);outline-offset:2px}
+.btn.p{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 26px rgba(23,33,43,.18)}.btn.p:hover{background:#000}
+.btn.c{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(232,96,63,.28)}
+.btn.wa svg{width:18px;height:18px;color:var(--wa)}
+section{padding-block:clamp(64px,9vw,120px)}
+.chk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--ink3);font-weight:600}.chk span::before{content:"✓ ";color:var(--ok)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#fff}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.sc{border-color:var(--line)}nav .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--coral);border-radius:13px;padding:5px 12px 7px 11px;line-height:1;text-decoration:none}
+.logo i{font-style:normal;font-weight:700;font-size:10px;background:#fff;color:var(--coral);border-radius:6px 6px 6px 2px;padding:1px 5px 2px;transform:rotate(-5deg);margin-bottom:2px}.logo b{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.8px}
+nav .links{display:flex;gap:26px}nav .links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink2)}nav .links a:hover{color:var(--ink)}
+nav .sp{flex:1}nav .in{font-weight:700;font-size:15px;text-decoration:none;color:var(--ink2)}nav .btn{padding:10px 18px;font-size:14.5px;border-radius:12px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(36px,5vw,64px);padding-bottom:0;text-align:center;overflow:hidden;
+ background:radial-gradient(40% 55% at 12% 8%,#FFE9DC 0,rgba(255,233,220,0) 70%),radial-gradient(45% 60% at 90% 0,#EFEAFF 0,rgba(239,234,255,0) 70%),radial-gradient(60% 50% at 50% 100%,#E6F6EF 0,rgba(230,246,239,0) 70%),#FFFCFA}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:13.5px;font-weight:700;color:var(--ink2);box-shadow:0 4px 14px rgba(23,33,43,.05)}
+.badge i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wa)}.badge i svg{width:13px;height:13px}
+.hero h1{margin:20px auto 16px;max-width:19em}.hero .lead{max-width:36em;margin:0 auto 28px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+
+/* palco do produto */
+.stage{margin:clamp(32px,4vw,48px) auto 0;max-width:1080px;position:relative}
+.tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px;box-shadow:0 6px 18px rgba(23,33,43,.06);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.app{background:#fff;border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 30px 80px rgba(23,33,43,.14);display:grid;grid-template-columns:250px 1fr 270px;height:470px;overflow:hidden;text-align:left}
+.col{min-width:0}.list{border-right:1px solid var(--line);padding:14px 10px;background:#FCFAF8}
+.list h4,.card h4{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);font-weight:800;margin:4px 8px 10px}
+.ci{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;padding:9px 8px;border-radius:12px;font-size:13px;align-items:center}
+.ci.on{background:#fff;box-shadow:0 2px 8px rgba(23,33,43,.06)}.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;grid-row:span 2}
+.ci b{font-size:13.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ci small{color:var(--ink3);font-size:11.5px}.ci>span:last-child{grid-column:2/-1;color:var(--ink2);font-size:12.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chat{display:flex;flex-direction:column;background:#F7F3EF}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}.ch b{font-size:14.5px}.ch small{display:block;font-size:12px;color:var(--ink3)}
+.mode{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:800;color:var(--ok);background:var(--ok-soft);padding:4px 10px;border-radius:999px}
+.msgs{flex:1;min-height:0;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.m{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;animation:in .35s ease both;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.m.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.m.out{background:#DCF8E8;align-self:flex-end;border-bottom-right-radius:4px}
+.m small{display:block;font-size:11px;color:var(--ink3);margin-top:3px;text-align:right}.m.out small b{color:var(--ok)}
+.m.note{align-self:center;max-width:92%;background:#FFF4C9;font-size:13px;font-weight:600;color:#6B5200;border-radius:12px}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:11px 14px;background:#DCF8E8;border-radius:14px;animation:in .3s both}.typing i{width:6px;height:6px;border-radius:50%;background:#5BAA86;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.comp{margin:0 12px 12px;background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink3)}.comp em{font-style:normal;margin-left:auto;background:var(--ok);color:#fff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes dot{50%{opacity:.3}}
+.side{border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px}.card h4{margin:0 0 8px}
+.stp{display:grid;gap:5px}.stp span{font-size:12.5px;font-weight:700;color:var(--ink3);padding:6px 10px;border-radius:9px;background:#FAF7F4;transition:all .3s}
+.stp span.on{background:var(--coral);color:#fff}.stp span.done{color:var(--ink2);background:#F3EEE9;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.2)}
+.sum{font-size:13px;color:var(--ink2);line-height:1.5}.kp{display:flex;gap:8px}.kp div{flex:1;background:var(--ok-soft);border-radius:12px;padding:8px 10px}.kp b{display:block;font-size:18px;color:var(--ok);letter-spacing:-.02em}.kp small{font-size:11px;color:#2E6B5A;font-weight:600}
+.ex{display:block;margin-top:10px;font-size:12px;color:var(--ink3)}
+
+/* faixa de confiança */
+.trust{padding-block:34px;border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px}
+.trust span{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:var(--ink2)}.trust svg{width:20px;height:20px;color:var(--coral)}
+
+/* blocos de funcionalidade */
+.feat{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.feat+.feat{margin-top:clamp(72px,10vw,120px)}.feat.r .vis{order:2}
+.vis{border-radius:24px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.vis.a{background:linear-gradient(140deg,#FFEDE4,#FFF8F4 70%)}.vis.b{background:linear-gradient(140deg,#E5F6EE,#F6FCF9 70%)}.vis.c{background:linear-gradient(140deg,#EEEAFF,#FAF9FF 70%)}
+.vis img{border-radius:14px;box-shadow:0 18px 50px rgba(23,33,43,.16)}
+.txt h2{font-size:clamp(28px,3.3vw,40px);margin-bottom:14px}.txt p{color:var(--ink2);margin-bottom:18px;max-width:30em}
+.txt ul{list-style:none;display:grid;gap:9px;margin-bottom:20px}.txt li{display:flex;gap:10px;font-size:16px;font-weight:600}
+.txt li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7C62' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.lk{font-weight:800;color:var(--coral-ink);text-decoration:none;border-bottom:2px solid var(--coral-soft)}
+.mini{display:grid;gap:10px}.tg{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font-size:14.5px;font-weight:700;box-shadow:0 2px 8px rgba(23,33,43,.05)}
+.tg i{width:38px;height:22px;border-radius:99px;background:var(--ok);position:relative}.tg i::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.vcard{background:#fff;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(23,33,43,.12);display:grid;gap:12px}
+.vhd{display:flex;align-items:center;gap:10px}.vhd .ic{width:38px;height:38px;border-radius:12px;background:var(--coral);display:grid;place-items:center;color:#fff;font-weight:800}.vhd b{display:block;font-size:15px}.vhd small{font-size:12.5px;color:var(--ok);font-weight:700}
+.hand{background:#FFF4C9;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#6B5200}
+
+.vis.d{background:linear-gradient(140deg,#FFF3D6,#FFFBF2 70%)}
+.vis.e{background:linear-gradient(140deg,#E4EEFB,#F7FAFE 70%)}
+.wl-sec{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)}.wl-sec b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}.wl-who small{display:block}
+.wl-pill{background:#FDEBE5;color:#A8401F;font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.wl-who{display:flex;align-items:center;gap:10px;background:var(--bg,#FBF8F5);border-radius:12px;padding:10px 12px}.wl-who .a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none}
+.wl-who div{flex:1;min-width:0}.wl-who b{display:block;font-size:14.5px}.wl-who small{font-size:12.5px;color:var(--ink3)}.wl-who em{font-style:normal;font-weight:800;color:var(--ok);font-size:15px}
+.wl-k{display:flex;align-items:center;gap:8px;background:#E4F5EE;color:#0A4A41;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700}
+
+.rc{gap:10px}.rc .ev{display:flex;align-items:center;gap:10px;background:#FAF7F4;border-radius:12px;padding:10px 12px}.rc .ev div{flex:1;min-width:0}.rc .ev b{display:block;font-size:14px}.rc .ev small{font-size:12.5px;color:var(--ink3)}.rc .ev time{font-size:12px;color:var(--ink3)}
+.rc .ev.ok{background:var(--ok-soft)}.rc .ev.ok b{color:var(--ok)}
+.lgi{width:30px;height:30px;border-radius:9px;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.lgi.ok{background:var(--ok)}
+.rc .day{text-align:center;font-size:11.5px;font-weight:700;color:var(--ink3)}
+.bb{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45}.bb.in{background:#F3EEE9;align-self:flex-start;border-bottom-left-radius:4px}.bb.out{background:#DCF8E8;justify-self:end;border-bottom-right-radius:4px}
+.rc{display:grid}.rc .bb.in{justify-self:start}.bb u{color:var(--ok)}
+.lgs{display:flex;flex-wrap:wrap;gap:8px}.lgs span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:13.5px;font-weight:700;color:var(--ink2);background:#fff}
+.lgs i{width:22px;height:22px;border-radius:50%;background:var(--pc);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}.lgs .mo{padding-left:12px;color:var(--ink3)}
+/* whatsapp business x nanda */
+.wbg{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:0 auto;align-items:stretch}
+.wbc{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.wbc.b{background:#fff;border:1.5px solid #F6C9B8;box-shadow:0 20px 50px rgba(232,96,63,.12)}
+.wbh{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.wbi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:800;background:#F1ECE7;color:var(--ink3)}.wbc.b .wbi{background:var(--coral);color:#fff}
+.wbh b{display:block;font-size:17px}.wbh span{font-size:13.5px;color:var(--ink3)}
+.wbc ul{list-style:none}.wbc li{position:relative;padding:13px 0 13px 24px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink3)}.wbc li:last-child{border:0;padding-bottom:0}
+.wbc li::before{content:"·";position:absolute;left:2px;font-weight:800;color:#C9BFB6}
+.wbc.b li{color:var(--ink);font-weight:600}.wbc.b li::before{content:"✓";color:var(--coral)}.wbc.b li b{color:var(--coral-ink)}
+.wbk{text-align:center;margin-top:26px;font-size:17px;color:var(--ink2)}.wbk b{color:var(--ink)}
+@media(max-width:860px){.wbg{grid-template-columns:1fr}.wbc.b{order:-1}}
+/* 3 passos */
+.soft{background:var(--soft)}
+.head{text-align:center;max-width:720px;margin:0 auto clamp(36px,5vw,56px)}.head .lead{margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.st{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;margin-bottom:16px}
+.st p{color:var(--ink2);font-size:15.5px;margin-top:8px}.st small{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);padding:3px 10px;border-radius:99px}
+.help{margin-top:16px;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px}
+.help .fc{display:flex}.help .fc span{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}.help .fc span:first-child{margin-left:0}
+.help p{flex:1;font-size:15.5px;color:var(--ink2)}.help p b{color:var(--ink)}
+
+/* vídeo */
+.vid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,64px);align-items:center}
+.vbox{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(23,33,43,.18);cursor:pointer;aspect-ratio:16/9;background:#000}
+.vbox img,.vbox video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.35));cursor:pointer}
+.play span{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 20px 12px 14px;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.play i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center}.play i svg{width:13px;height:13px;margin-left:2px}
+
+/* preços */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.pl{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.pl.top{border:2px solid var(--ink);box-shadow:0 24px 60px rgba(23,33,43,.12);position:relative}
+.pl .rib{position:absolute;top:-13px;left:28px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px}
+.pl h3{font-size:19px}.pl .for{font-size:14px;color:var(--ink3);margin-top:2px}
+.pr{margin:18px 0 6px;display:flex;align-items:baseline;gap:4px}.pr b{font-size:44px;letter-spacing:-.04em;line-height:1}.pr small{font-size:15px;color:var(--ink3);font-weight:600}
+.pl ul{list-style:none;display:grid;gap:9px;margin:18px 0 24px;font-size:15px}.pl li{display:flex;gap:9px}.pl li::before{content:"✓";color:var(--ok);font-weight:800}
+.pl .btn{margin-top:auto;width:100%}
+.pnote{text-align:center;margin-top:22px;font-size:14.5px;color:var(--ink2)}
+
+/* começo acompanhado */
+.fd{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.qt{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px)}
+.qt blockquote{font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:pretty}
+.qt .who{display:flex;align-items:center;gap:12px;margin-top:26px}.qt .who span{flex:none;width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800}
+.qt .who b{display:block}.qt .who small{color:#B9C4CF;font-size:13.5px}
+.fo{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,34px);background:linear-gradient(160deg,#FFF1EA,#fff 70%);display:flex;flex-direction:column;gap:10px}
+.fo p{color:var(--ink2);font-size:15.5px}
+.fo h3{font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.fo-t{list-style:none;display:grid;gap:0;margin:6px 0 12px;position:relative}
+.fo .fo-t li::before{content:none}.fo-t li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;position:relative}
+.fo-t li:not(:last-child)::after{content:"";position:absolute;left:13px;top:38px;bottom:-6px;width:2px;background:#F3D5C8}
+.fo-t i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--coral);color:var(--coral-ink);display:grid;place-items:center;font-weight:800;font-size:13.5px;flex:none;position:relative;z-index:1}
+.fo-t b{display:block;font-size:15px}.fo-t span{display:block;font-size:14px;color:var(--ink2);line-height:1.4;margin-top:1px}
+.fo-w{align-self:center;font-size:14px;font-weight:700;color:var(--coral-ink);text-decoration:none;margin-top:2px}.fo-w:hover{text-decoration:underline}
+.fo ul{list-style:none;display:grid;gap:7px;font-size:15px;font-weight:600;margin-bottom:8px}.fo li::before{content:"✓ ";color:var(--ok)}.fo .btn{margin-top:auto}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;max-width:1000px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;gap:14px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--ink2)}
+.faq details[open] summary::after{content:"−";background:var(--ink);color:#fff;border-color:var(--ink)}.faq p{color:var(--ink2);font-size:15.5px;padding:0 0 20px}
+.more{text-align:center;margin-top:28px;font-size:15px;color:var(--ink2)}
+
+/* final */
+.fin{padding-top:0}
+.band{border-radius:28px;padding:clamp(36px,6vw,72px);text-align:center;background:radial-gradient(50% 80% at 0 0,#FFE3D6 0,rgba(255,227,214,0) 70%),radial-gradient(50% 80% at 100% 100%,#E8E2FF 0,rgba(232,226,255,0) 70%),radial-gradient(40% 60% at 70% 0,#DDF4EA 0,rgba(221,244,234,0) 70%),#FFFBF8;border:1px solid var(--line)}
+.band h2{margin-bottom:14px}.band .lead{margin:0 auto 26px;max-width:30em}
+footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}footer a{text-decoration:none;font-weight:600}
+.wafl{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:8}.wafl svg{width:28px;height:28px}
+
+@media(max-width:980px){.app{grid-template-columns:1fr 250px}.list{display:none}}
+@media(max-width:860px){nav .links{display:none}nav .wrap{gap:8px}nav .in{font-size:15px;padding:10px 8px}nav .btn{padding:8px 14px;font-size:14px;background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--ink);box-shadow:none!important}.feat,.vid,.fd{grid-template-columns:1fr}.feat.r .vis{order:0}.steps,.plans{grid-template-columns:1fr}.faq{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr;height:440px}.side{display:none}.help{flex-direction:column;align-items:flex-start}.pl.top{order:-1}}
+@media(max-width:520px){.ch small{display:none}.mode{font-size:11px;padding:3px 8px}.wafl{width:50px;height:50px}.acts .btn{width:100%}.m{font-size:13.5px}.hero h1 br{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* preços: montador (entrada R$ 89, cresce com o uso) */
+.pq-hl{font-style:normal;color:var(--coral);white-space:nowrap}
+.pq-chk{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:600;color:var(--ink2)}.pq-chk span{display:inline-flex;align-items:center;gap:6px}
+#precos svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.pq-chk svg,.pq-inc svg,.pq-k svg{width:16px!important;height:16px!important;color:var(--ok)}
+.pq-cyc{display:inline-flex;background:#F4EFEA;border-radius:99px;padding:4px;margin-top:24px}.pq-cyc button{font:inherit;border:0;background:none;cursor:pointer;padding:9px 18px;border-radius:99px;font-weight:700;font-size:14px;color:var(--ink2)}.pq-cyc button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,33,43,.1)}.pq-cyc em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:2px 8px;margin-left:6px}
+.pq-bd{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start;text-align:left}
+.pq-cfg{background:#FBF8F5;border:1px solid var(--line);border-radius:28px;padding:28px;min-width:0}
+.pq-ps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.pq-ps span{font-size:13px;color:var(--ink3);font-weight:600;align-self:center;margin-right:2px}
+.pq-ps button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;color:var(--ink2)}.pq-ps button.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.pq-blk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:12px;min-width:0}
+.pq-bh{display:flex;align-items:center;gap:12px}.pq-bh>div:nth-child(2){min-width:0}.pq-ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--coral-ink);display:grid;place-items:center;flex:none}.pq-bh b{font-size:16px;display:block}.pq-bh small{font-size:13px;color:var(--ink3)}
+.pq-r{margin-left:auto;text-align:right;font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap}.pq-mr{display:none}
+.pq-ppl{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.pq-stp{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;flex:none}.pq-stp button{font:inherit;cursor:pointer;border:0;background:none;width:44px;height:44px;font-size:20px;font-weight:600;color:var(--ink2)}.pq-stp button:hover{background:#FBF8F5}.pq-stp b{min-width:44px;text-align:center;font-size:18px}
+.pq-avs{display:flex}.pq-avs i{width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;margin-left:-8px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:12px}.pq-avs i:first-child{margin-left:0}.pq-avs i.e{background:#F1ECE7;color:var(--ink3)}
+.pq-tx{font-size:13.5px;color:var(--ink2)}.pq-tx b{color:var(--ink)}
+.pq-nz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.pq-nz button{font:inherit;cursor:pointer;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:14px;position:relative;background:#fff;color:var(--ink);transition:.15s}.pq-nz button:hover{border-color:#E0CFC3}
+.pq-nz button.on{border-color:var(--coral);background:var(--soft);box-shadow:0 0 0 3px rgba(232,96,63,.12)}
+.pq-nz .t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}.pq-nz .n{font-size:34px;font-weight:800;letter-spacing:-.045em;margin-top:6px;line-height:1}.pq-nz .u{font-size:14px;font-weight:700;color:var(--ink2);margin-top:4px}
+.pq-nz .p{font-size:14px;font-weight:800;margin-top:10px;color:var(--coral-ink)}.pq-nz .p.inc{color:var(--ok)}
+.pq-nz .tag{position:absolute;top:-10px;right:12px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:3px 9px}
+.pq-k{display:grid;gap:8px;margin-top:14px}.pq-k span{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.45}.pq-k svg{margin-top:2px}.pq-k b{color:var(--ink)}.pq-k i{font-style:normal}
+.pq-tm{display:flex;align-items:center;gap:12px;cursor:pointer}.pq-tm .pq-bh{flex:1}
+.pq-sw{position:relative;width:46px;height:28px;border-radius:99px;background:#DDD5CE;flex:none;transition:.2s}.pq-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}.pq-sw.on{background:var(--ok)}.pq-sw.on::after{left:21px}
+.pq-inc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2);font-weight:600}.pq-inc span{display:inline-flex;gap:6px;align-items:center}
+.pq-sum{position:sticky;top:90px;background:var(--ink);color:#fff;border-radius:28px;padding:28px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(23,33,43,.55)}
+.pq-sum::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,96,63,.55),transparent);pointer-events:none}
+.pq-sum h3{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFB59E;position:relative}
+.pq-li{margin-top:16px;display:grid;gap:9px;position:relative}.pq-li div{display:flex;justify-content:space-between;font-size:14px;color:#C9D2DB}.pq-li div b{color:#fff;font-weight:700}
+.pq-tot{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);position:relative}
+.pq-tot .big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pq-tot .big s{font-size:18px;color:#8F9BA7;margin-right:4px}.pq-tot .big b{font-size:56px;letter-spacing:-.05em;line-height:1}.pq-tot .big b small{font-size:28px;letter-spacing:-.02em}.pq-tot .big span{font-size:16px;color:#C9D2DB;font-weight:600}
+.pq-tot .dia{font-size:14px;color:#C9D2DB;margin-top:6px}.pq-tot .dia b{color:#fff}
+.pq-sv{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:800;color:#7EE0B8;background:rgba(126,224,184,.12);border-radius:99px;padding:4px 10px}
+.pq-roi{margin-top:16px;background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;font-size:13px;color:#C9D2DB;position:relative;line-height:1.45}.pq-roi b{color:#fff}
+.pq-cta{display:grid;gap:10px;margin-top:22px;position:relative}.pq-cta .btn{width:100%;border-radius:16px}.pq-cta .pq-g{background:#fff;color:var(--ink);border-color:#fff}
+.pq-tr{display:grid;gap:7px;margin-top:18px;font-size:13px;color:#C9D2DB;position:relative}.pq-tr span{display:flex;gap:8px;align-items:center}.pq-tr svg{width:15px!important;height:15px!important;color:#7EE0B8}
+.pq-vs{margin-top:64px;text-align:left}
+.cx{margin-top:56px;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:left}
+.cx-t h3{font-size:24px;margin:6px 0 4px}.cx-t p{color:var(--ink2);margin:0 0 18px}
+.cx-b{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;align-items:stretch}
+.cx-b label{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.cx-b label small{font-weight:500;color:var(--ink3);font-size:12.5px}
+.cx-in{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px}.cx-in:focus-within{border-color:var(--coral)}
+.cx-in i{font-style:normal;color:var(--ink3);font-weight:700}.cx-in input{border:0;outline:0;font:inherit;font-size:22px;font-weight:800;width:100%;color:var(--ink);background:transparent;min-width:0}
+.cx-r{background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.cx-r span{font-size:13px;color:#C9D2DB;font-weight:600}.cx-r b{font-size:30px;font-weight:800;color:#FF9A7A;line-height:1.15}.cx-r small{color:#C9D2DB;font-size:13px}
+.cx-in input::-webkit-inner-spin-button,.cx-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cx-in input{-moz-appearance:textfield}
+.cx-f{margin:16px 0 0;font-size:15px;color:var(--ink2)}.cx-f b{color:var(--ink)}
+@media(max-width:760px){.cx{padding:20px}.cx-b{grid-template-columns:1fr}}
+.pq-vs h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.1;max-width:640px}.pq-vs>div>p{font-size:16px;color:var(--ink2);margin-top:10px;max-width:600px;line-height:1.5}
+.pq-cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.pq-cmp .cc{border-radius:24px;padding:26px;border:1px solid var(--line)}.pq-cmp .them{background:#FBF8F5}.pq-cmp .us{background:var(--soft);border-color:#F6CBBB}
+.pq-cmp h4{font-size:15px;font-weight:800}.pq-cmp small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.pq-cmp ul{list-style:none;margin-top:16px;display:grid;gap:10px}.pq-cmp li{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink2)}.pq-cmp li b{color:var(--ink)}
+.pq-cmp .ct{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.pq-cmp .ct span{font-weight:700}.pq-cmp .ct b{font-size:30px;letter-spacing:-.04em}.pq-cmp .them .ct b{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:2px}.pq-cmp .us .ct b{color:var(--coral-ink)}
+.pq-foot{font-size:12px;color:var(--ink3);margin-top:12px}
+.pq-mbar{display:none}
+@media(max-width:920px){.pq-bd{grid-template-columns:minmax(0,1fr)}.pq-sum{position:relative;top:0}.pq-nz{grid-template-columns:1fr}.pq-cmp{grid-template-columns:1fr}.pq-cfg{padding:18px;border-radius:22px}.pq-blk{padding:16px}
+ .pq-r{display:none}.pq-mr{display:inline;font-weight:700;color:var(--coral-ink)}
+ .pq-mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:#fff;border-radius:20px;padding:10px 10px 10px 18px;align-items:center;gap:12px;box-shadow:0 18px 40px -12px rgba(23,33,43,.6);transform:translateY(160%);transition:transform .25s}
+ .pq-mbar.on{transform:none}.pq-mbar div{flex:1;line-height:1.15}.pq-mbar b{font-size:20px;letter-spacing:-.03em}.pq-mbar span{font-size:12.5px;color:#C9D2DB;display:block}.pq-mbar .btn{padding:11px 16px;font-size:15px}}
+</style>
+<style id="nx">
+.nx-dor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nx-d{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.nx-d h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.nx-d .sem{margin:0;color:var(--ink2);font-size:15px;line-height:1.5;padding-left:28px;position:relative}
+.nx-d .com{margin:0;font-size:15px;line-height:1.5;padding:12px 14px 12px 42px;position:relative;background:var(--ok-soft);border-radius:14px;color:#0B4A3B}
+.nx-d .sem::before{content:"✕";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--coral-soft);color:var(--coral-ink);font-size:11px;font-weight:800;display:grid;place-items:center}
+.nx-d .com::before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.nx-dia{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0;position:relative}
+.nx-dia::before{content:"";position:absolute;left:74px;top:10px;bottom:10px;width:2px;background:var(--coral-soft)}
+.nx-h{display:grid;grid-template-columns:64px 22px minmax(0,1fr);gap:0 10px;align-items:start;padding:10px 0}
+.nx-h time{font-weight:800;font-size:14px;color:var(--coral-ink);text-align:right;padding-top:2px;white-space:nowrap}
+.nx-h i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--coral);margin:4px 0 0 1px;position:relative;z-index:1}
+.nx-h p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.nx-ex{text-align:center;color:var(--ink3);font-size:13px;margin-top:14px}
+.nx-au{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nx-a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.nx-a b{display:block;font-size:15px;margin-bottom:4px}.nx-a span{font-size:14px;color:var(--ink2);line-height:1.45}
+.nx-st{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px;max-width:760px}
+.nx-st span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.nx-st span+span::before{content:"→ ";color:var(--ink3);font-weight:600}
+.nx-nv{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.nx-nv span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;max-width:100%;text-align:left}
+.nx-nv span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--coral-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C44A2C' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/10px no-repeat}
+.nx-lf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
+.nx-lf h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}.nx-lf p{margin:0;color:var(--ink2)}
+.nx-lf form{display:grid;gap:10px}.nx-lf input[type=text],.nx-lf input[type=tel]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink);width:100%}
+.nx-lf .ck{margin:0;font-size:13px;color:var(--ink3)}.nx-lf .hp{position:absolute;left:-9999px}
+.nx-lf .ok{background:var(--ok-soft);color:#0B4A3B;border-radius:14px;padding:16px;font-weight:600}.nx-lf .er{color:var(--coral-ink);font-size:14px;min-height:1em}
+@media (max-width:760px){.nx-dor,.nx-au,.nx-lf{grid-template-columns:1fr}.nx-dia::before{left:62px}.nx-h{grid-template-columns:52px 22px minmax(0,1fr)}}
+.stage .tabs{display:none}
+</style></head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="/"><i>oi</i><b>Nanda</b></a>
+ <div class="links"><a href="#como">Como funciona</a><a href="#nichos">Para quem é</a><a href="#precos">Preço</a><a href="#perguntas">Perguntas</a></div>
+ <span class="sp"></span><a class="in" href="https://app.oinanda.com.br/">Entrar</a><a class="btn p" href="https://app.oinanda.com.br/cadastro">Testar grátis</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <span class="badge"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="#fff"/></svg></i>Para clínicas de estética, odontologia e saúde</span>
+ <h1>Agenda cheia, <span class="hl">menos falta</span> <br>e orçamento que fecha.</h1>
+ <p class="lead">A Nanda responde a paciente na hora, marca a avaliação na sua agenda, confirma na véspera e volta no orçamento que ficou parado. A recepção fica com quem precisa de gente.</p>
+ <div class="acts"><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a><a class="btn wa" href="https://wa.me/5511939425660?text=Oi%2C%20Nanda!%20Quero%20te%20conhecer"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg>Conversar com a Nanda</a></div>
+ <div class="chk"><span>A partir de R$ 89/mês</span><span>7 dias grátis, sem cartão</span><span>Pronto em 15 minutos</span></div>
+
+ <div class="stage" id="nichos">
+  <div class="tabs" role="tablist" aria-label="Veja a Nanda no seu tipo de negócio" id="tabs"></div>
+  <div class="app" aria-label="Exemplo da Nanda atendendo">
+   <div class="col list"><h4>Conversas</h4><div id="list"></div></div>
+   <div class="col chat"><div class="ch"><span class="av" id="cav"></span><div><b id="cnm"></b><small id="cch"></small></div><span class="mode">● Nanda atendendo</span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div><div class="comp">Escreva uma mensagem<em>Enviar</em></div></div>
+   <div class="col side"><div class="card"><h4>Etapa no funil</h4><div class="stp" id="stp"></div></div>
+    <div class="card"><h4>Resumo da Nanda</h4><p class="sum" id="sum">Lendo a conversa…</p></div>
+    <div class="kp"><div><b id="kt">8 s</b><small>para responder</small></div><div><b id="kh">22:47</b><small>horário</small></div></div></div>
+  </div>
+ </div>
+</div></header>
+<p class="wrap" style="text-align:center"><span class="ex">Conversa de exemplo.</span></p>
+
+<div class="trust"><div class="wrap">
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>API oficial da Meta</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Você continua usando o seu número</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M7 15h3"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Sem fidelidade e sem taxa de implantação</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Feito no Brasil, suporte em português</span>
+</div></div>
+
+<section class="soft"><div class="wrap">
+ <div class="head"><span class="eyb">O que trava a venda</span><h2>O que acontece hoje nas clínicas. E o que muda com a Nanda.</h2></div>
+ <div class="nx-dor"><div class="nx-d"><h3>Falta na avaliação</h3><p class="sem">A paciente marcou, ninguém lembrou e ela não veio. O horário vazio custou um anúncio.</p><p class="com">Confirmação com botão um dia antes e lembrete no dia para quem não respondeu. Faltou? A Nanda já oferece um novo horário.</p></div><div class="nx-d"><h3>Orçamento parado</h3><p class="sem">Recebeu o orçamento, ficou pensando, e ninguém voltou a falar com ela.</p><p class="com">No prazo certo, a Nanda retoma, tira a dúvida e oferece reservar o horário. Lembrada, não cobrada.</p></div><div class="nx-d"><h3>Pergunta fora do horário</h3><p class="sem">&quot;Quanto custa o botox?&quot; às 22h de sábado. Na segunda, ela já marcou em outro lugar.</p><p class="com">Resposta em segundos, com os seus preços e as suas regras. O que é clínico vai direto para a equipe.</p></div><div class="nx-d"><h3>Recepção sobrecarregada</h3><p class="sem">Telefone, balcão e WhatsApp ao mesmo tempo. Alguém sempre fica esperando.</p><p class="com">A Nanda cuida do repetitivo e passa a conversa para a recepção quando a paciente quer fechar, com o resumo pronto.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyb">Na prática</span><h2>Um dia com a Nanda</h2><p class="lead">Enquanto o time atende quem está na frente, ela cuida de quem está no WhatsApp.</p></div>
+ <div class="nx-dia"><div class="nx-h"><time>07:00</time><i></i><p>Confirmações das avaliações de hoje saem sozinhas. Quem não respondeu recebe um lembrete às 10h.</p></div><div class="nx-h"><time>09:40</time><i></i><p>Um orçamento parado há 3 dias recebe a retomada. A paciente pede para marcar.</p></div><div class="nx-h"><time>12:30</time><i></i><p>&quot;Vocês fazem lipo de papada?&quot; Não está no que a clínica ensinou: a Nanda não inventa e passa para a equipe.</p></div><div class="nx-h"><time>17:30</time><i></i><p>Chega uma paciente do anúncio de harmonização, com a origem marcada. Avaliação agendada.</p></div><div class="nx-h"><time>22:50</time><i></i><p>&quot;Quanto é a limpeza de pele?&quot; Respondida com o seu preço. Avaliação marcada para sábado.</p></div><div class="nx-h"><time>Seg 8h</time><i></i><p>No painel: quem faltou, orçamentos em aberto e de onde veio cada paciente.</p></div></div>
+ <p class="nx-ex">Dia de exemplo, para mostrar como funciona.</p>
+ <div class="nx-nv"><span>Dá orientação clínica ou diagnóstico</span><span>Inventa preço ou promete resultado</span><span>Esconde a conversa da equipe: tudo fica no histórico</span></div>
+ <p class="nx-ex">O que a Nanda nunca faz.</p>
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="head"><span class="eyb">Já vem pronto</span><h2>Funil e automações montados para clínicas</h2><p class="lead">Você liga o que quiser e ajusta o texto. Nada sai sem você ver antes.</p></div>
+ <div class="nx-st"><span>Novo contato</span><span>Avaliação marcada</span><span>Avaliou</span><span>Orçamento enviado</span><span>Vendido</span></div>
+ <div class="nx-au"><div class="nx-a"><b>Lembrete 1 dia antes</b><span>Reduz falta. Vai 24 h antes de cada horário marcado.</span></div><div class="nx-a"><b>Lembrete no dia</b><span>Um toque curto poucas horas antes, só para quem ainda não confirmou.</span></div><div class="nx-a"><b>Faltou: oferecer novo horário</b><span>Quando o horário é marcado como &quot;Faltou&quot;, chama para remarcar.</span></div><div class="nx-a"><b>Sem resposta no mesmo dia</b><span>Retoma quem parou de responder, ainda dentro das 24 h: sai como mensagem normal, sem modelo e sem custo da Meta.</span></div><div class="nx-a"><b>Sem resposta há 3 dias</b><span>Última tentativa, sem pressionar.</span></div><div class="nx-a"><b>Orçamento sem resposta</b><span>Quem recebe orçamento e some costuma fechar com um lembrete.</span></div></div>
+</div></section>
+
+<section id="como"><div class="wrap">
+ <div class="feat">
+  <div class="vis a"><div class="vcard">
+   <div class="vhd"><span class="ic">N</span><div><b>Nanda · atendimento</b><small>● Ligada 24h</small></div></div>
+   <div class="mini"><div class="tg">Responde preço e horário<i></i></div><div class="tg">Marca na agenda<i></i></div><div class="tg">Entende e responde áudio<i></i></div><div class="tg">Chama o time na hora de fechar<i></i></div></div>
+   <div class="hand">🔥 Cliente quer fechar o pacote · passado para a Júlia com o resumo</div></div></div>
+  <div class="txt"><span class="eyb">A Nanda</span><h2>Respondido em segundos. Mesmo às 23h de um sábado.</h2>
+   <p>Ela fala com o que você ensinou: seus preços, seus horários, suas regras. Quando o cliente quer uma pessoa ou está pronto para comprar, ela chama o seu time com a conversa resumida.</p>
+   <ul><li>Aprende com o jeito que você atende</li><li>Nunca inventa preço nem promete o que você não faz</li></ul>
+   <a class="lk" href="#perguntas">E se ela errar? →</a></div>
+ </div>
+ <div class="feat r">
+  <div class="vis b"><img src="/shots/agenda.jpg" alt="Agenda do Oi Nanda com horários marcados pela Nanda" width="1600" height="956" loading="lazy"></div>
+  <div class="txt"><span class="eyb">Agenda</span><h2>A agenda se enche pela conversa.</h2>
+   <p>A Nanda só oferece horário livre de verdade, confirma na véspera e remarca quando o cliente pede. Menos falta, menos ida e volta.</p>
+   <ul><li>Lembrete automático no WhatsApp</li><li>Funciona com o Google Agenda</li></ul></div>
+ </div>
+ <div class="feat">
+  <div class="vis c"><img src="/shots/funil.jpg" alt="Funil de vendas com cada cliente num card" width="1600" height="956" loading="lazy"></div>
+  <div class="txt"><span class="eyb">Funil e vendas</span><h2>Você vê cada cliente, do primeiro "oi" à venda.</h2>
+   <p>Cada conversa vira um card no funil, já com as etapas do seu tipo de negócio. Quem sumiu recebe uma retomada, e você sabe de onde veio cada venda.</p>
+   <ul><li>Funil pronto para o seu segmento</li><li>Retomada de quem parou de responder</li></ul></div>
+ </div>
+
+ <div class="feat r">
+  <div class="vis d"><div class="vcard rc">
+   <div class="ev"><span class="lgi" style="--pc:#22B14C">K</span><div><b>Carrinho abandonado</b><small>Sofia Martins · Curso Voz Segura · R$ 497</small></div><time>14:02</time></div>
+   <div class="day">WhatsApp · 14:20</div>
+   <p class="bb out">Oi, Sofia! Vi que você parou na hora do pagamento do Curso Voz Segura. Ficou alguma dúvida? Se quiser, te mando o link de novo 😊</p>
+   <p class="bb in">tava em dúvida se dá pra parcelar</p>
+   <p class="bb out">Dá sim! Em até 12x no cartão. Aqui está o link: <u>pay.kiwify.com.br/…</u></p>
+   <div class="ev ok"><span class="lgi ok">✓</span><div><b>Venda aprovada · R$ 497</b><small>entrou no funil e na ficha da Sofia</small></div><time>14:51</time></div>
+  </div></div>
+  <div class="txt"><span class="eyb">Recupera</span><h2>A venda que ficou pelo caminho volta pelo WhatsApp.</h2>
+   <p>Conecte a plataforma onde você vende ou cobra. Carrinho abandonado, boleto e Pix sem pagar e mensalidade vencida viram uma mensagem no WhatsApp, com o link e a ajuda que faltava.</p>
+   <ul><li><span><b>Venda aprovada entra sozinha</b> no funil e na ficha do cliente</span></li><li><span><b>Quem parou de responder</b> é chamado de volta no prazo certo</span></li><li><span><b>Uns 5 minutos por plataforma</b>, sem técnico</span></li></ul>
+   <div class="lgs"><span style="--pc:#F04E23"><i>H</i>Hotmart</span><span style="--pc:#22B14C"><i>K</i>Kiwify</span><span style="--pc:#1E4FC2"><i>E</i>Eduzz</span><span style="--pc:#1D63D6"><i>A</i>Asaas</span><span style="--pc:#00A6E8"><i>M</i>Mercado Pago</span><span style="--pc:#635BFF"><i>S</i>Stripe</span><span class="mo">e mais 5</span></div></div>
+ </div>
+ <div class="feat" id="time">
+  <div class="vis e"><div class="vcard">
+   <div class="wl-sec"><div><b>Léo saiu da equipe</b>21 conversas abertas, com o histórico todo</div><span class="wl-pill">desativado</span></div>
+   <div class="wl-who"><span class="a" style="background:#E8603F">AS</span><div><b>Ana Souza</b><small>tinha 24 conversas</small></div><em>+8</em></div>
+   <div class="wl-who"><span class="a" style="background:#2F9AA0">BL</span><div><b>Bruno Lima</b><small>tinha 18 conversas</small></div><em>+13</em></div>
+   <div class="wl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cada cliente já sabe com quem vai falar agora</div>
+  </div></div>
+  <div class="txt"><span class="eyb">Time</span><h2>O cliente é da sua empresa. Não do vendedor.</h2>
+   <p>Todo o time atende no mesmo número, cada pessoa com o próprio login. Quando alguém sai, entra de férias ou fica sobrecarregado, você passa as conversas dele para o time em um clique, e o histórico vai junto.</p>
+   <ul><li><span><b>Dividido por quem está mais livre</b>, para uma pessoa ou para a fila</span></li><li><span><b>Férias e atestado:</b> as conversas voltam sozinhas quando a pessoa volta</span></li><li><span><b>Cliente de quem saiu escreveu?</b> Alguém do time é avisado na hora</span></li></ul></div>
+ </div>
+
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="head"><span class="eyb">"Mas eu já tenho WhatsApp Business"</span><h2>Você não troca o seu WhatsApp. Você para de depender dele.</h2><p class="lead">O app continua do seu jeito, no seu celular. A Nanda entra junto e cuida do que ele nunca fez.</p></div>
+ <div class="wbg">
+  <div class="wbc"><div class="wbh"><span class="wbi">✓</span><div><b>O WhatsApp Business já faz</b><span>e continua fazendo</span></div></div>
+   <ul><li>Saudação e mensagem de ausência</li><li>Etiquetas para organizar</li><li>Catálogo de produtos</li><li>Respostas rápidas que você digita</li><li>Um aparelho por número</li></ul></div>
+  <div class="wbc b"><div class="wbh"><span class="wbi">+</span><div><b>O que só a Nanda faz</b><span>junto com ele</span></div></div>
+   <ul><li>Responde a pergunta que a cliente fez, com o <b>seu</b> preço</li><li>Mostra em que etapa cada pessoa parou e cobra de volta</li><li>Marca na sua agenda e lembra na véspera</li><li>Atende às 22h, quando você já fechou</li><li>Time inteiro no mesmo número, cada conversa com um dono. Se alguém sai, as conversas ficam</li></ul></div>
+ </div>
+ <p class="wbk">Saudação automática não é atendimento. <b>Quem responde de verdade, ou é você, ou é a Nanda.</b></p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyb">Começar é rápido</span><h2>Em 15 minutos, a Nanda está atendendo.</h2><p class="lead">Sem técnico, sem planilha e sem trocar de número.</p></div>
+ <div class="steps">
+  <div class="st"><h3>Conecte o WhatsApp</h3><p>Siga o passo a passo na tela. Você continua usando o app no celular, tudo no mesmo histórico.</p><small>5 min</small></div>
+  <div class="st"><h3>Ensine a Nanda</h3><p>Escreva preços, horários e regras do jeito que explicaria para uma funcionária nova. Teste antes de ligar.</p><small>8 min</small></div>
+  <div class="st"><h3>Ligue e acompanhe</h3><p>Ela começa a responder. Você vê cada conversa e assume quando quiser, com um toque.</p><small>2 min</small></div>
+ </div>
+ <div class="help"><div class="fc"><span style="background:var(--coral)">PF</span><span style="background:#5B47C9">FF</span></div><p><b>Prefere fazer junto?</b> Nos primeiros clientes, a gente configura a conta com você, lado a lado, pelo WhatsApp.</p><a class="btn wa" href="https://wa.me/5511939425660?text=Oi!%20Quero%20ajuda%20para%20configurar"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg>Chamar no WhatsApp</a></div>
+</div></section>
+
+<section><div class="wrap vid">
+ <div class="txt"><span class="eyb">1 minuto</span><h2>Você perdeu uma venda hoje. E nem ficou sabendo.</h2><p>Foi aquela mensagem que chegou enquanto você atendia outra pessoa. Veja o que a Renata fez com a dela.</p></div>
+ <div class="vbox" id="vbox"><img src="/video/historia-capa.jpg" alt="" width="1280" height="720" loading="lazy"><button class="play" id="play" aria-label="Assistir o vídeo da Renata, com som, 1 minuto"><span><i><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="#fff"/></svg></i>Assistir com som · 1 min</span></button></div>
+</div></section>
+
+<section id="precos"><div class="wrap">
+ <div class="head"><span class="eyb">Preço</span><h2>Seus clientes atendidos 24 horas por <em class="pq-hl">R$ 89</em> por mês.</h2><p class="lead">Uma venda que a Nanda fecha já paga o mês inteiro. E se o seu time crescer, você adiciona só o que usar.</p>
+  <div class="pq-chk"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>7 dias grátis, sem cartão</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Cancele com um clique</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>WhatsApp, Instagram e Messenger inclusos</span></div>
+  <div class="pq-cyc" id="pqCyc"><button type="button" data-a="0">Mensal</button><button type="button" data-a="1">Anual<em>2 meses grátis</em></button></div></div>
+ <div class="pq-bd">
+  <div class="pq-cfg">
+   <div class="pq-ps" id="pqPs"><span>Comece por aqui:</span><button type="button" data-p="1,200,0">Só eu</button><button type="button" data-p="3,500,0">Eu + 2 pessoas</button><button type="button" data-p="6,1500,1">Tenho um time</button></div>
+   <div class="pq-blk"><div class="pq-bh"><span class="pq-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span><div><b>Quem atende no seu time</b><small>1 pessoa já vem no plano<span class="pq-mr"> · + R$ 39 por pessoa</span></small></div><div class="pq-r">+ R$ 39 por pessoa</div></div>
+    <div class="pq-ppl"><div class="pq-stp"><button type="button" id="pqMn" aria-label="Menos uma pessoa">−</button><b id="pqPn">1</b><button type="button" id="pqPl" aria-label="Mais uma pessoa">+</button></div><div class="pq-avs" id="pqAvs"></div><div class="pq-tx" id="pqPtx"></div></div></div>
+   <div class="pq-blk"><div class="pq-bh"><span class="pq-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><div><b>A Nanda atendendo sozinha</b><small>Responde, agenda e chama o time quando precisa, 24 horas</small></div></div>
+    <div class="pq-nz" id="pqNz">
+     <button type="button" data-n="200"><div class="t">Inclusa</div><div class="n">200</div><div class="u">clientes por mês</div><div class="p inc">Já no plano</div></button>
+     <button type="button" data-n="500"><span class="tag">MAIS ESCOLHIDA</span><div class="t">Nanda 500</div><div class="n">500</div><div class="u">clientes por mês</div><div class="p">+ R$ 79</div></button>
+     <button type="button" data-n="1500"><div class="t">Nanda 1.500</div><div class="n">1.500</div><div class="u">clientes por mês</div><div class="p">+ R$ 179</div></button>
+    </div>
+    <div class="pq-k"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><i><b>Quantas mensagens precisar</b> com cada cliente. Conta 1 cliente por dia, não por mensagem.</i></span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><i><b>Nada para se passar do limite:</b> a Nanda segue sugerindo as respostas e o time envia. Você é avisado antes.</i></span></div></div>
+   <div class="pq-blk pq-tm" id="pqTm" role="switch" tabindex="0" aria-checked="false"><div class="pq-bh"><span class="pq-ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><b>Pacote Time</b><small>Equipes, rodízio por turno, metas, ranking e pós-venda<span class="pq-mr"> · + R$ 79</span></small></div><div class="pq-r">+ R$ 79</div></div><span class="pq-sw" id="pqSw"></span></div>
+   <div class="pq-inc"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>WhatsApp, Instagram e Messenger</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Funil e agenda</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Vendas e catálogo</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Nanda sugerindo respostas</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Lembretes automáticos</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>App no celular</span></div>
+  </div>
+  <aside class="pq-sum"><h3 id="pqSh">Para começar</h3><div class="pq-li" id="pqLi"></div>
+   <div class="pq-tot"><div class="big" id="pqBig"></div><div class="dia" id="pqDia"></div><div id="pqSv"></div></div>
+   <div class="pq-roi" id="pqRoi"></div>
+   <div class="pq-cta"><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a><a class="btn pq-g" href="https://app.oinanda.com.br/api/auth/google?mode=signup"><svg viewBox="0 0 48 48" style="stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Começar com Google</a></div>
+   <div class="pq-tr"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Nada é cobrado nos 7 dias</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Sem fidelidade, sem taxa de implantação</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Cancele com um clique, quando quiser</span></div>
+  </aside>
+ </div>
+ <div class="cx" id="cx"><div class="cx-t"><span class="eyb">Faça a conta</span><h3>Quanto custa um cliente sem resposta?</h3><p>Coloque os números do seu negócio. A conta é sua, não nossa.</p></div>
+  <div class="cx-b"><label>Quanto vale um cliente para você?<span class="cx-in"><i>R$</i><input id="cxV" type="number" min="1" step="10" inputmode="numeric"></span><small id="cxS">valor médio de uma venda</small></label>
+   <label>Quantos ficam sem resposta por semana?<span class="cx-in"><input id="cxN" type="number" min="1" step="1" inputmode="numeric"></span><small>demorou, não viu, era fora do horário</small></label>
+   <div class="cx-r"><span>Você deixa na mesa</span><b id="cxM"></b><small id="cxY"></small></div></div>
+  <p class="cx-f">A Nanda custa a partir de <b>R$ 89 por mês</b>. <b id="cxP"></b></p></div>
+ <div class="pq-vs"><div><span class="eyb">Por que sai mais barato</span><h3>Outras ferramentas cobram por atendente. E a IA vem à parte.</h3><p>Exemplo de um negócio com 3 pessoas atendendo no WhatsApp e no Instagram, com uma IA respondendo os clientes.</p></div>
+  <div class="pq-cmp"><div class="cc them"><h4>Cobrança por atendente</h4><small>Preços públicos de ferramentas do mercado, nov/2026</small><ul><li>3 atendentes × R$ 90<b>R$ 270</b></li><li>Canal extra (Instagram)<b>R$ 120</b></li><li>Robô / IA respondendo<b>R$ 400</b></li></ul><div class="ct"><span>Por mês</span><b>R$ 790</b></div></div>
+   <div class="cc us"><h4>Oi Nanda</h4><small>Tudo incluso, sem surpresa</small><ul><li>Plano com 1 pessoa<b>R$ 89</b></li><li>+ 2 pessoas<b>R$ 78</b></li><li>Nanda 500 atendendo sozinha<b>R$ 79</b></li></ul><div class="ct"><span>Por mês</span><b>R$ 246</b></div></div></div>
+  <p class="pq-foot">A Meta só cobra mensagens que você inicia fora da janela de 24 horas, e o valor aparece antes de enviar.</p></div>
+</div>
+<div class="pq-mbar" id="pqBar"><div><b id="pqMbT">R$ 89/mês</b><span id="pqMbS">7 dias grátis, sem cartão</span></div><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar grátis</a></div>
+</section>
+
+<section><div class="wrap fd">
+ <div class="qt"><blockquote>"Criei o Oi Nanda depois de ver, em negócio atrás de negócio, a venda escapar na mensagem que ninguém respondeu a tempo. Não é mais um robô de disparo: é o atendimento que eu queria ter no meu time."</blockquote>
+  <div class="who"><span>PF</span><div><b>Paulo Fagotti</b><small>Criador do Oi Nanda · mais de 20 anos em marketing e vendas</small></div></div></div>
+ <div class="fo"><span class="eyb" style="margin:0">Começo acompanhado</span><h3>A gente configura com você</h3><p>Nos primeiros dias, você não coloca nada para funcionar sozinho. Sem custo a mais.</p>
+  <ol class="fo-t">
+   <li><i>1</i><div><b>No primeiro dia</b><span>Chamada para conectar o WhatsApp e ensinar a Nanda junto com você</span></div></li>
+   <li><i>2</i><div><b>Na primeira semana</b><span>Lemos as conversas da Nanda e ajustamos o que ela respondeu</span></div></li>
+   <li><i>3</i><div><b>Sempre</b><span>Suporte no WhatsApp com gente de verdade, não robô</span></div></li>
+  </ol>
+  <a class="btn p" href="https://app.oinanda.com.br/cadastro">Começar acompanhado</a><a class="fo-w" href="https://wa.me/5511939425660?text=Oi!%20Quero%20come%C3%A7ar%20acompanhado%20no%20Oi%20Nanda">ou fale com a gente no WhatsApp</a></div>
+</div></section>
+
+<section id="perguntas" style="padding-top:0"><div class="wrap">
+ <div class="head"><h2>Perguntas de quem está começando</h2></div>
+ <div class="faq">
+<details><summary>A Nanda dá orientação clínica?</summary><p>Não. Ela tira dúvidas de preço, horário e preparo que a clínica ensinou. Qualquer pergunta clínica, reação ou queixa vai para a equipe na hora.</p></details><details><summary>Ela cobra o sinal?</summary><p>Se você quiser, ela manda a sua chave Pix ou o link de pagamento que você já usa. O dinheiro cai direto na sua conta.</p></details><details><summary>Funciona com a agenda que eu já uso?</summary><p>A agenda fica no Oi Nanda, por profissional e por sala. Se você usa o Google Agenda, ele sincroniza.</p></details><details><summary>E a LGPD?</summary><p>Cada pessoa do time só vê o que o papel dela permite, e fica registrado quem fez o quê. A paciente pode pedir para sair da lista a qualquer momento.</p></details>
+  <details><summary>Vou perder o meu WhatsApp Business?</summary><p>Não. A Nanda entra junto com o app que você já usa. Você continua respondendo pelo celular quando quiser, e tudo fica no mesmo histórico.</p></details>
+  <details><summary>Minha cliente vai perceber que é um robô?</summary><p>A Nanda se apresenta pelo nome, fala do seu jeito e nunca finge ser humana se perguntarem. O que a cliente percebe é que foi respondida em segundos.</p></details>
+  <details><summary>E se a Nanda errar?</summary><p>Ela só fala o que está nos seus preços e nas suas regras. Fora disso, chama o time. Você pode pausar por conversa com um toque.</p></details>
+  <details><summary>E se um vendedor sair da empresa?</summary><p>As conversas são da empresa. Ao desativar o acesso dele, você escolhe para onde vão: divididas entre o time, para uma pessoa ou para a fila. O histórico vai junto, e se um cliente dele escrever depois, alguém do time é avisado na hora.</p></details>
+  <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você conecta seguindo o passo a passo na tela, escolhe o seu segmento e escreve preços e horários. O funil e as mensagens já vêm prontos.</p></details>
+  <details><summary>Pago alguma coisa além do plano?</summary><p>Não há taxa de implantação. Conversas que o cliente começa não têm custo. A Meta cobra só mensagens que você inicia fora da janela de 24 horas, e o valor aparece antes de enviar.</p></details>
+  <details><summary>Como cancelo?</summary><p>Pelo próprio sistema, com um clique, quando quiser. Sem fidelidade.</p></details>
+  <details class="xq" hidden><summary>E se os atendimentos da Nanda acabarem antes do fim do mês?</summary><p>Nada para. A Nanda passa a sugerir as respostas para o seu time enviar, e você recebe o aviso antes, aos 80%. Se o seu movimento cresceu, passe para a Nanda 500 ou 1.500 quando quiser, e ela volta a atender sozinha na&nbsp;hora.</p></details>
+  <details class="xq" hidden><summary>Os dados dos meus clientes ficam seguros?</summary><p>Cada pessoa do time só vê o que a permissão dela libera, os acessos à Meta ficam guardados com criptografia e as conversas não são usadas para treinar IA. Seguimos a LGPD, e você pode excluir a conta e os dados quando quiser. Os detalhes estão na <a href="/privacidade/">política de privacidade</a>.</p></details>
+  <details class="xq" hidden><summary>Serve para o meu segmento se não está na lista?</summary><p>Serve. Você começa com um funil simples e a Nanda tirando dúvidas, e monta o resto do seu jeito.</p></details>
+  <details class="xq" hidden><summary>Funciona com a plataforma onde eu vendo?</summary><p>Funciona com Hotmart, Kiwify, Eduzz, Cakto, Asaas, Vindi, iugu, Mercado Pago, Pagar.me, PagBank e Stripe. Você liga em uns 5 minutos, e cada venda, boleto, Pix e carrinho abandonado chega na ficha do cliente.</p></details>
+  <details class="xq" hidden><summary>A Nanda entende e responde áudio?</summary><p>Entende. E, se você quiser, responde em áudio também, com uma voz natural. Você liga e desliga quando quiser.</p></details>
+  <details class="xq" hidden><summary>Precisa de cartão para testar?</summary><p>Não. Você cria a conta, testa a Nanda à vontade e, quando liga o seu WhatsApp, usa 7 dias grátis sem cadastrar cartão. O cartão só entra se você decidir continuar, e a gente avisa antes de o teste acabar. Não continuou? A conta fica só para consulta, sem cobrança nenhuma.</p></details>
+ </div>
+ <p class="more" id="fqm"><button type="button" class="btn" id="fqAll">Ver mais 6 perguntas</button></p>
+ <p class="more">Ficou outra dúvida? <a class="lk" href="https://wa.me/5511939425660?text=Oi!%20Tenho%20uma%20d%C3%BAvida">Pergunte para a Nanda no WhatsApp</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="nx-lf"><div><span class="eyb">Prefere conversar antes?</span><h2>A gente te chama no WhatsApp.</h2><p>Deixe seu nome e WhatsApp. Uma pessoa do time Oi Nanda te chama para tirar dúvidas e, se quiser, configurar junto com você.</p></div>
+  <form id="nxF" novalidate><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input type="text" name="name" placeholder="Seu nome" autocomplete="name" required minlength="2" maxlength="80">
+   <input type="tel" name="phone" placeholder="Seu WhatsApp com DDD" autocomplete="tel" required inputmode="tel" maxlength="24">
+   <p class="ck">Ao enviar, você aceita que o time do Oi Nanda te chame nesse WhatsApp. Nada de spam.</p>
+   <button class="btn c" type="submit">Quero que me chamem</button><p class="er" id="nxE" role="alert"></p></form></div>
+</div></section>
+
+<section class="fin"><div class="wrap"><div class="band">
+ <h2>Teste a Nanda no seu WhatsApp hoje.</h2><p class="lead">7 dias grátis, sem cartão. Em 15 minutos ela já está respondendo os seus clientes.</p>
+ <div class="acts"><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a></div><div class="chk"><span>Sem fidelidade</span><span>Cancele com um clique</span></div>
+</div></div></section>
+
+<footer><div class="wrap"><a class="logo" href="/"><i>oi</i><b>Nanda</b></a><span>© 2026 Oi Nanda · Fagotti Marketing Direto Ltda · CNPJ 40.864.395/0001-95</span><span><a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="/guia/">Guia grátis</a></span></div></footer>
+<a class="wafl" href="https://wa.me/5511939425660?text=Oi%2C%20Nanda!" aria-label="Conversar com a Nanda no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="#fff"/></svg></a>
+
+<script>
+const N={
+ clinica:{t:'Clínica',c:'#E8603F',who:['Helena Souza','WhatsApp'],h:'22:47',st:['Novo contato','Avaliação marcada','Orçamento','Vendido'],at:1,
+  sum:'Quer limpeza de pele. Marcou avaliação no sábado, 10h. Perguntou de pacote: bom momento para oferecer o de 3 sessões.',
+  m:[['in','Oi! Quanto custa a limpeza de pele?'],['out','Oi, Helena! A limpeza de pele é R$ 180 e leva uns 60 minutos. Quer que eu veja um horário para você?'],['in','Quero! Tem sábado de manhã?'],['out','Tenho sábado às 9h ou às 10h. Qual fica melhor?'],['in','10h 🙏'],['note','📅 Avaliação marcada · sábado, 10h · lembrete na sexta']],
+  l:[['Helena Souza','Quero! Tem sábado de manhã?','agora'],['Marina Alves','Obrigada, até sábado!','12 min'],['Carla Dias','Vocês fazem botox?','1 h']]},
+ salao:{t:'Salão',c:'#B4487A',who:['Bruna Lima','Instagram'],h:'21:15',st:['Novo contato','Agendou','Atendida','Voltou'],at:1,
+  sum:'Quer escova e hidratação. Agendou terça, 18h30 com a Lia. Primeira vez no salão.',
+  m:[['in','Boa noite! Vcs fazem escova + hidratação?'],['out','Boa noite, Bruna! Fazemos sim: escova com hidratação sai R$ 120. Quer agendar?'],['in','terça depois das 18h tem?'],['out','Terça tenho 18h30 com a Lia. Posso confirmar?'],['in','pode!'],['note','📅 Agendado · terça, 18h30 · com a Lia']],
+  l:[['Bruna Lima','pode!','agora'],['Paula Rocha','Amei o corte 😍','40 min'],['Rafa Nunes','Quanto é a progressiva?','2 h']]},
+ imob:{t:'Imobiliária',c:'#2F6FB5',who:['Rafael Costa','WhatsApp'],h:'23:02',st:['Novo contato','Qualificado','Visita marcada','Proposta'],at:2,
+  sum:'Busca 2 quartos no Centro, até R$ 2.500 de aluguel. Tem fiador. Quer visitar amanhã: passou para o Paulo.',
+  m:[['in','Oi, o apê da Rua das Flores ainda está disponível?'],['out','Está sim, Rafael! 2 quartos, R$ 2.300 + condomínio. Você procura para morar ou investir?'],['in','morar. tenho fiador. dá pra visitar amanhã?'],['out','Dá sim! O Paulo, nosso corretor, vai te chamar agora para combinar o horário. 😊'],['note','🔥 Lead quente · visita amanhã · passado para o Paulo com o resumo']],
+  l:[['Rafael Costa','dá pra visitar amanhã?','agora'],['Juliana M.','Aceita pet?','25 min'],['Diego A.','Tem garagem?','1 h']]},
+ rest:{t:'Restaurante',c:'#D99A00',who:['Lucas Martins','WhatsApp'],h:'19:38',st:['Pedido','Confirmado','Saiu','Entregue'],at:1,
+  sum:'Pedido de 2 pizzas grandes (calabresa e margherita) + refri. Pix. Entrega no Jardim América.',
+  m:[['in','Boa noite, ainda dá tempo de pedir?'],['out','Dá sim, Lucas! Hoje a grande sai R$ 59. Quais sabores?'],['in','1 calabresa e 1 marguerita + coca 2L'],['out','Anotado! Fica R$ 132 com a entrega. Pix ou cartão na entrega?'],['in','pix'],['note','🍕 Pedido confirmado · R$ 132 · previsão 40 min']],
+  l:[['Lucas Martins','pix','agora'],['Ana B.','Chegou certinho, obrigada!','15 min'],['Tiago','Abre domingo?','1 h']]},
+ loja:{t:'Loja',c:'#14946F',who:['Camila Prado','Instagram'],h:'22:10',st:['Interessada','Escolheu','Pagou','Enviado'],at:2,
+  sum:'Quer o vestido midi verde, tamanho M. Pagou por link do Mercado Pago. Envio para Campinas.',
+  m:[['in','Oi! Tem o vestido verde do post no M?'],['out','Oi, Camila! Tenho sim, o midi verde no M sai R$ 189. Quer que eu separe?'],['in','quero! manda pra Campinas?'],['out','Mando sim, o frete fica R$ 18. Te envio o link de pagamento?'],['in','manda'],['note','💳 Pagamento aprovado · R$ 207 · separar para envio']],
+  l:[['Camila Prado','manda','agora'],['Bia S.','Tem no P?','30 min'],['Lu Reis','Chegou lindo!','3 h']]}
+};
+const K=Object.keys(N);let cur=null,timers=[];
+const $=s=>document.querySelector(s),ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
+$('#tabs').innerHTML=K.map(k=>`<button role="tab" data-k="${k}" aria-selected="false">${N[k].t}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{auto=false;play(b.dataset.k)});
+let auto=true;
+function play(k){timers.forEach(clearTimeout);timers=[];cur=k;const d=N[k];if(typeof cxSeg==='function')cxSeg(k);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ $('#cav').textContent=ini(d.who[0]);$('#cav').style.background=d.c;$('#cnm').textContent=d.who[0];$('#cch').textContent='pelo '+d.who[1]+' · '+d.h;$('#kh').textContent=d.h;
+ $('#list').innerHTML=d.l.map((x,i)=>`<div class="ci ${i?'':'on'}"><span class="av" style="background:${i?'#C9BFB6':d.c}">${ini(x[0])}</span><b>${x[0]}</b><small>${x[2]}</small><span>${x[1]}</span></div>`).join('');
+ const stp=at=>$('#stp').innerHTML=d.st.map((s,i)=>`<span class="${i<at?'done':i===at?'on':''}">${s}</span>`).join('');stp(0);$('#sum').textContent='Lendo a conversa…';
+ const box=$('#msgs');box.innerHTML='';let t=300;
+ const add=(html,cls)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;box.appendChild(e);while(box.children.length>(innerWidth<600?4:6))box.firstChild.remove();return e};
+ d.m.forEach((x,i)=>{
+  if(x[0]==='out'){timers.push(setTimeout(()=>{const ty=add('<i></i><i></i><i></i>','typing');timers.push(setTimeout(()=>ty.remove(),900))},t));t+=900}
+  timers.push(setTimeout(()=>{if(x[0]==='note'){add(x[1],'m note');stp(d.at);$('#sum').textContent=d.sum}else add(x[1]+(x[0]==='out'?'<small><b>Nanda</b> · '+d.h+'</small>':''),'m '+x[0])},t));
+  t+=x[0]==='in'?1300:1500});
+ if(auto)timers.push(setTimeout(()=>play(K[(K.indexOf(k)+1)%K.length]),t+3200));
+}
+auto=false;play('clinica');
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>10),{passive:true});
+$('#fqAll').onclick=()=>{document.querySelectorAll('.xq').forEach(d=>d.hidden=false);$('#fqm').remove()};
+$('#play').onclick=()=>{const v=document.createElement('video');v.src='/video/historia-renata.mp4?v=4';v.controls=true;v.autoplay=true;v.playsInline=true;$('#vbox').innerHTML='';$('#vbox').appendChild(v)};
+
+(function(){const R=document.getElementById('precos');if(!R||!document.getElementById('pqNz'))return;const $=s=>R.querySelector(s);
+ const S={p:1,n:200,t:false,a:false},COL=['#E8603F','#B4487A','#2F6FB5','#0E9384','#7A5AF8','#C77700'],INI=['VC','AL','BR','CS','DM','EL'],NP={200:0,500:79,1500:179};
+ const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
+ const ppl=p=>p<=1?0:Math.min(p-1,2)*39+Math.max(0,p-3)*29;
+ function draw(){const pp=ppl(S.p),np=NP[S.n],tp=S.t?79:0,m=89+pp+np+tp,am=Math.round(m*10/12*100)/100,v=S.a?am:m;
+  $('#pqPn').textContent=S.p;
+  $('#pqAvs').innerHTML=Array.from({length:Math.min(S.p,6)},(_,i)=>`<i style="background:${COL[i]}">${INI[i]}</i>`).join('')+(S.p>6?`<i class="e">+${S.p-6}</i>`:'')+(S.p<3?'<i class="e">+</i>':'');
+  $('#pqPtx').innerHTML=S.p===1?'<b>Só você</b> por enquanto':`<b>${S.p} pessoas</b> atendendo juntas`;
+  R.querySelectorAll('#pqNz button').forEach(b=>b.classList.toggle('on',+b.dataset.n===S.n));
+  $('#pqSw').classList.toggle('on',S.t);$('#pqTm').setAttribute('aria-checked',String(S.t));
+  R.querySelectorAll('#pqCyc button').forEach(b=>b.classList.toggle('on',(b.dataset.a==='1')===S.a));
+  R.querySelectorAll('#pqPs button').forEach(b=>{const [p,n,t]=b.dataset.p.split(',').map(Number);b.classList.toggle('on',p===S.p&&n===S.n&&!!t===S.t)});
+  $('#pqLi').innerHTML=`<div>Plano com 1 pessoa<b>R$ 89</b></div>${S.p>1?`<div>+ ${S.p-1} ${S.p===2?'pessoa':'pessoas'}<b>${brl(pp)}</b></div>`:''}<div>Nanda ${S.n===200?'inclusa (200 clientes)':S.n===500?'500':'1.500'}<b>${np?brl(np):'incluso'}</b></div>${S.t?'<div>Pacote Time<b>R$ 79</b></div>':''}`;
+  const [i,c]=v.toFixed(2).split('.');
+  $('#pqBig').innerHTML=`${S.a?`<s>${brl(m)}</s>`:''}<b>R$ ${(+i).toLocaleString('pt-BR')}${c!=='00'?`<small>,${c}</small>`:''}</b><span>/mês</span>`;
+  $('#pqSh').textContent=m===89?'Para começar':'Seu Oi Nanda';
+  $('#pqDia').innerHTML=m===89&&!S.a?'A Nanda atendendo <b>200 clientes por mês</b>, 24 horas. Menos de <b>R$ 3 por dia</b>.':S.a?`Cobrado uma vez por ano: <b>${brl(m*10)}</b>`:`Menos de <b>${brl(Math.ceil(m/30*10)/10)}</b> por dia`;
+  $('#pqSv').innerHTML=S.a?`<span class="pq-sv">Você economiza ${brl(m*2)} por ano</span>`:'';
+  $('#pqRoi').innerHTML=m===89?'Precisa de mais? Adicione pessoas ou mais Nanda <b>quando quiser</b>. Só cresce se você crescer.':`Começou em <b>R$ 89</b> e você escolheu o resto. Com a Nanda atendendo <b>${S.n.toLocaleString('pt-BR')} clientes por mês</b>, basta <b>1 venda</b> para se pagar.`;
+  document.getElementById('pqMbT').textContent=brl(v)+'/mês';document.getElementById('pqMbS').textContent=S.a?'no anual · 7 dias grátis':'7 dias grátis, sem cartão'}
+ $('#pqMn').onclick=()=>{S.p=Math.max(1,S.p-1);draw()};$('#pqPl').onclick=()=>{S.p=Math.min(30,S.p+1);draw()};
+ R.querySelectorAll('#pqNz button').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;draw()});
+ const tg=()=>{S.t=!S.t;draw()};$('#pqTm').onclick=tg;$('#pqTm').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};
+ R.querySelectorAll('#pqCyc button').forEach(b=>b.onclick=()=>{S.a=b.dataset.a==='1';draw()});
+ R.querySelectorAll('#pqPs button').forEach(b=>b.onclick=()=>{const [p,n,t]=b.dataset.p.split(',').map(Number);Object.assign(S,{p,n,t:!!t});draw()});
+ const bar=document.getElementById('pqBar');if('IntersectionObserver' in window&&bar){new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('on',e.isIntersecting)),{threshold:.08}).observe($('.pq-bd'))}
+ draw()})();
+
+/* calculadora: quanto custa um cliente sem resposta (valores de exemplo por segmento; a pessoa ajusta) */
+var CX={clinica:[300,'uma avaliação ou procedimento'],salao:[90,'um atendimento no salão'],imob:[2000,'a comissão de um negócio'],rest:[60,'um pedido ou mesa'],loja:[150,'uma compra na loja']};var cxTouched=false;
+var brl0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function cxCalc(){const v=+$('#cxV').value||0,n=+$('#cxN').value||0,m=v*n*4.3;$('#cxM').textContent=brl0(m)+' por mês';$('#cxY').textContent=brl0(m*12)+' por ano';
+ $('#cxP').textContent=v>=89?'Se ela salvar 1 cliente por mês, já se pagou.':`Ela se paga com ${Math.ceil(89/Math.max(v,1))} clientes por mês.`}
+function cxSeg(k){if(cxTouched||!CX||!CX[k])return;$('#cxV').value=CX[k][0];$('#cxS').textContent='ex.: '+CX[k][1];cxCalc()}
+if($('#cx')){$('#cxN').value=2;cxSeg('clinica');['cxV','cxN'].forEach(id=>$('#'+id).addEventListener('input',()=>{cxTouched=true;cxCalc()}));}
+</script>
+<script>
+(()=>{const q=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],ex=new URLSearchParams({segmento:'clinica',lp:'clinicas'});
+ keep.forEach(k=>{if(q.get(k))ex.set(k,q.get(k))});if(!q.get('utm_source'))ex.set('utm_source','site');if(!q.get('utm_campaign'))ex.set('utm_campaign','lp-clinicas');
+ document.querySelectorAll('a[href^="https://app.oinanda.com.br/cadastro"]').forEach(a=>{a.href='https://app.oinanda.com.br/cadastro?'+ex.toString()});
+ const f=document.getElementById('nxF');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const er=document.getElementById('nxE');er.textContent='';
+  const d=new FormData(f),ph=(d.get('phone')||'').replace(/\D/g,'');if((d.get('name')||'').trim().length<2)return er.textContent='Escreva seu nome.';if(ph.length<10)return er.textContent='Confira o WhatsApp: DDD e número.';
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando...';
+  try{const r=await fetch('/api/site/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name').trim(),phone:d.get('phone'),segment:'clinica',consent:true,source:'lp-clinicas '+[...ex].filter(([k])=>k.startsWith('utm')||k.endsWith('clid')).map(([k,v])=>k+'='+v).join('&'),website:d.get('website')||''})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Não deu para enviar. Tente de novo.');
+   f.outerHTML='<div class="ok">Recebido! Uma pessoa do time te chama no WhatsApp no horário comercial. Se preferir agora, <a href="https://wa.me/5511939425660">chame a Nanda</a>.</div>'}
+  catch(x){b.disabled=false;b.textContent='Quero que me chamem';er.textContent=x.message}}})();
+</script></body>
+</html>

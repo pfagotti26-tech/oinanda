@@ -265,7 +265,7 @@ async def health():
     return {'ok': True, 'at': iso()}
 
 # ---------- conta ----------
-async def create_account(request, response, *, name, email, company, segment, phone, wa_optin, team='', password=None, google_sub=None):
+async def create_account(request, response, *, name, email, company, segment, phone, wa_optin, team='', password=None, google_sub=None, acq=None):
     """Cria a empresa e o dono, já nos 7 dias grátis, e abre a sessão. Usado pelo cadastro com e-mail e com Google."""
     # conta nova já começa nos 7 dias grátis, sem cartão (o cartão só entra ao assinar). SIGNUP_MODE=demo volta ao modo com cartão no começo.
     # conta nova nasce em teste livre (modo demonstração): os 7 dias grátis começam quando o WhatsApp conecta (billing.start_trial)
@@ -274,7 +274,8 @@ async def create_account(request, response, *, name, email, company, segment, ph
           **start, 'status': 'active', 'created_at': now(), 'notice_wa': wa_optin, 'team_size': team,
           'wa_optin': {'on': wa_optin, 'at': now(), 'ip': client_ip(request), 'text': 'Quero receber pelo WhatsApp os avisos da minha conta e dicas para vender mais.'},
           'modules': {'metas': False, 'jornada': False}, 'channels': {},
-          'terms': {'at': now(), 'ip': client_ip(request), 'version': TERMS_VERSION}}  # conta nova começa enxuta; liga em Empresa › Recursos extras e Mais canais
+          'terms': {'at': now(), 'ip': client_ip(request), 'version': TERMS_VERSION},
+          **({'acq': {k: v for k, v in acq.items() if v}} if acq and any(acq.values()) else {})}  # de onde veio (UTM e página do site); conta nova começa enxuta; liga em Empresa › Recursos extras e Mais canais
     user = {'id': uid(), 'company_id': co['id'], 'name': name.strip(), 'email': email, 'role': 'owner', 'active': True,
             'password_hash': hash_password(password or secrets.token_urlsafe(32)), 'auth_version': 0, 'created_at': now(), 'last_login_at': now()}
     if google_sub: user.update(google_sub=google_sub, no_password=not password)
@@ -295,7 +296,7 @@ async def signup(body: Signup, request: Request, response: Response):
     email = str(body.email).lower()
     if await db.users.find_one({'email': email}): raise HTTPException(409, 'Já existe uma conta com este e-mail. Entre com ele.')
     await create_account(request, response, name=body.name, email=email, company=body.company, segment=body.segment, phone=body.phone,
-                         wa_optin=body.wa_optin, team=body.team, password=body.password)
+                         wa_optin=body.wa_optin, team=body.team, password=body.password, acq=body.acq.model_dump() if body.acq else None)
     await strike(key, doc, minutes=60)
     return {'ok': True}
 

@@ -12,6 +12,19 @@ class Signup(BaseModel):
     phone: str = Field(default='', max_length=30)
     wa_optin: bool = True  # avisos da conta e dicas pelo WhatsApp (caixa já marcada no cadastro; desliga quando quiser)
     team: Literal['1', '2-4', '5-10', '11+', ''] = ''  # quantas pessoas atendem (ajuda a sugerir o plano)
+    acq: Optional['Acq'] = None
+class Acq(BaseModel):
+    """De onde veio o cadastro: UTM do anúncio e a página do site por onde entrou."""
+    source: str = Field(default='', max_length=80)
+    medium: str = Field(default='', max_length=80)
+    campaign: str = Field(default='', max_length=120)
+    content: str = Field(default='', max_length=120)
+    term: str = Field(default='', max_length=120)
+    lp: str = Field(default='', max_length=80)        # página do site (ex.: clinicas)
+    ref: str = Field(default='', max_length=200)      # site que mandou a pessoa
+    gclid: str = Field(default='', max_length=200)
+    fbclid: str = Field(default='', max_length=300)
+Signup.model_rebuild()
 class Login(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=200)
