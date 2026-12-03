@@ -27,7 +27,7 @@ def from_texts(texts, booked=False, bought=False):
     why = next((w for rx, w in HOT if any(rx.search(t or '') for t in texts[-5:])), None)
     urg = any(URGENT.search(t or '') for t in texts[-5:])
     if why: return 'quente', why + (' e tem pressa' if urg else '')
-    if bought: return 'morno', 'já comprou antes'
+    if bought: return None, ''  # cliente: só ganha etiqueta quando quer comprar de novo (quente)
     if any(PRICE.search(t or '') for t in texts[-5:]): return 'morno', 'perguntou o preço'
     if len(texts) >= 3: return 'morno', 'conversando'
     return None, ''
@@ -36,6 +36,7 @@ def effective(c):
     """Como mostrar agora: quem parou de responder esfria um nível (some a etiqueta se já era frio)."""
     t = c.get('temp')
     if t not in LEVELS: return None, ''
+    if c.get('sales_count') and t != 'quente': return None, ''  # já é cliente: morno e frio não ajudam, só a vontade de comprar de novo
     li, lo = aware(c.get('last_in_at')), aware(c.get('last_out_at'))
     if c.get('last_dir') == 'out' and li and now() - li > STALE and t != 'frio' and c.get('temp_why') != 'tem horário marcado':
         d = (now() - li).days
@@ -54,12 +55,15 @@ async def on_inbound(company_id, contact):
 async def from_ai(contact, lvl, why):
     """A Nanda leu a conversa: vale a leitura dela, menos contra um fato (horário marcado)."""
     if lvl not in LEVELS: return
-    fresh = await db.contacts.find_one({'id': contact['id']}, {'_id': 0, 'temp': 1, 'temp_why': 1}) or {}
+    fresh = await db.contacts.find_one({'id': contact['id']}, {'_id': 0, 'temp': 1, 'temp_why': 1, 'sales_count': 1}) or {}
+    if fresh.get('sales_count') and lvl != 'quente': return
     if fresh.get('temp_why') == 'tem horário marcado' and lvl != 'quente': return
     await save(contact['id'], lvl, (why or '').strip()[:80] or fresh.get('temp_why') or '', 'nanda', fresh)
 
 async def save(cid, lvl, why, by, cur):
-    if not lvl: return
+    if not lvl:
+        if cur.get('temp') and by == 'regras' and cur.get('sales_count'): await db.contacts.update_one({'id': cid}, {'$unset': {'temp': 1, 'temp_why': 1}})
+        return
     if cur.get('temp') == lvl and cur.get('temp_why') == why: return
     upd = {'temp': lvl, 'temp_why': why, 'temp_by': by, 'temp_at': now()}
     if lvl == 'quente' and cur.get('temp') != 'quente': upd['temp_hot_at'] = now()

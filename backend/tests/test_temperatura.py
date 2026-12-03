@@ -15,6 +15,12 @@ def test_regras():
     assert T.from_texts(['quanto é?', 'hmm tá caro']) == ('morno', 'achou caro')
     assert T.from_texts(['quanto é?', 'não tenho interesse, obrigado']) == ('frio', 'disse que não quer')
     assert T.from_texts(['oi'], booked=True) == ('quente', 'tem horário marcado')
+    assert T.from_texts(['quanto custa?'], bought=True) == (None, '')  # cliente: só quente conta
+    assert T.from_texts(['quero agendar de novo'], bought=True)[0] == 'quente'
+
+def test_cliente_perde_a_etiqueta():
+    assert T.effective({'temp': 'morno', 'temp_why': 'perguntou o preço', 'sales_count': 1}) == (None, '')
+    assert T.effective({'temp': 'quente', 'temp_why': 'quer marcar ou fechar', 'sales_count': 2, 'last_dir': 'in'})[0] == 'quente'
 
 def test_esfria_quem_sumiu():
     c = {'temp': 'quente', 'temp_why': 'pediu horário', 'last_dir': 'out', 'last_in_at': now() - timedelta(days=3)}
