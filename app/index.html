@@ -4059,6 +4059,18 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .rdy-ft .btn{width:100%;justify-content:center}
 .cz-h.tp{background:#F1ECE7;color:var(--ink2)}.who b .cz-h.tp{display:inline-flex!important;width:auto!important;max-width:none!important;flex:none;margin-left:6px;font-size:11px;vertical-align:2px;padding:1px 7px;border-radius:10px;font-weight:700}.cz-h.tp.quente{background:#FDE3D9;color:#B23A1C}.cz-h.tp.morno{background:#FBF0D6;color:#7A5600}.cz-h.tp.frio{background:#E4EEF7;color:#2D5A85}
 .tp:not(.cz-h){display:inline-flex;align-items:center;gap:4px;font-size:12.5px;border-radius:20px;padding:3px 10px;background:#F1ECE7;color:var(--ink2)}.tp.quente:not(.cz-h){background:#FDE3D9;color:#B23A1C}.tp.morno:not(.cz-h){background:#FBF0D6;color:#7A5600}.tp.frio:not(.cz-h){background:#E4EEF7;color:#2D5A85}
+/* conversa aberta no celular: tela cheia como no WhatsApp (topo com voltar, mensagens rolando, campo de escrever preso na base) */
+@media (max-width:860px){
+ .app:has(.cv.chat) .side{display:none}
+ .cv.chat,.cv.chat.nopanel{position:fixed;left:0;right:0;top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh)!important;max-height:none;z-index:45;border-top:0;background:#EFE7DD}
+ .cv.chat .cv-chat{display:flex;flex-direction:column;height:100%;min-height:0}
+ .cv.chat .ch-top{flex:none;height:auto;min-height:58px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px 4px;position:relative;z-index:3}
+ .cv.chat .ib.back{display:grid;width:44px;height:44px;margin-left:0;place-items:center}.cv.chat .ib.back svg{width:24px;height:24px}
+ .cv.chat .msgs{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .cv.chat .cmp,.cv.chat .ctabs{flex:none}
+ .cv.chat .cmp{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .cv.chat .cv-pn{z-index:50}
+}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -11840,6 +11852,12 @@ document.addEventListener('click',e=>{const m=e.target.closest('.pc-mn,.rp-pd,.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.pc-mn[open],.rp-pd[open]').forEach(d=>d.open=false)});
 VIEWS.config=cfgView;VIEWS.msgauto=amView;
 VIEW=readPath();swInit();boot();
+
+/* conversa no celular: acompanha a área visível (teclado aberto ou fechado), e o campo volta para a base ao sair dele */
+(function(){const V=window.visualViewport,R=document.documentElement.style;
+  const fit=()=>{if(!V||innerWidth>860)return;R.setProperty('--vvh',V.height+'px');R.setProperty('--vvt',V.offsetTop+'px')};
+  if(V){V.addEventListener('resize',fit);V.addEventListener('scroll',fit);fit()}
+  document.addEventListener('focusout',e=>{if(innerWidth>860||!e.target.closest||!e.target.closest('#cvCmp'))return;setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('#cvCmp')){window.scrollTo(0,0);fit()}},120)})})();
 </script>
 </body>
 </html>
