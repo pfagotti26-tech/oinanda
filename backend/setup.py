@@ -7,80 +7,114 @@ from core import db, current_user
 router = APIRouter()
 
 STAGES = [
-    (1, 'A Nanda atendendo', 'O essencial para ela responder os seus clientes.'),
-    (2, 'Vender e agendar', 'Transformar conversa em venda e horário marcado.'),
-    (3, 'Seu time', 'Ninguém deixa cliente esperando.'),
-    (4, 'Vender mais', 'Diferenciais para quando o básico estiver rodando.'),
+    (1, 'Deixar a conta pronta', 'O essencial para a Nanda atender os seus clientes.'),
+    (2, 'Deixar ainda melhor', 'Quando quiser, com a Nanda já atendendo.'),
 ]
+AGENDA_SEGS = {'clinica', 'salao', 'studio', 'escola', 'servicos'}
+PAY_SEGS = {'loja', 'lancamento'}
 
-# chave, etapa, título, por que importa, minutos, pode pular?, texto do "não uso", rota, ação, botão
+# chave, etapa, título, por que importa, minutos, texto do "pular", rota, ação, botão
 STEPS = [
-    ('sobre', 1, 'Contar sobre o seu negócio', 'O que você faz, onde fica e como atende. É a base de tudo que a Nanda fala.', 3, False, '', 'nanda', '', 'Contar agora'),
-    ('precos', 1, 'Ensinar preços e serviços', 'Para ela responder "quanto custa?" certo, sem chamar você.', 5, False, '', 'nanda', '', 'Ensinar a Nanda'),
-    ('testar', 1, 'Testar uma conversa', 'Converse como se fosse um cliente e veja como ela responde.', 1, False, '', '', 'comecar', 'Conversar com a Nanda'),
-    ('whatsapp', 1, 'Ligar a Nanda no WhatsApp', 'Seus clientes continuam no mesmo número. Os 7 dias grátis começam aqui, sem cartão.', 10, False, '', '', 'conectar', 'Ligar agora'),
-    ('modo', 1, 'Escolher como a Nanda trabalha', 'No copiloto ela sugere e você envia. No automático ela responde sozinha.', 1, False, '', 'nanda', 'modo', 'Escolher'),
-    ('catalogo', 2, 'Cadastrar produtos ou serviços', 'Preço certo na venda, no comprovante e nas respostas da Nanda.', 5, True, 'Não vendo itens fixos', 'vendas', 'catalogo', 'Abrir o catálogo'),
-    ('agenda', 2, 'Ajustar a agenda', 'Horários de atendimento e quem atende. A Nanda marca sozinha.', 5, True, 'Não trabalho com horário marcado', 'agenda', '', 'Ajustar a agenda'),
-    ('venda', 2, 'Registrar a primeira venda', 'É assim que os relatórios mostram quanto a Nanda e o time trouxeram.', 1, False, '', '', 'venda', 'Registrar venda'),
-    ('instagram', 2, 'Conectar o Instagram', 'As mensagens do Direct chegam junto com as do WhatsApp.', 3, True, 'Não uso Instagram', 'empresa', '', 'Conectar'),
-    ('time', 3, 'Chamar o seu time', 'Cada pessoa com o próprio acesso e só o que ela precisa ver.', 2, True, 'Trabalho sozinho', 'equipe', '', 'Adicionar pessoa'),
-    ('push', 3, 'Ligar os avisos no celular', 'Mensagem nova e cliente esperando, mesmo com o Oi Nanda fechado.', 1, False, '', '', 'push', 'Ligar avisos'),
-    ('aviso_wa', 3, 'Aviso do time no WhatsApp', 'Quando a Nanda passar um cliente, quem vai atender fica sabendo na hora.', 2, True, 'Não preciso', 'equipe', 'aviso', 'Ativar o aviso'),
-    ('lembretes', 4, 'Ligar lembretes automáticos', 'Confirmação de horário e retomada de quem sumiu, sem você lembrar.', 2, True, 'Agora não', 'automacoes', '', 'Ver sugestões'),
-    ('meta', 4, 'Criar a primeira meta', 'O time vê quanto falta e quanto precisa vender por dia.', 2, True, 'Agora não', 'metas', 'meta', 'Criar meta'),
-    ('voz', 4, 'Ligar a voz da Nanda', 'Quando o cliente manda áudio, ela responde em áudio.', 1, True, 'Agora não', 'nanda', '', 'Ouvir e ligar'),
+    ('contar', 1, 'Contar sobre o seu negócio', 'O que você faz, preços, horário e onde fica. É a base de tudo que a Nanda fala.', 3, 'Pular por agora', '', 'ensinar', 'Contar agora'),
+    ('regras', 1, 'Quando a Nanda chama você', 'As situações em que ela passa a conversa para você, e o que ela nunca faz.', 2, 'Pular por agora', 'nanda', 'regras', 'Definir'),
+    ('whatsapp', 1, 'Ligar a Nanda no WhatsApp', 'Seu número continua o mesmo. Os 7 dias grátis começam aqui, sem cartão.', 10, 'Fazer depois', '', 'conectar', 'Ligar agora'),
+    ('teste', 1, 'Primeiro teste de verdade', 'Mande um "oi" do seu celular pessoal e veja a Nanda responder.', 1, 'Pular teste', '', 'teste', 'Fazer o teste'),
+    ('time', 1, 'Chamar o seu time', 'Cada pessoa com o próprio acesso, e quem atende na agenda.', 2, 'Trabalho sozinho', 'equipe', '', 'Adicionar pessoa'),
+    ('plataformas', 1, 'Conectar sua plataforma de pagamento', 'Venda aprovada entra sozinha, e quem parou no pagamento é chamado de volta.', 5, 'Não uso', 'empresa', '', 'Conectar'),
+    ('lembretes', 1, 'Ligar os lembretes prontos', 'Confirmação, retomada e fora do horário, já escritos para o seu ramo.', 1, 'Agora não', 'automacoes', '', 'Ver lembretes'),
+    ('instagram', 2, 'Conectar o Instagram', 'As mensagens do Direct chegam junto com as do WhatsApp.', 3, 'Não uso Instagram', 'empresa', '', 'Conectar'),
+    ('gagenda', 2, 'Ligar o Google Agenda', 'Seus compromissos do Google bloqueiam horários, e cada horário marcado vira evento lá.', 2, 'Não uso', 'agenda', 'gagenda', 'Conectar'),
+    ('push', 2, 'Receber os avisos no celular', 'Cliente esperando e conversa passada para você, mesmo com o Oi Nanda fechado.', 1, 'Agora não', '', 'push', 'Ligar avisos'),
+    ('aviso_wa', 2, 'Aviso do time no WhatsApp', 'Quando a Nanda passar um cliente, quem vai atender fica sabendo na hora.', 2, 'Não preciso', 'equipe', 'aviso', 'Ativar o aviso'),
+    ('produtos', 2, 'Revisar produtos e serviços', 'Preço certo na venda, no comprovante e nos relatórios.', 3, 'Agora não', 'vendas', 'catalogo', 'Abrir'),
+    ('meta', 2, 'Criar a primeira meta', 'O time vê quanto falta e quanto precisa vender por dia.', 2, 'Agora não', 'metas', 'meta', 'Criar meta'),
+    ('voz', 2, 'Ligar a voz da Nanda', 'Quando o cliente manda áudio, ela responde em áudio.', 1, 'Agora não', 'nanda', '', 'Ouvir e ligar'),
 ]
 KEYS = {s[0] for s in STEPS}
 
+# as 10 perguntas que mais chegam em cada ramo, e como saber se a Nanda já tem a resposta (no que o dono ensinou)
+Q_BASE = [('Quanto custa?', 'preco'), ('Qual o horário de vocês?', 'horario'), ('Onde fica?', 'endereco'), ('Quais as formas de pagamento?', 'pagamento'), ('Parcela?', 'parcela')]
+COVER = {
+    'clinica': [('Tem horário essa semana?', 'agendar'), ('Aceita convênio?', 'convenio'), ('A avaliação é paga?', 'avaliacao'), ('Quanto tempo demora?', 'duracao'), ('Tem estacionamento?', 'estacionamento')],
+    'salao': [('Tem horário hoje?', 'agendar'), ('Quanto tempo demora?', 'duracao'), ('Tem combo ou pacote?', 'pacote'), ('Atende homem?', 'publico'), ('Tem estacionamento?', 'estacionamento')],
+    'studio': [('Tem aula experimental?', 'experimental'), ('Quais os planos?', 'planos'), ('Que horas tem aula?', 'agendar'), ('Precisa de avaliação?', 'avaliacao'), ('Tem estacionamento?', 'estacionamento')],
+    'imobiliaria': [('Ainda está disponível?', 'imoveis'), ('Dá para visitar?', 'visita'), ('Quais documentos precisa?', 'documentos'), ('Aceita pet?', 'pet'), ('Tem vaga de garagem?', 'garagem')],
+    'loja': [('Tem no meu tamanho?', 'tamanho'), ('Quanto é o frete?', 'frete'), ('Em quanto tempo chega?', 'entrega'), ('Posso trocar?', 'troca'), ('Tem desconto?', 'pacote')],
+    'lancamento': [('Para quem é o curso?', 'publico'), ('Tem garantia?', 'garantia'), ('Por quanto tempo tenho acesso?', 'acesso'), ('Tem certificado?', 'certificado'), ('Tem suporte?', 'suporte')],
+    'restaurante': [('Faz entrega?', 'entrega'), ('Qual a taxa de entrega?', 'frete'), ('Tem cardápio?', 'cardapio'), ('Quanto tempo demora?', 'duracao'), ('Aceita reserva?', 'agendar')],
+}
+KW = {
+    'preco': r'r\$\s?\d', 'horario': r'hor[aá]rio|abr(e|imos)|segunda|seg\.? a|das \d', 'endereco': r'\brua\b|\bav\.|avenida|alameda|travessa|endere[çc]o|fica (na|no|em)|bairro',
+    'pagamento': r'\bpix\b|cart[aã]o|boleto|dinheiro|d[eé]bito', 'parcela': r'parcel|\d+\s?x\b|sem juros', 'agendar': r'agend|marcar|hor[aá]rio livre|encaixe',
+    'convenio': r'conv[eê]nio|plano de sa[uú]de|particular', 'avaliacao': r'avalia[çc][aã]o', 'duracao': r'\d+\s?(min|minutos|h\b|hora)', 'estacionamento': r'estaciona|manobrista|\bvaga',
+    'pacote': r'pacote|combo|desconto|promo', 'publico': r'masculin|feminin|homem|homens|para quem|iniciante|come[çc]ando', 'experimental': r'experimental|aula gr[aá]tis|primeira aula',
+    'planos': r'plano|mensal|trimestral|semestral|anual', 'imoveis': r'apartamento|casa|im[oó]vel|dormit|quarto|m²|m2', 'visita': r'visita', 'documentos': r'document|fiador|cau[çc][aã]o|seguro.fian|holerite',
+    'pet': r'\bpet\b|animal|cachorro|gato', 'garagem': r'\bvaga|garagem', 'tamanho': r'tamanho|\bpp\b|\bgg\b|numera[çc]|\b(p|m|g)\b,', 'frete': r'frete|taxa de entrega',
+    'entrega': r'entrega|envio|prazo|dias [uú]teis|chega', 'troca': r'troca|devolu', 'garantia': r'garantia|reembolso', 'acesso': r'acesso|vital[ií]cio|\d+ (meses|ano)',
+    'certificado': r'certificado', 'suporte': r'suporte|tirar d[uú]vida|comunidade|grupo', 'cardapio': r'card[aá]pio|menu|sabores|pizza|prato',
+}
+
+async def coverage(company):
+    import re
+    cid = company['id']; seg = company.get('segment') or 'outro'
+    ai = await db.ai_settings.find_one({'company_id': cid}, {'_id': 0}) or {}
+    prods = await db.products.find({'company_id': cid, 'active': {'$ne': False}}, {'_id': 0, 'name': 1, 'price': 1}).to_list(500)
+    ag = await db.agenda_settings.find_one({'company_id': cid}, {'_id': 0, 'hours_set': 1, 'services': 1, 'nanda_books': 1}) or {}
+    text = '\n'.join(str(ai.get(k) or '') for k in ('about', 'offer', 'knowledge', 'faq', 'rules', 'goal', 'qualify')).lower()
+    text += '\n' + '\n'.join(p.get('name') or '' for p in prods).lower()
+    have = lambda k: bool(re.search(KW[k], text))
+    extra = {'preco': any((p.get('price') or 0) > 0 for p in prods), 'horario': bool(ag.get('hours_set') or ai.get('hours_grid')),
+             'agendar': bool(ag.get('nanda_books') and ag.get('services'))}
+    qs = Q_BASE + COVER.get(seg, [('Faz orçamento?', 'pacote'), ('Atende no fim de semana?', 'horario'), ('Quanto tempo leva?', 'duracao'), ('Tem garantia?', 'garantia'), ('Faz entrega?', 'entrega')])
+    items = [{'q': q, 'k': k, 'ok': bool(extra.get(k)) or have(k)} for q, k in qs]
+    known = sum(i['ok'] for i in items)
+    return {'known': known, 'total': len(items), 'missing': [i['q'] for i in items if not i['ok']], 'items': items}
+
 async def status(user):
-    cid = user['company_id']; c = user['company']
+    cid = user['company_id']; c = user['company']; seg = c.get('segment') or 'outro'
     from billing import limits
-    lim = limits(c); demo = lim.get('state') == 'demo'; feats = set(lim.get('features') or [])
+    lim = limits(c); feats = set(lim.get('features') or [])
     ai = await db.ai_settings.find_one({'company_id': cid}, {'_id': 0}) or {}
     filled = lambda *k: any(str(ai.get(x) or '').strip() for x in k)
     ag = await db.agenda_settings.find_one({'company_id': cid}, {'_id': 0, 'hours_set': 1, 'pros': 1}) or {}
-    wa = await db.wa_numbers.find_one({'company_id': cid}, {'_id': 1})
+    wa = await db.wa_numbers.find_one({'company_id': cid}, {'_id': 0, 'connected_at': 1, 'last_in_at': 1})
     team = await db.users.find({'company_id': cid, 'active': True}, {'_id': 0, 'wa_notify': 1, 'wa_phone': 1}).to_list(500)
+    precos = filled('offer', 'knowledge') or bool(await db.products.find_one({'company_id': cid, 'price': {'$gt': 0}}, {'_id': 1}))
+    am = c.get('automsg') or {}
+    cov = await coverage(c); ck = {i['k'] for i in cov['items'] if i['ok']}
     done = {
-        'sobre': filled('about'),
-        'precos': filled('offer', 'knowledge') or bool(await db.products.find_one({'company_id': cid, 'price': {'$gt': 0}}, {'_id': 1})),
-        'testar': bool(await db.ai_usage.find_one({'company_id': cid, 'tests': {'$gt': 0}}, {'_id': 1})),
+        'contar': filled('about') and 'preco' in ck and 'horario' in ck,
+        'regras': filled('handoff', 'rules'),
         'whatsapp': bool(wa),
-        'modo': 'default_mode' in ai,
-        'catalogo': bool(await db.products.find_one({'company_id': cid}, {'_id': 1})),
-        'agenda': bool(ag.get('hours_set') or ag.get('pros')),
-        'venda': bool(await db.sales.find_one({'company_id': cid}, {'_id': 1})),
-        'instagram': bool(await db.ig_accounts.find_one({'company_id': cid}, {'_id': 1})),
+        'teste': bool(wa and wa.get('last_in_at')),
         'time': len(team) > 1,
+        'plataformas': bool(await db.checkout_hooks.find_one({'company_id': cid}, {'_id': 1})),
+        'lembretes': bool(await db.automations.find_one({'company_id': cid, 'active': True}, {'_id': 1})) or any((am.get(k) or {}).get('on') for k in ('welcome', 'away')),
+        'instagram': bool(await db.ig_accounts.find_one({'company_id': cid}, {'_id': 1})),
+        'gagenda': bool(await db.google_accounts.find_one({'company_id': cid}, {'_id': 1})),
         'push': bool(await db.push_subs.find_one({'user_id': user['id']}, {'_id': 1})),
         'aviso_wa': (c.get('alert_tpl') or {}).get('status') == 'APPROVED' and any(u.get('wa_notify') and u.get('wa_phone') for u in team),
-        'lembretes': bool(await db.automations.find_one({'company_id': cid, 'active': True}, {'_id': 1})),
+        'produtos': bool(await db.products.find_one({'company_id': cid, 'created_by': {'$exists': True}}, {'_id': 1})) or precos,
         'meta': bool(await db.goals.find_one({'company_id': cid}, {'_id': 1})),
         'voz': bool(ai.get('voice_reply')),
     }
+    has_team = str(c.get('team_size') or '') not in ('', '1') or len(team) > 1
+    show = {'time': has_team, 'plataformas': seg in PAY_SEGS, 'gagenda': seg in AGENDA_SEGS, 'aviso_wa': has_team, 'meta': 'metas' in feats,
+            'teste': True, 'produtos': True}
     skip = set(c.get('setup_skip') or [])
-    defs = list(STEPS)
-    if demo:  # em teste livre: chamar o time só depois de ligar o WhatsApp (é aí que começam os 7 dias)
-        defs = [d if d[0] != 'time' else (d[0], d[1], d[2], 'Disponível depois de ligar a Nanda no WhatsApp.', d[4], d[5], d[6], '', 'conectar', 'Ligar o WhatsApp primeiro') for d in defs]
-    if 'metas' not in feats: defs = [d for d in defs if d[0] != 'meta']  # metas é do plano Equipe
-    steps = [{'key': k, 'stage': st, 'title': t, 'why': w, 'mins': m, 'can_skip': cs, 'skip_label': sl, 'to': to, 'act': act, 'cta': cta,
-              'done': done[k], 'skipped': k in skip and not done[k]} for (k, st, t, w, m, cs, sl, to, act, cta) in defs]
-    live = [s for s in steps if not s['skipped']]
-    stages = []
-    for n, name, sub in STAGES:
-        ss = [s for s in live if s['stage'] == n]
-        stages.append({'n': n, 'name': name, 'sub': sub, 'done': sum(s['done'] for s in ss), 'total': len(ss)})
-    nd = sum(s['done'] for s in live)
-    # os 3 passos da primeira entrada: ver a Nanda funcionando, ensinar os seus dados e ligar no WhatsApp (o resto aparece depois)
-    by = {s['key']: s for s in steps}
-    core = [{**by['testar'], 'title': 'Ver a Nanda funcionando', 'why': 'Converse com ela como se fosse um cliente.'},
-            {**by['precos'], 'title': 'Ensinar seus preços e horários', 'why': 'É o que evita resposta errada para o seu cliente.', 'done': by['sobre']['done'] and by['precos']['done']},
-            {**by['whatsapp']}]
-    cd = sum(s['done'] for s in core); ct = len(core)
-    return {'core': core, 'core_done': cd, 'core_total': ct, 'core_pct': round(100 * cd / ct), 'core_ready': cd == ct,
-            'steps': steps, 'stages': stages, 'done': nd, 'total': len(live), 'pct': round(100 * nd / len(live)) if live else 100,
-            'ready': all(s['done'] for s in live if s['stage'] == 1), 'hidden': bool(c.get('setup_hidden'))}
+    steps = [{'key': k, 'stage': st, 'title': t, 'why': w, 'mins': m, 'can_skip': True, 'skip_label': sl, 'to': to, 'act': act, 'cta': cta,
+              'done': done[k], 'skipped': k in skip and not done[k]} for (k, st, t, w, m, sl, to, act, cta) in STEPS if show.get(k, True)]
+    core = [s for s in steps if s['stage'] == 1]
+    live = [s for s in core if not s['skipped']]
+    cd = sum(s['done'] for s in live); ct = len(live)
+    more = [s for s in steps if s['stage'] == 2 and not s['skipped']]
+    stages = [{'n': 1, 'name': STAGES[0][1], 'sub': STAGES[0][2], 'done': cd, 'total': ct},
+              {'n': 2, 'name': STAGES[1][1], 'sub': STAGES[1][2], 'done': sum(s['done'] for s in more), 'total': len(more)}]
+    pct = round(100 * cd / ct) if ct else 100
+    return {'core': core, 'core_done': cd, 'core_total': ct, 'core_pct': pct, 'core_ready': all(s['done'] or s['skipped'] for s in core),
+            'steps': steps, 'stages': stages, 'done': cd, 'total': ct, 'pct': pct,
+            'ready': all(s['done'] or s['skipped'] for s in core), 'hidden': bool(c.get('setup_hidden')),
+            'cover': cov}
 
 def managers_only(user):
     if user['role'] not in ('owner', 'manager'): raise HTTPException(403, 'Só o dono ou um gestor configura a conta.')

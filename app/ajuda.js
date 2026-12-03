@@ -158,7 +158,7 @@ arts: [
 
 {id: 'vendas', cat: 'vender', title: 'Registrar vendas e acompanhar o faturamento', sum: 'Venda registrada é o que alimenta relatórios, metas, recompra e renovação.', min: 3, to: 'vendas', body: [
  ['steps', [
-  'Cadastre seus produtos e serviços em Vendas › Catálogo. Se o item tem validade (plano mensal, pacote de sessões), informe os dias: é isso que liga os avisos de renovação.',
+  'Cadastre seus produtos e serviços em Vendas › Produtos e serviços. Se o item tem validade (plano mensal, pacote de sessões), informe os dias: é isso que liga os avisos de renovação.',
   'Na conversa ou em Vendas, toque em "Registrar venda", escolha o cliente, os itens e a forma de pagamento.',
   'Se mais de uma pessoa vendeu, divida a venda em percentuais. Cada uma soma a sua parte nas metas.']],
  ['list', [
@@ -349,7 +349,7 @@ arts: [
 segs: {
  studio: {t: 'Studio, academia ou box', goal: 'transformar a aula experimental em matrícula e manter o aluno renovando.',
   flow: ['Novo contato', 'Aula experimental marcada', 'Fez a aula', 'Negociando', 'Matriculou'],
-  day: ['Abra "Precisa de você" de manhã e no fim da tarde: é onde estão os alunos prontos para fechar. A experimental é marcada pela lista de horários que a Nanda manda no WhatsApp.', 'Depois de cada experimental, marque "Compareceu" na agenda. Isso dispara o "Depois da aula experimental".', 'Cadastre os planos no catálogo com a validade (30, 90, 365 dias) para o aviso de renovação sair na hora certa.'],
+  day: ['Abra "Precisa de você" de manhã e no fim da tarde: é onde estão os alunos prontos para fechar. A experimental é marcada pela lista de horários que a Nanda manda no WhatsApp.', 'Depois de cada experimental, marque "Compareceu" na agenda. Isso dispara o "Depois da aula experimental".', 'Cadastre os planos em Produtos e serviços com a validade (30, 90, 365 dias) para o aviso de renovação sair na hora certa.'],
   autos: ['Lembrete 1 dia antes', 'Depois da aula experimental', 'Renovação: 7 dias antes de vencer'],
   nanda: 'Ensine os horários das turmas, o valor de cada plano e a regra de não fazer avaliação de saúde pelo WhatsApp. Objetivo dela: marcar a experimental.',
   watch: 'Quantas experimentais viram matrícula (Relatórios › Funil) e quantos planos renovam (Clientes › Renovação).'},
@@ -379,7 +379,7 @@ segs: {
   watch: 'Experimentais que viram matrícula e rematrículas no fim do período.'},
  loja: {t: 'Loja ou e-commerce', goal: 'responder rápido, ajudar a escolher e trazer o cliente de volta.',
   flow: ['Novo contato', 'Em atendimento', 'Orçamento enviado', 'Comprou'],
-  day: ['Cadastre o catálogo com preços: a Nanda usa para responder.', 'Quando mandar fotos e preço, mova o card para "Orçamento enviado". O lembrete recupera quem sumiu.', 'Registre cada venda: é o que alimenta a recompra e as campanhas para clientes.'],
+  day: ['Cadastre seus produtos e serviços com preços: a Nanda usa para responder.', 'Quando mandar fotos e preço, mova o card para "Orçamento enviado". O lembrete recupera quem sumiu.', 'Registre cada venda: é o que alimenta a recompra e as campanhas para clientes.'],
   autos: ['Sem resposta no mesmo dia', 'Orçamento sem resposta', 'Recompra em 45 dias'],
   nanda: 'Ensine frete, troca, prazo de entrega e formas de pagamento. Regra: não confirmar estoque sem conferir, chama o time.',
   watch: 'Primeira resposta, orçamentos que viram compra e clientes que compraram mais de uma vez.'},

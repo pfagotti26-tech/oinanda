@@ -27,4 +27,4 @@ def test_ensinar_e_testar_sem_exemplo(monkeypatch):
         c.post('/api/ai/test', json={'messages': [{'dir': 'in', 'text': 'quanto custa?'}]})
         assert 'Limpeza de pele' in seen[-1] and '50 minutos' in seen[-1]
         st = c.get('/api/setup').json(); done = {x['key'] for x in st['steps'] if x['done']}
-        assert {'sobre', 'precos'} <= done
+        assert 'produtos' in done and 'regras' not in done

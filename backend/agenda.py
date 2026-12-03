@@ -207,6 +207,33 @@ async def nanda_context(company):
             lines.append(f'- {p["name"]} (pro_id {p["id"]}{faz})\n  ' + ('\n  '.join(days) if days else 'sem horários livres nos próximos dias'))
     return '\n'.join(lines), s
 
+async def set_hours_from_grid(company, grid):
+    """O horário contado no "Ensinar a Nanda" vira o horário oficial (agenda e aviso de fora do horário)."""
+    await settings_for(company)
+    hours = {str(i): [] for i in range(7)}
+    for g in grid or []:
+        a, b = str(g.get('from') or '')[:5], str(g.get('to') or '')[:5]
+        try:
+            if dtime.fromisoformat(a) >= dtime.fromisoformat(b): continue
+        except ValueError: continue
+        for d in g.get('days') or []:
+            if 0 <= int(d) <= 6: hours[str(int(d))].append([a, b])
+    if any(hours.values()):
+        await db.agenda_settings.update_one({'company_id': company['id']}, {'$set': {'hours': hours, 'hours_set': True}})
+
+async def hours_text(company):
+    """Horário oficial em uma linha, para a Nanda: "seg a sex 09:00 às 18:00; sáb 09:00 às 13:00; dom fechado"."""
+    s = await db.agenda_settings.find_one({'company_id': company['id']}, {'_id': 0, 'hours': 1, 'hours_set': 1})
+    if not s or not s.get('hours_set') or not s.get('hours'): return ''
+    h = s['hours']; parts = []; i = 0
+    while i < 7:
+        r = '; '.join(f'{a} às {b}' for a, b in (h.get(str(i)) or []))
+        j = i
+        while j + 1 < 7 and '; '.join(f'{a} às {b}' for a, b in (h.get(str(j + 1)) or [])) == r: j += 1
+        dias = WEEK[i] if i == j else f'{WEEK[i]} a {WEEK[j]}'
+        parts.append(f'{dias} {r or "fechado"}'); i = j + 1
+    return '; '.join(parts)
+
 # ---------- configuração ----------
 class ServiceIn(BaseModel):
     id: Optional[str] = None

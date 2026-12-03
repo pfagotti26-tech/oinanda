@@ -51,7 +51,7 @@ async def products(user=Depends(current_user)):
 
 @router.post('/products')
 async def add_product(body: ProductIn, request: Request, user=Depends(managers)):
-    if await db.products.count_documents({'company_id': user['company_id']}) >= 1000: raise HTTPException(400, 'Limite de 1000 itens no catálogo.')
+    if await db.products.count_documents({'company_id': user['company_id']}) >= 1000: raise HTTPException(400, 'Limite de 1000 produtos e serviços.')
     if await db.products.find_one({'company_id': user['company_id'], 'name': body.name.strip()}): raise HTTPException(409, 'Já existe um item com esse nome.')
     p = {'id': uid(), 'company_id': user['company_id'], **body.model_dump(), 'name': body.name.strip(), 'category': body.category.strip(), 'code': body.code.strip(), 'created_at': now()}
     await db.products.insert_one(p.copy())
@@ -131,7 +131,7 @@ async def clean_sale(user, body: SaleIn, contact, skip_sale=None):
         it = i.model_dump()
         if it['product_id']:
             p = cat.get(it['product_id'])
-            if not p: raise HTTPException(400, 'Item do catálogo não encontrado.')
+            if not p: raise HTTPException(400, 'Produto ou serviço não encontrado.')
             it['category'] = it['category'] or p.get('category') or ''
         it['name'] = it['name'].strip(); it['category'] = it['category'].strip()
         it['total'] = line_total(it)

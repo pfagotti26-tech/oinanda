@@ -38,7 +38,7 @@ FOLLOWUP = [
 LIFECYCLE = [
     R('renova_7d', 'Renovação: 7 dias antes de vencer', 'before_expiry', 168,
       'Oi, {primeiro_nome}! Seu {produto} vence em {vencimento}. Quer que eu já deixe a renovação garantida para você não ficar sem?',
-      why='Lembra antes de vencer, quando é mais fácil renovar. Vale para itens com validade no catálogo.'),
+      why='Lembra antes de vencer, quando é mais fácil renovar. Vale para produtos e serviços com validade.'),
     R('volta_7d', 'Retomada: 7 dias depois de vencer', 'after_expiry', 168,
       'Oi, {primeiro_nome}! Sentimos sua falta por aqui. Quer voltar com o {produto}? Posso te passar as condições de agora.',
       why='Chama de volta quem deixou vencer e não renovou.'),
