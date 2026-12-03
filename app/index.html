@@ -4080,6 +4080,17 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
  .cv.chat .ch-top .who{cursor:pointer}
  .wclosed p{display:none}.wclosed{padding:12px 14px}.wclosed b{font-size:14px}
 }
+.msh-in{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--tint);border:1px solid var(--soft);border-radius:14px;padding:12px 14px;margin:6px 0 10px;font:inherit;cursor:pointer}.msh-in>span:first-child{font-size:22px}.msh-in b{display:block;font-size:14.5px}.msh-in small{color:var(--ink3);font-size:12.5px}.msh-in i{margin-left:auto;font-style:normal;color:var(--c2);font-size:20px}
+.inst{max-width:420px}.in-hd{display:flex;gap:14px;align-items:flex-start;margin:4px 0 16px}.in-hd h2{font-size:19px;line-height:1.25}.in-hd p{color:var(--ink3);font-size:13.5px;margin-top:4px;line-height:1.45}
+.in-app{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--c);border-radius:12px;padding:5px 9px 6px 8px;line-height:1;flex:none}.in-app i{font-style:normal;font-weight:700;font-size:8px;background:#fff;color:var(--c);border-radius:5px 5px 5px 2px;padding:1px 4px 2px;transform:rotate(-5deg);margin-bottom:2px}.in-app b{color:#fff;font-size:14px;font-weight:700;letter-spacing:-.5px}
+.in-app.big{border-radius:14px;padding:7px 11px 9px 10px}.in-app.big b{font-size:17px}
+.in-st{list-style:none;display:flex;flex-direction:column;gap:14px;margin:0 0 8px}.in-st li{display:flex;gap:12px}.in-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.in-st b{font-size:14.5px}.in-st small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}.in-ill{margin-top:8px}
+.in-bar{display:flex;justify-content:space-around;align-items:center;background:#F2F2F5;border-radius:12px;padding:8px 6px;color:#3A7BF7;font-size:18px}.in-bar.top{justify-content:space-between;padding:8px 12px;font-size:13px;color:var(--ink2)}
+.in-bar .hl,.in-menu .hl{outline:2.5px solid var(--c);outline-offset:3px;border-radius:8px;color:var(--c2)}
+.in-menu{display:flex;flex-direction:column;background:#F2F2F5;border-radius:12px;overflow:visible;font-size:13.5px}.in-menu span{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #E2E2E8}.in-menu span:last-child{border:0}.in-menu .hl{background:#fff;font-weight:700}
+.in-home{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,#5B7DB1,#2D4C7A);border-radius:14px;padding:12px 18px}.in-home small{color:#fff;font-size:11px;font-weight:600}
+.in-p{color:var(--ink2);font-size:14px;line-height:1.5;margin-bottom:14px}.in-go{width:100%;justify-content:center}.in-no{display:block;margin:8px auto 0}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5362,11 +5373,12 @@ function maisSheet(allowed,lbl){
   ov.innerHTML=`<div class="msh" role="dialog" aria-modal="true" aria-label="Mais opções"><i class="msh-grab"></i>
     ${sell.length?`<h6>Vender</h6><div class="msh-g">${sell.map(v=>tile(v)).join('')}</div>`:''}
     <h6>Configurar</h6><div class="msh-g">${conf.map(v=>tile(v,1)).join('')}${tile('ajuda',1)}${adm?`<button type="button" class="cfg" data-mv="adm"><span>${NI.config}</span>Admin</button>`:''}</div>
+    ${!isStandalone()?`<button type="button" class="msh-in" data-mv="inst"><span>📲</span><span><b>Instalar no celular</b><small>Abre como aplicativo e recebe os avisos</small></span><i>›</i></button>`:''}
     <div class="msh-me"><button type="button" class="mb" data-mv="me"><span class="av">${initials(u.name)}<i class="${u.away?'off':''}"></i></span><span style="min-width:0"><b>${esc(c.name)}</b><small>${esc(u.name.split(' ')[0])} · ${u.away?'ausente':'disponível'}</small></span></button><button type="button" class="lnk" data-mv="out">Sair</button></div></div>`;
   const close=()=>{ov.remove();document.removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')close()};
   ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener('keydown',esc_);
   ov.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const v=b.dataset.mv;close();
-    if(v==='me')return meModal();if(v==='out')return $('#out').click();if(v==='adm'){ADMODE.set(true);return go('a-visao')}go(v)});
+    if(v==='me')return meModal();if(v==='inst')return installModal();if(v==='out')return $('#out').click();if(v==='adm'){ADMODE.set(true);return go('a-visao')}go(v)});
   document.body.appendChild(ov);ov.querySelector('[data-mv]')?.focus({preventScroll:true})}
 function shell(){
   const u=ME.user,c=ME.company,adm=u.is_admin,am=admOn();
@@ -10856,6 +10868,32 @@ async function rpJourney(rs,re){const box=$('#rpBody');
    <div class="jr-act">${r.activity.map(a=>`<div class="${a.count?'':'z'}"><i>${esc(a.icon)}</i><span>${esc(a.name)}</span><b>${a.count}</b></div>`).join('')}</div>
    <div class="sech"><h3 class="sec">Por origem</h3></div>${tbl(r.by_origin,'Origem')}
    <div class="sech"><h3 class="sec">Por responsável</h3></div>${tbl(r.by_owner,'Responsável')}`}
+/* convite "Instalar no celular": iPhone (Safari ou Chrome) com o passo a passo, Android com o botão do próprio navegador */
+let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e});addEventListener('appinstalled',()=>{INST=null;toast('Pronto! O Oi Nanda está na sua tela. Abra por lá.')});
+const isAndroid=()=>/Android/i.test(navigator.userAgent),isCriOS=()=>/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+function installModal(){if(isStandalone())return toast('O Oi Nanda já está instalado neste aparelho.');
+  const ios=isIOS(),and=isAndroid(),other=ios&&isCriOS();
+  const SH='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  const AD='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  const step=(n,t,d,ill)=>`<li><span class="in-n">${n}</span><div><b>${t}</b>${d?`<small>${d}</small>`:''}<div class="in-ill">${ill}</div></div></li>`;
+  const icon=`<div class="in-home"><span class="in-app"><i>oi</i><b>Nanda</b></span><small>Oi Nanda</small></div>`;
+  const body=ios?`<ol class="in-st">
+     ${step(1,`Toque em <b>Compartilhar</b>`,other?'No Chrome do iPhone fica no topo, ao lado do endereço.':'É o quadrado com a seta, na barra de baixo do Safari.',`<div class="in-bar ${other?'top':''}"><span>‹</span><span>›</span><span class="hl">${SH}</span><span>▢</span><span>⋯</span></div>`)}
+     ${step(2,`Escolha <b>Adicionar à Tela de Início</b>`,'Se não aparecer, role a lista para baixo.',`<div class="in-menu"><span>Copiar</span><span class="hl">Adicionar à Tela de Início ${AD}</span><span>Adicionar aos Favoritos</span></div>`)}
+     ${step(3,`Toque em <b>Adicionar</b> e abra pelo ícone`,'Pelo ícone, você liga os avisos de cliente esperando.',icon)}</ol>`
+    :and?(INST?`<p class="in-p">O Oi Nanda vira um aplicativo na sua tela: abre direto, sem a barra do navegador, e avisa quando um cliente estiver esperando.</p><button class="btn p in-go" id="inGo">📲 Instalar agora</button>`
+      :`<ol class="in-st">${step(1,'Toque nos <b>três pontinhos ⋮</b>','No canto de cima do Chrome.','<div class="in-bar top"><span>app.oinanda.com.br</span><span class="hl">⋮</span></div>')}${step(2,'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>','',`<div class="in-menu"><span>Nova guia</span><span class="hl">Instalar app ${AD}</span><span>Compartilhar</span></div>`)}${step(3,'Abra pelo ícone','',icon)}</ol>`)
+    :`<p class="in-p">No computador, o Oi Nanda funciona direto no navegador. Para instalar no celular, abra <b>app.oinanda.com.br</b> nele e toque em <b>Mais › Instalar no celular</b>.</p>`;
+  const o=overlay(`<div class="modal inst" role="dialog" aria-label="Instalar no celular"><button class="x" aria-label="Fechar">×</button>
+    <div class="in-hd"><span class="in-app big"><i>oi</i><b>Nanda</b></span><div><h2>Instale o Oi Nanda no celular</h2><p>Leva 20 segundos. Vira um ícone na sua tela, abre como aplicativo e avisa quando um cliente estiver esperando.</p></div></div>
+    ${body}<button type="button" class="lnk in-no" id="inNo">Agora não</button></div>`);
+  o.classList.add('inst-ov');
+  if($('#inGo'))$('#inGo').onclick=async()=>{try{INST.prompt();const r=await INST.userChoice;INST=null;o.remove();if(r.outcome!=='accepted')toast('Tudo bem. Fica em Mais › Instalar no celular.')}catch(e){o.remove()}};
+  $('#inNo').onclick=()=>{try{localStorage.setItem('oinanda.instNo',String(Date.now()))}catch(e){}o.remove()}}
+/* primeiro acesso pelo celular (fora do aplicativo instalado): o convite abre uma vez; depois fica o lembrete no Início */
+function installAsk(){if(innerWidth>860||isStandalone()||!(isIOS()||isAndroid()))return;
+  try{if(localStorage.getItem('oinanda.instAsk'))return;localStorage.setItem('oinanda.instAsk','1')}catch(e){return}
+  setTimeout(()=>{if(!document.querySelector('.ov'))installModal()},2500)}
 /* notificação no celular e no computador (Web Push) */
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent);
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -10880,10 +10918,10 @@ async function pushBox(box){if(!box)return;let st;try{st=await pushState()}catch
   box.innerHTML=T;const re=()=>pushBox(box);
   const run=(sel,fn,ok)=>{const b=box.querySelector(sel);if(b)b.onclick=async()=>{b.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e.message)}re()}};
   run('[data-pon]',async()=>{await pushOn();await api('/push/test',{method:'POST'})},'Avisos ligados. Mandamos um teste.');run('[data-poff]',pushOff,'Avisos desligados neste aparelho.');run('[data-pt]',()=>api('/push/test',{method:'POST'}),'Teste enviado.')}
-async function pushNudge(){const box=$('#inPush');if(!box)return;let st;try{st=await pushState()}catch(e){return}
+async function pushNudge(){installAsk();const box=$('#inPush');if(!box)return;let st;try{st=await pushState()}catch(e){return}
   if(st==='on'||st==='na'||st==='denied')return;try{if(localStorage.getItem('oinanda.pushNo')==='1')return}catch(e){}
-  box.innerHTML=`<div class="pnudge">${NI.conversas}<span><b>Receba os avisos ${innerWidth<860?'neste celular':'no celular e no computador'}</b><small>${st==='ios'?'No iPhone, primeiro adicione o Oi Nanda à Tela de Início.':'Mensagem nova, conversa transferida e cliente esperando, mesmo com o Oi Nanda fechado.'}</small></span><button type="button" class="btn sm p" id="inPushB">${st==='ios'?'Como fazer':'Ligar avisos'}</button><button type="button" class="sm-x" id="inPushX" aria-label="Agora não">×</button></div>`;
-  $('#inPushB').onclick=async()=>{if(st==='ios')return meModal();try{await pushOn();await api('/push/test',{method:'POST'});toast('Avisos ligados. Mandamos um teste.');box.innerHTML=''}catch(e){toast(e.message)}};
+  box.innerHTML=`<div class="pnudge">${NI.conversas}<span><b>${st==='ios'?'Instale o Oi Nanda no seu iPhone':'Receba os avisos '+(innerWidth<860?'neste celular':'no celular e no computador')}</b><small>${st==='ios'?'Para receber os avisos de cliente esperando.':'Mensagem nova, conversa transferida e cliente esperando, mesmo com o Oi Nanda fechado.'}</small></span><button type="button" class="btn sm p" id="inPushB">${st==='ios'?'Instalar':'Ligar avisos'}</button><button type="button" class="sm-x" id="inPushX" aria-label="Agora não">×</button></div>`;
+  $('#inPushB').onclick=async()=>{if(st==='ios')return installModal();try{await pushOn();await api('/push/test',{method:'POST'});toast('Avisos ligados. Mandamos um teste.');box.innerHTML=''}catch(e){toast(e.message)}};
   $('#inPushX').onclick=()=>{try{localStorage.setItem('oinanda.pushNo','1')}catch(e){}box.innerHTML=''}}
 /* assinatura e planos */
 VIEWS.assinatura=async function(){
