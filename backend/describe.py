@@ -1,10 +1,10 @@
 """Ensinar a Nanda numa frase: o dono escreve como é o negócio (ou indica o site) e a IA organiza sobre, serviços com preço,
 horários e pagamento para ele conferir antes de salvar. Nada é salvo sem o dono confirmar."""
-import ipaddress, json, re, socket
+import base64, ipaddress, json, re, socket
 from typing import List, Optional
 from urllib.parse import urljoin, urlparse
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, Form
 from pydantic import BaseModel, Field
 from core import db, managers
 import ai
@@ -18,6 +18,7 @@ Leia o texto do dono (e, se houver, o texto do site) e devolva SÓ um JSON, sem 
  "horarios": [{"dias": [números de 0=segunda a 6=domingo], "de": "HH:MM", "ate": "HH:MM"}],
  "pagamento": "formas de pagamento e parcelamento, ou vazio",
  "faltou": ["o que um cliente costuma perguntar e não está no texto, no máximo 2, curto"]}
+Se vier uma foto (tabela de preços, cardápio, cartaz, print), leia o que está escrito nela. Se vier a fala do dono transcrita de um áudio, ela pode ter repetições e erros de transcrição: aproveite só o sentido.
 Regras: use SOMENTE o que está escrito. Nunca invente preço, horário, endereço nem serviço. O que não estiver no texto fica vazio ou null.
 Escreva em português do Brasil, com letra maiúscula no começo dos nomes. Preço só o número (ex.: 180, 1500.5). No máximo 20 itens."""
 
@@ -86,21 +87,56 @@ def normalize(d):
     return {'about': str(d.get('sobre') or '').strip()[:300], 'where': str(d.get('onde') or '').strip()[:300], 'items': its, 'hours_grid': grid,
             'payment': str(d.get('pagamento') or '').strip()[:300], 'missing': [str(x).strip()[:120] for x in (d.get('faltou') or []) if str(x).strip()][:2]}
 
-@router.post('/ai/describe')
-async def describe(body: DescIn, user=Depends(managers)):
-    text = body.text.strip()
-    site = await site_text(body.url) if body.url.strip() else ''
-    if len(text) < 15 and not site: raise HTTPException(400, 'Escreva um pouco mais: o que você faz, os preços e quando atende.')
+async def _organize(user, text, site='', image=None):
     seg = user['company'].get('segment') or 'outro'
     msg = f"Negócio: {user['company'].get('name')} (ramo: {seg}).\n\nTEXTO DO DONO:\n{text or '(vazio)'}" + (f'\n\nTEXTO DO SITE:\n{site}' if site else '')
-    out, usage = await ai.llm(PROMPT, [{'role': 'user', 'content': msg}], max_tokens=1500)
+    content = msg
+    if image:
+        content = [{'type': 'image', 'source': {'type': 'base64', 'media_type': image[0], 'data': base64.b64encode(image[1]).decode()}},
+                   {'type': 'text', 'text': msg + '\n\n(Junto veio a foto acima, mandada pelo dono.)'}]
+    out, usage = await ai.llm(PROMPT, [{'role': 'user', 'content': content}], max_tokens=1500)
     await ai.track(user['company_id'], usage, 'describe')
     m = re.search(r'\{.*\}', out or '', re.S)
     try: d = json.loads(m.group(0)) if m else {}
     except Exception: d = {}
     r = normalize(d)
-    if not (r['about'] or r['items'] or r['hours_grid']): raise HTTPException(422, 'Não consegui entender o suficiente. Escreva o que você vende, quanto custa e quando atende.')
+    if not (r['about'] or r['items'] or r['hours_grid']):
+        raise HTTPException(422, 'Não consegui entender o suficiente. ' + ('Tente uma foto mais nítida, com os preços aparecendo.' if image else 'Conte o que você vende, quanto custa e quando atende.'))
     return r
+
+@router.post('/ai/describe')
+async def describe(body: DescIn, user=Depends(managers)):
+    text = body.text.strip()
+    site = await site_text(body.url) if body.url.strip() else ''
+    if len(text) < 15 and not site: raise HTTPException(400, 'Escreva um pouco mais: o que você faz, os preços e quando atende.')
+    return await _organize(user, text, site)
+
+IMG = {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}
+
+@router.get('/ai/describe/caps')
+async def caps(user=Depends(managers)):
+    import media
+    return {'audio': media.transcribe_ready(), 'photo': True}
+
+@router.post('/ai/describe/media')
+async def describe_media(file: UploadFile = File(...), text: str = Form(default='', max_length=1500), user=Depends(managers)):
+    """Conte do seu jeito: um áudio (vira texto) ou a foto da tabela de preços. O resultado volta para o dono conferir, como no texto."""
+    import media
+    data = await file.read(12_000_001)
+    mime = (file.content_type or '').split(';')[0].strip().lower()
+    if mime in IMG:
+        if len(data) > 3_500_000: raise HTTPException(400, 'A foto é grande demais. Tire outra ou mande um print da tabela.')
+        return await _organize(user, text.strip(), image=(mime, data))
+    if mime.startswith('audio/') or mime in ('video/webm', 'video/mp4'):
+        if len(data) > 12_000_000: raise HTTPException(400, 'O áudio ficou longo demais. Grave até 3 minutos.')
+        if len(data) < 2000: raise HTTPException(400, 'O áudio ficou curto demais. Grave de novo contando o que você faz, os preços e quando atende.')
+        if not media.transcribe_ready(): raise HTTPException(400, 'Por áudio ainda não está disponível. Escreva ou mande a foto da sua tabela.')
+        heard = await media.transcribe(data, mime, file.filename or 'audio.webm')
+        if not heard or len(heard) < 15: raise HTTPException(400, 'Não consegui ouvir direito. Grave de novo num lugar mais quieto, ou escreva.')
+        r = await _organize(user, (text.strip() + '\n' + heard).strip()[:4000])
+        r['heard'] = heard[:2000]
+        return r
+    raise HTTPException(400, 'Mande uma foto (JPG ou PNG) ou um áudio.')
 
 class SaveItem(BaseModel):
     name: str = Field(min_length=1, max_length=80)
@@ -135,6 +171,9 @@ async def save(body: SaveIn, request: Request, user=Depends(managers)):
     grid = normalize({'horarios': [{'dias': g.get('days'), 'de': g.get('from'), 'ate': g.get('to')} for g in body.hours_grid]})['hours_grid']
     q = ai.QuickIn(items=[ai.QuickItem(name=i.name, price=None if i.consult else i.price, price_from=i.from_ and not i.consult, consult=i.consult) for i in body.items], hours=hours_text(grid), where=body.where.strip(), hours_grid=grid or None)
     await ai.quick(q, request, user)
+    import agenda, setup
+    if (user['company'].get('segment') or '') in setup.AGENDA_SEGS:
+        await agenda.merge_services(user['company'], [{'name': i.name, 'mins': i.mins, 'price': None if i.consult else i.price} for i in body.items if i.mins])
     s = await ai.settings_for(cid); upd = {}
     if body.about.strip():
         rest = [l for l in (s.get('about') or '').split('\n') if l.startswith(('Horário de atendimento:', 'Onde fica / como atende:'))]

@@ -4043,6 +4043,12 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .tr-live{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink2)}.tr-live.ok{background:var(--oksoft);color:var(--ok)}.tr-live.ok svg{width:20px;height:20px;flex:none}.tr-live b{display:block;color:var(--ink)}.tr-live small{display:block}
 .tr-dot{width:10px;height:10px;border-radius:50%;background:var(--c);animation:trp 1.2s infinite}@keyframes trp{50%{opacity:.25}}
 .tr-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.ds-mode{display:flex;gap:6px;background:var(--tint);padding:4px;border-radius:12px;margin:2px 0 14px}.ds-mode button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font:inherit;font-weight:600;font-size:14px;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px}.ds-mode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.ds-mode i{font-style:normal}
+.ds-rec{text-align:center;padding:8px 4px 4px}.ds-rec p{color:var(--ink3);font-size:14px;line-height:1.5;margin:6px auto 10px;max-width:420px}.ds-rec>b{display:block;margin-top:10px;font-size:15px}
+.ds-mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--c);color:#fff;cursor:pointer;display:inline-grid;place-items:center;box-shadow:0 6px 18px rgba(232,96,60,.3)}.ds-mic.on{animation:dsPulse 1.2s infinite}@keyframes dsPulse{0%{box-shadow:0 0 0 0 rgba(232,96,60,.45)}100%{box-shadow:0 0 0 18px rgba(232,96,60,0)}}
+.ds-up{font-size:14px;cursor:pointer}.ds-ph{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer}.ds-ph span{font-size:32px}.ds-ph small{color:var(--ink3);font-size:13px;line-height:1.45;max-width:360px}
+.ds-wait[hidden]{display:none}.ds-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 0;text-align:center}.ds-wait small{color:var(--ink3)}.ds-wait .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:dsSp .8s linear infinite}@keyframes dsSp{to{transform:rotate(360deg)}}
+.ds-heard{margin:0 0 12px;background:var(--tint);border-radius:10px;padding:10px 12px;font-size:13px}.ds-heard summary{cursor:pointer;font-weight:600}.ds-heard p{margin:8px 0 0;color:var(--ink2);line-height:1.5}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -11035,7 +11041,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;const seg=TQ.seg,c=ME.company,
   const chip=(on,lb,attr)=>`<button type="button" class="pz-ch ${on?'on':''}" ${attr}>${esc(lb)}</button>`;
   let body='';const st=TQ.step;
   if(st===1){const list=[...new Set([...(TQ_SVC[seg]||TQ_SVC.outro),...TQ.sel])];
-    body=`<div class="pz-mode"><button class="on">👆 Montar com toques</button><button id="tqWr">✍️ Escrever ou usar o site</button></div>
+    body=`<div class="pz-mode"><button class="on">👆 Com toques</button><button id="tqWr">🎙️ Falar, foto ou texto</button></div>
      <h1>O que você oferece?</h1><p class="pz-sub">Toque nos que você faz. Depois é só colocar o preço.</p><div class="pz-mb" id="tqMb"></div>
      <div class="pz-chips">${list.map(x=>chip(TQ.sel.includes(x),x,`data-sv="${esc(x)}"`)).join('')}<button type="button" class="pz-ch add" id="tqAdd">+ Outro</button></div>
      <form id="tqAddF" class="pz-addf" hidden><input id="tqAddI" maxlength="80" placeholder="Nome do serviço ou produto"><button class="btn sm p">Adicionar</button></form>
@@ -11074,7 +11080,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;const seg=TQ.seg,c=ME.company,
   if($('#tqAdd'))$('#tqAdd').onclick=()=>{$('#tqAddF').hidden=false;$('#tqAddI').focus()};
   if($('#tqAddF'))$('#tqAddF').onsubmit=e=>{e.preventDefault();const v=obCap($('#tqAddI').value.trim());if(!v)return;
     if(st===1){if(!TQ.sel.includes(v)){TQ.sel.push(v);TQ.items[v]={mode:'fixo',price:'',mins:null}}}else if(!TQ.custom.includes(v))TQ.custom.push(v);re()};
-  if($('#tqWr'))$('#tqWr').onclick=()=>descModal(SU.d&&SU.d.core&&SU.d.core.find(x=>x.key==='sobre'));
+  if($('#tqWr'))$('#tqWr').onclick=()=>descModal(SU.d&&SU.d.core&&SU.d.core.find(x=>x.key==='contar'));
   // passo 2
   pg.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>{const d=+b.dataset.dy;TQ.days=TQ.days.includes(d)?TQ.days.filter(x=>x!==d):[...TQ.days,d].sort();re()});
   pg.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{TQ.h=b.dataset.h;re()});pg.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{TQ.satH=b.dataset.sh;re()});
@@ -11110,7 +11116,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;const seg=TQ.seg,c=ME.company,
     descCheck(r)}
 }
 /* ensinar numa frase: a IA organiza, o dono confere e só então salva */
-const DS={text:'',url:''};
+const DS={text:'',url:'',mode:'w',caps:null,rec:null};
 function descModal(step){
   const seg=ME.company.segment||'outro',ex=(FR_EX[seg]||FR_EX.outro);
   const PH={clinica:'Ex.: Clínica de estética em Moema. Limpeza de pele R$ 180, drenagem R$ 150 e botox a partir de R$ 900. Atendo de segunda a sábado, das 9h às 19h, sábado até 13h. Aceito Pix e cartão em até 3x.',
@@ -11119,22 +11125,54 @@ function descModal(step){
    imobiliaria:'Ex.: Imobiliária em Campinas, venda e aluguel. Atendo de segunda a sexta, das 9h às 18h, e sábado até 12h. Visitas com hora marcada.',
    loja:'Ex.: Loja de roupas femininas, vendo pelo Instagram e envio para todo o Brasil. Vestidos de R$ 159 a R$ 289, frete R$ 25. Pix com 5% de desconto ou cartão em até 3x.'};
   const ph=PH[seg]||'Ex.: o que você faz, onde fica, os principais serviços com preço, os dias e horários de atendimento e as formas de pagamento.';
-  const write=()=>{const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic">✨</span><div><h2>Conte em poucas palavras</h2><small>A Nanda organiza tudo para você conferir antes de salvar</small></div><button class="x" aria-label="Fechar">×</button></div>
-    <textarea id="dsT" maxlength="1500" placeholder="${esc(ph)}">${esc(DS.text)}</textarea><div class="ds-cnt"><span id="dsC">${DS.text.length}</span> / 1500</div>
+  const busy=(on,msg)=>{const w=$('#dsWait');if(w){w.hidden=!on;w.querySelector('b').textContent=msg||'Organizando…'}document.querySelectorAll('.ds .ds-body,.ds .ds-ft,.ds .ds-mode').forEach(x=>x.style.display=on?'none':'')};
+  const fail=e=>{busy(false);$('#dsE').textContent=/chave de IA/.test(e.message)?'A Nanda está em manutenção por alguns minutos. Tente de novo daqui a pouco.':e.message};
+  const sendFile=async(file,o,msg)=>{$('#dsE').textContent='';busy(true,msg);try{const fd=new FormData();fd.append('file',file);
+    const rr=await fetch('/api/ai/describe/media',{method:'POST',body:fd,credentials:'same-origin'});const a=await rr.json().catch(()=>({}));if(!rr.ok)throw new Error(a.detail||'Não deu para enviar. Tente de novo.');o.remove();check(a)}catch(e){fail(e)}};
+  const shrink=f=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type))return res(f);const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(bl=>res(bl?new File([bl],'tabela.jpg',{type:'image/jpeg'}):f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=u});
+  const write=async()=>{if(DS.caps==null)DS.caps=await api('/ai/describe/caps').catch(()=>({audio:false}));const md=DS.mode||'w',au=!!DS.caps.audio;
+   const MODES=[['w','✍️','Escrever'],...(au?[['a','🎙️','Falar']]:[]),['f','📷','Foto']];
+   const body={w:`<textarea id="dsT" maxlength="1500" placeholder="${esc(ph)}">${esc(DS.text)}</textarea><div class="ds-cnt"><span id="dsC">${DS.text.length}</span> / 1500</div>
     <div class="ds-chips">${['Endereço','Formas de pagamento','Como agendar','O que vocês não fazem'].map(x=>`<button type="button" data-add="${x}">+ ${x}</button>`).join('')}</div>
-    <label class="ds-or">ou traga do seu site <input id="dsU" value="${esc(DS.url)}" placeholder="www.seunegocio.com.br" inputmode="url"></label>
-    <div class="ds-ft"><button type="button" class="lnk" id="dsMan">Prefiro preencher campo a campo</button><button class="btn p" id="dsGo">✨ Organizar para mim</button></div><p class="err" id="dsE"></p></div>`);
-   const t=$('#dsT');t.oninput=()=>{DS.text=t.value;$('#dsC').textContent=t.value.length};$('#dsU').oninput=e=>DS.url=e.target.value;
-   o.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{t.value=(t.value.trim()?t.value.trim()+' ':'')+b.dataset.add+': ';DS.text=t.value;t.focus();t.setSelectionRange(t.value.length,t.value.length)});
-   $('#dsMan').onclick=()=>{o.remove();suDo(step)};
-   $('#dsGo').onclick=async()=>{const b=$('#dsGo');$('#dsE').textContent='';if(DS.text.trim().length<15&&!DS.url.trim())return $('#dsE').textContent='Escreva um pouco mais: o que você faz, os preços e quando atende.';
-     b.disabled=true;b.textContent='Organizando…';try{const r=await api('/ai/describe',{method:'POST',body:{text:DS.text,url:DS.url}});o.remove();check(r)}catch(e){$('#dsE').textContent=/chave de IA/.test(e.message)?'A Nanda está em manutenção por alguns minutos. Tente de novo daqui a pouco.':e.message;b.disabled=false;b.textContent='✨ Organizar para mim'}}};
+    <label class="ds-or">ou traga do seu site <input id="dsU" value="${esc(DS.url)}" placeholder="www.seunegocio.com.br" inputmode="url"></label>`,
+    a:`<div class="ds-rec"><button type="button" class="ds-mic" id="dsMic" aria-label="Gravar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <b id="dsRT">Toque para gravar</b><p>Fale como se explicasse para uma funcionária nova: o que você faz, onde fica, os preços, os dias e horários e como o cliente paga. Até 3 minutos.</p>
+      <label class="lnk ds-up">ou mande um áudio que já tem<input type="file" id="dsAF" accept="audio/*" hidden></label></div>`,
+    f:`<label class="ds-ph" for="dsPF"><span>📷</span><b>Tirar foto ou escolher imagem</b><small>Tabela de preços, cardápio, cartaz ou print do Instagram. A Nanda lê o que está escrito.</small></label><input type="file" id="dsPF" accept="image/*" hidden>
+      <p class="hint">Dica: mande a foto com os preços bem visíveis. Horário e endereço você completa depois.</p>`}[md];
+   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic">✨</span><div><h2>Conte do seu jeito</h2><small>A Nanda organiza tudo e você confere antes de salvar</small></div><button class="x" aria-label="Fechar">×</button></div>
+    <div class="ds-mode" role="tablist">${MODES.map(m=>`<button type="button" role="tab" aria-selected="${m[0]===md}" class="${m[0]===md?'on':''}" data-md="${m[0]}"><i>${m[1]}</i>${m[2]}</button>`).join('')}</div>
+    <div class="ds-body">${body}</div>
+    <div class="ds-wait" id="dsWait" hidden><i class="spin"></i><b>Organizando…</b><small>Leva uns segundos.</small></div>
+    <div class="ds-ft"><button type="button" class="lnk" id="dsMan">Prefiro preencher campo a campo</button>${md==='w'?'<button class="btn p" id="dsGo">✨ Organizar para mim</button>':''}</div><p class="err" id="dsE"></p></div>`);
+   o.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(DS.rec)return;DS.mode=b.dataset.md;o.remove();write()});
+   $('#dsMan').onclick=()=>{if(DS.rec){DS.recCancel=1;DS.rec.stop()}o.remove();step?suDo(step):tqView(1)};
+   if(md==='w'){const t=$('#dsT');t.oninput=()=>{DS.text=t.value;$('#dsC').textContent=t.value.length};$('#dsU').oninput=e=>DS.url=e.target.value;
+    o.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{t.value=(t.value.trim()?t.value.trim()+' ':'')+b.dataset.add+': ';DS.text=t.value;t.focus();t.setSelectionRange(t.value.length,t.value.length)});
+    $('#dsGo').onclick=async()=>{$('#dsE').textContent='';if(DS.text.trim().length<15&&!DS.url.trim())return $('#dsE').textContent='Escreva um pouco mais: o que você faz, os preços e quando atende.';
+     busy(true);try{const r=await api('/ai/describe',{method:'POST',body:{text:DS.text,url:DS.url}});o.remove();check(r)}catch(e){fail(e)}}}
+   if(md==='f')$('#dsPF').onchange=async e=>{const f=e.target.files[0];if(f)sendFile(await shrink(f),o,'Lendo a foto…')};
+   if(md==='a'){$('#dsAF').onchange=e=>{const f=e.target.files[0];if(f)sendFile(f,o,'Ouvindo o áudio…')};
+    $('#dsMic').onclick=async()=>{if(DS.rec){DS.rec.stop();return}
+     if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return $('#dsE').textContent='Este navegador não grava áudio. Mande um áudio que já tem ou escreva.';
+     let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return $('#dsE').textContent='Libere o microfone no navegador para gravar.'}
+     const type=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+     const rec=DS.rec=new MediaRecorder(st,type?{mimeType:type}:{}),parts=[],t0=Date.now();DS.recCancel=0;rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+     $('#dsMic').classList.add('on');$('#dsMic').setAttribute('aria-label','Parar e enviar');
+     const tick=setInterval(()=>{const s2=Math.round((Date.now()-t0)/1000),el=$('#dsRT');if(el)el.textContent=`Gravando ${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')} · toque para terminar`;if(s2>=180)rec.stop()},300);
+     rec.onstop=()=>{DS.rec=null;clearInterval(tick);st.getTracks().forEach(t=>t.stop());if(DS.recCancel||!document.body.contains(o))return;
+      if(Date.now()-t0<3000){$('#dsMic').classList.remove('on');$('#dsRT').textContent='Toque para gravar';return $('#dsE').textContent='Ficou curtinho. Grave contando o que você faz, os preços e quando atende.'}
+      const mt=(rec.mimeType||type||'audio/webm').split(';')[0];sendFile(new File([new Blob(parts,{type:mt})],'conte.'+(mt.includes('ogg')?'ogg':mt.includes('mp4')?'m4a':'webm'),{type:mt}),o,'Ouvindo o áudio…')};
+     rec.start(250)}}};
   const check=r=>descCheck(r,write);
   write()}
 function descCheck(r,back){
   {const hrs=r.hours_grid.map(g=>`${obCap(obHrsParts([g]).join(''))}`).join(' · ');
    r.items.forEach(x=>{x.mode=x.consult?'consulta':x.from?'apartir':'fixo'});
-   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic ok">✓</span><div><h2>Confira o que a Nanda entendeu</h2><small>Ajuste o que precisar. Nada vai para os clientes antes de você ligar a Nanda.</small></div><button class="x" aria-label="Fechar">×</button></div>
+   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic ok">✓</span><div><h2>A Nanda entendeu assim</h2><small>Ajuste o que precisar. Nada vai para os clientes antes de você ligar a Nanda.</small></div><button class="x" aria-label="Fechar">×</button></div>
+    ${r.heard?`<details class="ds-heard"><summary>O que a Nanda ouviu</summary><p>${esc(r.heard)}</p></details>`:''}
     <div class="ds-b"><h4>Sobre o negócio</h4><input id="dsA" value="${esc(r.about)}" maxlength="300" placeholder="O que é o negócio e onde fica"></div>
     <div class="ds-b"><h4>Serviços e preços</h4><div id="dsI"></div><button type="button" class="ob-add" id="dsAdd">+ Adicionar item</button></div>
     <div class="ds-b"><h4>Horários</h4><p>${hrs?esc(hrs):'<span class="hint">Não encontrei os horários. Dá para marcar depois, na Nanda.</span>'}</p></div>

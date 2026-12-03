@@ -207,6 +207,23 @@ async def nanda_context(company):
             lines.append(f'- {p["name"]} (pro_id {p["id"]}{faz})\n  ' + ('\n  '.join(days) if days else 'sem horários livres nos próximos dias'))
     return '\n'.join(lines), s
 
+async def merge_services(company, items):
+    """Serviços com duração contados no "Ensinar a Nanda" entram na agenda (um lugar só: o catálogo e a agenda usam a mesma lista).
+    items: [{'name', 'mins', 'price'}]. Mesmo nome atualiza; novo entra, até 20."""
+    s = await settings_for(company); svs = [dict(x) for x in s.get('services') or []]; changed = False
+    for i in items:
+        nm = str(i.get('name') or '').strip()[:80]
+        if not nm or not i.get('mins'): continue
+        ex = next((x for x in svs if x['name'].strip().lower() == nm.lower()), None)
+        if ex:
+            ex['duration'] = int(i['mins'])
+            if i.get('price') is not None: ex['price'] = i['price']
+            changed = True
+        elif len(svs) < 20:
+            svs.append({'id': uid()[:8], 'name': nm, 'duration': int(i['mins']), 'capacity': 1, 'price': i.get('price')}); changed = True
+    if changed: await db.agenda_settings.update_one({'company_id': company['id']}, {'$set': {'services': svs}})
+    return changed
+
 async def set_hours_from_grid(company, grid):
     """O horário contado no "Ensinar a Nanda" vira o horário oficial (agenda e aviso de fora do horário)."""
     await settings_for(company)
