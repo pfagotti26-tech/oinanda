@@ -449,6 +449,7 @@ async def conversations(filter: str = 'all', q: str = '', kind: str = '', origin
     elif sit == 'human': qq['needs_human'] = True
     elif sit == 'stale': ands.append({'last_dir': 'in', 'last_in_at': {'$lt': now() - timedelta(hours=24)}})
     elif sit == 'sold': qq['sales_count'] = {'$gt': 0}
+    elif sit == 'hot': qq['temp'] = {'$in': ['quente']}
     if ands: qq['$and'] = ands
     if kind == 'prospect': qq['sales_count'] = {'$in': [None, 0]}
     elif kind in ('cliente', 'inativo'): qq['sales_count'] = {'$gt': 0}
@@ -470,6 +471,9 @@ async def conversations(filter: str = 'all', q: str = '', kind: str = '', origin
         rows = [r for r in rows if with_nanda(r, dm)]
     from inbox import wait_ctx, wait_info
     wctx = await wait_ctx(user['company'])
+    import temperature
+    for r in rows: r['temp'], r['temp_why'] = temperature.effective(r)
+    if sit == 'hot': rows = [r for r in rows if r['temp'] == 'quente']
     for r in rows:
         r['waiting'] = waiting(r)
         wf, lim = wait_info(r, wctx)

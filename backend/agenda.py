@@ -177,6 +177,9 @@ async def book(company, contact, service_id, start_local, by_id, by_name, notes=
         stages = await stages_for(company)
         if any(x['id'] == s['stage_on_book'] for x in stages):
             await move_stage(company, contact, s['stage_on_book'], by_name, stages)
+    try:
+        import temperature; await temperature.save(contact['id'], 'quente', 'tem horário marcado', 'agenda', contact)
+    except Exception: pass
     await gcal.sync_event(a)
     return a
 

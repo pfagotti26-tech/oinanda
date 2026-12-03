@@ -126,6 +126,10 @@ async def pulse(user=Depends(current_user)):
     # pós-venda: clientes na coluna "A contatar"
     oq = {'company_id': cid, 'stage_id': 'todo', 'closed_at': None, **({'assigned_to': {'$in': [None, user['id']]}} if mine else {})}
     out['comeback'] = await db.opps.count_documents(oq)
+    # clientes quentes esperando resposta do time (a Nanda passou ou está em copiloto)
+    import temperature
+    hq = {'company_id': cid, 'temp': 'quente', 'last_dir': 'in', **({'assigned_to': {'$in': [None, user['id']]}} if mine else {})}
+    out['hot_waiting'] = sum(1 for c in await db.contacts.find(hq, {'_id': 0}).to_list(2000) if is_waiting(c) and temperature.effective(c)[0] == 'quente')
     # o que a Nanda fez hoje
     if not mine:
         outs = await db.messages.find({'company_id': cid, 'dir': 'out', 'by': {'$regex': r'\(IA\)$'}, 'at': {'$gte': day0}}, {'_id': 0, 'contact_id': 1}).to_list(20000)
