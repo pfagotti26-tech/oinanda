@@ -119,7 +119,7 @@ def _summary(items, total_now, mode):
 async def template(user=Depends(managers)):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
-    wb = Workbook(); ws = wb.active; ws.title = 'Catálogo'
+    wb = Workbook(); ws = wb.active; ws.title = 'Produtos e serviços'
     ws.append(['Nome', 'Código', 'Categoria', 'Tipo', 'Preço', 'Validade (dias)', 'Ativo'])
     ws.append(['Limpeza de pele', 'SV-01', 'Facial', 'Serviço', '180,00', '', 'Sim'])
     ws.append(['Protetor solar FPS 50', 'PR-10', 'Produtos', 'Produto', '89,90', '', 'Sim'])
@@ -145,7 +145,7 @@ async def export(user=Depends(managers)):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
     ps = await db.products.find({'company_id': user['company_id']}, {'_id': 0}).sort([('category', 1), ('name', 1)]).to_list(None)
-    wb = Workbook(); ws = wb.active; ws.title = 'Catálogo'
+    wb = Workbook(); ws = wb.active; ws.title = 'Produtos e serviços'
     ws.append(['Nome', 'Código', 'Categoria', 'Tipo', 'Preço', 'Validade (dias)', 'Ativo'])
     KN = {'produto': 'Produto', 'servico': 'Serviço', 'plano': 'Plano'}
     for p in ps:
@@ -168,7 +168,7 @@ async def history(user=Depends(managers)):
 @router.post('/catalog/import/preview')
 async def preview(file: UploadFile = File(...), mapping: str = Form(''), mode: str = Form('update'), user=Depends(managers)):
     head, rows = read_file(file.filename, await file.read())
-    if len(rows) > LIMIT * 2: raise HTTPException(400, f'A planilha tem mais de {LIMIT * 2} linhas. O catálogo aceita até {LIMIT} itens.')
+    if len(rows) > LIMIT * 2: raise HTTPException(400, f'A planilha tem mais de {LIMIT * 2} linhas. A lista de produtos e serviços aceita até {LIMIT} itens.')
     mp = json.loads(mapping) if mapping else guess(head)
     items = parse(rows, mp) if 'name' in mp.values() else []
     ex = await _match(user['company_id'], items) if items else await db.products.find({'company_id': user['company_id']}, {'_id': 0, 'id': 1}).to_list(None)
@@ -197,7 +197,7 @@ async def run(body: RunIn, request: Request, user=Depends(managers)):
     items = [{**i.model_dump(), 'problems': []} for i in body.items]
     ex = await _match(cid, items)
     s = _summary(items, len(ex), body.mode)
-    if s['over']: raise HTTPException(400, f'Passaria do limite de {LIMIT} itens no catálogo. Tire {s["over"]} da planilha ou apague itens antigos.')
+    if s['over']: raise HTTPException(400, f'Passaria do limite de {LIMIT} itens em produtos e serviços. Tire {s["over"]} da planilha ou apague itens antigos.')
     jid, created, before = uid(), [], []
     t = now()
     for it in items:

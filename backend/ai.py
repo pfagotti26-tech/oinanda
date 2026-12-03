@@ -145,6 +145,7 @@ AGENDA: você não enxerga a agenda. Quando o cliente quiser marcar, não chame 
 uma pergunta por vez (qual serviço, se ainda não disse, e qual dia e período prefere). Com o serviço e a preferência em mãos,
 chame o time (handoff true) dizendo que vai confirmar o horário. Nunca confirme um horário como marcado.
 """
+    if s.get('_hours'): ag = f"\nHORÁRIO DE ATENDIMENTO (o oficial do negócio; vale mais que qualquer outro texto): {s['_hours']}\n" + ag
     # parte fixa primeiro (fica no cache da IA); o que muda a cada conversa vem depois do marcador
     fixed = f"""Você é {s['name']}, assistente de atendimento e vendas do negócio "{company['name']}" no WhatsApp.
 Fale em português do Brasil, num tom {TONES.get(s['tone'], TONES['proximo'])}. Se o cliente escrever em outro idioma (inglês, espanhol), responda no idioma dele, com as mesmas informações. Mensagens curtas (até 3 frases), como no WhatsApp.
@@ -371,6 +372,8 @@ async def system_for(s, company, contact=None):
         from channels import nanda_block as wa_block, wa_link
         if contact and contact.get('channel') == 'instagram' and not contact.get('wa_id'): extra += wa_block(contact, await wa_link(company['id'], contact))
     except Exception: log.exception('falha ao montar o link do whatsapp')
+    try: s = {**s, '_hours': await agenda.hours_text(company)}
+    except Exception: log.exception('falha ao montar o horário')
     try: s = {**s, '_catalog': catalog_text(await catalog_items(company['id']))}
     except Exception: log.exception('falha ao montar o catálogo')
     stages = None
@@ -707,6 +710,7 @@ async def quick(body: QuickIn, request: Request, user=Depends(managers)):
         upd['hours_grid'] = [{'days': sorted({int(d) for d in (g.get('days') or []) if str(d).isdigit() and 0 <= int(d) <= 6}),
                               'from': str(g.get('from') or '')[:5], 'to': str(g.get('to') or '')[:5]} for g in body.hours_grid]
     if upd: await db.ai_settings.update_one({'company_id': cid}, {'$set': upd}, upsert=True)
+    if upd.get('hours_grid'): await agenda.set_hours_from_grid(user['company'], upd['hours_grid'])  # um horário só: vale para a agenda e para o aviso de fora do horário
     await audit(request, user, 'Ensinou a Nanda (primeiros passos)', ', '.join(i.name for i in body.items)[:200])
     return {'ok': True, 'catalog': await catalog_items(cid)}
 

@@ -1176,7 +1176,7 @@ body.tv .app{display:none}.tvw{position:fixed;inset:0;background:#17212B;color:#
 .hrs{display:grid;grid-template-columns:70px 1fr;gap:8px 12px;align-items:center}
 .hrs .rg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hrs input[type=time]{border:1px solid #DCD2C9;border-radius:10px;padding:6px 8px}
-.svrow{display:grid;grid-template-columns:1fr 90px 80px 90px 34px;gap:8px;align-items:center}
+.svrow{display:grid;grid-template-columns:1fr 90px 80px 90px 34px;gap:8px;align-items:center}.svf{display:block;min-width:0}.svf small{display:none}.svf input{width:100%}
 .svrow input{border:1px solid #DCD2C9;border-radius:10px;padding:8px 10px;outline:0;min-width:0}
 .slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;background:#fff}
 .slots button.on{background:var(--c);color:#fff;border-color:var(--c)}
@@ -1266,7 +1266,7 @@ h3.sec{font-size:15px;margin:4px 0 10px}
 .qi:last-child{border:0}.qi p{color:var(--ink2);font-size:13px}
 ul.li{padding-left:18px;font-size:13.5px;color:var(--ink2)}
 @media (max-width:860px){.g3{grid-template-columns:1fr}.fbar{grid-template-columns:110px 1fr 40px}}
-@media (max-width:860px){.wk{grid-template-columns:1fr}.day{min-height:0}.svrow{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.wk{grid-template-columns:1fr}.day{min-height:0}.svrow{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;border:1px solid var(--line);border-radius:14px;padding:10px 46px 10px 10px;gap:8px}.svrow.hint{display:none}.svf small{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 0 3px 2px}.svn{grid-column:1/-1}.svx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0}}
 @media (max-width:860px){.cv{grid-template-columns:1fr;height:auto}.cv-chat{min-height:70vh}.ai-wrap,.modes{grid-template-columns:1fr}}
 
 @media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}.g4{grid-template-columns:1fr 1fr}.g2,.form2{grid-template-columns:1fr}.page{padding:20px 16px}
@@ -1889,7 +1889,7 @@ ul.li{padding-left:18px;font-size:13.5px;color:var(--ink2)}
 .nz-s.next:not(.open){opacity:.62}.nz-s.next:not(.open):hover{opacity:1}
 .nz-tm{font-size:11.5px;font-weight:700;color:var(--ink3);background:#F6F1EC;border-radius:99px;padding:3px 9px;justify-self:end;white-space:nowrap}
 .nz-sh .nz-edt{font-size:13px;font-weight:700;color:var(--ink2);justify-self:end}
-.nz-sft{display:flex;align-items:center;gap:12px;padding-top:4px}.nz-sft small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nz-sft .sp{flex:1}.nz-sft small{color:var(--ink3);font-size:13px}.nz-sft small b{color:var(--ink2)}
+.nz-sft{display:flex;align-items:center;gap:12px;padding-top:4px}.nz-sft small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.nz-sft>small{display:none}}.nz-sft .sp{flex:1}.nz-sft small{color:var(--ink3);font-size:13px}.nz-sft small b{color:var(--ink2)}
 .nz-skip{background:none;border:0;font:inherit;font-weight:700;color:var(--ink3);cursor:pointer;padding:8px}
 .nz-qa{display:grid;gap:8px}.nz-qr{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) 28px;gap:8px;align-items:start}
 .nz-qr input,.nz-qr textarea{border:1.5px solid #E2D9D1;border-radius:12px;padding:10px 13px;font:inherit;font-size:14px;background:#fff;color:var(--ink);line-height:1.45;width:100%;min-width:0}.nz-qr input:focus,.nz-qr textarea:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 4px rgba(232,96,63,.1)}.nz-qr input::placeholder,.nz-qr textarea::placeholder{color:#B3AAA2}
@@ -4027,6 +4027,22 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .hq-r>i.pk{background:#FDECE8;color:#B4361F}.hq-r>i.b{background:#EEF2FC;color:#3557B7}.hq-r>i.y{background:#FFF4E0;color:#9A6400}
 .hq-more{font-size:12px;color:var(--ink3);margin:2px 14px 8px}
 .wc-sim-tag{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3557B7;background:#EEF2FC;border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+
+/* guia único: placar e teste de verdade */
+.cov{background:linear-gradient(160deg,#FFF4EE,#FFE7DC);border:1px solid #F6D3C5;border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.cov-eb{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c2)}
+.cov-n{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}.cov-n b{font-size:34px;letter-spacing:-.03em;color:var(--ok);line-height:1}.cov-n span{font-weight:700}
+.cov-bar{display:flex;gap:4px}.cov-bar i{flex:1;height:8px;border-radius:9px;background:#E7DED7}.cov-bar i.on{background:var(--ok)}
+.cov p{margin:12px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.45}.cov p b{color:var(--ink)}.cov .btn{margin-top:10px}
+.tr-ov{align-items:center;justify-content:center;padding:16px}
+.tr{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:22px 20px 18px;position:relative;box-shadow:0 20px 60px -20px rgba(23,33,43,.45)}
+.tr .sm-x{position:absolute;top:10px;right:10px}.tr-eb{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c2)}
+.tr h2{font-size:22px;letter-spacing:-.02em;margin:6px 0 6px}.tr p{margin:0;color:var(--ink2)}
+.tr-num{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:16px 0 12px}.tr-num>span{width:38px;height:38px;border-radius:50%;background:var(--oksoft);color:var(--ok);display:grid;place-items:center;flex:none}.tr-num>span svg{width:20px;height:20px}
+.tr-num div{flex:1;min-width:0}.tr-num small{display:block;font-size:12.5px;color:var(--ink3)}.tr-num b{font-size:17px}
+.tr-live{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink2)}.tr-live.ok{background:var(--oksoft);color:var(--ok)}.tr-live.ok svg{width:20px;height:20px;flex:none}.tr-live b{display:block;color:var(--ink)}.tr-live small{display:block}
+.tr-dot{width:10px;height:10px;border-radius:50%;background:var(--c);animation:trp 1.2s infinite}@keyframes trp{50%{opacity:.25}}
+.tr-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -4051,7 +4067,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
  .ax-h{align-items:center!important;padding:12px 12px 12px 16px}.ax-h .ax-cv{display:none}
  .ax-h>[data-add]{width:30px;height:30px;padding:0;position:relative;border-radius:50%;justify-content:center;flex:none;background:var(--tint)!important;color:var(--c2)!important;border:1px solid var(--soft)!important;box-shadow:none!important}.ax-h>[data-add] .ax-al{display:none}.ax-h>[data-add]::before{content:'';position:absolute;inset:-7px}.ax-h>[data-add] .ax-pl{display:block;font-size:18px;font-weight:600;line-height:1}
  .ax.op .ax-h>[data-add]{display:none}.ax-addm{display:inline-flex!important;width:auto;align-self:flex-start;margin-top:2px;padding:8px 16px}
- .nz-fab{transition:padding .2s,gap .2s}.nz-fab.sm{padding:10px;gap:0;font-size:0}.nz-fab.sm i{width:32px;height:32px;font-size:14px}
+ .nz-fab{transition:padding .2s,gap .2s,opacity .15s}.nz-fab.hid{opacity:0;pointer-events:none}.nz-fab.sm{padding:10px;gap:0;font-size:0}.nz-fab.sm i{width:32px;height:32px;font-size:14px}
 }
 .msh-ov{display:none}
 @media (max-width:860px){
@@ -5294,7 +5310,9 @@ function admSw(){if($('#admP')){$('#admP').remove();return}const c=ME.company,on
 const AGENDA_SEG=['clinica','salao','studio','escola'];
 function bnavItems(allowed){const seg=(ME.company||{}).segment||'outro';return (AGENDA_SEG.includes(seg)?['inicio','conversas','agenda','funil']:['inicio','conversas','funil','vendas']).filter(allowed)}
 // celular: o botão "Testar a Nanda" encolhe para um círculo enquanto a pessoa desce a página (Material: extended FAB)
-addEventListener('scroll',()=>{const f=document.getElementById('nzFab');if(f)f.classList.toggle('sm',scrollY>140)},{passive:true});
+const nzFabFit=()=>{const f=document.getElementById('nzFab');if(!f)return;f.classList.toggle('sm',scrollY>140);const b=document.querySelector('.nz-sft');let hid=false;
+  if(b&&innerWidth<=860){const r=b.getBoundingClientRect();hid=r.top<innerHeight&&r.bottom>innerHeight-170}f.classList.toggle('hid',hid)};  // nunca em cima do "Pular" / "Salvar"
+addEventListener('scroll',nzFabFit,{passive:true});addEventListener('resize',nzFabFit);document.addEventListener('click',()=>setTimeout(nzFabFit,350));
 // celular: "Mais" abre uma folha por baixo, em grade, no lugar do menu lateral inteiro
 function maisSheet(allowed,lbl){
   if($('#mshOv'))return;const u=ME.user,c=ME.company,bn=bnavItems(allowed);
@@ -6914,7 +6932,7 @@ async function drawAgCfg(){
       :g.configured?`<p class="hint" style="margin-bottom:10px">Os compromissos do seu Google bloqueiam horários aqui, e cada agendamento vira um evento lá.</p>${own?'<button class="btn" id="gOn">Conectar Google Agenda</button>':'<p class="note">Só o dono da conta conecta.</p>'}`
       :'<p class="hint">A integração com o Google ainda está sendo ativada pelo Oi Nanda.</p>'}</div></div></div>
    <div class="row" style="margin-top:14px"><button class="btn p" id="agSave">Salvar agenda</button><span class="err" id="agE"></span></div>`;
-  const drawS=()=>{$('#svL').innerHTML=svcs.map((v,i)=>`<div class="svrow"><input data-f="name" data-i="${i}" value="${esc(v.name)}"><input data-f="duration" data-i="${i}" type="number" min="10" value="${v.duration}"><input data-f="capacity" data-i="${i}" type="number" min="1" value="${v.capacity||1}"><input data-f="price" data-i="${i}" data-money inputmode="decimal" placeholder="R$ 0,00" value="${v.price!=null?fmtIn(v.price):''}"><button class="btn sm" data-del="${i}">×</button></div>`).join('');
+  const drawS=()=>{$('#svL').innerHTML=svcs.map((v,i)=>`<div class="svrow"><label class="svf svn"><small>Nome</small><input data-f="name" data-i="${i}" value="${esc(v.name)}" aria-label="Nome do serviço"></label><label class="svf"><small>Minutos</small><input data-f="duration" data-i="${i}" type="number" min="10" value="${v.duration}" aria-label="Minutos"></label><label class="svf"><small>Vagas</small><input data-f="capacity" data-i="${i}" type="number" min="1" value="${v.capacity||1}" aria-label="Vagas"></label><label class="svf"><small>Preço</small><input data-f="price" data-i="${i}" data-money inputmode="decimal" placeholder="R$ 0,00" value="${v.price!=null?fmtIn(v.price):''}" aria-label="Preço"></label><button class="btn sm svx" data-del="${i}" aria-label="Tirar serviço">×</button></div>`).join('');
     $('#svL').querySelectorAll('[data-f]').forEach(x=>x.oninput=()=>{const v=svcs[x.dataset.i];v[x.dataset.f]=x.dataset.money!=null?(x.value===''?null:parseIn(x.value)):x.type==='number'?(x.value===''?null:Number(x.value)):x.value});
     $('#svL').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{svcs.splice(x.dataset.del,1);drawS()})};
   const drawH=()=>{$('#hrs').innerHTML=WEEKD.map((d,i)=>{const r=hours[String(i)]||[];return `<b>${d}</b><div class="rg">${r.map((x,j)=>`<input type="time" data-h="${i}" data-j="${j}" data-k="0" value="${x[0]}"> às <input type="time" data-h="${i}" data-j="${j}" data-k="1" value="${x[1]}"><button class="btn sm" data-hx="${i}:${j}">×</button>`).join('')}${r.length?'':'<span class="hint">fechado</span>'}<button class="btn sm" data-ha="${i}">+</button></div>`}).join('');
@@ -7458,13 +7476,13 @@ async function vdList(){
 
 function catImport(){
   const st={file:null,r:null,mode:'update',busy:false};
-  const o=overlay(`<div class="modal ci-imp"><div class="fm-hd"><div><h2>Importar catálogo</h2><p class="sm-sub">Produtos, serviços, planos e pacotes de uma vez, de uma planilha Excel (.xlsx) ou CSV.</p></div><button type="button" class="x" aria-label="Fechar">×</button></div><div id="ciB"></div></div>`);
+  const o=overlay(`<div class="modal ci-imp"><div class="fm-hd"><div><h2>Importar produtos e serviços</h2><p class="sm-sub">Produtos, serviços, planos e pacotes de uma vez, de uma planilha Excel (.xlsx) ou CSV.</p></div><button type="button" class="x" aria-label="Fechar">×</button></div><div id="ciB"></div></div>`);
   const B=()=>o.querySelector('#ciB');
   const KN={produto:'Produto',servico:'Serviço',plano:'Plano/pacote'};
   const step1=(err)=>{B().innerHTML=`<label class="ci-drop" id="ciDrop"><input type="file" id="ciF" accept=".xlsx,.xlsm,.csv,.txt" hidden>${svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>')}<b>Escolha a planilha ou arraste aqui</b><span>A primeira linha é o nome das colunas. Uma linha por item.</span></label>
     ${err?`<p class="note warnb" style="margin:10px 0 0">${esc(err)}</p>`:''}
     <div class="ci-tpl2"><a class="ci-dl" href="/api/catalog/import/template.xlsx" download>${svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/>')}<span><b>Modelo em branco</b><small>As colunas certas e um exemplo de cada tipo.</small></span></a>
-     <a class="ci-dl" href="/api/catalog/export.xlsx" download>${svg('<path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/>')}<span><b>Seu catálogo atual</b><small>Para mudar preços em massa: baixe, edite e envie de volta.</small></span></a></div>
+     <a class="ci-dl" href="/api/catalog/export.xlsx" download>${svg('<path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/>')}<span><b>Seus produtos e serviços atuais</b><small>Para mudar preços em massa: baixe, edite e envie de volta.</small></span></a></div>
     <div id="ciHist"></div>
     <ul class="ci-cols"><li><b>Nome</b> obrigatório</li><li><b>Código</b> opcional, é por ele que o item é achado ao importar de novo</li><li><b>Categoria</b></li><li><b>Tipo</b> serviço, produto, plano ou pacote</li><li><b>Preço</b> em branco = varia por cliente</li><li><b>Validade</b> em dias, para plano ou pacote</li><li><b>Ativo</b> sim ou não</li></ul>`;
     api('/catalog/imports').then(hs=>{const h=o.querySelector('#ciHist');if(!h||!hs.length)return;
@@ -7485,7 +7503,7 @@ function catImport(){
       <div class="ci-mg">${r.headers.map((h,i)=>`<label><span>${esc(h)}</span><select data-mc="${i}"><option value="">Não usar</option>${Object.entries(r.fields).map(([k,l])=>`<option value="${k}" ${r.mapping[i]===k?'selected':''}>${l}</option>`).join('')}</select><small>${esc((r.samples[0]||[])[i]||'')}</small></label>`).join('')}</div></details>
      ${its.length?`<div class="ci-cnt c4"><div class="ok"><b>${sm.new}</b><span>${sm.new===1?'item novo':'itens novos'}</span></div><div class="${upd?'wn':''}"><b>${upd}</b><span>já ${upd===1?'existe e muda':'existem e mudam'}</span></div><div><b>${sm.same}</b><span>já ${sm.same===1?'existe igual':'existem iguais'}</span></div><div class="${sm.errors?'bad':''}"><b>${sm.errors}</b><span>não ${sm.errors===1?'entra':'entram'}</span>${sm.errors?'<button type="button" class="lnk" id="ciPb">baixar a lista</button>':''}</div></div>
      ${upd?`<div class="ci-mode"><span>Os que já existem e estão diferentes:</span><div class="seg"><button type="button" data-md="update" class="${st.mode==='update'?'on':''}">Atualizar com a planilha</button><button type="button" data-md="skip" class="${st.mode==='skip'?'on':''}">Deixar como estão</button></div><small>Célula em branco não apaga nada do que já está cadastrado.</small></div>`:''}
-     ${sm.over?`<p class="note warnb">Passaria do limite de 1000 itens no catálogo. Tire ${sm.over} da planilha ou apague itens antigos.</p>`:''}
+     ${sm.over?`<p class="note warnb">Passaria do limite de 1000 produtos e serviços. Tire ${sm.over} da planilha ou apague itens antigos.</p>`:''}
      <div class="ci-tb"><table class="vtb"><thead><tr><th>Linha</th><th>Item</th><th class="hm">Categoria</th><th class="hm">Tipo</th><th class="n">Preço</th><th></th></tr></thead><tbody>
       ${its.slice().sort((a,b)=>(!!b.error-!!a.error)||((b.problems.length>0)-(a.problems.length>0))||a.line-b.line).slice(0,300).map(i=>`<tr class="${i.error?'cx':''}"><td class="hint">${i.line}</td><td>${i.code?`<small class="sm-cd">${esc(i.code)}</small> `:''}<b>${esc(i.name)}</b>${i.active===false?' <span class="sx">inativo</span>':''}${i.error?`<div class="ci-pb bad">${esc(i.error)}</div>`:i.problems.length?`<div class="ci-pb">${i.problems.map(esc).join(' · ')}</div>`:''}${i.match&&i.changes.length?`<div class="ci-ch">${i.changes.map(c=>`<span>${FL[c.f]}: <s>${esc(fv(c.f,c.old))}</s> → <b>${esc(fv(c.f,c.new))}</b></span>`).join('')}</div>`:''}</td><td class="hm">${esc(i.category)||'<span class="hint">—</span>'}</td><td class="hm">${KN[i.kind]}${i.duration_days?` · ${i.duration_days} dias`:''}</td><td class="n">${i.price!=null?brl2(i.price):'<span class="hint">varia</span>'}</td><td class="n">${tag(i)}</td></tr>`).join('')}</tbody></table>${its.length>300?`<p class="hint" style="padding:8px">Mostrando 300 de ${its.length} linhas. Todas entram.</p>`:''}</div>`
      :`<p class="note warnb">Não achei a coluna com o nome dos itens. Abra "ajustar" e diga qual é.</p>`}
@@ -7500,9 +7518,9 @@ function catImport(){
       catch(e){o.querySelector('#ciE').textContent=e.message;go.disabled=false;go.textContent=`Importar ${n} itens`}}};
   const done=j=>{VD.opts=null;B().innerHTML=`<div class="sm-ok"><div class="sm-okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div><h2>Produtos e serviços importados</h2>
      <p><b>${j.created}</b> ${j.created===1?'item novo':'itens novos'}${j.updated?` e <b>${j.updated}</b> ${j.updated===1?'atualizado':'atualizados'}`:''}. Já aparecem na venda e a Nanda já usa os preços.</p>
-     <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button type="button" class="btn p" id="ciOk">Ver o catálogo</button><button type="button" class="btn" id="ciUn">Desfazer importação</button></div></div>`;
+     <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button type="button" class="btn p" id="ciOk">Ver produtos e serviços</button><button type="button" class="btn" id="ciUn">Desfazer importação</button></div></div>`;
     o.querySelector('#ciOk').onclick=()=>{o.remove();vdProducts()};
-    o.querySelector('#ciUn').onclick=async()=>{if(!await sure('Desfazer? Os itens novos saem do catálogo (os que já foram vendidos só ficam inativos) e os atualizados voltam como eram.',{ok:'Desfazer'}))return;
+    o.querySelector('#ciUn').onclick=async()=>{if(!await sure('Desfazer? Os itens novos saem da lista (os que já foram vendidos só ficam inativos) e os atualizados voltam como eram.',{ok:'Desfazer'}))return;
       try{const u=await api('/catalog/import/'+j.id+'/undo',{method:'POST'});toast('Importação desfeita.');o.remove();vdProducts()}catch(e){toast(e.message)}}};
   step1()}
 async function vdProducts(){
@@ -7513,7 +7531,7 @@ async function vdProducts(){
   const hOpen=(()=>{try{return localStorage.getItem('ciHow')==='1'}catch(e){return false}})();
   const nop=all.filter(p=>p.active!==false&&p.price==null&&!p.service_id).length,pl=all.filter(p=>p.kind==='plano'||p.duration_days).length;
   const hero=`<details class="lk-hero ci-how" ${hOpen?'open':''}><summary><span class="lk-hi">${svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/>')}</span><div><b>Cadastre uma vez, use em todo o sistema</b><span>O que você vende e quanto custa. A Nanda, as vendas, os clientes e as automações usam os mesmos itens.</span></div><em class="lk-ht">Onde é usado</em></summary>
-    <div class="pm-facts cb-steps">${[['1','Na venda','Você escolhe o item e o preço já vem. Dá para vender algo fora do catálogo também.'],['2','Na Nanda','Ela informa o preço quando o cliente pergunta. Item sem preço ela não informa: chama o time.'],['3','Em Clientes','Plano com validade mostra quando vence e quem pode renovar.'],['4','Nas automações','Lembrete de renovação e oferta do próximo item depois da compra.']].map(f=>`<div><i>${f[0]}</i><b>${f[1]}</b><span>${f[2]}</span></div>`).join('')}</div></details>`;
+    <div class="pm-facts cb-steps">${[['1','Na venda','Você escolhe o item e o preço já vem. Dá para vender algo que não está na lista também.'],['2','Na Nanda','Ela informa o preço quando o cliente pergunta. Item sem preço ela não informa: chama o time.'],['3','Em Clientes','Plano com validade mostra quando vence e quem pode renovar.'],['4','Nas automações','Lembrete de renovação e oferta do próximo item depois da compra.']].map(f=>`<div><i>${f[0]}</i><b>${f[1]}</b><span>${f[2]}</span></div>`).join('')}</div></details>`;
   const kp=all.length?`<div class="eq-kp ci-kp"><div><b>${all.filter(p=>p.active!==false).length}</b><span>itens ativos</span></div><div><b>${pl}</b><span>${pl===1?'plano com validade':'planos com validade'}</span></div><div><b>${all.filter(p=>p.service_id).length}</b><span>da Agenda</span></div><div class="${nop?'warn':''}"><b>${nop}</b><span>sem preço${nop?' · a Nanda não informa':''}</span></div></div>`:'';
   $('#vdBody').innerHTML=hero+kp+`<div class="vd-c"><div class="hd"><h3>Produtos e serviços</h3><span class="hint">Os serviços da Agenda entram aqui sozinhos. Na venda dá para usar um item que não está na lista também.</span><span class="sp"></span>${mgr?`<button class="btn sm" id="pdImp" title="Cadastrar muitos itens de uma vez, de uma planilha Excel ou CSV">${svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>')}<span class="hm-m"> Importar planilha</span></button><button class="btn sm p" id="pdNew">+ Novo item</button>`:''}</div>${fl}
    ${ps.length?`<div style="overflow-x:auto"><table class="vtb"><thead><tr><th>Item</th><th>Categoria</th><th class="hm">Validade</th><th class="hm">Oferecer depois</th><th class="n">Preço</th><th></th></tr></thead><tbody>
@@ -7535,7 +7553,7 @@ const CI_HINT=[[/pacote|sess[õo]es|combo/i,['Pacotes','Combos','Kits']],[/plano
 const CI_DUR=[[30,'1 mês'],[90,'3 meses'],[180,'6 meses'],[365,'1 ano']];
 Object.assign(INFO,{
   ci_kind:['Tipo do item','Define o que o sistema faz com ele. Plano ou pacote tem validade: o Oi Nanda avisa antes de vencer e mostra quem precisa renovar.'],
-  ci_cat:['Categoria','Junta itens parecidos, como “Planos” ou “Cabelo”. Serve para filtrar o catálogo e ver nos relatórios qual grupo vende mais. É opcional.'],
+  ci_cat:['Categoria','Junta itens parecidos, como “Planos” ou “Cabelo”. Serve para filtrar a lista e ver nos relatórios qual grupo vende mais. É opcional.'],
   ci_price:['Preço','O valor que já vem preenchido na hora de registrar a venda (dá para mudar em cada venda). Se o preço muda a cada cliente, escolha “Varia”.'],
   ci_val:['Validade','Quanto tempo o plano ou pacote vale depois da compra. Perto de vencer, o cliente aparece em “Renovar” e a Nanda pode lembrar ele.'],
   cl_mrr:['Assinaturas ativas','Quem tem um plano marcado em Produtos e serviços como “Assinatura que renova sozinha” e não cancelou. O valor por mês soma o preço de cada plano dividido pelo período (um anual de R$ 1.200 conta R$ 100 por mês). Quando alguém cancelar o cartão, abra o cliente e marque “cancelou” no plano: ele sai daqui e entra em “cancelaram”.'],
@@ -7786,9 +7804,9 @@ async function saleModal(opt){
       const loose=()=>{const t=pk.value.trim();if(!t)return;items.push({...blank(),name:t.slice(0,80)});pk.value='';close();drawI();const x=$(`#smI [data-i="${items.length-1}"][data-f=price]`);x&&x.focus()};
       const draw=()=>{const q=pk.value.trim().toLowerCase(),all=active.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q)));res=all.slice(0,q||cat?7:5);if(sel>=res.length)sel=Math.max(0,res.length-1);
         dd.innerHTML=(cats.length>1?`<div class="sm-dc">${['',...cats].map(c=>`<button type="button" data-dc="${esc(c)}" class="${c===cat?'on':''}">${c?esc(c):'Todos'}</button>`).join('')}</div>`:'')
-          +(res.length?res.map((p,i)=>{const q2=items.find(x=>x.product_id===p.id);return `<button type="button" role="option" class="sm-do ${i===sel?'on':''}" data-di="${i}">${p.code?`<small class="sm-cd">${esc(p.code)}</small>`:''}<span><b>${esc(p.name)}</b>${p.category&&!cat?`<small>${esc(p.category)}</small>`:''}</span>${q2?`<i class="sm-dq">${num(Number(q2.qty)||1)}× na venda</i>`:''}<em>${p.price!=null?brl2(p.price):'preço na hora'}</em></button>`}).join(''):`<p class="sm-c0">Nada no catálogo${q?` com “${esc(pk.value.trim())}”`:''}.</p>`)
+          +(res.length?res.map((p,i)=>{const q2=items.find(x=>x.product_id===p.id);return `<button type="button" role="option" class="sm-do ${i===sel?'on':''}" data-di="${i}">${p.code?`<small class="sm-cd">${esc(p.code)}</small>`:''}<span><b>${esc(p.name)}</b>${p.category&&!cat?`<small>${esc(p.category)}</small>`:''}</span>${q2?`<i class="sm-dq">${num(Number(q2.qty)||1)}× na venda</i>`:''}<em>${p.price!=null?brl2(p.price):'preço na hora'}</em></button>`}).join(''):`<p class="sm-c0">Nada em produtos e serviços${q?` com “${esc(pk.value.trim())}”`:''}.</p>`)
           +(all.length>res.length?`<p class="sm-dm">Mais ${all.length-res.length} ${all.length-res.length===1?'item':'itens'}. Continue digitando para achar.</p>`:'')
-          +(q?`<button type="button" class="sm-do av" data-da>${svg('<path d="M12 5v14M5 12h14"/>')}<span>Usar “<b>${esc(pk.value.trim())}</b>” como item fora do catálogo</span></button>`:'');
+          +(q?`<button type="button" class="sm-do av" data-da>${svg('<path d="M12 5v14M5 12h14"/>')}<span>Usar “<b>${esc(pk.value.trim())}</b>” como item avulso</span></button>`:'');
         dd.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>pick(res[+b.dataset.di]));dd.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{cat=b.dataset.dc;sel=0;draw();pk.focus()});
         const a=dd.querySelector('[data-da]');if(a)a.onclick=loose};
       const open=()=>{dd.hidden=false;pk.setAttribute('aria-expanded','true');draw()},close=()=>{dd.hidden=true;pk.setAttribute('aria-expanded','false')};
@@ -7924,8 +7942,8 @@ async function promoModal(p,tpl){
      ${p?'':`<div class="pr-idl"><span class="hint">Começar de uma ideia:</span>${PR_TPL.map((t,i)=>`<button type="button" class="pr-ch sm" data-idea="${i}">${t[0]}</button>`).join('')}</div>`}
      <label class="pr-nm"><span>Nome</span><input id="prName" maxlength="60" value="${esc(S.name)}" placeholder="Ex.: Black Friday"></label>
      <div class="cm-sec"><b><i class="pe-n">1</i>Em quê vale</b><span class="hint">O que entra no desconto. O resto da venda fica com o preço normal.</span>
-      ${opt('sc',S.scope,[['all','Tudo',`Todos os ${act.length} itens do catálogo`],['categories','Categorias',cats.length?'Ex.: tudo de '+cats[0]:'Nenhuma categoria no catálogo'],['products','Itens escolhidos','Produto, serviço, plano ou pacote']])}
-      ${S.scope==='categories'?`<div class="pe-box">${cats.length?cats.map(c=>chip(S.categories.includes(c),'cat',c,`${esc(c)} · ${act.filter(x=>x.category===c).length}`)).join(''):'<span class="hint">Seu catálogo ainda não tem categorias. Use "Itens escolhidos".</span>'}</div>`:''}
+      ${opt('sc',S.scope,[['all','Tudo',`Todos os ${act.length} produtos e serviços`],['categories','Categorias',cats.length?'Ex.: tudo de '+cats[0]:'Nenhuma categoria ainda'],['products','Itens escolhidos','Produto, serviço, plano ou pacote']])}
+      ${S.scope==='categories'?`<div class="pe-box">${cats.length?cats.map(c=>chip(S.categories.includes(c),'cat',c,`${esc(c)} · ${act.filter(x=>x.category===c).length}`)).join(''):'<span class="hint">Seus produtos e serviços ainda não têm categorias. Use "Itens escolhidos".</span>'}</div>`:''}
       ${S.scope==='products'?`<div class="pe-box"><div class="row" style="gap:8px;flex-wrap:wrap"><input class="pr-q" id="prQ" placeholder="Buscar item por nome ou código" value="${esc(q)}"><div class="seg">${[['','Todos'],['servico','Serviços'],['produto','Produtos'],['plano','Planos']].map(y=>`<button type="button" class="${qk===y[0]?'on':''}" data-qk="${y[0]}">${y[1]}</button>`).join('')}</div></div>
         <div class="pr-chs">${pick(S.product_ids,q,qk).map(x=>chip(S.product_ids.includes(x.id),'pi',x.id,`${esc(x.name)}${x.price!=null?' · '+brl2(x.price):''}`)).join('')||'<span class="hint">Nada encontrado.</span>'}</div></div>`:''}
       <div class="cm-exm">${S.scope==='all'?`Vale para <b>todos os ${act.length} itens</b>.`:sc.length?`Vale para <b>${sc.length} ${sc.length===1?'item':'itens'}</b>: ${esc(sc.slice(0,4).map(x=>x.name).join(', '))}${sc.length>4?` e mais ${sc.length-4}`:''}.`:'Escolha ao menos um.'}</div></div>
@@ -8513,10 +8531,10 @@ async function clRen(){
    <div class="vd-g"><div class="vd-c"><div class="hd"><h3>A vencer</h3><span class="hint">o que está em risco se ninguém agir</span></div>
      <div class="rn-up">${[['30','30 dias'],['60','60 dias'],['90','90 dias']].map(([k,l])=>`<button data-up="${k}"><span>Próximos ${l}</span><b>${brl(U[k].value)}</b><small>${U[k].count} ${U[k].count===1?'item':'itens'}</small></button>`).join('')}</div>
      <p class="hint" style="margin-top:8px">Clique para ver quem é e agir: campanha, oportunidade ou mensagem.</p></div>
-    <div class="vd-c"><div class="hd"><h3>Renovação por item</h3></div>${r.by_product.length?`<table class="vtb"><thead><tr><th>Item</th><th class="n">Venceram</th><th class="n">Renovaram</th><th class="n">Perdido</th></tr></thead><tbody>${r.by_product.map(b=>`<tr><td>${esc(b.name)}</td><td class="n">${b.due}</td><td class="n"><b>${b.rate!=null?String(b.rate).replace('.',',')+'%':'—'}</b></td><td class="n">${brl(b.lost_value)}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">Nenhum item com validade venceu no período. Coloque validade nos itens do catálogo para acompanhar.</p>'}</div></div>
+    <div class="vd-c"><div class="hd"><h3>Renovação por item</h3></div>${r.by_product.length?`<table class="vtb"><thead><tr><th>Item</th><th class="n">Venceram</th><th class="n">Renovaram</th><th class="n">Perdido</th></tr></thead><tbody>${r.by_product.map(b=>`<tr><td>${esc(b.name)}</td><td class="n">${b.due}</td><td class="n"><b>${b.rate!=null?String(b.rate).replace('.',',')+'%':'—'}</b></td><td class="n">${brl(b.lost_value)}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">Nenhum item com validade venceu no período. Coloque validade nos produtos e serviços para acompanhar.</p>'}</div></div>
    <div class="vd-c"><div class="hd"><h3>Próximo produto (upsell)</h3><span class="hint">de quem comprou um item, quantos compraram o seguinte</span></div>
     ${r.upsell.length?`<table class="vtb"><thead><tr><th>Comprou</th><th>Próximo</th><th class="n">Clientes</th><th class="n">Compraram o próximo</th><th></th></tr></thead><tbody>${r.upsell.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.next)}</td><td class="n">${u.buyers}</td><td class="n"><b>${String(u.rate).replace('.',',')}%</b> <span class="hint">(${u.converted})</span></td><td class="n"><button class="lnk" data-us="${esc(u.name)}">ver quem falta</button></td></tr>`).join('')}</tbody></table>`
-     :'<p class="hint">Diga no catálogo o que oferecer depois de cada item ("Depois de comprar este, oferecer") para medir o upsell.</p>'}</div>`;
+     :'<p class="hint">Diga em Produtos e serviços o que oferecer depois de cada item ("Depois de comprar este, oferecer") para medir o upsell.</p>'}</div>`;
   document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{CL.rules=[{field:'expires_in',op:'is',value:Number(b.dataset.up)}];CL.seg=null;CL.tab='seg';syncUrl();clView()});
   document.querySelectorAll('[data-us]').forEach(b=>b.onclick=async()=>{const ps=await api('/products');const p=ps.find(x=>x.name===b.dataset.us);if(!p||!(p.next_ids||[]).length)return;
     CL.rules=[{field:'product',op:'ever',value:p.id},{field:'product',op:'never',value:p.next_ids[0]}];CL.seg=null;CL.tab='seg';syncUrl();clView()});
@@ -9888,6 +9906,7 @@ const VIEWS={
   const STEPS=[['negocio','Seu negócio','O que você faz, onde fica e o que o cliente deve fazer'],['precos','Preços','O que você vende, quanto custa e como dá para pagar'],['duvidas','Dúvidas que os clientes sempre fazem','Ela responde na hora, sem chamar o time'],['limites','O que ela não trata','Esses assuntos ela passa para o time'],['ligar','Teste e ligue a Nanda','Converse como cliente e escolha como ela atende']];
   const stepOk=id=>id==='ligar'?(V.default_mode==='auto'||LIG()):SEC.find(x=>x[0]===id)[4](V);
   const done=()=>STEPS.filter(x=>stepOk(x[0])).length,total=STEPS.length;
+  if(window.NZ_OPEN){open=window.NZ_OPEN;window.NZ_OPEN=null}  // vindo do guia: abre direto no assunto
   if(!open)open=(STEPS.find(x=>!stepOk(x[0]))||[null])[0];
   const FAQ_SUG=['Onde fica?','Qual o horário de atendimento?','Aceita cartão?','Parcela?','Tem estacionamento?','Atende sábado?','Precisa agendar?','Quanto tempo dura?','Faz entrega?','Tem garantia?'];
   const faqRows=()=>V.faq.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('?');return i>0&&i<140?[l.slice(0,i+1).trim(),l.slice(i+1).trim()]:['',l]});
@@ -9956,8 +9975,8 @@ const VIEWS={
    $('#page').innerHTML=`<div class="nz nzpp">
     <div class="nz-mt" role="tablist"><button type="button" class="${MT==='l'?'on':''}" data-mt="l">1. Preparar</button><button type="button" class="${MT==='r'?'on':''}" data-mt="r">2. Testar conversa</button></div>
     <div class="nz-grid mt-${MT}"><form id="aiF" class="nz-l" novalidate>
-    <div class="nz-hd2"><span class="nz-rg ${d===total?'done':''}" style="--p:${Math.round(100*d/total)}"><i>${d===total?'✓':d+'/'+total}</i></span><div><h1>${d===total?'A Nanda está pronta':'Prepare a Nanda'}</h1>
-      <p>${d===total?'Tudo pronto. Teste e ajuste o que quiser.':`Falta${left===1?'':'m'} ${left} ${left===1?'passo':'passos'} · uns ${left} min`}${d<total&&Object.keys(ex).length?` <button type="button" class="nz-exl" id="aiEx">Sem tempo? Preencher com um exemplo</button>`:''}</p></div>
+    <div class="nz-hd2"><span class="nz-rg ${d===total?'done':''}" style="--p:${Math.round(100*d/total)}"><i>${d===total?'✓':'N'}</i></span><div><h1>${d===total?'A Nanda está pronta':'O que a Nanda sabe'}</h1>
+      <p>${d===total?'Tudo pronto. Teste e ajuste o que quiser.':'Abra uma parte por vez. Pode pular e voltar quando quiser.'}${d<total&&Object.keys(ex).length?` <button type="button" class="nz-exl" id="aiEx">Sem tempo? Preencher com um exemplo</button>`:''}</p></div>
      <button type="button" class="nz-st" id="nzStB" title="Mudar como ela atende"><span class="nz-dot ${V.default_mode}"></span><span><b>${m[1]}</b><small>${usage}</small></span><i class="nz-chg">mudar</i></button></div>
     ${s.key_configured?'':'<div class="nz-warn"><b>A IA ainda não está ligada no servidor.</b> Pode preparar tudo agora: ela começa a responder assim que for ligada.</div>'}
 
@@ -10107,7 +10126,7 @@ const VIEWS={
    document.querySelectorAll('.nz-chips button').forEach(b=>b.onclick=()=>send(b.textContent));
    $('#plR').onclick=()=>{hist.length=0;FS.edit=null;drawChat(false)};if($('#plR2'))$('#plR2').onclick=()=>$('#plR').click();
    if($('#nzNwB'))$('#nzNwB').onclick=()=>{const q=NEWQ;NEWQ=null;$('#nzNw').remove();$('#nzFab em')?.remove();send(q)};
-   if($('#nzFab'))$('#nzFab').onclick=()=>{MT='r';$('.nz-grid').className='nz-grid mt-r';scrollTo({top:0})};
+   setTimeout(nzFabFit,60);setTimeout(nzFabFit,600);if($('#nzFab'))$('#nzFab').onclick=()=>{MT='r';$('.nz-grid').className='nz-grid mt-r';scrollTo({top:0})};
    $('#plS').onclick=()=>{const real=hist.filter(m=>m.dir!=='sys');let last=-1;real.forEach((m,i)=>{if(m.dir==='in')last=i});
     if(last<0)return toast('Escreva pelo menos uma mensagem como cliente.');const msgs=real.slice(0,last+1);
     const o=overlay(`<form class="modal" id="tsF"><div class="row"><h2 style="font-size:20px">Salvar como teste</h2><button type="button" class="x">×</button></div>
@@ -10236,7 +10255,7 @@ const VIEWS={
    ['comissao','Comissão e turno (opcional)','Defina a comissão de cada vendedor e o horário em que recebe conversas.',hasCom,'Definir','work']];
   const nd=STP.filter(x=>x[3]).length,nxt=STP.find(x=>!x[3]);let stOpen=(()=>{try{return localStorage.getItem('eqSt')!=='0'}catch(e){return true}})();
   const stepsH=nd===STP.length?`<div class="eq-done">${svg('<path d="M20 6 9 17l-5-5"/>')}<b>Equipe configurada.</b><span>Tudo pronto para o time atender.</span></div>`
-   :`<section class="eq-st"><div class="eq-sth"><div><span class="eq-eb">Monte sua equipe · ${nd} de ${STP.length}</span><b>${esc(nxt[1])}</b></div><div class="eq-pg"><i style="width:${Math.round(100*nd/STP.length)}%"></i></div></div>
+   :`<section class="eq-st"><div class="eq-sth"><div><span class="eq-eb">Para montar a equipe</span><b>${esc(nxt[1])}</b></div></div>
      <ol>${STP.map((x,i)=>`<li class="${x[3]?'ok':x===nxt?'nx':''}"><i>${x[3]?svg('<path d="M20 6 9 17l-5-5"/>'):i+1}</i><span><b>${x[1]}</b>${x[3]?'':`<small>${x[2]}</small>`}</span>${x[3]?'<em>feito</em>':`<button type="button" class="btn sm ${x===nxt?'p':''}" data-stp="${x[5]}">${x[4]}</button>`}</li>`).join('')}</ol></section>`;
   const waStep=STP.find(x=>x[0]==='avisos'),waBox=canManage&&waStep&&!waStep[3]&&nt?`<div class="eq-wa-out" id="eqWaBox" style="display:none">${eqWa(nt,canManage,team)}</div>`:'';
   const rail=canManage&&nd<STP.length;
@@ -11163,9 +11182,9 @@ async function homeFirst(d){const t0=Date.now();
   if(FR.seg!==seg+(taught?'1':'0')){FR.seg=seg+(taught?'1':'0');FR.hist=taught?[]:[{dir:'in',text:cx[0],at:'agora'},{dir:'out',text:cx[1],at:'agora',ex:1}]}
   const wow=!!FR.wow;FR.wow=false;
   const minK='f3min_'+c.id,isMin=()=>{try{return localStorage.getItem(minK)==='1'}catch(e){return false}},setMin=v=>{try{localStorage.setItem(minK,v?'1':'0')}catch(e){}};
-  const steps=d.core||[],nx=steps.find(x=>!x.done);
-  const stepsH=`<section class="card f3-st"><h3>Para a ${nanda} atender seus clientes</h3><small>${d.core_done} de ${d.core_total}${nx?' · uns '+steps.filter(x=>!x.done).reduce((a,x)=>a+(x.key==='testar'?1:x.key==='precos'?2:x.mins),0)+' minutos no total':''}</small><div class="f3-pb"><i style="width:${d.core_pct}%"></i></div>
-    ${steps.map((x,i)=>`<div class="f3-s ${x.done?'ok':x===nx?'now':'nx'}"><em>${x.done?'✓':i+1}</em><div><b>${esc(x.title)}</b><small>${x.done?(x.key==='testar'?'Ela respondeu seu primeiro '+esc(noun):'Feito'):esc(x.key==='testar'?'30 segundos':x.key==='precos'?'2 min · é o que evita resposta errada':'10 min · ela começa a atender de verdade')}</small></div>${x===nx&&x.key!=='testar'?`<button type="button" class="btn sm p" data-st="${x.key}">${x.key==='precos'?'Ensinar':'Ligar'}</button>`:''}</div>`).join('')}</section>`;
+  const steps=d.core||[],nx=steps.find(x=>!x.done&&!x.skipped);
+  const stepsH=`<section class="card f3-st"><h3>Para a ${nanda} atender seus clientes</h3><small>${d.core_done} de ${d.core_total}${nx?' · uns '+steps.filter(x=>!x.done&&!x.skipped).reduce((a,x)=>a+x.mins,0)+' minutos no total · pode pular qualquer passo':''}</small><div class="f3-pb"><i style="width:${d.core_pct}%"></i></div>
+    ${steps.map((x,i)=>`<div class="f3-s ${x.done?'ok':x===nx?'now':'nx'}"><em>${x.done?'✓':i+1}</em><div><b>${esc(x.title)}</b><small>${x.done?'Feito':x.skipped?'Pulado · dá para voltar':esc(x.mins+' min · '+x.why)}</small></div>${x===nx?`<button type="button" class="btn sm p" data-sd="${x.key}">${esc(x.cta)}</button>`:''}</div>`).join('')}</section>`;
   const chatH=(big)=>`<div class="f3-ch ${big?'big':''}"><div class="f3-dh"><span class="f3-av">${esc(noun[0].toUpperCase())}</span>${obCap(noun)} de teste<em>● ${nanda} atendendo</em>${big?'<button type="button" class="lnk" id="f3Clr">Limpar</button>':''}</div><div class="f3-ms" id="frMs"></div>
     <form class="f3-cmp" id="frF"><input id="frIn" placeholder="${innerWidth<=520?'Escreva aqui…':'Escreva como se fosse '+esc(aNoun)+'…'}" autocomplete="off" aria-label="Mensagem de teste"><button class="btn p sm" id="frSend">Enviar</button></form></div>
     <div class="f3-sug">${asks.map(q=>`<button type="button">${esc(q)}</button>`).join('')}</div>`;
@@ -11191,7 +11210,7 @@ async function homeFirst(d){const t0=Date.now();
     $('#page').innerHTML=`<div class="f3"><div class="f3-hi"><h1>${wow?'Pronto, '+first+'! 🎉':'Oi, '+first+'! 👋'}</h1><p>${wow?`A ${nanda} já sabe os preços e horários da ${esc(c.name)}.`:`Converse com a ${nanda} como se fosse ${aNoun}. Se algo sair errado, ajuste ao lado e teste de novo.`}</p></div>
      ${ME.user.role==='owner'?conn:''}
      <div class="f3-ah" ${isMin()?'hidden':''}><h2>Teste e ajuste a ${nanda}</h2><button type="button" class="btn sm" id="f3Min">— Minimizar</button></div>
-     <section class="card f3-strip" ${isMin()?'':'hidden'}><span class="f3-sa">N<i></i></span><div><b>Teste e ajuste a ${nanda}</b><small>Ela sabe ${K.length-miss} de ${K.length} coisas${miss?` · <em>${miss} ${miss===1?'coisa':'coisas'} para ensinar</em>`:''} · nada é enviado</small></div><button type="button" class="btn sm" data-kn="${(K.find(k=>!k[2])||K[0])[3]}">Ensinar</button><button type="button" class="btn sm p" id="f3Open">Abrir teste</button></section>
+     <section class="card f3-strip" ${isMin()?'':'hidden'}><span class="f3-sa">N<i></i></span><div><b>Teste e ajuste a ${nanda}</b><small>${d.cover?`Sabe responder ${d.cover.known} das ${d.cover.total} perguntas mais comuns${d.cover.known<d.cover.total?` · <em>${d.cover.total-d.cover.known} para ensinar</em>`:''}`:`Ela sabe ${K.length-miss} de ${K.length} coisas`} · nada é enviado</small></div><button type="button" class="btn sm" data-kn="${(K.find(k=>!k[2])||K[0])[3]}">Ensinar</button><button type="button" class="btn sm p" id="f3Open">Abrir teste</button></section>
      <div class="f3-g2" ${isMin()?'hidden':''}><section class="card f3-stage">${wow?`<span class="f3-eb">Agora é a ${nanda} da ${esc(c.name)}</span>`:''}${chatH(true)}</section>${knowH}</div>
      <h3 class="f3-sec">Explore enquanto isso</h3><div class="f3-ex">${[['<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>','Tour de 2 minutos','Um dia com a '+nanda+', do primeiro "oi" até a venda.','Ver o tour','tour'],['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','Sua agenda','Os horários que a '+nanda+' marca aparecem aqui.','Ver agenda','agenda'],['<path d="M4 5h16l-6 7v6l-4 2v-8z"/>','O funil de vendas','Cada cliente na etapa certa, sem planilha.','Ver funil','funil']].map(t=>`<button type="button" class="card f3-x" ${t[4]==='tour'?'data-tour':`data-to="${t[4]}"`}><span class="f3-xi">${I(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small><em>${t[3]} →</em></span></button>`).join('')}</div></div>`}
   const box=$('#frMs'),inp=$('#frIn');
@@ -11205,6 +11224,7 @@ async function homeFirst(d){const t0=Date.now();
   $('#frF').onsubmit=e=>{e.preventDefault();send(inp.value)};
   document.querySelectorAll('.f3-sug button').forEach(b=>b.onclick=()=>send(b.textContent));
   document.querySelectorAll('.f3 [data-st]').forEach(b=>b.onclick=()=>b.dataset.st==='precos'?(SU.ai=ai,tqView(1)):conectarView());
+  document.querySelectorAll('.f3 [data-sd]').forEach(b=>b.onclick=()=>{SU.ai=ai;suDo(steps.find(x=>x.key===b.dataset.sd))});
   document.querySelectorAll('.f3 [data-cn]').forEach(b=>b.onclick=()=>conectarView(b.dataset.cn));
   document.querySelectorAll('.f3 [data-to]').forEach(b=>b.onclick=()=>go(b.dataset.to));
   document.querySelectorAll('.f3 [data-kn]').forEach(b=>b.onclick=()=>{const k=b.dataset.kn;if(k==='nanda'||k==='voz'){NZV.tab=k==='voz'?'voz':null;return go('nanda')}SU.ai=ai;tqView(+k)});
@@ -11250,6 +11270,10 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
   const after=()=>{suBar()};
   try{
     if(s.act==='comecar')return comecarView();
+    if(s.act==='ensinar'){SU.ai=await api('/ai/settings').catch(()=>({}));return tqView(1)}
+    if(s.act==='regras'){window.NZ_OPEN='limites';await go('nanda');return after()}
+    if(s.act==='teste'){SU.cur=null;return testeReal()}
+    if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Google Agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
     if(s.act==='ativar')return ativarView();
     if(s.act==='conectar')return conectarView();
     if(s.act==='me'){SU.cur=null;return meModal()}
@@ -11258,8 +11282,30 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
     if(s.act==='venda'){SU.cur=null;return saleModal({onDone:async()=>{await suLoad(true);suRefresh()}})}
     if(s.act==='catalogo'){VD.tab='produtos';await go('vendas');return after()}
     if(s.act==='meta'){if(!modOn('metas')){await api('/company/modules',{method:'PUT',body:{metas:true}});ME.company.modules={...(ME.company.modules||{}),metas:true};shell()}MT.tab='painel';await go('metas');return after()}
-    if(s.to==='empresa')EM.tab={whatsapp:'whatsapp',instagram:'instagram'}[s.key]||'negocio';
+    if(s.to==='empresa')EM.tab={whatsapp:'whatsapp',instagram:'instagram',plataformas:'vendas'}[s.key]||'negocio';
     await go(s.to);after()}catch(e){toast(e.message)}}
+/* primeiro teste de verdade: o dono manda um "oi" do celular pessoal e vê a Nanda responder ao vivo */
+async function testeReal(){const n=await api('/wa/number').catch(()=>null);if(!n){toast('Ligue o WhatsApp primeiro.');return conectarView()}
+  const since=Date.now(),num=n.display_phone||'',o=document.createElement('div');o.className='ov tr-ov';
+  o.innerHTML=`<div class="tr" role="dialog" aria-label="Primeiro teste de verdade"><button type="button" class="sm-x" id="trX" aria-label="Fechar">×</button>
+   <span class="tr-eb">30 segundos</span><h2>Faça o primeiro teste de verdade</h2><p>Do seu celular pessoal, mande um "oi" para o WhatsApp do negócio.</p>
+   <div class="tr-num"><span>${svg(WAI_P)}</span><div><small>WhatsApp do negócio</small><b>${esc(num)}</b></div><button type="button" class="btn sm" id="trCp">Copiar</button></div>
+   <div class="tr-live" id="trL"><i class="tr-dot"></i>Esperando a sua mensagem…</div>
+   <div class="tr-ft"><button type="button" class="lnk" id="trSk">Pular teste</button><button type="button" class="btn p" id="trOk" disabled>Funcionou, continuar</button></div></div>`;
+  document.body.appendChild(o);let alive=true;const close=()=>{alive=false;o.remove()};
+  $('#trX').onclick=close;o.onclick=e=>{if(e.target===o)close()};
+  $('#trCp').onclick=async()=>{try{await navigator.clipboard.writeText(num.replace(/[^\d+]/g,''));toast('Número copiado.')}catch(e){toast(num)}};
+  $('#trSk').onclick=async()=>{close();await suSkip('teste',true)};
+  $('#trOk').onclick=async()=>{close();await suLoad(true);suRefresh();const nx=suNext(SU.d);toast(nx?'Pronto! Próximo: '+nx.title+'.':'Conta pronta! 🎉')};
+  const tick=async()=>{if(!alive)return;try{const w=await api('/wa/number');if(w.last_in_at&&new Date(w.last_in_at).getTime()>since-5000){
+      const cv=(await api('/conversations?filter=all').catch(()=>[]))[0]||{};const secs=cv.last_at&&w.last_in_at?Math.max(1,Math.round((new Date(cv.last_at)-new Date(w.last_in_at))/1000)):0;
+      $('#trL').className='tr-live ok';$('#trL').innerHTML=`${svg('<path d="m5 12 5 5 9-10"/>')}<span><b>Chegou: "${esc((cv.last_text||'oi').slice(0,60))}"</b><small>${cv.last_dir==='out'?`A ${esc((SU.ai&&SU.ai.name)||'Nanda')} já respondeu${secs?' em '+secs+' s':''}.`:'Aparece em Conversas. A resposta da Nanda sai em segundos.'}</small></span>`;
+      $('#trOk').disabled=false;if(cv.last_dir!=='out')setTimeout(tick,3000);return}}catch(e){}setTimeout(tick,3000)};tick()}
+/* placar: quantas das perguntas mais comuns do ramo a Nanda já sabe responder */
+function covCard(c){if(!c||!c.total)return '';const left=c.missing||[];
+  return `<section class="cov"><small class="cov-eb">O que a ${esc((SU.ai&&SU.ai.name)||'Nanda')} já sabe responder</small><div class="cov-n"><b>${c.known}</b><span>das ${c.total} perguntas mais comuns do seu ramo</span></div>
+   <div class="cov-bar">${Array.from({length:c.total},(_,i)=>`<i class="${i<c.known?'on':''}"></i>`).join('')}</div>
+   ${left.length?`<p>Ainda não sabe: ${left.slice(0,3).map(q=>`<b>“${esc(q)}”</b>`).join(', ')}${left.length>3?` e mais ${left.length-3}`:''}</p><button type="button" class="btn sm" id="covGo">Ensinar ${left.length===1?'a que falta':'as que faltam'}</button>`:'<p>Ela sabe responder todas. Quando surgir uma pergunta nova, ela chama você e aprende.</p>'}</section>`}
 async function suRefresh(){if(VIEW==='inicio'){if($('.fr'))return VIEWS.inicio();suHome()}if($('.su-dw-bg'))suPanel()}
 async function suSkip(key,skip){try{SU.d=await api('/setup/skip',{method:'POST',body:{key,skip}});SU.at=Date.now();suPill();suRefresh();toast(skip?'Tirado do guia. Dá para voltar em Ver tudo.':'Voltou para o guia.')}catch(e){toast(e.message)}}
 function suBar(){const d=SU.d,s=d&&d.steps.find(x=>x.key===SU.cur);if(!s||!$('#page'))return;$('#suBar')?.remove();
@@ -11270,14 +11316,16 @@ function suBar(){const d=SU.d,s=d&&d.steps.find(x=>x.key===SU.cur);if(!s||!$('#p
   $('#page').prepend(el);
   $('#suX').onclick=()=>{SU.cur=null;el.remove()};$('#suAll').onclick=()=>suPanel();
   $('#suOk').onclick=async()=>{const d2=await suLoad(true);const x=d2.steps.find(y=>y.key===s.key);if(x&&x.done){el.remove();SU.cur=null;const nx=suNext(d2);toast(nx?`Pronto! Próximo: ${nx.title}.`:'Conta configurada! 🎉');suPanel()}else toast('Ainda não aparece como feito. Termine por aqui e clique de novo.')}}
-async function suHome(){const box=$('#suHome');if(!box)return;const d=await suLoad(true);if(!d||d.pct>=100||d.hidden){box.innerHTML='';if(d&&d.hidden)pushNudge();return}
+async function suHome(){const box=$('#suHome');if(!box)return;const d=await suLoad(true);if(!d||d.pct>=100||d.hidden){box.innerHTML=d&&!d.hidden&&!d.agent&&d.cover&&d.cover.known<d.cover.total?covCard(d.cover):'';if($('#covGo'))$('#covGo').onclick=()=>{window.NZ_OPEN='duvidas';go('nanda')};if(d&&d.hidden)pushNudge();return}
   const nx=suNext(d),cur=d.stages.find(g=>g.done<g.total)||d.stages[0];
   const stg=d.agent?d.steps.map((x,i)=>`<li class="${x.done?'ok':x===nx?'now':''}"><span class="su-gi">${x.done?svg('<path d="M20 6 9 17l-5-5"/>'):i+1}</span><span class="su-gt"><b>${esc(x.title)}</b><small>${x.done?'feito':x.mins+' min'}</small></span><span></span></li>`).join(''):d.stages.map(g=>`<li class="${g.total&&g.done===g.total?'ok':g===cur?'now':''}"><span class="su-gi">${g.total&&g.done===g.total?svg('<path d="M20 6 9 17l-5-5"/>'):svg(SUI[g.n])}</span><span class="su-gt"><b>${esc(g.name)}</b><small>${g.done} de ${g.total}</small></span><span class="su-gb"><i style="width:${g.total?Math.round(100*g.done/g.total):0}%"></i></span></li>`).join('');
-  if(d.ready){box.innerHTML=`<section class="su-slim"><span class="su-pr sm">${suRing(d.pct,40,4.5)}<b>${d.pct}%</b></span><span class="su-st"><small>Configurar a conta · ${d.done} de ${d.total}</small><b>Próximo: ${esc(nx.title)}</b></span><button type="button" class="btn sm p" id="suGo">${esc(nx.cta)}</button><button type="button" class="btn sm" id="suSee">Ver tudo</button></section>`}
-  else box.innerHTML=`<section class="su"><div class="su-l"><span class="hn-eb">${d.agent?'Seus primeiros passos':'Configure sua conta'} · passo ${d.steps.filter(x=>!x.skipped).indexOf(nx)+1} de ${d.total}</span><h2>${esc(nx.title)}</h2><p>${esc(nx.why)}</p>
+  const cv=d.agent?'':covCard(d.cover);
+  if(d.ready){box.innerHTML=cv+`<section class="su-slim"><span class="su-pr sm">${suRing(d.pct,40,4.5)}<b>${d.pct}%</b></span><span class="su-st"><small>Configurar a conta · ${d.done} de ${d.total}</small><b>Próximo: ${esc(nx.title)}</b></span><button type="button" class="btn sm p" id="suGo">${esc(nx.cta)}</button><button type="button" class="btn sm" id="suSee">Ver tudo</button></section>`}
+  else box.innerHTML=cv+`<section class="su"><div class="su-l"><span class="hn-eb">${d.agent?'Seus primeiros passos':'Configure sua conta'} · passo ${d.steps.filter(x=>!x.skipped).indexOf(nx)+1} de ${d.total}</span><h2>${esc(nx.title)}</h2><p>${esc(nx.why)}</p>
      <div class="su-a"><button type="button" class="btn p" id="suGo">${esc(nx.cta)} ${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button><span class="su-t">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Leva ${nx.mins} min</span>${nx.can_skip?`<button type="button" class="lnk su-sk" data-sk="${nx.key}">${esc(nx.skip_label)}</button>`:''}</div>
      ${(()=>{const lt=d.steps.filter(x=>!x.done&&!x.skipped&&x!==nx).slice(0,2);return lt.length?`<div class="su-af"><span>Depois</span>${lt.map(x=>`<button type="button" data-do="${x.key}"><i></i>${esc(x.title)}<small>${x.mins} min</small></button>`).join('')}</div>`:''})()}</div>
     <div class="su-r"><div class="su-ph"><span class="su-pr">${suRing(d.pct,58,6)}<b>${d.pct}%</b></span><span><b>${d.done} de ${d.total} prontos</b><small>${d.agent?'Para atender bem desde o primeiro dia.':'Marcamos sozinhos o que já está feito.'}</small></span><button type="button" class="lnk" id="suSee">Ver tudo</button></div><ol class="su-sg">${stg}</ol></div></section>`;
+  if($('#covGo'))$('#covGo').onclick=()=>{window.NZ_OPEN='duvidas';go('nanda')};
   $('#suGo').onclick=()=>suDo(nx);$('#suSee').onclick=()=>suPanel();box.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>suDo(d.steps.find(x=>x.key===b.dataset.do)));box.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>suSkip(b.dataset.sk,true));
   if(!d.steps.find(x=>x.key==='push'&&!x.done&&!x.skipped))pushNudge()}
 async function suPanel(){const d=await suLoad(true);if(!d)return;$('.su-dw-bg')?.remove();const nx=suNext(d);
@@ -11428,7 +11476,7 @@ async function cmRules(top,bind){let d;try{d=await api('/commission/rules')}catc
    <div class="vd-c cm-c"><div class="cmx-h"><b>2. Itens que pagam diferente</b><span class="hint">opcional · passa por cima do padrão da pessoa</span><span class="sp"></span>${free.length?'<button class="btn sm" id="cmNew">+ Regra para um item</button>':''}</div>
     ${ruled.length?`<div style="overflow-x:auto"><table class="vtb"><thead><tr><th>Item</th><th>Comissão</th><th>No plano que renova</th><th>Exceções</th><th></th></tr></thead><tbody>
      ${ruled.map(p=>{const r=p.commission;return `<tr class="ck" data-ce="${p.id}"><td>${p.code?`<small class="sm-cd">${esc(p.code)}</small> `:''}<b>${esc(p.name)}</b>${p.price!=null?` <span class="hint">· ${brl2(p.price)}</span>`:''}</td><td><span class="cm-rl item">${rl(r)}</span></td><td>${rn(r,p)}</td><td>${(r.exceptions||[]).map(e=>{const u=d.people.find(x=>x.id===e.user_id);return u?`${esc(u.name.split(' ')[0])} ${num(e.pct)}%`:''}).filter(Boolean).join(', ')||'<span class="hint">—</span>'}</td><td class="n"><span class="lnk">editar</span></td></tr>`}).join('')}</tbody></table></div>
-     <p class="hint" style="margin:8px 0 0">${free.length?(free.length===1?'O outro item do catálogo usa o padrão de cada pessoa.':`Os outros ${free.length} itens do catálogo usam o padrão de cada pessoa.`):'Todos os itens têm regra própria.'}</p>`
+     <p class="hint" style="margin:8px 0 0">${free.length?(free.length===1?'O outro item usa o padrão de cada pessoa.':`Os outros ${free.length} produtos e serviços usam o padrão de cada pessoa.`):'Todos os itens têm regra própria.'}</p>`
     :`<p class="hint" style="margin:0">Nenhum item com regra própria: todos usam o padrão de cada pessoa. Use quando um serviço ou produto paga diferente, por exemplo progressiva 40%, shampoo R$ 8 por unidade ou plano que só paga nos primeiros meses.</p>`}</div>`;
   bind();
   let t;document.querySelectorAll('[data-up]').forEach(x=>x.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{const pct={};document.querySelectorAll('[data-up]').forEach(y=>{const v=y.value.trim().replace(',','.');pct[y.dataset.up]=v===''?null:Math.min(100,Math.max(0,parseFloat(v)||0))});

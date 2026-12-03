@@ -14,15 +14,22 @@ def test_setup_status_skip_hide():
                                          'company': 'Studio X', 'segment': 'salao', 'phone': '11987654321'})
     assert r.status_code == 200, r.text
     s = c.get('/api/setup').json()
-    assert s['total'] == 15 and s['done'] == 0 and not s['ready']
-    assert [x['n'] for x in s['stages']] == [1, 2, 3, 4]
-    s = c.post('/api/setup/skip', json={'key': 'instagram'}).json()
-    assert s['total'] == 14 and next(x for x in s['steps'] if x['key'] == 'instagram')['skipped']
-    s = c.post('/api/setup/skip', json={'key': 'instagram', 'skip': False}).json()
-    assert s['total'] == 15
+    # um guia só: 5 passos para deixar a conta pronta (salão sozinho: sem time nem plataforma), o resto em "Deixar ainda melhor"
+    assert [x['key'] for x in s['core']] == ['contar', 'regras', 'whatsapp', 'teste', 'lembretes']
+    assert s['total'] == 5 and s['done'] == 0 and not s['ready'] and all(x['can_skip'] for x in s['steps'])
+    assert [x['n'] for x in s['stages']] == [1, 2] and s['cover']['total'] == 10 and s['cover']['known'] == 0
+    s = c.post('/api/setup/skip', json={'key': 'teste'}).json()
+    assert s['total'] == 4 and next(x for x in s['steps'] if x['key'] == 'teste')['skipped']
+    s = c.post('/api/setup/skip', json={'key': 'teste', 'skip': False}).json()
+    assert s['total'] == 5
     assert c.post('/api/setup/skip', json={'key': 'xx'}).status_code == 400
-    c.put('/api/ai/settings', json={'about': 'Salão no centro', 'default_mode': 'auto'})
+    c.put('/api/ai/settings', json={'about': 'Salão na Rua Augusta, 900. Corte R$ 90, pagamento no Pix ou cartão.', 'handoff': 'Reclamação', 'default_mode': 'auto'})
     s = c.get('/api/setup').json()
     d = {x['key']: x['done'] for x in s['steps']}
-    assert d['sobre'] and d['modo'] and not d['whatsapp']
+    assert not d['contar'] and d['regras'] and not d['whatsapp']  # contar só fica pronto com o horário
+    assert s['cover']['known'] == 4 and 'Qual o horário de vocês?' in s['cover']['missing']  # preço, onde fica, pagamento e parcela (cartão não é parcela)
+    c.post('/api/ai/quick', json={'items': [], 'hours_grid': [{'days': [1, 2, 3, 4, 5], 'from': '09:00', 'to': '20:00'}]})
+    s = c.get('/api/setup').json()
+    assert {x['key']: x['done'] for x in s['steps']}['contar']
+    assert c.get('/api/agenda/settings').json()['hours']['5'] == [['09:00', '20:00']]  # o horário da Nanda vale para a agenda
     assert c.post('/api/setup/hide', json={'hidden': True}).json()['hidden']
