@@ -1,7 +1,7 @@
 """O que precisa do dono ou do gestor agora: junta no Início as pendências que ficavam espalhadas em cada página."""
 from datetime import timedelta
 from fastapi import APIRouter, Depends
-from core import db, now, managers
+from core import db, now, managers, current_user
 from whatsapp import aware
 
 router = APIRouter()
@@ -72,3 +72,80 @@ async def todo(user=Depends(managers)):
                     'sub': 'Já passaram da primeira etapa do funil e ninguém falou com elas.'})
     order = {'bad': 0, 'warn': 1, 'info': 2}
     return sorted(out, key=lambda x: order[x['tone']])
+
+
+@router.get('/home/pulse')
+async def pulse(user=Depends(current_user)):
+    """Números do Início no celular. Dono e gestor veem a empresa; atendente vê só o que é dele."""
+    from datetime import datetime
+    from agenda import tz_of
+    from inbox import waiting as is_waiting
+    from channels import view, window_of
+    from funnel import stages_for
+    cid, co = user['company_id'], user['company']
+    mine = user['role'] not in ('owner', 'manager')
+    tz = tz_of(co); t = now(); lt = t.astimezone(tz)
+    day0 = lt.replace(hour=0, minute=0, second=0, microsecond=0); day1 = day0 + timedelta(days=1)
+    m0 = day0.replace(day=1)
+    pm0 = (m0 - timedelta(days=1)).replace(day=1)
+    pm_same = min(pm0 + (lt - m0), m0)  # mesmo ponto do mês passado
+    me_q = {'assigned_to': user['id']} if mine else {}
+    out = {'mine': mine}
+    # conversas com a janela de 24 h fechando nas próximas 3 h
+    closing = 0
+    for c in await db.contacts.find({'company_id': cid, 'last_dir': 'in', **me_q, 'last_in_at': {'$gte': t - timedelta(hours=24)}}, {'_id': 0}).to_list(5000):
+        if not is_waiting(c): continue
+        v = view(c); w = window_of(v.get('channel') or 'whatsapp'); li = aware(v.get('last_in_at'))
+        if w and li and timedelta(0) < (li + w) - t <= timedelta(hours=3): closing += 1
+    out['closing'] = closing
+    # novos contatos hoje e quantos vieram de anúncio
+    if not mine:
+        nq = {'company_id': cid, 'created_at': {'$gte': day0}, 'source': {'$ne': 'importado'}, 'internal': {'$ne': True}}
+        out['new'] = await db.contacts.count_documents(nq)
+        out['new_ad'] = await db.contacts.count_documents({**nq, '$or': [{'source': 'anuncio'}, {'ad': {'$exists': True}}]})
+    # vendas: hoje, mês e o mesmo ponto do mês passado
+    sq = {'company_id': cid, 'status': 'ok', 'imported': {'$ne': True}, **({'sellers.user_id': user['id']} if mine else {})}
+    async def tot(a, b):
+        rs = await db.sales.find({**sq, 'date': {'$gte': a, '$lt': b}}, {'_id': 0, 'total': 1}).to_list(50000)
+        return round(sum(r.get('total') or 0 for r in rs), 2), len(rs)
+    out['sales_today'], out['sales_today_n'] = await tot(day0, day1)
+    out['sales_month'], out['sales_month_n'] = await tot(m0, day1)
+    prev, _ = await tot(pm0, pm_same)
+    out['sales_delta'] = round(100 * (out['sales_month'] - prev) / prev) if prev else None
+    # em negociação no funil e negociações paradas
+    stages = await stages_for(co)
+    open_ids = [s['id'] for s in stages if s['kind'] == 'open']
+    neg = await db.contacts.find({'company_id': cid, 'stage': {'$in': open_ids[1:]}, **me_q}, {'_id': 0, 'value': 1, 'last_at': 1}).to_list(20000) if len(open_ids) > 1 else []
+    out['open_n'] = len(neg); out['open_value'] = round(sum(c.get('value') or 0 for c in neg), 2)
+    st = [c for c in neg if aware(c.get('last_at')) and aware(c['last_at']) <= t - timedelta(days=3)]
+    out['stale_n'] = len(st); out['stale_value'] = round(sum(c.get('value') or 0 for c in st), 2)
+    # Pix ou boleto gerado na plataforma de pagamento e ainda não pago (últimos 3 dias)
+    if not mine:
+        pe = await db.checkout_events.find({'company_id': cid, 'kind': 'pending', 'resolved': {'$ne': True}, 'at': {'$gte': t - timedelta(days=3)}}, {'_id': 0, 'value': 1}).to_list(2000)
+        out['pay_n'] = len(pe); out['pay_value'] = round(sum(p.get('value') or 0 for p in pe), 2)
+    # pós-venda: clientes na coluna "A contatar"
+    oq = {'company_id': cid, 'stage_id': 'todo', 'closed_at': None, **({'assigned_to': {'$in': [None, user['id']]}} if mine else {})}
+    out['comeback'] = await db.opps.count_documents(oq)
+    # o que a Nanda fez hoje
+    if not mine:
+        outs = await db.messages.find({'company_id': cid, 'dir': 'out', 'by': {'$regex': r'\(IA\)$'}, 'at': {'$gte': day0}}, {'_id': 0, 'contact_id': 1}).to_list(20000)
+        out['nanda_people'] = len({m['contact_id'] for m in outs})
+        out['nanda_appts'] = await db.appointments.count_documents({'company_id': cid, 'by': {'$regex': r'\(IA\)$'}, 'created_at': {'$gte': day0}})
+        # conversas esperando sem ninguém responsável e gente do time ausente
+        unas = 0
+        for c in await db.contacts.find({'company_id': cid, 'last_dir': 'in', 'assigned_to': None, 'needs_human': True}, {'_id': 0}).to_list(5000):
+            if is_waiting(c): unas += 1
+        out['unassigned'] = unas
+        out['away'] = await db.users.count_documents({'company_id': cid, 'active': True, 'away': True})
+    # próximo horário de hoje (atendente: só os da agenda dela)
+    aq = {'company_id': cid, 'status': {'$in': ['scheduled', 'confirmed']}, 'start': {'$gte': t - timedelta(minutes=30), '$lt': day1}}
+    if mine:
+        s = await db.agenda_settings.find_one({'company_id': cid}, {'_id': 0, 'pros': 1}) or {}
+        pids = [p['id'] for p in s.get('pros') or [] if p.get('user_id') == user['id']]
+        aq['pro_id'] = {'$in': pids}
+    aps = await db.appointments.find(aq, {'_id': 0, 'start': 1, 'contact_name': 1, 'service_name': 1, 'pro_name': 1, 'status': 1}).sort('start', 1).to_list(200)
+    out['appts_left'] = len(aps)
+    if aps:
+        a = aps[0]
+        out['next'] = {'start': aware(a['start']).isoformat(), 'name': a.get('contact_name') or '', 'service': a.get('service_name') or '', 'pro': a.get('pro_name') or '', 'confirmed': a.get('status') == 'confirmed'}
+    return out

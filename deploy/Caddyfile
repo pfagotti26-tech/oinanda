@@ -27,7 +27,7 @@
 	}
 	handle {
 		root * /srv/site
-		@html path / /index.html /segmentos/ /privacidade/ /termos/ /guia/7-erros-whatsapp/
+		@html path / /index.html /segmentos/ /clinicas/ /saloes/ /studios/ /imobiliarias/ /lojas/ /infoprodutos/ /privacidade/ /termos/ /guia/7-erros-whatsapp/
 		header @html Cache-Control "no-cache"
 		file_server
 	}

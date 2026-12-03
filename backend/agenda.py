@@ -36,6 +36,10 @@ async def settings_for(company):
         if marcada: s['stage_on_book'] = marcada['id']
         await db.agenda_settings.update_one({'company_id': company['id']}, {'$setOnInsert': s}, upsert=True)
         s = await db.agenda_settings.find_one({'company_id': company['id']}, {'_id': 0})
+    # ficha incompleta (gravada pela metade): completa com o padrão para a Agenda e as Automações não quebrarem
+    miss = {k: v for k, v in default_settings(company.get('segment')).items() if k not in s or (k in ('services', 'hours') and not isinstance(s.get(k), (list, dict)))}
+    if miss:
+        await db.agenda_settings.update_one({'company_id': company['id']}, {'$set': miss}); s = {**s, **miss}
     return s
 
 def tz_of(company): return ZoneInfo(company.get('timezone') or 'America/Sao_Paulo')
