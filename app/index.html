@@ -4057,6 +4057,8 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .rdy-l{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:10px}.rdy-l li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink3)}.rdy-l li.ok{color:var(--ink)}.rdy-l i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-style:normal;color:var(--ink3)}.rdy-l li.ok i{background:var(--oksoft);color:var(--ok)}.rdy-l i svg{width:14px;height:14px}
 .rdy-m{display:flex;flex-direction:column;gap:6px;margin:4px 0 16px}.rdy-m small{color:var(--ink3);font-size:12.5px;font-weight:600}.rdy-m button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--tint);border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer;text-align:left}.rdy-m button span{color:var(--c2);font-size:13px;white-space:nowrap}
 .rdy-ft .btn{width:100%;justify-content:center}
+.cz-h.tp{background:#F1ECE7;color:var(--ink2)}.who b .cz-h.tp{display:inline-flex!important;width:auto!important;max-width:none!important;flex:none;margin-left:6px;font-size:11px;vertical-align:2px;padding:1px 7px;border-radius:10px;font-weight:700}.cz-h.tp.quente{background:#FDE3D9;color:#B23A1C}.cz-h.tp.morno{background:#FBF0D6;color:#7A5600}.cz-h.tp.frio{background:#E4EEF7;color:#2D5A85}
+.tp:not(.cz-h){display:inline-flex;align-items:center;gap:4px;font-size:12.5px;border-radius:20px;padding:3px 10px;background:#F1ECE7;color:var(--ink2)}.tp.quente:not(.cz-h){background:#FDE3D9;color:#B23A1C}.tp.morno:not(.cz-h){background:#FBF0D6;color:#7A5600}.tp.frio:not(.cz-h){background:#E4EEF7;color:#2D5A85}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5456,13 +5458,14 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     const ic=(c,pth)=>`<i class="${c}">${I(pth)}</i>`,CH='<b class="hq-cv">›</b>',row=(x,c,pth,b,sm)=>`<button type="button" class="hq-r" ${x}>${ic(c,pth)}<span><b>${b}</b><small>${sm}</small></span>${CH}</button>`;
     const IC={stale:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',back:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
       who:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>'};
-    const todo=mgr?[p.pay_n?row('data-hq="pay"','pk',IC.pay,`${p.pay_n} ${p.pay_n===1?'pagamento gerado e não pago':'pagamentos gerados e não pagos'}`,`${p.pay_value?brl(p.pay_value)+' · ':''}lembrar o cliente`):'',
+    const HOT=p.hot_waiting?row('data-hq="hot"','pk','<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5.2 1.5 1 2.3 1.9 2.5C11 8 10.5 5.5 12 3z"/>',`${p.hot_waiting} ${p.hot_waiting===1?'cliente quente esperando':'clientes quentes esperando'}`,'Querem marcar ou comprar · responda primeiro'):'';
+    const todo=mgr?[HOT,p.pay_n?row('data-hq="pay"','pk',IC.pay,`${p.pay_n} ${p.pay_n===1?'pagamento gerado e não pago':'pagamentos gerados e não pagos'}`,`${p.pay_value?brl(p.pay_value)+' · ':''}lembrar o cliente`):'',
       p.unassigned?row('data-to="conversas"','y',IC.who,`${p.unassigned} ${p.unassigned===1?'conversa sem dono':'conversas sem dono'}`,p.away?`${p.away} ${p.away===1?'pessoa ausente':'pessoas ausentes'} hoje`:'Pediram uma pessoa e ninguém pegou'):'',
       p.stale_n?row('data-hq="stale"','pk',IC.stale,`${p.stale_n} ${p.stale_n===1?'negociação parada':'negociações paradas'} há +3 dias`,p.stale_value?`${brl(p.stale_value)} esperando um empurrão`:'Ninguém falou com elas'):'',
       p.comeback?row('data-hq="back"','b',IC.back,`${p.comeback} ${p.comeback===1?'cliente no momento de voltar':'clientes no momento de voltar'}`,'Pós-venda · chamar de volta'):'',
       gp?row('data-to="nanda"','y',IC.q,`Ensine: “${esc(gp.q)}”`,gp.count>1?gp.count+' clientes perguntaram':'Ela não soube responder'):'',
       noCat?row('id="h2Cat"','y',IC.tag,'Cadastre seus preços',`Sem isso, a ${nm} não responde quanto custa`):''].filter(Boolean)
-     :[p.stale_n?row('data-hq="stale"','pk',IC.stale,`${p.stale_n} ${p.stale_n===1?'negociação sua parada':'negociações suas paradas'}`,p.stale_value?`${brl(p.stale_value)} · há 3 dias ou mais sem conversa`:'Há 3 dias ou mais sem conversa'):'',
+     :[HOT,p.stale_n?row('data-hq="stale"','pk',IC.stale,`${p.stale_n} ${p.stale_n===1?'negociação sua parada':'negociações suas paradas'}`,p.stale_value?`${brl(p.stale_value)} · há 3 dias ou mais sem conversa`:'Há 3 dias ou mais sem conversa'):'',
       p.comeback?row('data-hq="back"','b',IC.back,`${p.comeback} ${p.comeback===1?'cliente para chamar de volta':'clientes para chamar de volta'}`,'Sua lista de pós-venda'):''].filter(Boolean);
     const st=paused?['off','Pausada']:mode==='auto'?['on','Sozinha']:mode==='copilot'?['cp','Copiloto']:['off','Desligada'];
     const tile=(to,lb,val,sub)=>`<button type="button" class="hq-t" data-to="${to}"><small>${lb}</small><b>${val}</b><span>${sub}</span></button>`;
@@ -5512,7 +5515,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   if($('#h2Cat'))$('#h2Cat').onclick=()=>{VD.tab='produtos';go('vendas')};
   if($('#h2Fix'))$('#h2Fix').onclick=()=>{EM.tab='whatsapp';go('empresa')};
   if($('#h2Stale'))$('#h2Stale').onclick=()=>{FN.f='stale';go('funil')};
-  document.querySelectorAll('#page [data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq;if(k==='stale'){FN.pipe='vendas';FN.f='stale';return go('funil')}if(k==='back'){FN.pipe='posvenda';if(!mgr)FN.pf='mine';return go('funil')}if(k==='pay')return go('automacoes')});
+  document.querySelectorAll('#page [data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq;if(k==='hot'){CV.filter='all';CV.sit='hot';return go('conversas')}if(k==='stale'){FN.pipe='vendas';FN.f='stale';return go('funil')}if(k==='back'){FN.pipe='posvenda';if(!mgr)FN.pf='mine';return go('funil')}if(k==='pay')return go('automacoes')});
   pushNudge&&pushNudge();
   const top=Q[0];if(!top||innerWidth<=860)return;  // celular: o Início só resume; a sugestão da Nanda fica dentro da conversa
   const hide=()=>{$('#h2Sg')?.remove();$('#h2SgA')?.remove();const r=document.querySelector('.h2-q.top');if(r&&!r.querySelector('[data-open].btn')){r.insertAdjacentHTML('beforeend',`<button type="button" class="btn sm p h2-rb" data-open="${top.id}">Responder</button>`);r.querySelector('.h2-rb').onclick=()=>{CV.filter='all';CV.open=top.id;go('conversas')}}};
@@ -6025,7 +6028,7 @@ function cvTabs(){cvNorm();document.querySelectorAll('.cvt [data-f]').forEach(x=
   const OW={mine:'Minhas',team:'Equipe',unassigned:'Sem dono'},CH={whatsapp:'WhatsApp',instagram:'Instagram'};
   cvChips()}
 /* filtros da lista: um ícone dentro da busca abre Data · Vendedor · Situação · Etapa · Canal; cada linha abre as suas opções */
-const CVSIT={unread:'Não lidas',waiting:'Esperando resposta',human:'Pediu atendente',nanda:'Nanda atendendo',stale:'Sem resposta há +24h',sold:'Já comprou'};
+const CVSIT={hot:'🔥 Quentes',unread:'Não lidas',waiting:'Esperando resposta',human:'Pediu atendente',nanda:'Nanda atendendo',stale:'Sem resposta há +24h',sold:'Já comprou'};
 const cvD=d=>d.toLocaleDateString('sv-SE'),cvDL=t=>{const [y,m,d]=t.split('-');return d+'/'+m};
 function cvFVals(){const pm=CV.pro?(CV.team||[]).find(t=>t.id===CV.pro):null,st=CV.stage&&(STAGES||[]).find(x=>x.id===CV.stage);
   return {d:CV.dl,v:CV.sub==='mine'?'Só as minhas':CV.sub==='unassigned'||CV.pro==='_none'?'Sem dono':CV.sub==='team'?'Minha equipe':pm?pm.name.split(' ')[0]:'',s:CVSIT[CV.sit]||'',e:st?st.name:'',c:{whatsapp:'WhatsApp',instagram:'Instagram'}[CV.ch]||''}}
@@ -6074,6 +6077,8 @@ function cvXMenu(btn){const old=$('#cvFm');if(old){old.remove();return}
   if(mob){const sc=document.createElement('div');sc.className='cvfm-bg';host.appendChild(sc);sc.onclick=()=>m.remove();new MutationObserver((r,o)=>{if(!m.isConnected){sc.remove();o.disconnect()}}).observe(host,{childList:true});return}
   const r=btn.closest('.srch').getBoundingClientRect(),pr=host.getBoundingClientRect();m.style.top=(r.bottom-pr.top+6)+'px';m.style.left=(r.left-pr.left)+'px';m.style.width=Math.max(260,Math.min(300,r.width))+'px';
   setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!m.isConnected){document.removeEventListener('pointerdown',f,true);return}if(!m.contains(e.target)&&!btn.contains(e.target)){m.remove();document.removeEventListener('pointerdown',f,true)}},true))}
+const TEMP={quente:['🔥','Quente'],morno:['🌤','Morno'],frio:['❄️','Frio']};
+function tempChip(c,big){const t=TEMP[c.temp];if(!t)return '';return big?`<span class="tp ${c.temp}" title="Temperatura do cliente">${t[0]} <b>${t[1]}</b>${c.temp_why?` · ${esc(c.temp_why)}`:''}</span>`:`<span class="cz-h tp ${c.temp}" title="${esc(t[1]+(c.temp_why?' · '+c.temp_why:''))}">${t[0]} ${t[1]}</span>`}
 function cvRow(c){const sx=stageOf(c.stage),w=waitCls(c),un=c.unread&&c.last_dir==='in',tr=c.assigned_to===ME.user.id&&c.transfer_seen===false;
   const by=c.last_dir!=='out'?'':/\(IA\)/.test(c.last_by||'')?'<em class="cz-nz">✦ Nanda:</em> ':!c.last_by||c.last_by===ME.user.name?'<em>Você:</em> ':`<em>${esc(c.last_by.split(' ')[0])}:</em> `;
   const wm=waitMin(c),old=w&&w!=='off'&&wm>=1440;
@@ -6081,7 +6086,7 @@ function cvRow(c){const sx=stageOf(c.stage),w=waitCls(c),un=c.unread&&c.last_dir
   const lt=c.last_text==='📎 Anexo'&&c.channel==='instagram'?'🔗 Compartilhou um conteúdo':c.last_text||'';
   const pv=c.needs_human&&c.handoff_reason?`<em class="cz-why">Motivo:</em> ${esc(c.handoff_reason)}`:by+esc(lt);
   const first=(STAGES||[])[0],showSt=sx&&!(first&&sx.s.id===first.id);
-  const tags=`${c.internal?'<span class="cz-h nc">fora da base</span>':''}${c.old_line?'<span class="cz-h ol" title="Conversou com o número anterior da empresa. Ainda não falou com o número novo.">número antigo</span>':''}${c.needs_human?`<span class="cz-h ${c.handoff_urgent?'urg':''}">${c.handoff_urgent?'🚨 urgente':'🙋 pediu atendente'}</span>`:''}${tr?`<span class="cz-h tr">↪ de ${esc((c.transfer_by||'').split(' ')[0])}</span>`:''}${showSt?`<span class="cz-st" style="--sc:${stColor(sx.s,sx.i)}">${esc(sx.s.name)}</span>`:''}${c.team_id&&TMN(c.team_id)?`<span class="cz-st" style="--sc:${TMN(c.team_id).color}">${esc(TMN(c.team_id).name)}</span>`:''}${c.assigned_name?`<span class="cz-ow">${c.assigned_to===ME.user.id?'com você':'com '+esc(c.assigned_name.split(' ')[0])}</span>`:''}`;
+  const tags=`${tempChip(c)}${c.internal?'<span class="cz-h nc">fora da base</span>':''}${c.old_line?'<span class="cz-h ol" title="Conversou com o número anterior da empresa. Ainda não falou com o número novo.">número antigo</span>':''}${c.needs_human?`<span class="cz-h ${c.handoff_urgent?'urg':''}">${c.handoff_urgent?'🚨 urgente':'🙋 pediu atendente'}</span>`:''}${tr?`<span class="cz-h tr">↪ de ${esc((c.transfer_by||'').split(' ')[0])}</span>`:''}${showSt?`<span class="cz-st" style="--sc:${stColor(sx.s,sx.i)}">${esc(sx.s.name)}</span>`:''}${c.team_id&&TMN(c.team_id)?`<span class="cz-st" style="--sc:${TMN(c.team_id).color}">${esc(TMN(c.team_id).name)}</span>`:''}${c.assigned_name?`<span class="cz-ow">${c.assigned_to===ME.user.id?'com você':'com '+esc(c.assigned_name.split(' ')[0])}</span>`:''}`;
   const canRes=c.waiting||c.needs_human;
   return `<button class="ci cz ${CV.open===c.id?'on':''} ${un?'un':''}" data-c="${c.id}" title="${esc(c.name)}${w&&w!=='off'?' · esperando resposta há '+waitTxt(c):''}">
     <span class="avw ${w?'w-'+w:''}"><span class="av" style="background:${avc(c.name)}24;color:${avc(c.name)}">${initials(c.name)}</span>${CHI[c.channel]?`<i class="chb ${CHI[c.channel][0]}" title="${CHI[c.channel][1]}">${chIcon(c.channel)}</i>`:''}${w&&w!=='off'?`<em class="wtm">${waitShort(c)}</em>`:''}</span>
@@ -6189,7 +6194,7 @@ async function cvChat(full){
   box.innerHTML=`<div class="ch-top">
     <button class="ib back" id="cvBack" aria-label="Voltar para a lista">${svg('<path d="m15 18-6-6 6-6"/>')}</button>
     <span class="av" style="background:${avc(c.name)}">${initials(c.name)}</span>
-    <div class="who"><b>${esc(c.name)}</b><span>${c.ig_id?`<i class="chi ig">${IGI}</i>`:''}${c.ig_id&&c.wa_id?`<i class="chi wa">${WAI}</i>`:''}${esc(contactSub(c))}${c.ad?' · veio do anúncio':''}</span></div>
+    <div class="who"><b>${esc(c.name)}${(()=>{const l=(CV.list||[]).find(x=>x.id===c.id);return tempChip(l||c)})()}</b><span>${c.ig_id?`<i class="chi ig">${IGI}</i>`:''}${c.ig_id&&c.wa_id?`<i class="chi wa">${WAI}</i>`:''}${esc(contactSub(c))}${c.ad?' · veio do anúncio':''}${(()=>{const l=(CV.list||[]).find(x=>x.id===c.id)||c;return l.temp&&l.temp_why?' · '+esc(l.temp_why):''})()}</span></div>
     <div class="act">
      <label class="nsw ${mode}" title="Como a Nanda atua nesta conversa. ${MODE_DESC[mode]||''}"><span>Nanda</span><select id="cvMode"><option value="" ${!c.ai_mode?'selected':''}>${MODES[CV.ai?.default_mode||'copilot']}${innerWidth<860?'':' (padrão)'}</option>${Object.entries(MODES).map(([k,v])=>`<option value="${k}" ${c.ai_mode===k?'selected':''}>${v}</option>`).join('')}</select></label>
      ${!c.assigned_to?'<button class="btn sm p" id="cvMine" '+(c.needs_human?'hidden style="display:none" ':'')+'title="A conversa passa a ser sua: você vira o responsável e recebe os avisos dela">Assumir</button>':''}

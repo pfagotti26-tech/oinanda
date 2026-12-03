@@ -179,7 +179,8 @@ REGRAS QUE VOCÊ NUNCA QUEBRA:
 - Seu objetivo é ajudar e levar ao próximo passo (agendar, fechar, tirar a dúvida), sem pressionar.
 
 Responda SOMENTE com um JSON, sem nada antes ou depois (comece direto com a chave de abertura). O texto da reply é mensagem de WhatsApp: sem markdown, sem asteriscos, curto.
-{{"reply": "texto para o cliente (ou vazio)", "handoff": true|false, "reason": "motivo curto se handoff", "book": null ou {{"service_id": "id", "start": "AAAA-MM-DDTHH:MM", "pro_id": null}}, "slots": null ou {{"service_id": "id"}}, "origin": null ou "id da origem", "origin_detail": "", "marcos": [], "anotar": "", "valor": null, "valor_item": "", "etapa": null, "urgente": false, "faltou": ""}}
+{{"reply": "texto para o cliente (ou vazio)", "handoff": true|false, "reason": "motivo curto se handoff", "book": null ou {{"service_id": "id", "start": "AAAA-MM-DDTHH:MM", "pro_id": null}}, "slots": null ou {{"service_id": "id"}}, "origin": null ou "id da origem", "origin_detail": "", "marcos": [], "anotar": "", "valor": null, "valor_item": "", "etapa": null, "urgente": false, "faltou": "", "interesse": null, "interesse_motivo": ""}}
+"interesse": o quanto o cliente quer comprar ou marcar agora, lendo a conversa inteira: "quente" (quer marcar, pediu horário, perguntou como pagar, tem pressa), "morno" (perguntou preço ou detalhes, ainda decidindo, achou caro, vai pensar), "frio" (só curiosidade, disse que não quer, assunto que não é compra). Se ainda não dá para saber (só um "oi"), null. "interesse_motivo": o porquê em poucas palavras, sem o nome do cliente (ex.: "quer marcar para sábado", "achou caro").
 "faltou": quando o cliente perguntou algo que NÃO está no que você sabe e por isso você não respondeu ou chamou o time, escreva a dúvida como uma pergunta frequente curta e genérica, sem o nome do cliente (ex.: "Tem estacionamento?", "Atende convênio?"). Se você soube responder, ou o assunto é negociação, reclamação ou pedido de pessoa, deixe "".
 Se handoff for true, a reply deve avisar com gentileza que alguém do time vai continuar, sem inventar nome de pessoa (ex.: "Vou passar para o nosso time confirmar com você, já já te respondem por aqui.").
 "urgente" só com handoff true e só quando não pode esperar: problema de saúde ou reação a procedimento, cliente irritado ou reclamando, pedido de reembolso, ameaça (Procon, advogado), situação de segurança. Pedir desconto, preço ou vaga não é urgente."""
@@ -261,10 +262,12 @@ def parse(text):
                     'valor_item': str(d.get('valor_item') or '').strip()[:60],
                     'etapa': str(d['etapa'])[:24] if isinstance(d.get('etapa'), str) and d.get('etapa') else None,
                     'urgente': bool(d.get('urgente')) and bool(d.get('handoff')),
-                    'faltou': str(d.get('faltou') or '').strip()[:160]}
+                    'faltou': str(d.get('faltou') or '').strip()[:160],
+                    'interesse': d['interesse'] if d.get('interesse') in ('quente', 'morno', 'frio') else None,
+                    'interesse_motivo': str(d.get('interesse_motivo') or '').strip()[:80]}
         except (ValueError, TypeError): pass
     reply, hand, reason = salvage(text)
-    return {'reply': clean_reply(reply), 'handoff': hand, 'reason': reason, 'book': None, 'origin': None, 'origin_detail': '', 'marcos': [], 'anotar': '', 'valor': None, 'valor_item': '', 'etapa': None, 'urgente': False, 'faltou': ''}
+    return {'reply': clean_reply(reply), 'handoff': hand, 'reason': reason, 'book': None, 'origin': None, 'origin_detail': '', 'marcos': [], 'anotar': '', 'valor': None, 'valor_item': '', 'etapa': None, 'urgente': False, 'faltou': '', 'interesse': None, 'interesse_motivo': ''}
 
 def _img_block(r):
     """Foto recente do cliente vai como imagem para a Nanda enxergar (comprovante, print, foto de referência)."""
@@ -472,6 +475,9 @@ async def auto_reply(company_id, contact_id, msg_id):
     try:
         contact = await db.contacts.find_one({'id': contact_id}, {'_id': 0})
         if not contact: return
+        try:
+            import temperature; await temperature.on_inbound(company_id, contact)
+        except Exception: log.exception('falha ao calcular a temperatura do cliente')
         s = await settings_for(company_id)
         if s['paused']: s = {**s, 'default_mode': 'off'}  # pausada pelo time: não responde sozinha em nenhuma conversa
         cover = bool(contact.get('needs_human') or contact.get('ai_paused') == 'handoff')
@@ -861,6 +867,10 @@ async def del_example(eid: str, request: Request, user=Depends(managers)):
 
 async def apply_facts(company_id, contact, d):
     """O que a Nanda aprendeu vai para as Anotações do cliente e para o valor previsto, para o time não ter que reler a conversa."""
+    if d.get('interesse'):
+        try:
+            import temperature; await temperature.from_ai(contact, d['interesse'], d.get('interesse_motivo'))
+        except Exception: log.exception('falha ao gravar a temperatura do cliente')
     fresh = await db.contacts.find_one({'id': contact['id']}, {'_id': 0, 'notes': 1, 'value': 1, 'sales_count': 1}) or {}
     upd = {}
     fact = (d.get('anotar') or '').strip().rstrip('.')

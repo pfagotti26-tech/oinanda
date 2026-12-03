@@ -158,6 +158,9 @@ async def clean_sale(user, body: SaleIn, contact, skip_sale=None):
 async def refresh_contact(company, contact_id):
     """O valor do card no funil passa a ser a soma das vendas do cliente."""
     rows = await db.sales.find({'company_id': company['id'], 'contact_id': contact_id, 'status': 'ok'}, {'_id': 0, 'total': 1, 'date': 1}).to_list(1000)
+    prev = await db.contacts.find_one({'id': contact_id}, {'_id': 0, 'sales_count': 1}) or {}
+    if len(rows) > (prev.get('sales_count') or 0):  # virou cliente (ou comprou de novo): a temperatura da negociação sai
+        await db.contacts.update_one({'id': contact_id}, {'$unset': {'temp': 1, 'temp_why': 1, 'temp_by': 1, 'temp_at': 1}})
     await db.contacts.update_one({'id': contact_id}, {'$set': {'value': round(sum(r['total'] for r in rows), 2) if rows else None, 'sales_count': len(rows),
                                                               'first_sale_at': min((r['date'] for r in rows), default=None), 'last_sale_at': max((r['date'] for r in rows), default=None)}})
     from wallet import refresh_holdings
