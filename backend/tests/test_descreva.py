@@ -30,6 +30,10 @@ def test_descreve_confere_e_salva(monkeypatch):
         core = {x['key']: x['done'] for x in c.get('/api/setup').json()['core']}
         assert core['contar']  # sobre, preços e horário vieram juntos
         assert c.get('/api/agenda/settings').json()['hours']['5'] == [['09:00', '13:00']]
+        svs = {x['name']: x for x in c.get('/api/agenda/settings').json()['services']}
+        assert svs['Limpeza de pele']['duration'] == 60 and svs['Limpeza de pele']['price'] == 180 and 'Botox' not in svs  # só o que tem duração vira horário
+        prods = [x['name'] for x in c.get('/api/products').json()]
+        assert prods.count('Limpeza de pele') == 1  # um lugar só: a agenda não duplica o item
 
 def test_site_so_endereco_publico():
     with TestClient(app, base_url='https://testserver') as c:
@@ -53,3 +57,26 @@ def test_monte_com_toques_preco_fixo_a_partir_e_sob_consulta(monkeypatch):
         assert 'Tolerância de 15 minutos' in s['rules'] and 'Tem estacionamento' in s['knowledge'] and 'Botox: valor sob consulta' in s['knowledge']
         c.post('/api/ai/test', json={'messages': [{'dir': 'in', 'text': 'oi'}]})
         assert '- Drenagem: a partir de R$ 150' in seen[-1] and '- Limpeza de pele: R$ 180' in seen[-1] and '- Botox: preço sob consulta' in seen[-1]
+
+def test_conte_por_foto_e_audio(monkeypatch):
+    import media
+    seen = {}
+    async def fake_llm(system, msgs, **k):
+        seen['content'] = msgs[0]['content']; return OUT, {'input_tokens': 5, 'output_tokens': 5}
+    monkeypatch.setattr(ai, 'llm', fake_llm)
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Lívia', 'email': 'ds3@x.com', 'password': 'senha-forte-1', 'company': 'Bella', 'segment': 'clinica'})
+        png = b'\x89PNG\r\n\x1a\n' + b'0' * 3000
+        r = c.post('/api/ai/describe/media', files={'file': ('tabela.png', png, 'image/png')})
+        assert r.status_code == 200 and r.json()['items'][0]['name'] == 'Limpeza de pele'
+        assert seen['content'][0]['type'] == 'image' and seen['content'][0]['source']['media_type'] == 'image/png'
+        assert c.post('/api/ai/describe/media', files={'file': ('x.pdf', b'%PDF' * 900, 'application/pdf')}).status_code == 400
+        monkeypatch.delenv('TRANSCRIBE_API_KEY', raising=False)
+        assert c.get('/api/ai/describe/caps').json()['audio'] is False
+        r = c.post('/api/ai/describe/media', files={'file': ('a.webm', b'0' * 5000, 'audio/webm')}); assert r.status_code == 400 and 'Escreva' in r.json()['detail']
+        monkeypatch.setenv('TRANSCRIBE_API_KEY', 'k')
+        async def fake_tr(data, mime, fn): return 'Sou da Clínica Bella em Moema, limpeza de pele 180 reais, atendo de segunda a sexta das nove às sete.'
+        monkeypatch.setattr(media, 'transcribe', fake_tr)
+        r = c.post('/api/ai/describe/media', files={'file': ('a.webm', b'0' * 5000, 'audio/webm')}).json()
+        assert r['heard'].startswith('Sou da Clínica Bella') and 'limpeza de pele 180' in seen['content']
+        assert c.get('/api/setup').json()['core'][0]['done'] is False  # nada salvo antes de conferir

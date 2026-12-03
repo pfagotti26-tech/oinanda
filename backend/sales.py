@@ -38,6 +38,9 @@ async def sync_agenda(company):
     s = await agenda.settings_for(company)
     for sv in s.get('services') or []:
         p = await db.products.find_one({'company_id': company['id'], 'service_id': sv['id']}, {'_id': 0})
+        if not p:  # já existe com o mesmo nome (veio do "Ensinar a Nanda"): liga ao serviço em vez de duplicar
+            p = await db.products.find_one({'company_id': company['id'], 'service_id': {'$exists': False}, 'name': {'$regex': f'^{re.escape(sv["name"].strip())}$', '$options': 'i'}}, {'_id': 0})
+            if p: await db.products.update_one({'id': p['id']}, {'$set': {'service_id': sv['id']}}); p = {**p, 'service_id': sv['id']}
         if not p:
             await db.products.insert_one({'id': uid(), 'company_id': company['id'], 'service_id': sv['id'], 'name': sv['name'], 'category': 'Agenda',
                                           'price': sv.get('price'), 'kind': 'servico', 'active': True, 'created_at': now()})
