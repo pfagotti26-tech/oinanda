@@ -33,3 +33,8 @@ def test_cadastro_guarda_de_onde_veio():
         r = c.post('/api/auth/signup', json={'name': 'Sem Utm', 'email': 'sutm@x.com', 'password': 'senha-forte-1', 'company': 'Direto', 'segment': 'loja'})
         assert r.status_code == 200
         assert 'acq' not in c.portal.call(lambda: db.companies.find_one({'name': 'Direto'}, {'_id': 0}))
+
+def test_resposta_da_nanda_nao_vaza_marcacao_interna():
+    import ai
+    assert ai.clean_reply('Qual horário fica melhor? <reasoning_effort>1</reasoning_effort> Perfeito! Segue a lista') == 'Qual horário fica melhor?'
+    assert ai.clean_reply('Custa R$ 5 e o prazo é < 10 dias') == 'Custa R$ 5 e o prazo é < 10 dias'

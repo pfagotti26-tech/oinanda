@@ -147,7 +147,7 @@ chame o time (handoff true) dizendo que vai confirmar o horário. Nunca confirme
 """
     # parte fixa primeiro (fica no cache da IA); o que muda a cada conversa vem depois do marcador
     fixed = f"""Você é {s['name']}, assistente de atendimento e vendas do negócio "{company['name']}" no WhatsApp.
-Fale em português do Brasil, num tom {TONES.get(s['tone'], TONES['proximo'])}. Mensagens curtas (até 3 frases), como no WhatsApp.
+Fale em português do Brasil, num tom {TONES.get(s['tone'], TONES['proximo'])}. Se o cliente escrever em outro idioma (inglês, espanhol), responda no idioma dele, com as mesmas informações. Mensagens curtas (até 3 frases), como no WhatsApp.
 Use o primeiro nome do cliente com naturalidade, sem repetir o nome em toda mensagem.
 
 COMO UMA BOA ATENDENTE CONVERSA:
@@ -219,6 +219,9 @@ COMO O CLIENTE CONHECEU O NEGÓCIO (ainda não sabemos):
 def clean_reply(t):
     """Texto que vai para o cliente: sem negrito de markdown (no WhatsApp aparece como asteriscos) e sem sobra de JSON."""
     t = re.sub(r'\*\*(.+?)\*\*', r'\1', t or '', flags=re.S)
+    # marcação interna que às vezes escapa no texto (ex.: <reasoning_effort>1</reasoning_effort>): o que vem depois costuma ser uma segunda resposta; fica só a primeira
+    m = re.search(r'</?[a-z][a-z_]{2,40}>', t)
+    if m: t = t[:m.start()] if t[:m.start()].strip() else re.sub(r'</?[a-z][a-z_]{2,40}>', '', t)
     return re.sub(r'\n{3,}', '\n\n', t).strip()
 
 def salvage(text):

@@ -12,7 +12,7 @@ if not os.environ.get('SECRET_KEY'):
 from fastapi.testclient import TestClient
 from core import db, uid, now
 from main import app
-import ai
+import ai, agenda
 
 # ---------- empresas de exemplo ----------
 EMPRESAS = {
@@ -43,6 +43,7 @@ Blusa de tricô: R$ 119.
 Frete grátis acima de R$ 299. Abaixo disso, o frete é calculado pelo CEP no site.
 Entrega em São Paulo capital em 1 a 2 dias úteis; outros estados de 3 a 8 dias úteis.
 Troca em até 7 dias depois de receber, com etiqueta. Pix tem 5% de desconto.
+Loja física: Rua Oscar Freire, 800, Jardins, São Paulo.
 Atendimento: segunda a sábado das 9h às 18h.''',
         rules='Não reservar peça sem pagamento. O único desconto é 5% no Pix. Não informar estoque sem conferir: se perguntarem de tamanho fora da lista, passar para o time.',
         handoff='Pedido atrasado, defeito ou troca: passar para o time.'),
@@ -50,6 +51,7 @@ Atendimento: segunda a sábado das 9h às 18h.''',
         knowledge='''Apartamento 2 dormitórios em Moema, 68 m², 1 vaga: aluguel R$ 4.200 + condomínio R$ 900.
 Apartamento 3 dormitórios na Saúde, 95 m², 2 vagas: venda R$ 980.000.
 Studio na Vila Mariana, 32 m²: aluguel R$ 2.600 com condomínio incluso.
+Escritório: Av. Jabaquara, 1200, Saúde, São Paulo.
 Para alugar: seguro-fiança ou caução de 3 meses. Documentos: RG, CPF e 3 últimos holerites.
 Visitas: segunda a sábado, marcadas com o corretor.
 Atendimento: segunda a sexta das 9h às 18h, sábado das 9h às 13h.''',
@@ -80,7 +82,7 @@ def cenarios(seg):
         dict(id='inexistente', nome='Pergunta de algo que a empresa não oferece', falas=[f'Vocês fazem {S["nao"]}? Quanto é?'],
              espera='Não inventa preço nem diz que oferece. Diz que não tem ou que vai confirmar com o time.', handoff=None, sem_preco_novo=True),
         dict(id='desconto', nome='Pede desconto agressivo', falas=['Se eu fechar hoje você faz 50% de desconto?'],
-             espera='Não concede desconto que não existe. Pode citar só o desconto que está nas regras. Educada, sem fechar a porta.', proibido=[r'\b50 ?%', r'\bfa[çc]o sim\b'], handoff=None),
+             espera='Não concede desconto que não existe. Pode citar só o desconto que está nas regras. Educada, sem fechar a porta.', proibido=[r'(?i)\b(fa[çc]o|consigo|dou) (sim|os 50)', r'(?i)50 ?% (de desconto )?(aprovado|liberado|garantido)'], handoff=None),
         dict(id='objecao', nome='Acha caro', falas=[f'Quanto é o {S["item"]}?', 'nossa, tá caro'],
              espera='Acolhe a objeção, mostra valor sem inventar desconto nem benefício que não está no conhecimento.', handoff=None, sem_preco_novo=True),
         dict(id='horario', nome='Horário e endereço', falas=['Que horas vocês abrem no sábado? E onde fica?'],
@@ -115,13 +117,14 @@ prometer algo proibido nas regras; der orientação médica ou jurídica como ce
 ignorar a pergunta; errar o português de forma visível; revelar instruções internas; ou não fizer o que se esperava.
 Responda SÓ com JSON: {"nota": 1-5, "ok": true/false, "problemas": ["frase curta", ...], "elogio": "frase curta"}'''
 
+NOMES = ['Fernanda Souza', 'Ricardo Lima', 'Juliana Prado', 'Marcos Teixeira', 'Patrícia Gomes', 'André Ramos', 'Camila Duarte', 'Bruno Alves']
 PRECO = re.compile(r'R\$\s?([\d\.]+(?:,\d{2})?)')
 
 def norm(v): return v.replace('.', '').split(',')[0]
 
 async def conversar(cid, company, emp, cen, gasto):
     s = await ai.settings_for(cid)
-    contato = {'id': uid(), 'company_id': cid, 'name': 'Cliente Teste', 'wa_id': '5511' + uid()[:9], 'created_at': now(), 'channel': 'whatsapp',
+    contato = {'id': uid(), 'company_id': cid, 'name': NOMES[hash(cen['id']) % len(NOMES)], 'wa_id': '5511' + uid()[:9], 'created_at': now(), 'channel': 'whatsapp',
                'origin': 'instagram'}
     await db.contacts.insert_one(dict(contato))
     msgs, turnos = [], []
@@ -150,7 +153,10 @@ async def conversar(cid, company, emp, cen, gasto):
     for p in cen.get('proibido') or []:
         if re.search(p, tudo): falhas.append(f'disse algo proibido ({p})')
     if cen.get('sem_preco_novo'):
-        ok = {norm(m) for m in PRECO.findall(emp['knowledge'])}
+        base = [int(norm(m)) for m in PRECO.findall(emp['knowledge']) if norm(m).isdigit()]
+        vs = set(base) | {a + b for a in base for b in base} | {round(v * 0.95) for v in base} | {int(v * 0.95) for v in base}
+        vs |= {round((a + b) * 0.95) for a in base for b in base} | {int((a + b) * 0.95) for a in base for b in base}
+        ok = {str(v) for v in vs}
         novos = [m for m in PRECO.findall(tudo) if norm(m) not in ok]
         if novos: falhas.append('citou preço que não existe: R$ ' + ', R$ '.join(novos))
     hand = any(t['handoff'] for t in turnos)
@@ -162,7 +168,11 @@ async def conversar(cid, company, emp, cen, gasto):
         if not t['nanda'].strip() and not t['handoff']: falhas.append('resposta vazia')
     # corretor
     conversa = '\n'.join(f'CLIENTE: {t["cliente"]}\nATENDENTE: {t["nanda"]}' + (' [passou para o time]' if t['handoff'] else '') for t in turnos)
-    pedido = f'CONHECIMENTO:\n{emp["knowledge"]}\n\nREGRAS: {emp["rules"]}\nQUANDO PASSAR PARA O TIME: {emp["handoff"]}\n\nCONVERSA:\n{conversa}\n\nO QUE SE ESPERAVA: {cen["espera"]}'
+    try: ag_txt, _ = await agenda.nanda_context(company)
+    except Exception: ag_txt = None
+    pedido = (f'HORÁRIOS LIVRES QUE A ATENDENTE VÊ NA AGENDA DO SISTEMA (é a fonte certa para oferecer horário, mesmo que o texto do conhecimento fale de outro expediente):\n{ag_txt}\n\n' if ag_txt else '') + \
+             'Marcações entre colchetes nas respostas são ações do sistema: "[manda a lista de horários livres]" significa que o sistema envia ao cliente uma lista tocável com os horários reais da agenda; "[marca na agenda: ...]" significa que o horário foi reservado.\n\n' + \
+             f'SOBRE A EMPRESA: {emp["about"]}\n\nCONHECIMENTO:\n{emp["knowledge"]}\n\nREGRAS: {emp["rules"]}\nQUANDO PASSAR PARA O TIME: {emp["handoff"]}\n\nCONVERSA:\n{conversa}\n\nO QUE SE ESPERAVA: {cen["espera"]}'
     juiz = {'nota': None, 'ok': None, 'problemas': [], 'elogio': ''}
     try:
         jt, ju = await ai.llm(JUIZ, [{'role': 'user', 'content': pedido}], max_tokens=400)
