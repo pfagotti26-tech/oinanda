@@ -477,7 +477,7 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
 <section id="perguntas" style="padding-top:0"><div class="wrap">
  <div class="head"><h2>Perguntas de quem está começando</h2></div>
  <div class="faq">
-<details><summary>A Nanda dá orientação clínica?</summary><p>Não. Ela tira dúvidas de preço, horário e preparo que a clínica ensinou. Qualquer pergunta clínica, reação ou queixa vai para a equipe na hora.</p></details><details><summary>Ela cobra o sinal?</summary><p>Se você quiser, ela manda a sua chave Pix ou o link de pagamento que você já usa. O dinheiro cai direto na sua conta.</p></details><details><summary>Funciona com a agenda que eu já uso?</summary><p>A agenda fica no Oi Nanda, por profissional e por sala. Se você usa o Google Agenda, ele sincroniza.</p></details><details><summary>E a LGPD?</summary><p>Cada pessoa do time só vê o que o papel dela permite, e fica registrado quem fez o quê. A paciente pode pedir para sair da lista a qualquer momento.</p></details>
+<details><summary>A Nanda dá orientação clínica?</summary><p>Não. Ela tira dúvidas de preço, horário e preparo que a clínica ensinou. Qualquer pergunta clínica, reação ou queixa vai para a equipe na hora.</p></details><details><summary>Ela cobra o sinal?</summary><p>Se você quiser, ela manda a sua chave Pix ou o link de pagamento que você já usa. O dinheiro cai direto na sua conta.</p></details><details><summary>Funciona com a agenda que eu já uso?</summary><p>A agenda fica no Oi Nanda, por profissional. Se você usa o Google Agenda, ele sincroniza.</p></details><details><summary>E a LGPD?</summary><p>Cada pessoa do time só vê o que o papel dela permite, e fica registrado quem fez o quê. A paciente pode pedir para sair da lista a qualquer momento.</p></details>
   <details><summary>Vou perder o meu WhatsApp Business?</summary><p>Não. A Nanda entra junto com o app que você já usa. Você continua respondendo pelo celular quando quiser, e tudo fica no mesmo histórico.</p></details>
   <details><summary>Minha cliente vai perceber que é um robô?</summary><p>A Nanda se apresenta pelo nome, fala do seu jeito e nunca finge ser humana se perguntarem. O que a cliente percebe é que foi respondida em segundos.</p></details>
   <details><summary>E se a Nanda errar?</summary><p>Ela só fala o que está nos seus preços e nas suas regras. Fora disso, chama o time. Você pode pausar por conversa com um toque.</p></details>
@@ -536,6 +536,14 @@ const N={
   m:[['in','Oi! Tem o vestido verde do post no M?'],['out','Oi, Camila! Tenho sim, o midi verde no M sai R$ 189. Quer que eu separe?'],['in','quero! manda pra Campinas?'],['out','Mando sim, o frete fica R$ 18. Te envio o link de pagamento?'],['in','manda'],['note','💳 Pagamento aprovado · R$ 207 · separar para envio']],
   l:[['Camila Prado','manda','agora'],['Bia S.','Tem no P?','30 min'],['Lu Reis','Chegou lindo!','3 h']]}
 };
+N.studio={t:'Studio',c:'#5B47C9',who:['Juliana Reis','Instagram'],h:'21:12',st:['Novo contato','Experimental marcada','Fez a aula','Matriculou'],at:1,
+ sum:'Quer pilates para dor nas costas. Experimental marcada sábado, 9h. Prefere manhã.',
+ m:[['in','Oi! Quanto é o pilates?'],['out','Oi, Juliana! O plano de 2x por semana sai R$ 320 por mês, e a primeira aula é grátis. Quer marcar uma experimental?'],['in','quero! sábado de manhã tem?'],['out','Tenho sábado às 9h ou às 10h. Qual fica melhor?'],['in','9h'],['note','Aula experimental marcada · sábado, 9h']],
+ l:[['Juliana Reis','9h','agora'],['Marcos P.','Paguei o trimestral!','20 min'],['Renata','Tem aula domingo?','1 h']]};
+N.info={t:'Infoproduto',c:'#0E7C86',who:['Bruno Alves','WhatsApp'],h:'22:40',st:['Novo lead','Interessado','Link enviado','Comprou'],at:3,
+ sum:'Viu a aula 3, estava com dúvida sobre parcelamento. Comprou em 12x no cartão.',
+ m:[['in','Vi a aula 3. O curso serve pra quem tá começando?'],['out','Serve sim, Bruno! O módulo 1 começa do zero e você tem 7 dias de garantia. Quer o link?'],['in','parcela em 12x?'],['out','Parcela sim, em até 12x no cartão. Aqui está o link: pay.exemplo.com/curso'],['in','comprei!'],['note','Venda aprovada · entrou no funil']],
+ l:[['Bruno Alves','comprei!','agora'],['Carla M.','Gerei o boleto','30 min'],['Diego','Tem certificado?','1 h']]};
 const K=Object.keys(N);let cur=null,timers=[];
 const $=s=>document.querySelector(s),ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
 $('#tabs').innerHTML=K.map(k=>`<button role="tab" data-k="${k}" aria-selected="false">${N[k].t}</button>`).join('');
