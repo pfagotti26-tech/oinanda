@@ -4137,6 +4137,18 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .fm-sh h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:18px 0 8px}
 .fm-mv{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}.fm-mv button{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:#fff;padding:13px 14px;font:inherit;font-size:15px;text-align:left}.fm-mv button:last-child{border:0}.fm-mv i{width:9px;height:9px;border-radius:50%;background:var(--sc)}.fm-mv .cur{background:var(--tint);font-weight:700}.fm-mv small{color:var(--ink3);font-weight:500}
 .fm-wl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fm-full{display:block;margin:14px auto 2px}
+.fm-top{gap:6px!important}.fm-seg{display:flex;background:#F1EBE5;border-radius:12px;padding:3px}.fm-seg button{border:0;background:none;border-radius:9px;padding:7px 14px;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink3)}.fm-seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,33,43,.08)}
+.fm-top .sp{flex:1}.fm-ib{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink2)}.fm-ib svg{width:18px;height:18px}.fm-ib.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fm-q{margin:0 0 12px}.fm-q[hidden]{display:none}.fm-q button{border:0;background:none;font-size:20px;color:var(--ink3);padding:0 4px}
+.fm-sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:4px 2px 14px}.fm-fc{margin-left:auto;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700}
+.fm-st button{min-width:0!important;display:flex;align-items:center;gap:7px;padding:8px 12px!important;border-radius:999px!important;font-size:13.5px;font-weight:700;white-space:nowrap}.fm-st button b{font-size:12px;background:#F1EBE5;color:var(--ink2);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums}.fm-st button i{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:none}
+.fm-st .on b{background:rgba(255,255,255,.18);color:#fff}.fm-st .z:not(.on){color:var(--ink3)}
+.fm-sh2{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;font-size:13px}.fm-sh2 .dot{width:9px;height:9px;border-radius:50%}.fm-sh2 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fm-sh2 .n{color:var(--ink3);white-space:nowrap}.fm-sh2 .sp{flex:1}.fm-sh2 .pg{display:flex;gap:4px}.fm-sh2 .pg i{width:6px;height:6px;border-radius:50%;background:#DDD3CA}.fm-sh2 .pg i.on{background:var(--ink);width:16px;border-radius:3px}
+.fm-l{gap:0!important;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0!important}
+.fm-l .fm-c{border:0;border-radius:0;border-bottom:1px solid #F3EEE9;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;cursor:pointer;padding:13px 12px 13px 14px}.fm-l .fm-c:last-child{border-bottom:0}.fm-l .fm-c:active{background:#FBF6F2}
+.fm-qc{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ok)}.fm-qc svg{width:17px;height:17px}
+.fm-l .vm-e{background:none}
+.fm-pv .fm-c{grid-template-columns:40px minmax(0,1fr)}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -7366,12 +7378,16 @@ const FMF=[['all','Todos'],['mine','Meus'],['unassigned','Sem dono'],['waiting',
 const daysIn=c=>{const t=c.stage_at||c.created_at;if(!t)return null;return Math.floor((Date.now()-new Date(t))/864e5)};
 async function fmView(){const mgr=['owner','manager'].includes(ME.user.role),post=FN.pipe==='posvenda';
   $('#page').innerHTML=`<div class="vm fm">
-    <div class="fm-top"><div class="vm-tabs" role="tablist"><button class="${post?'':'on'}" data-pp="vendas">Vendas</button><button class="${post?'on':''}" data-pp="posvenda">Pós-venda</button></div>
-      ${mgr?`<div class="mnw"><button class="ib fm-more" id="fmMore" aria-label="Mais opções" aria-haspopup="true">⋯</button><div class="mn hide" id="fmMn">${post?'<button data-fx="seg">Criar a partir de um público</button>':'<button data-fx="st">Editar etapas</button>'}<button data-fx="help">Como usar o funil</button></div></div>`:''}</div>
-    <div class="fm-sum" id="fmSum"></div>
-    <div class="fm-bar"><label class="vm-q">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="fmQ" placeholder="Buscar cliente" value="${esc(FN.q||'')}"></label><button class="fm-fb" id="fmFb">${svg('<path d="M4 6h16M7 12h10M10 18h4"/>')}<span id="fmFl"></span></button></div>
-    <div class="fm-st" id="fmSt" role="tablist"></div><div id="fmAl"></div><div id="fmL" class="fm-l"></div>
+    <div class="fm-top"><div class="fm-seg" role="tablist"><button class="${post?'':'on'}" data-pp="vendas">Vendas</button><button class="${post?'on':''}" data-pp="posvenda">Pós-venda</button></div><span class="sp"></span>
+      <button class="fm-ib ${FN.q?'on':''}" id="fmSb" aria-label="Buscar">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button>
+      <button class="fm-ib" id="fmFb" aria-label="Filtrar">${svg('<path d="M4 6h16M7 12h10M10 18h4"/>')}<i id="fmFd"></i></button>
+      ${mgr?`<div class="mnw"><button class="fm-ib" id="fmMore" aria-label="Mais opções" aria-haspopup="true">${svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')}</button><div class="mn hide" id="fmMn">${post?'<button data-fx="seg">Criar a partir de um público</button>':'<button data-fx="st">Editar etapas</button>'}<button data-fx="help">Como usar o funil</button></div></div>`:''}</div>
+    <label class="vm-q fm-q" id="fmQw" ${FN.q?'':'hidden'}>${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="fmQ" placeholder="Buscar cliente" value="${esc(FN.q||'')}"><button type="button" id="fmQx" aria-label="Fechar busca">×</button></label>
+    <div class="fm-sum" id="fmSum"></div><span id="fmFl" hidden></span>
+    <div class="fm-st" id="fmSt" role="tablist"></div><div id="fmAl"></div><div class="fm-sh2" id="fmSh"></div><div id="fmL" class="fm-l ${post?'fm-pv':''}"></div>
     <button class="vm-fab" id="fmNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>${post?'Oportunidade':'Contato'}</span></button></div>`;
+  $('#fmSb').onclick=()=>{const w=$('#fmQw');w.hidden=!w.hidden;if(!w.hidden)$('#fmQ').focus();else if(FN.q){FN.q='';$('#fmQ').value='';fmDraw(true)}};
+  $('#fmQx').onclick=()=>{FN.q='';$('#fmQ').value='';$('#fmQw').hidden=true;$('#fmSb').classList.remove('on');fmDraw(true)};
   document.querySelectorAll('.fm [data-pp]').forEach(b=>b.onclick=()=>{FN.pipe=b.dataset.pp;FN.ms=null;syncUrl();fmView()});
   if($('#fmMore')){const mn=$('#fmMn');$('#fmMore').onclick=e=>{e.stopPropagation();mn.classList.toggle('hide')};document.addEventListener('click',()=>mn.classList.add('hide'),{once:true});
     mn.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const k=b.dataset.fx;if(k==='st')stagesEditor();if(k==='seg'){CL.tab='seg';go('clientes')}if(k==='help'&&HP_VIEW.funil)hpOpen(HP_VIEW.funil)})}
@@ -7413,17 +7429,20 @@ async function fmDraw(local){const post=FN.pipe==='posvenda',me=ME.user.id;
   // etapa escolhida: a lembrada, ou a primeira com alguém
   const vis=stages.filter(s=>s.kind!=='lost'||FN.showLost||items.some(x=>x.stage===s.id));
   if(!FN.ms||!stages.some(s=>s.id===FN.ms))FN.ms=(vis.find(s=>items.some(x=>x.stage===s.id))||vis[0]||{}).id;
-  $('#fmSum').innerHTML=sum;$('#fmFl').textContent=(FMF.find(x=>x[0]===(FN.f||'all'))||FMF[0])[1];$('#fmFb').classList.toggle('on',(FN.f||'all')!=='all');
-  $('#fmSt').innerHTML=vis.map(s=>{const xs=items.filter(x=>x.stage===s.id),v=xs.reduce((a,x)=>a+(x.value||0),0);return `<button role="tab" data-ms="${s.id}" class="${s.id===FN.ms?'on':''}" style="--sc:${s.color}"><span><i></i>${esc(s.name)}</span><small>${xs.length}${v?' · '+brl(v):''}</small></button>`}).join('');
+  const ff=FN.f||'all';$('#fmSum').innerHTML=sum+(ff!=='all'?`<button class="fm-fc" id="fmFc">${(FMF.find(x=>x[0]===ff)||FMF[0])[1]} ×</button>`:'');$('#fmFb').classList.toggle('on',ff!=='all');if($('#fmFc'))$('#fmFc').onclick=()=>{FN.f='all';fmDraw(true)};
+  $('#fmSt').innerHTML=vis.map((s,i)=>{const n=items.filter(x=>x.stage===s.id).length;return `<button role="tab" data-ms="${s.id}" class="${s.id===FN.ms?'on':''} ${n?'':'z'}" style="--sc:${s.color}"><i></i>${esc(s.name)}<b>${n}</b></button>`}).join('');
+  {const cs=vis.find(s=>s.id===FN.ms)||{},xs=items.filter(x=>x.stage===FN.ms),v=xs.reduce((a,x)=>a+(x.value||0),0),ix=vis.indexOf(cs);
+   $('#fmSh').innerHTML=cs.id?`<span class="dot" style="background:${cs.color}"></span><b>${esc(cs.name)}</b><span class="n">${xs.length} ${xs.length===1?'cliente':'clientes'}${v?' · '+brl(v):''}</span><span class="sp"></span><span class="pg">${vis.map((s,i)=>`<i class="${i===ix?'on':''}"></i>`).join('')}</span>`:''}
   $('#fmAl').innerHTML=alert;
   const cur=items.filter(x=>x.stage===FN.ms);
-  $('#fmL').innerHTML=cur.length?cur.map(x=>`<button class="fm-c" data-k="${x.id}"><span class="av" style="background:${avc(x.name)}">${initials(x.name)}${x.unread?'<em></em>':''}</span>
+  $('#fmL').innerHTML=cur.length?cur.map(x=>`<div class="fm-c" data-k="${x.id}" role="button" tabindex="0"><span class="av" style="background:${avc(x.name)}">${initials(x.name)}${x.unread?'<em></em>':''}</span>
      <span class="t"><span class="r1"><b>${esc(x.name)}</b>${x.value?`<span class="vl">${brl(x.value)}</span>`:''}</span>${x.line?`<span class="r2">${esc(x.line)}</span>`:''}
-     ${x.chips.length||x.own?`<span class="r3">${x.chips.join('')}${x.own?`<span class="fm-o">${x.own.split(' ')[0]===ME.user.name.split(' ')[0]?'com você':'com '+esc(x.own.split(' ')[0])}</span>`:''}</span>`:''}</span></button>`).join('')
+     ${x.chips.length||x.own?`<span class="r3">${x.chips.join('')}${x.own?`<span class="fm-o">${x.own.split(' ')[0]===ME.user.name.split(' ')[0]?'com você':'com '+esc(x.own.split(' ')[0])}</span>`:''}</span>`:''}</span>${post?'':`<button class="fm-qc" data-qc="${x.id}" aria-label="Abrir conversa">${svg('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>')}</button>`}</div>`).join('')
     :`<p class="vm-e">${FN.q||(FN.f&&FN.f!=='all')?'Ninguém nesta etapa com esse filtro.':'Ninguém nesta etapa.'}</p>`;
   const on=$('#fmSt .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
   document.querySelectorAll('#fmSt [data-ms]').forEach(b=>b.onclick=()=>{FN.ms=b.dataset.ms;fmDraw(true)});
   document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{FN.f=b.dataset.sf;FN.ms=null;fmDraw(true)});
+  document.querySelectorAll('#fmL [data-qc]').forEach(b=>b.onclick=e=>{e.stopPropagation();CV.open=b.dataset.qc;CV.filter='all';CV.sub='';CV.ch='';go('conversas')});
   document.querySelectorAll('#fmL [data-k]').forEach(b=>b.onclick=()=>{const x=items.find(i=>i.id===b.dataset.k);post?oppDetail(x.raw):fmSheet(x.raw)})}
 function fmSheet(c){const st=STAGES,cur=st.find(s=>s.id===c.stage),won=st.find(s=>s.kind==='won'),lost=st.find(s=>s.kind==='lost');
   const o=overlay(`<div class="modal fm-sh"><div class="fm-sh-h"><span class="av" style="background:${avc(c.name)}">${initials(c.name)}</span><span><b>${esc(dispName(c.name))}</b><small>${esc(cur?cur.name:'')}${c.value&&!c.bought?' · '+brl(c.value):''}${c.temp?' · '+(TEMP[c.temp]||['',''])[1]:''}</small></span><button class="x" aria-label="Fechar">×</button></div>
