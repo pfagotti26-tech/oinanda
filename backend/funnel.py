@@ -69,7 +69,7 @@ async def stages_for(company):
     return fresh.get('stages') or st
 
 CARD_FIELDS = {'_id': 0, 'id': 1, 'name': 1, 'wa_id': 1, 'stage': 1, 'value': 1, 'tags': 1, 'assigned_to': 1, 'last_at': 1, 'last_text': 1,
-               'last_dir': 1, 'needs_human': 1, 'unread': 1, 'stage_at': 1, 'created_at': 1, 'source': 1, 'last_in_at': 1, 'ad': 1,
+               'last_dir': 1, 'needs_human': 1, 'unread': 1, 'stage_at': 1, 'temp': 1, 'temp_why': 1, 'created_at': 1, 'source': 1, 'last_in_at': 1, 'ad': 1,
                'last_by': 1, 'channel': 1, 'handoff_urgent': 1, 'resolved_at': 1, 'noreply_at': 1}
 
 async def settle_won(company, stages=None, contact_id=None):
@@ -103,6 +103,8 @@ async def funnel(mine: bool = False, user=Depends(current_user)):
         from inbox import waiting
         r['waiting'] = waiting(r)
         r['bought'] = bool(r.get('sales_count'))  # valor do card = o que já comprou, não negociação
+        import temperature
+        r['temp'], r['temp_why'] = temperature.effective(r)
         for k in ('resolved_at', 'noreply_at', 'internal', 'sales_count', 'wa_last_in_at', 'ig_last_in_at', 'fb_last_in_at', 'tg_last_in_at', 'em_last_in_at'): r.pop(k, None)
         li = aware(r.pop('last_in_at', None))
         from channels import window_of
