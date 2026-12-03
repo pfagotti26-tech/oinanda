@@ -24,7 +24,7 @@ def debounce(): return float(os.environ.get('AI_DEBOUNCE', '4'))  # espera o cli
 HUMAN_WORDS = re.compile(r'\b(atendente|humano|humana|pessoa de verdade|falar com (alg[uú]em|uma pessoa|o dono|a dona|gerente)|reclama|procon|absurdo)\b', re.I)
 
 BLOCKS = ['about', 'offer', 'goal', 'qualify', 'rules', 'faq', 'knowledge', 'handoff']
-DEFAULTS = {'name': 'Nanda', 'tone': 'proximo', 'default_mode': 'copilot', 'signature': True, **{b: '' for b in BLOCKS}}
+DEFAULTS = {'name': 'Nanda', 'tone': 'proximo', 'default_mode': 'copilot', 'signature': True, 'off_hours_only': False, **{b: '' for b in BLOCKS}}
 TONES = {'proximo': 'próximo, simpático e direto, como uma boa atendente de WhatsApp', 'formal': 'educado e mais formal',
          'descontraido': 'descontraído e animado, com no máximo um emoji por mensagem'}
 
@@ -482,6 +482,9 @@ async def auto_reply(company_id, contact_id, msg_id):
             contact = await db.contacts.find_one({'id': contact_id}, {'_id': 0})
             if not contact or not (contact.get('needs_human') or contact.get('ai_paused') == 'handoff'): return
         mode = 'auto' if cover else ('off' if s['paused'] else (contact.get('ai_mode') or s['default_mode']))
+        if mode == 'auto' and not cover and s.get('off_hours_only') and not contact.get('ai_mode'):
+            from inbox import open_now
+            if await open_now(await db.companies.find_one({'id': company_id}, {'_id': 0}) or {}): mode = 'copilot'  # horário do time: ela só sugere
         if mode == 'auto':
             from billing import has, ai_allowed
             co = await db.companies.find_one({'id': company_id}, {'_id': 0}) or {}
@@ -589,6 +592,7 @@ class SettingsIn(BaseModel):
     rules: Optional[str] = Field(default=None, max_length=3000)
     faq: Optional[str] = Field(default=None, max_length=8000)
     default_mode: Optional[Literal['auto', 'copilot', 'off']] = None
+    off_hours_only: Optional[bool] = None  # só à noite e no fim de semana: no horário de atendimento o time atende e ela só sugere
 
 @router.get('/ai/settings')
 async def get_settings(user=Depends(current_user)):

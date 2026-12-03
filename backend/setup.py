@@ -2,7 +2,9 @@
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from core import db, current_user
+from datetime import timedelta
+from core import db, current_user, now
+from whatsapp import aware
 
 router = APIRouter()
 
@@ -23,7 +25,7 @@ STEPS = [
     ('plataformas', 1, 'Conectar sua plataforma de pagamento', 'Venda aprovada entra sozinha, e quem parou no pagamento é chamado de volta.', 5, 'Não uso', 'empresa', '', 'Conectar'),
     ('lembretes', 1, 'Ligar os lembretes prontos', 'Confirmação, retomada e fora do horário, já escritos para o seu ramo.', 1, 'Agora não', 'automacoes', '', 'Ver lembretes'),
     ('instagram', 2, 'Conectar o Instagram', 'As mensagens do Direct chegam junto com as do WhatsApp.', 3, 'Não uso Instagram', 'empresa', '', 'Conectar'),
-    ('gagenda', 2, 'Ligar o Google Agenda', 'Seus compromissos do Google bloqueiam horários, e cada horário marcado vira evento lá.', 2, 'Não uso', 'agenda', 'gagenda', 'Conectar'),
+    ('gagenda', 2, 'Ligar a sua agenda', 'Google, Outlook ou iPhone: seus compromissos bloqueiam horários e você vê tudo num lugar só.', 2, 'Não uso', 'agenda', 'gagenda', 'Conectar'),
     ('push', 2, 'Receber os avisos no celular', 'Cliente esperando e conversa passada para você, mesmo com o Oi Nanda fechado.', 1, 'Agora não', '', 'push', 'Ligar avisos'),
     ('aviso_wa', 2, 'Aviso do time no WhatsApp', 'Quando a Nanda passar um cliente, quem vai atender fica sabendo na hora.', 2, 'Não preciso', 'equipe', 'aviso', 'Ativar o aviso'),
     ('produtos', 2, 'Revisar produtos e serviços', 'Preço certo na venda, no comprovante e nos relatórios.', 3, 'Agora não', 'vendas', 'catalogo', 'Abrir'),
@@ -91,7 +93,7 @@ async def status(user):
         'plataformas': bool(await db.checkout_hooks.find_one({'company_id': cid}, {'_id': 1})),
         'lembretes': bool(await db.automations.find_one({'company_id': cid, 'active': True}, {'_id': 1})) or any((am.get(k) or {}).get('on') for k in ('welcome', 'away')),
         'instagram': bool(await db.ig_accounts.find_one({'company_id': cid}, {'_id': 1})),
-        'gagenda': bool(await db.google_accounts.find_one({'company_id': cid}, {'_id': 1})),
+        'gagenda': bool(await db.google_accounts.find_one({'company_id': cid}, {'_id': 1}) or await db.ical_links.find_one({'company_id': cid, '$or': [{'ics_in': {'$exists': True}}, {'ics_out': {'$exists': True}}]}, {'_id': 1})),
         'push': bool(await db.push_subs.find_one({'user_id': user['id']}, {'_id': 1})),
         'aviso_wa': (c.get('alert_tpl') or {}).get('status') == 'APPROVED' and any(u.get('wa_notify') and u.get('wa_phone') for u in team),
         'produtos': bool(await db.products.find_one({'company_id': cid, 'created_by': {'$exists': True}}, {'_id': 1})) or precos,
@@ -102,6 +104,12 @@ async def status(user):
     show = {'time': has_team, 'plataformas': seg in PAY_SEGS, 'gagenda': seg in AGENDA_SEGS, 'aviso_wa': has_team, 'meta': 'metas' in feats,
             'teste': True, 'produtos': True}
     skip = set(c.get('setup_skip') or [])
+    # medir onde as pessoas param: grava a primeira vez que cada passo fica pronto
+    seen = set(c.get('setup_done_seen') or [])
+    new = [k for k, v in done.items() if v and k not in seen]
+    if new:
+        await db.companies.update_one({'id': cid}, {'$addToSet': {'setup_done_seen': {'$each': new}}})
+        await db.setup_events.insert_many([{'company_id': cid, 'key': k, 'ev': 'done', 'at': now()} for k in new])
     steps = [{'key': k, 'stage': st, 'title': t, 'why': w, 'mins': m, 'can_skip': True, 'skip_label': sl, 'to': to, 'act': act, 'cta': cta,
               'done': done[k], 'skipped': k in skip and not done[k]} for (k, st, t, w, m, sl, to, act, cta) in STEPS if show.get(k, True)]
     core = [s for s in steps if s['stage'] == 1]
@@ -114,7 +122,19 @@ async def status(user):
     return {'core': core, 'core_done': cd, 'core_total': ct, 'core_pct': pct, 'core_ready': all(s['done'] or s['skipped'] for s in core),
             'steps': steps, 'stages': stages, 'done': cd, 'total': ct, 'pct': pct,
             'ready': all(s['done'] or s['skipped'] for s in core), 'hidden': bool(c.get('setup_hidden')),
-            'cover': cov}
+            'cover': cov, 'ready_seen': bool(c.get('setup_ready_seen')), 'nudge': nudge(c, core)}
+
+NUDGE_DAYS, NUDGE_AGAIN = 3, 7
+
+def nudge(c, core):
+    """Passo do essencial pulado há uns dias e ainda não feito: um lembrete discreto no Início (some por 7 dias ao dispensar)."""
+    last = aware(c.get('setup_nudge_at'))
+    if last and now() - last < timedelta(days=NUDGE_AGAIN): return None
+    at = c.get('setup_skip_at') or {}
+    for s in core:
+        t = aware(at.get(s['key']))
+        if s['skipped'] and t and now() - t >= timedelta(days=NUDGE_DAYS): return {'key': s['key'], 'title': s['title'], 'mins': s['mins'], 'cta': s['cta']}
+    return None
 
 def managers_only(user):
     if user['role'] not in ('owner', 'manager'): raise HTTPException(403, 'Só o dono ou um gestor configura a conta.')
@@ -153,7 +173,8 @@ async def skip_step(body: SkipIn, user=Depends(current_user)):
     managers_only(user)
     if body.key not in KEYS: raise HTTPException(400, 'Passo desconhecido.')
     op = '$addToSet' if body.skip else '$pull'
-    await db.companies.update_one({'id': user['company_id']}, {op: {'setup_skip': body.key}})
+    await db.companies.update_one({'id': user['company_id']}, {op: {'setup_skip': body.key}, **({'$set': {f'setup_skip_at.{body.key}': now()}} if body.skip else {'$unset': {f'setup_skip_at.{body.key}': 1}})})
+    if body.skip: await db.setup_events.insert_one({'company_id': user['company_id'], 'key': body.key, 'ev': 'skip', 'at': now()})
     user['company'] = await db.companies.find_one({'id': user['company_id']}, {'_id': 0})
     return await status(user)
 
@@ -168,3 +189,27 @@ async def hide(body: HideIn, user=Depends(current_user)):
     await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_hidden': body.hidden}})
     user['company'] = await db.companies.find_one({'id': user['company_id']}, {'_id': 0})
     return await status(user)
+
+
+@router.post('/setup/ready_seen')
+async def ready_seen(user=Depends(current_user)):
+    managers_only(user)
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_ready_seen': now()}})
+    return {'ok': True}
+
+@router.post('/setup/nudge_off')
+async def nudge_off(user=Depends(current_user)):
+    managers_only(user)
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_nudge_at': now()}})
+    return {'ok': True}
+
+async def funnel(days=90):
+    """Para o admin: de quem criou conta nos últimos dias, quantos fizeram e quantos pularam cada passo."""
+    since = now() - timedelta(days=days)
+    cos = await db.companies.find({'created_at': {'$gte': since}}, {'_id': 0, 'id': 1, 'setup_done_seen': 1, 'setup_skip': 1}).to_list(20000)
+    n = len(cos); out = []
+    for (k, st, t, *_r) in STEPS:
+        d = sum(1 for c in cos if k in (c.get('setup_done_seen') or []))
+        sk = sum(1 for c in cos if k in (c.get('setup_skip') or []) and k not in (c.get('setup_done_seen') or []))
+        out.append({'key': k, 'stage': st, 'title': t, 'done': d, 'skipped': sk, 'pending': n - d - sk})
+    return {'accounts': n, 'days': days, 'steps': out}

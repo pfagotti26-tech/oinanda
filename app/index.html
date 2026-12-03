@@ -4049,6 +4049,14 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .ds-up{font-size:14px;cursor:pointer}.ds-ph{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer}.ds-ph span{font-size:32px}.ds-ph small{color:var(--ink3);font-size:13px;line-height:1.45;max-width:360px}
 .ds-wait[hidden]{display:none}.ds-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 0;text-align:center}.ds-wait small{color:var(--ink3)}.ds-wait .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:dsSp .8s linear infinite}@keyframes dsSp{to{transform:rotate(360deg)}}
 .ds-heard{margin:0 0 12px;background:var(--tint);border-radius:10px;padding:10px 12px;font-size:13px}.ds-heard summary{cursor:pointer;font-weight:600}.ds-heard p{margin:8px 0 0;color:var(--ink2);line-height:1.5}
+.agl-h{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}#agLink>.agl-h{border-top:0;padding-top:0;margin-top:0}.agl-ic{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#fff}.agl-ic.g{background:#4285F4}.agl-ic.o{background:#0F6CBD}
+.agl-b{margin:0 0 12px}.agl-b>b{display:block;font-size:13.5px;margin-bottom:4px}.agl-row{display:flex;gap:8px;margin:8px 0}.agl-row input{flex:1;min-width:0;border:1px solid #DCD2C9;border-radius:12px;padding:10px 12px;background:#fff;outline:0;font:inherit;font-size:14px}.agl-row input:focus{border-color:var(--c);box-shadow:0 0 0 3px var(--soft)}.agl-row input[readonly]{background:var(--tint);color:var(--ink2)}.agl-how{margin-top:6px;font-size:13px;color:var(--ink2)}.agl-how summary{cursor:pointer;color:var(--c2);font-weight:600}.agl-how p{margin-top:6px;line-height:1.5}
+.nz-oh{display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tint);cursor:pointer}.nz-oh[hidden]{display:none}.nz-oh input{margin-top:3px;accent-color:var(--c);width:18px;height:18px;flex:none}.nz-oh b{display:block;font-size:14px}.nz-oh small{display:block;color:var(--ink3);font-size:13px;line-height:1.45;margin-top:2px}
+.ndg{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:12px}.ndg-i{font-size:20px}.ndg-t{flex:1;min-width:0;display:flex;flex-direction:column}.ndg-t small{color:var(--ink3);font-size:12px}.ndg-t b{font-size:14.5px}.ndg-t em{font-style:normal;color:var(--ink3);font-size:12.5px}
+.rdy{max-width:440px;text-align:left}.rdy-hd{text-align:center;padding:6px 4px 4px}.rdy-ic{font-size:40px;display:block;margin-bottom:6px}.rdy-hd h2{font-size:22px}.rdy-hd p{color:var(--ink3);margin-top:4px}
+.rdy-l{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:10px}.rdy-l li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink3)}.rdy-l li.ok{color:var(--ink)}.rdy-l i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-style:normal;color:var(--ink3)}.rdy-l li.ok i{background:var(--oksoft);color:var(--ok)}.rdy-l i svg{width:14px;height:14px}
+.rdy-m{display:flex;flex-direction:column;gap:6px;margin:4px 0 16px}.rdy-m small{color:var(--ink3);font-size:12.5px;font-weight:600}.rdy-m button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--tint);border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer;text-align:left}.rdy-m button span{color:var(--c2);font-size:13px;white-space:nowrap}
+.rdy-ft .btn{width:100%;justify-content:center}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -6914,6 +6922,24 @@ async function drawWeek(scroll){
     dc.onmouseleave=()=>gh.classList.add('hide');
     dc.onclick=e=>{if(e.target.closest('.ev'))return;if(dc.classList.contains('closed'))return toast(dc.dataset.pro!=null?'Folga nesse dia.':'Fechado nesse dia. Dá para mudar o horário em Configurar.');const m=at(e);if(dc.dataset.k<todayK)return toast('Esse dia já passou.');bookModal({date:dc.dataset.k,time:hhmm(m),pro_id:dc.dataset.pro||AG.pro||null},drawWeek)}});
 }
+/* Outlook, iPhone e outras agendas: por link (.ics), sem login na Microsoft ou na Apple */
+function drawIcs(ic,own){const b=$('#agIcs');if(!b)return;
+  const hm=t=>{if(!t)return'';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'agora':m<60?`há ${m} min`:`há ${Math.round(m/60)} h`};
+  b.innerHTML=`<h4 class="agl-h"><span class="agl-ic o">O</span>Outlook, iPhone e outras</h4>
+   <div class="agl-b"><b>Trazer os seus compromissos para cá</b>
+    ${ic.in_set?`<p><span class="pill ok">ligado</span> <span class="hint">atualiza a cada 5 min${ic.in_ok_at?' · última leitura '+hm(ic.in_ok_at):''}</span></p>${ic.in_error?`<p class="note" style="margin-top:6px">${esc(ic.in_error)}</p>`:''}${own?'<button class="lnk danger" id="icInOff">Desligar</button>':''}`
+     :own?`<p class="hint">Cole o link publicado da sua agenda (termina em .ics).</p><div class="agl-row"><input id="icIn" placeholder="https://outlook.office365.com/…/calendar.ics" inputmode="url"><button class="btn" id="icInGo">Ligar</button></div>
+      <details class="agl-how"><summary>Onde acho esse link?</summary><p><b>Outlook:</b> Configurações › Calendário › Calendários compartilhados › Publicar um calendário. Escolha "Pode exibir quando estou ocupado", toque em Publicar e copie o link ICS.</p><p><b>iPhone (iCloud):</b> no app Calendário do iCloud.com, toque no ícone de compartilhar ao lado da agenda, ligue "Calendário público" e copie o link.</p></details><p class="err" id="icE"></p>`:'<p class="note">Só o dono da conta liga.</p>'}</div>
+   <div class="agl-b"><b>Ver os horários marcados no seu celular</b>
+    ${ic.out_url?`<p class="hint">Assine este link no Outlook ("Adicionar calendário › Da internet") ou no iPhone (Ajustes › Calendário › Contas › Adicionar conta › Outra › Calendário assinado).</p><div class="agl-row"><input id="icOut" value="${esc(ic.out_url)}" readonly><button class="btn" id="icCp">Copiar</button></div>${own?'<button class="lnk" id="icNew">Trocar o link</button> <span class="hint">· o antigo para de funcionar</span>':''}`
+     :own?'<p class="hint">Gera um link só seu, para os horários marcados aparecerem no Outlook ou no iPhone.</p><button class="btn" id="icNew">Gerar o link</button>':'<p class="note">Só o dono da conta gera o link.</p>'}</div>`;
+  const re=async()=>drawIcs(await api('/agenda/ical'),own);
+  if($('#icInGo'))$('#icInGo').onclick=async()=>{const bt=$('#icInGo'),v=$('#icIn').value.trim();$('#icE').textContent='';if(!v)return $('#icE').textContent='Cole o link da sua agenda.';
+    bt.disabled=true;bt.textContent='Lendo…';try{const r=await api('/agenda/ical',{method:'PUT',body:{url:v}});toast(r.next30?`Ligado! ${r.next30} compromissos nos próximos 30 dias já bloqueiam a agenda.`:'Ligado! Nada marcado nos próximos 30 dias.');re()}
+    catch(e){$('#icE').textContent=e.message;bt.disabled=false;bt.textContent='Ligar'}};
+  if($('#icInOff'))$('#icInOff').onclick=async()=>{if(!await sure('Desligar a agenda por link? Os compromissos de lá param de bloquear horários aqui.',{ok:'Desligar'}))return;await api('/agenda/ical',{method:'DELETE'});re()};
+  if($('#icNew'))$('#icNew').onclick=async()=>{if(ic.out_url&&!await sure('Trocar o link? Onde o link antigo estiver assinado, ele para de atualizar.',{ok:'Trocar'}))return;drawIcs(await api('/agenda/ical/out',{method:'POST'}),own)};
+  if($('#icCp'))$('#icCp').onclick=async()=>{try{await navigator.clipboard.writeText(ic.out_url);toast('Link copiado.')}catch(e){$('#icOut').select()}}}
 async function drawAgCfg(){
   const box=$('#agBody');const cfg=await agCfg();if(!STAGES)STAGES=await api('/funnel/stages');
   const own=ME.user.role==='owner';const g=cfg.google;
@@ -6933,10 +6959,12 @@ async function drawAgCfg(){
       <div class="field"><label>Agenda aberta para os próximos (dias)</label><input type="number" id="da" min="1" max="90" value="${cfg.days_ahead}"></div>
       <div class="field"><label>Intervalo entre horários (min)</label><input type="number" id="stp" min="5" max="240" value="${cfg.step}"></div></div></div></div>
    <div class="grid"><div class="card"><h3 style="margin-bottom:12px">Horário de funcionamento</h3><div class="hrs" id="hrs"></div></div>
-    <div class="card"><h3 style="margin-bottom:8px">Google Agenda</h3>
+    <div class="card agl" id="agLink"><h3 style="margin-bottom:4px">Ligar a sua agenda</h3><p class="hint" style="margin-bottom:12px">Seus compromissos bloqueiam horários aqui, para a Nanda nunca marcar em cima deles.</p>
+     <h4 class="agl-h"><span class="agl-ic g">G</span>Google Agenda</h4>
      ${g.connected?`<p><span class="pill ok">conectado</span> <b>${esc(g.email||'')}</b></p><p class="hint" style="margin-top:6px">Compromissos do Google bloqueiam a agenda, e cada agendamento aparece lá.</p>${g.error?`<p class="note" style="margin-top:8px">O Google parou de responder (${esc(g.error)}). Conecte de novo.</p>`:''}${own?'<button class="btn sm danger" id="gOff" style="margin-top:10px">Desconectar</button>':''}`
-      :g.configured?`<p class="hint" style="margin-bottom:10px">Os compromissos do seu Google bloqueiam horários aqui, e cada agendamento vira um evento lá.</p>${own?'<button class="btn" id="gOn">Conectar Google Agenda</button>':'<p class="note">Só o dono da conta conecta.</p>'}`
-      :'<p class="hint">A integração com o Google ainda está sendo ativada pelo Oi Nanda.</p>'}</div></div></div>
+      :g.configured?`<p class="hint" style="margin-bottom:10px">Os compromissos do seu Google bloqueiam horários aqui, e cada agendamento vira um evento lá.</p>${own?'<button class="btn" id="gOn">Conectar o Google</button>':'<p class="note">Só o dono da conta conecta.</p>'}`
+      :'<p class="hint">A integração com o Google ainda está sendo ativada pelo Oi Nanda.</p>'}
+     <div id="agIcs"></div></div></div></div>
    <div class="row" style="margin-top:14px"><button class="btn p" id="agSave">Salvar agenda</button><span class="err" id="agE"></span></div>`;
   const drawS=()=>{$('#svL').innerHTML=svcs.map((v,i)=>`<div class="svrow"><label class="svf svn"><small>Nome</small><input data-f="name" data-i="${i}" value="${esc(v.name)}" aria-label="Nome do serviço"></label><label class="svf"><small>Minutos</small><input data-f="duration" data-i="${i}" type="number" min="10" value="${v.duration}" aria-label="Minutos"></label><label class="svf"><small>Vagas</small><input data-f="capacity" data-i="${i}" type="number" min="1" value="${v.capacity||1}" aria-label="Vagas"></label><label class="svf"><small>Preço</small><input data-f="price" data-i="${i}" data-money inputmode="decimal" placeholder="R$ 0,00" value="${v.price!=null?fmtIn(v.price):''}" aria-label="Preço"></label><button class="btn sm svx" data-del="${i}" aria-label="Tirar serviço">×</button></div>`).join('');
     $('#svL').querySelectorAll('[data-f]').forEach(x=>x.oninput=()=>{const v=svcs[x.dataset.i];v[x.dataset.f]=x.dataset.money!=null?(x.value===''?null:parseIn(x.value)):x.type==='number'?(x.value===''?null:Number(x.value)):x.value});
@@ -6973,6 +7001,7 @@ async function drawAgCfg(){
     try{AG.cfg=await api('/agenda/settings',{method:'PUT',body:{services:svcs.map(v=>({id:v.id,name:v.name,duration:v.duration||30,capacity:v.capacity||1,price:v.price})),hours,
     nanda_books:$('#nb').checked,stage_on_book:$('#sob').value,min_notice_hours:Number($('#mn').value),days_ahead:Number($('#da').value),step:Number($('#stp').value)}});toast('Agenda salva.');$('#agE').textContent=''}catch(e){$('#agE').textContent=e.message}};
   if($('#gOn'))$('#gOn').onclick=async()=>{try{location.href=(await api('/google/connect',{method:'POST'})).url}catch(e){toast(e.message)}};
+  drawIcs(cfg.ical||{},own);
   if($('#gOff'))$('#gOff').onclick=async()=>{if(!await sure('Desconectar o Google Agenda?'))return;await api('/google',{method:'DELETE'});drawAgCfg()};
 }
 const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -9117,8 +9146,13 @@ function adAttRow(x,full){
  return `<div class="ad-li"><i class="ad-dot" style="background:${col}"></i><div><a href="#" data-co="${x.company_id}"><b style="font-weight:600">${esc(x.company)}</b></a> <span style="color:var(--ink2)">· ${esc(x.title)}</span>
   <small>${esc(x.detail)}${when?' · '+when:''}${full&&x.owner?' · '+esc(x.owner):''}</small>${full&&x.noticed_at?`<small style="color:var(--ok)">Avisado em ${dt(x.noticed_at)} por ${esc(x.noticed_by)}</small>`:''}</div>
   ${full?(x.notice?`<button class="btn sm" data-av="${x.company_id}|${x.notice}">${x.noticed_at?'Enviar de novo':'Enviar aviso'}</button>`:`<button class="btn sm" data-co="${x.company_id}">Ver cliente</button>`):''}</div>`}
+async function adSetupCard(){const el=$('#adSetup');if(!el)return;let f;try{f=await api('/admin/setup_funnel?days=90')}catch(e){el.querySelector('.sub').textContent=e.message;return}
+  if(!f.accounts){el.querySelector('.sub').textContent='Nenhuma conta nova nos últimos 90 dias.';return}
+  const row=x=>{const p=Math.round(100*x.done/f.accounts),sk=Math.round(100*x.skipped/f.accounts);return `<div class="ad-fr"><span>${esc(x.title)}</span><div class="ad-meter"><i style="width:${p}%"></i></div><b>${p}%</b><small>${x.done} fizeram${x.skipped?` · ${x.skipped} pularam (${sk}%)`:''}</small></div>`};
+  el.innerHTML=`<h2>Guia de configuração</h2><p class="sub" style="margin:4px 0 14px">${f.accounts} ${f.accounts===1?'conta nova':'contas novas'} nos últimos ${f.days} dias. Onde fazem, onde pulam e onde param.</p>
+   <div class="ad-fn"><small style="color:var(--ink3);font-weight:600">Deixar a conta pronta</small>${f.steps.filter(x=>x.stage===1).map(row).join('')}<small style="color:var(--ink3);font-weight:600;margin-top:10px">Deixar ainda melhor</small>${f.steps.filter(x=>x.stage===2).map(row).join('')}</div>`}
 async function adVisao(){
- const[o,at,pf]=await Promise.all([api('/admin/overview?'+adQS()),api('/admin/attention'),api('/admin/platform')]);
+ const[o,at,pf]=await Promise.all([api('/admin/overview?'+adQS()),api('/admin/attention'),api('/admin/platform')]);setTimeout(adSetupCard,0);
  const A=o.activity||{},n=v=>(v||0).toLocaleString('pt-BR'),act=(o.paying||0)+(o.trial||0)+(o.courtesy||0);
  const max=Math.max(1,...o.revenue_months.map(m=>m.total)),bw=100/o.revenue_months.length;
  const tile=(l,v,h)=>`<div class="ad-tl"><span>${l}</span><b>${v}</b>${h?`<small>${h}</small>`:''}</div>`;
@@ -9137,6 +9171,7 @@ async function adVisao(){
      ${tile('Passadas para o time',n(A.handoffs),A.conversations?Math.round(100*(A.handoffs||0)/A.conversations)+'% das conversas':'')}${tile('Agendamentos',n(A.appointments),'marcados no período')}${tile('Vendas registradas',n(A.sales),A.sales?brl(A.sales_total)+' em vendas':'')}${tile('Custo da IA',o.usage.ai_cost==null?'—':brl2(o.usage.ai_cost),o.usage.ai_replies&&o.usage.ai_cost!=null?brl2(o.usage.ai_cost/o.usage.ai_replies)+' por resposta':'no mês')}</div></div>
    <div class="card"><h2>Do cadastro ao pagamento</h2><p class="sub" style="margin:4px 0 14px">${o.signups} ${o.signups===1?'empresa se cadastrou':'empresas se cadastraram'} no período · ${adDelta(o.signups,o.signups_prev)}. Mostra onde elas param.</p>
     ${o.signups?`<div class="ad-fn">${o.funnel.map((f,i)=>{const prev=i?o.funnel[i-1].count:0,drop=i&&prev?prev-f.count:0;return `<div class="ad-fr"><span>${esc(f.label)}</span><div class="ad-meter"><i style="width:${f.pct||0}%"></i></div><b>${f.count}</b><small>${f.pct==null?'':f.pct+'%'}${drop>0?` · ${drop} ${drop===1?'parou':'pararam'} aqui`:''}</small></div>`}).join('')}</div>`:'<div class="empty">Nenhum cadastro neste período.</div>'}</div>
+   <div class="card" id="adSetup"><h2>Guia de configuração</h2><p class="sub" style="margin:4px 0 0">Carregando…</p></div>
    <div class="card"><h2>Clientes que mais usam a Nanda</h2>${o.top&&o.top.length?`<div class="ad-scroll"><table><thead><tr><th>Empresa</th><th>Nanda no mês</th><th>Custo da IA</th><th>Paga por mês</th></tr></thead><tbody>${o.top.map(t=>`<tr class="go" data-co="${t.id}"><td><b style="font-weight:600">${esc(t.name)}</b><small>${adPill(t.kind,AD_KIND)}${t.wa?'':' · sem WhatsApp'}</small></td><td>${t.ai_limit?`<div class="ad-meter" style="max-width:120px"><i style="width:${Math.min(100,Math.round(100*t.ai_used/t.ai_limit))}%"></i></div><small>${n(t.ai_used)} de ${n(t.ai_limit)}</small>`:n(t.ai_used)}</td><td>${t.ai_cost==null?'—':brl2(t.ai_cost)}</td><td>${t.mrr?brl(t.mrr):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">A Nanda ainda não atendeu nenhum cliente este mês.</div>'}</div></div>
   <div class="ad-col">
    <div class="card"><h2>Operação</h2><p class="sub" style="margin:4px 0 6px">O que precisa estar funcionando para o Oi Nanda rodar.</p>
@@ -9905,7 +9940,7 @@ const VIEWS={
    ['duvidas','Dúvidas e perguntas','❓',[['faq','Perguntas frequentes','Pagamento, endereço, estacionamento, prazos, o que levar...',4],['qualify','O que ela pergunta ao cliente','Uma por linha. Ela pergunta aos poucos, só o que ainda não sabe.',3]],v=>v.faq],
    ['limites','Limites e quando chamar o time','🛟',[['rules','O que ela nunca faz ou promete','Uma regra por linha.',3],['handoff','Assuntos que ela não trata','',2]],v=>v.rules||v.handoff]];
   if(s.knowledge)SEC.push(['outras','Outras informações','📎',[['knowledge','Texto que você já tinha ensinado','Pode ir distribuindo nas seções acima.',6]],v=>true]);
-  const V={};['name','tone','default_mode','about','goal','offer','faq','qualify','rules','handoff','knowledge'].forEach(k=>V[k]=s[k]||'');
+  const V={};['name','tone','default_mode','about','goal','offer','faq','qualify','rules','handoff','knowledge'].forEach(k=>V[k]=s[k]||'');V.off_hours_only=!!s.off_hours_only;
   let saved=JSON.stringify(V),open=null,MT='l';
   // passo a passo: um passo aberto por vez; o último liga a Nanda
   const LIG=()=>{try{return localStorage.getItem('nzlig_'+ME.company.id)==='1'}catch(e){return false}};
@@ -9949,17 +9984,17 @@ const VIEWS={
   const catH=()=>`<div class="nz-cat"><div class="nz-fl"><label>O que vende e quanto custa</label><button type="button" class="nz-ex" id="aiCat">${cat.length?`Ver os ${cat.length} itens`:'Cadastrar produtos e serviços'}</button></div>
     ${cat.length?`<ul>${cat.slice(0,8).map(p=>`<li><span>${esc(p.name)}</span><b>${p.price!=null?brl(p.price):'<i>sem preço</i>'}</b></li>`).join('')}</ul>${cat.length>8?`<p class="hint">e mais ${cat.length-8} itens</p>`:''}`
     :'<p>Ainda vazio. Cadastre serviços e preços uma vez só: a Nanda usa os mesmos valores das vendas.</p>'}<span class="hint">Item sem preço ela não informa: chama o time.</span></div>`;
-  const body=id=>{if(id==='jeito')return `<div class="nz-modes">${MODES.map(m=>{const lock=m[0]==='auto'&&ME.access&&!(ME.access.features||[]).includes('auto');return `<label class="${V.default_mode===m[0]?'on':''} ${lock?'lock':''}"><input type="radio" name="default_mode" value="${m[0]}" ${V.default_mode===m[0]?'checked':''} ${lock?'disabled':''}><i>${m[3]}</i><b>${m[1]}</b><span>${lock?'Peça ao dono da conta para ver em Sua conta › Plano.':m[2]}</span></label>`}).join('')}</div>
+  const body=id=>{if(id==='jeito')return `<div class="nz-modes">${MODES.map(m=>{const lock=m[0]==='auto'&&ME.access&&!(ME.access.features||[]).includes('auto');return `<label class="${V.default_mode===m[0]?'on':''} ${lock?'lock':''}"><input type="radio" name="default_mode" value="${m[0]}" ${V.default_mode===m[0]?'checked':''} ${lock?'disabled':''}><i>${m[3]}</i><b>${m[1]}</b><span>${lock?'Peça ao dono da conta para ver em Sua conta › Plano.':m[2]}</span></label>`}).join('')}</div>${`<label class="nz-oh" ${V.default_mode==='auto'?'':'hidden'}><input type="checkbox" name="off_hours_only" ${V.off_hours_only?'checked':''}><span><b>Só fora do horário de atendimento</b><small>À noite, no fim de semana e no almoço ela atende sozinha. No horário do time, ela só sugere.</small></span></label>`}
      <p class="hint" style="margin:-4px 0 0">Vale para conversas novas. Dá para mudar conversa por conversa, e quando alguém do time responde ela sai de cena.</p>
      <div class="nz-2"><div class="nz-f"><label for="nz_name">Nome dela</label><input id="nz_name" name="name" value="${esc(V.name)}" minlength="2" maxlength="30"></div>
       <div class="nz-f"><label>Jeito de falar</label><div class="nz-seg">${TONES.map(t=>`<label class="${V.tone===t[0]?'on':''}"><input type="radio" name="tone" value="${t[0]}" ${V.tone===t[0]?'checked':''}>${t[1]}</label>`).join('')}</div></div></div>`;
     if(id==='ligar')return `<p class="hint" style="margin:0">Faça duas ou três perguntas no chat ao lado, como se fosse um cliente. Gostou? Escolha como ela atende:</p>
-     <div class="nz-modes nz-big">${MODES.filter(m=>m[0]!=='off').map(m=>{const lock=m[0]==='auto'&&ME.access&&!(ME.access.features||[]).includes('auto');return `<label class="${V.default_mode===m[0]?'on':''} ${lock?'lock':''}"><input type="radio" name="default_mode" value="${m[0]}" ${V.default_mode===m[0]?'checked':''} ${lock?'disabled':''}><i>${m[3]}</i><b>${m[1]}</b><span>${lock?'Peça ao dono da conta para ver em Sua conta › Plano.':m[2]}</span></label>`}).join('')}</div>
+     <div class="nz-modes nz-big">${MODES.filter(m=>m[0]!=='off').map(m=>{const lock=m[0]==='auto'&&ME.access&&!(ME.access.features||[]).includes('auto');return `<label class="${V.default_mode===m[0]?'on':''} ${lock?'lock':''}"><input type="radio" name="default_mode" value="${m[0]}" ${V.default_mode===m[0]?'checked':''} ${lock?'disabled':''}><i>${m[3]}</i><b>${m[1]}</b><span>${lock?'Peça ao dono da conta para ver em Sua conta › Plano.':m[2]}</span></label>`}).join('')}</div>${`<label class="nz-oh" ${V.default_mode==='auto'?'':'hidden'}><input type="checkbox" name="off_hours_only" ${V.off_hours_only?'checked':''}><span><b>Só fora do horário de atendimento</b><small>À noite, no fim de semana e no almoço ela atende sozinha. No horário do time, ela só sugere.</small></span></label>`}
      <p class="hint" style="margin:0">Dá para mudar a qualquer hora, e em cada conversa. Quando alguém do time responde, ela sai de cena.</p>`;
     const S=SEC.find(x=>x[0]===id),sw=nzSecWizard(id,seg);
     if(id==='duvidas')return (sw?`<div class="nz-sw" data-sw="${id}"><span>✨ <b>Prefere que a gente escreva?</b> Responda algumas perguntas rápidas.</span><button type="button" class="btn sm" data-swb="${id}">Começar</button></div><div class="nz-wzb" id="swBox_${id}"></div>`:'')+faqH()+fieldH(S[3][1]);
     return (sw?`<div class="nz-sw" data-sw="${id}"><span>✨ <b>Responda algumas perguntas</b> e a gente escreve esta parte para você.</span><button type="button" class="btn sm" data-swb="${id}">Começar</button></div><div class="nz-wzb" id="swBox_${id}"></div>`:'')+(id==='precos'?catH():'')+S[3].map(fieldH).join('')};
-  const summary=x=>{if(x[0]==='jeito')return `${esc(V.name||'Nanda')} · ${modeOf(V.default_mode)[1]} · ${(TONES.find(t=>t[0]===V.tone)||TONES[0])[1]}`;
+  const summary=x=>{if(x[0]==='jeito')return `${esc(V.name||'Nanda')} · ${modeOf(V.default_mode)[1]}${V.default_mode==='auto'&&V.off_hours_only?' fora do horário':''} · ${(TONES.find(t=>t[0]===V.tone)||TONES[0])[1]}`;
     if(x[0]==='precos'&&cat.length)return `${cat.length} ${cat.length===1?'produto ou serviço':'produtos e serviços'}${V.offer?' · condições preenchidas':''}`;
     if(x[0]==='limites'&&V.handoff.trim()&&!V.rules.trim()){const ls=hoLines();return 'Passa para o time: '+esc(ls.slice(0,3).join(', '))+(ls.length>3?' e mais '+(ls.length-3):'')}
     const t=x[3].map(f=>V[f[0]]).find(v=>v&&v.trim());return t?esc(t.replace(/\s+/g,' ').slice(0,70))+(t.length>70?'…':''):'Falta preencher'};
@@ -10030,7 +10065,7 @@ const VIEWS={
    document.querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{const k=b.dataset.qc,el=$('#nz_'+k),t=b.textContent.replace(/^\+ /,'');
      el.value=k==='goal'?t+'.':(el.value.trim()?el.value.trim()+'\n':'')+t+'.';V[k]=el.value;b.remove();refreshHead()});
    f.oninput=e=>{const t=e.target;if(!t.name)return;V[t.name]=t.value;refreshHead()};
-   f.onchange=e=>{const t=e.target;if(t.type==='radio'){V[t.name]=t.value;t.closest('div').querySelectorAll('label').forEach(l=>l.classList.toggle('on',l.contains(t)&&t.checked));refreshHead();if(t.name==='default_mode'){const m=modeOf(V.default_mode);$('.nz-st b').textContent=m[1];$('.nz-dot').className='nz-dot '+V.default_mode}}};
+   f.onchange=e=>{const t=e.target;if(t.type==='checkbox'&&t.name==='off_hours_only'){V.off_hours_only=t.checked;showSave();return}if(t.type==='radio'&&t.name==='default_mode')document.querySelectorAll('.nz-oh').forEach(x=>x.hidden=t.value!=='auto');if(t.type==='radio'){V[t.name]=t.value;t.closest('div').querySelectorAll('label').forEach(l=>l.classList.toggle('on',l.contains(t)&&t.checked));refreshHead();if(t.name==='default_mode'){const m=modeOf(V.default_mode);$('.nz-st b').textContent=m[1];$('.nz-dot').className='nz-dot '+V.default_mode}}};
    {const hw=$('#page .nz-how');if(hw)hw.querySelector('summary').onclick=()=>{try{localStorage.setItem('nzHow',hw.open?'0':'1')}catch(e){}}}
    if($('#nzStB'))$('#nzStB').onclick=()=>{open='ligar';MT='l';draw();const el=document.querySelector('.nz-s[data-s="ligar"]');if(el)el.scrollIntoView({block:'start',behavior:'smooth'})};
    document.querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{const id=b.dataset.go;b.disabled=true;
@@ -11311,7 +11346,7 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
     if(s.act==='ensinar'){SU.ai=await api('/ai/settings').catch(()=>({}));return tqView(1)}
     if(s.act==='regras'){window.NZ_OPEN='limites';await go('nanda');return after()}
     if(s.act==='teste'){SU.cur=null;return testeReal()}
-    if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Google Agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
+    if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Ligar a sua agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
     if(s.act==='ativar')return ativarView();
     if(s.act==='conectar')return conectarView();
     if(s.act==='me'){SU.cur=null;return meModal()}
@@ -11354,7 +11389,29 @@ function suBar(){const d=SU.d,s=d&&d.steps.find(x=>x.key===SU.cur);if(!s||!$('#p
   $('#page').prepend(el);
   $('#suX').onclick=()=>{SU.cur=null;el.remove()};$('#suAll').onclick=()=>suPanel();
   $('#suOk').onclick=async()=>{const d2=await suLoad(true);const x=d2.steps.find(y=>y.key===s.key);if(x&&x.done){el.remove();SU.cur=null;const nx=suNext(d2);toast(nx?`Pronto! Próximo: ${nx.title}.`:'Conta configurada! 🎉');suPanel()}else toast('Ainda não aparece como feito. Termine por aqui e clique de novo.')}}
-async function suHome(){const box=$('#suHome');if(!box)return;const d=await suLoad(true);if(!d||d.pct>=100||d.hidden){box.innerHTML=d&&!d.hidden&&!d.agent&&d.cover&&d.cover.known<d.cover.total?covCard(d.cover):'';if($('#covGo'))$('#covGo').onclick=()=>{window.NZ_OPEN='duvidas';go('nanda')};if(d&&d.hidden)pushNudge();return}
+/* lembrete discreto de um passo pulado há uns dias */
+function ndgCard(n){if(!n)return '';return `<section class="ndg"><span class="ndg-i">⏳</span><span class="ndg-t"><small>Você deixou para depois</small><b>${esc(n.title)}</b><em>Leva ${n.mins} min</em></span><button type="button" class="btn sm p" id="ndgGo">${esc(n.cta)}</button><button type="button" class="sm-x" id="ndgX" aria-label="Agora não">×</button></section>`}
+function ndgBind(d){if(!d||!d.nudge||!$('#ndgGo'))return;const st=d.steps.find(x=>x.key===d.nudge.key);
+  $('#ndgGo').onclick=async()=>{if(st){await api('/setup/skip',{method:'POST',body:{key:st.key,skip:false}}).catch(()=>{});suDo(st)}};
+  $('#ndgX').onclick=async()=>{$('.ndg')?.remove();await api('/setup/nudge_off',{method:'POST'}).catch(()=>{});toast('Combinado. Lembro de novo daqui a uma semana.')}}
+/* fim do guia: "Sua Nanda está pronta" */
+function readyModal(d){api('/setup/ready_seen',{method:'POST'}).catch(()=>{});if(SU.d)SU.d.ready_seen=true;
+  const nm=esc((ME.nanda&&ME.nanda.name)||'Nanda'),md=(ME.nanda&&ME.nanda.mode)||'copilot',st=k=>d.steps.find(x=>x.key===k)||{};
+  const L=[[d.cover&&d.cover.total,`Sabe responder <b>${d.cover?d.cover.known:0} das ${d.cover?d.cover.total:0}</b> perguntas mais comuns`],
+    [st('whatsapp').done,st('whatsapp').done?'Está ligada no seu <b>WhatsApp</b>':'WhatsApp: você deixou para depois'],
+    [md!=='off',md==='auto'?'<b>Atende sozinha</b> e chama você quando precisa':md==='copilot'?'Está em <b>copiloto</b>: sugere e o time envia':'Está pausada'],
+    [st('lembretes').done,st('lembretes').done?'Lembretes prontos <b>ligados</b>':'Lembretes: você deixou para depois']];
+  const more=d.steps.filter(x=>x.stage===2&&!x.done&&!x.skipped).slice(0,2);
+  const o=overlay(`<div class="modal rdy" role="dialog" aria-label="Sua ${nm} está pronta"><button class="x" aria-label="Fechar">×</button>
+    <div class="rdy-hd"><span class="rdy-ic">🎉</span><h2>Sua ${nm} está pronta</h2><p>O essencial está feito. A partir de agora ela aprende com cada conversa.</p></div>
+    <ul class="rdy-l">${L.map(([ok,t])=>`<li class="${ok?'ok':''}"><i>${ok?svg('<path d="M20 6 9 17l-5-5"/>'):'–'}</i><span>${t}</span></li>`).join('')}</ul>
+    ${more.length?`<div class="rdy-m"><small>Quando quiser, para deixar ainda melhor</small>${more.map(x=>`<button type="button" data-rm="${x.key}"><b>${esc(x.title)}</b><span>${x.mins} min ›</span></button>`).join('')}</div>`:''}
+    <div class="rdy-ft"><button class="btn p" id="rdyGo">Ir para as conversas</button></div></div>`);
+  o.classList.add('rdy-ov');
+  $('#rdyGo').onclick=()=>{o.remove();go('conversas')};
+  o.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{o.remove();suDo(d.steps.find(x=>x.key===b.dataset.rm))})}
+async function suHome(){const box=$('#suHome');if(!box)return;const d=await suLoad(true);if(d&&!d.agent&&d.core_ready&&!d.ready_seen&&!$('.rdy-ov'))readyModal(d);
+  if(!d||d.pct>=100||d.hidden){box.innerHTML=(d&&!d.agent?ndgCard(d.nudge):'')+(d&&!d.hidden&&!d.agent&&d.cover&&d.cover.known<d.cover.total?covCard(d.cover):'');ndgBind(d);if($('#covGo'))$('#covGo').onclick=()=>{window.NZ_OPEN='duvidas';go('nanda')};if(d&&d.hidden)pushNudge();return}
   const nx=suNext(d),cur=d.stages.find(g=>g.done<g.total)||d.stages[0];
   const stg=d.agent?d.steps.map((x,i)=>`<li class="${x.done?'ok':x===nx?'now':''}"><span class="su-gi">${x.done?svg('<path d="M20 6 9 17l-5-5"/>'):i+1}</span><span class="su-gt"><b>${esc(x.title)}</b><small>${x.done?'feito':x.mins+' min'}</small></span><span></span></li>`).join(''):d.stages.map(g=>`<li class="${g.total&&g.done===g.total?'ok':g===cur?'now':''}"><span class="su-gi">${g.total&&g.done===g.total?svg('<path d="M20 6 9 17l-5-5"/>'):svg(SUI[g.n])}</span><span class="su-gt"><b>${esc(g.name)}</b><small>${g.done} de ${g.total}</small></span><span class="su-gb"><i style="width:${g.total?Math.round(100*g.done/g.total):0}%"></i></span></li>`).join('');
   const cv=d.agent?'':covCard(d.cover);
@@ -11363,6 +11420,7 @@ async function suHome(){const box=$('#suHome');if(!box)return;const d=await suLo
      <div class="su-a"><button type="button" class="btn p" id="suGo">${esc(nx.cta)} ${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button><span class="su-t">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Leva ${nx.mins} min</span>${nx.can_skip?`<button type="button" class="lnk su-sk" data-sk="${nx.key}">${esc(nx.skip_label)}</button>`:''}</div>
      ${(()=>{const lt=d.steps.filter(x=>!x.done&&!x.skipped&&x!==nx).slice(0,2);return lt.length?`<div class="su-af"><span>Depois</span>${lt.map(x=>`<button type="button" data-do="${x.key}"><i></i>${esc(x.title)}<small>${x.mins} min</small></button>`).join('')}</div>`:''})()}</div>
     <div class="su-r"><div class="su-ph"><span class="su-pr">${suRing(d.pct,58,6)}<b>${d.pct}%</b></span><span><b>${d.done} de ${d.total} prontos</b><small>${d.agent?'Para atender bem desde o primeiro dia.':'Marcamos sozinhos o que já está feito.'}</small></span><button type="button" class="lnk" id="suSee">Ver tudo</button></div><ol class="su-sg">${stg}</ol></div></section>`;
+  if(!d.agent&&d.nudge){box.insertAdjacentHTML('afterbegin',ndgCard(d.nudge));ndgBind(d)}
   if($('#covGo'))$('#covGo').onclick=()=>{window.NZ_OPEN='duvidas';go('nanda')};
   $('#suGo').onclick=()=>suDo(nx);$('#suSee').onclick=()=>suPanel();box.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>suDo(d.steps.find(x=>x.key===b.dataset.do)));box.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>suSkip(b.dataset.sk,true));
   if(!d.steps.find(x=>x.key==='push'&&!x.done&&!x.skipped))pushNudge()}

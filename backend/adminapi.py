@@ -217,6 +217,12 @@ async def overview(start: Optional[str] = None, end: Optional[str] = None, plan:
             'usage': {'accounts': len(live), 'active_week': sum(1 for r in live if r['last_use'] and r['last_use'] >= week),
                       'ai_replies': sum(r['ai_used'] for r in rows), 'ai_cost': ai_cost(tin, tout, tcr, tcw)}}
 
+@router.get('/admin/setup_funnel')
+async def setup_funnel(days: int = 90, user=Depends(admin)):
+    """Onde as contas novas param no guia de configuração."""
+    import setup
+    return await setup.funnel(max(7, min(days, 365)))
+
 @router.get('/admin/stats')
 async def stats(user=Depends(admin)):
     """Contadores simples (mantido para compatibilidade)."""
