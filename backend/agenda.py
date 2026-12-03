@@ -86,6 +86,8 @@ async def free_slots(company, service, day_from, days, limit_per_day=None, pro_i
     end_utc = start_utc + timedelta(days=days + 1)
     booked = await taken(company['id'], start_utc, end_utc)
     gbusy = await gcal.busy(company['id'], start_utc, end_utc)
+    import icsfeed
+    gbusy = list(gbusy) + await icsfeed.busy(company['id'], start_utc, end_utc)
     pros = pros_for(s, service['id'])
     if pro_id: pros = [p for p in pros if p['id'] == pro_id]
     if pro_id and not pros: return {}
@@ -281,6 +283,8 @@ class SettingsIn(BaseModel):
 @router.get('/agenda/settings')
 async def get_settings(user=Depends(current_user)):
     s = await settings_for(user['company']); s['google'] = await gcal.status(user)
+    import icsfeed
+    s['ical'] = await icsfeed.status(user['company'])
     return s
 
 @router.put('/agenda/settings')

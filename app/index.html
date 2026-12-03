@@ -4049,6 +4049,8 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .ds-up{font-size:14px;cursor:pointer}.ds-ph{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer}.ds-ph span{font-size:32px}.ds-ph small{color:var(--ink3);font-size:13px;line-height:1.45;max-width:360px}
 .ds-wait[hidden]{display:none}.ds-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 0;text-align:center}.ds-wait small{color:var(--ink3)}.ds-wait .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:dsSp .8s linear infinite}@keyframes dsSp{to{transform:rotate(360deg)}}
 .ds-heard{margin:0 0 12px;background:var(--tint);border-radius:10px;padding:10px 12px;font-size:13px}.ds-heard summary{cursor:pointer;font-weight:600}.ds-heard p{margin:8px 0 0;color:var(--ink2);line-height:1.5}
+.agl-h{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}#agLink>.agl-h{border-top:0;padding-top:0;margin-top:0}.agl-ic{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#fff}.agl-ic.g{background:#4285F4}.agl-ic.o{background:#0F6CBD}
+.agl-b{margin:0 0 12px}.agl-b>b{display:block;font-size:13.5px;margin-bottom:4px}.agl-row{display:flex;gap:8px;margin:8px 0}.agl-row input{flex:1;min-width:0;border:1px solid #DCD2C9;border-radius:12px;padding:10px 12px;background:#fff;outline:0;font:inherit;font-size:14px}.agl-row input:focus{border-color:var(--c);box-shadow:0 0 0 3px var(--soft)}.agl-row input[readonly]{background:var(--tint);color:var(--ink2)}.agl-how{margin-top:6px;font-size:13px;color:var(--ink2)}.agl-how summary{cursor:pointer;color:var(--c2);font-weight:600}.agl-how p{margin-top:6px;line-height:1.5}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -6914,6 +6916,24 @@ async function drawWeek(scroll){
     dc.onmouseleave=()=>gh.classList.add('hide');
     dc.onclick=e=>{if(e.target.closest('.ev'))return;if(dc.classList.contains('closed'))return toast(dc.dataset.pro!=null?'Folga nesse dia.':'Fechado nesse dia. Dá para mudar o horário em Configurar.');const m=at(e);if(dc.dataset.k<todayK)return toast('Esse dia já passou.');bookModal({date:dc.dataset.k,time:hhmm(m),pro_id:dc.dataset.pro||AG.pro||null},drawWeek)}});
 }
+/* Outlook, iPhone e outras agendas: por link (.ics), sem login na Microsoft ou na Apple */
+function drawIcs(ic,own){const b=$('#agIcs');if(!b)return;
+  const hm=t=>{if(!t)return'';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'agora':m<60?`há ${m} min`:`há ${Math.round(m/60)} h`};
+  b.innerHTML=`<h4 class="agl-h"><span class="agl-ic o">O</span>Outlook, iPhone e outras</h4>
+   <div class="agl-b"><b>Trazer os seus compromissos para cá</b>
+    ${ic.in_set?`<p><span class="pill ok">ligado</span> <span class="hint">atualiza a cada 5 min${ic.in_ok_at?' · última leitura '+hm(ic.in_ok_at):''}</span></p>${ic.in_error?`<p class="note" style="margin-top:6px">${esc(ic.in_error)}</p>`:''}${own?'<button class="lnk danger" id="icInOff">Desligar</button>':''}`
+     :own?`<p class="hint">Cole o link publicado da sua agenda (termina em .ics).</p><div class="agl-row"><input id="icIn" placeholder="https://outlook.office365.com/…/calendar.ics" inputmode="url"><button class="btn" id="icInGo">Ligar</button></div>
+      <details class="agl-how"><summary>Onde acho esse link?</summary><p><b>Outlook:</b> Configurações › Calendário › Calendários compartilhados › Publicar um calendário. Escolha "Pode exibir quando estou ocupado", toque em Publicar e copie o link ICS.</p><p><b>iPhone (iCloud):</b> no app Calendário do iCloud.com, toque no ícone de compartilhar ao lado da agenda, ligue "Calendário público" e copie o link.</p></details><p class="err" id="icE"></p>`:'<p class="note">Só o dono da conta liga.</p>'}</div>
+   <div class="agl-b"><b>Ver os horários marcados no seu celular</b>
+    ${ic.out_url?`<p class="hint">Assine este link no Outlook ("Adicionar calendário › Da internet") ou no iPhone (Ajustes › Calendário › Contas › Adicionar conta › Outra › Calendário assinado).</p><div class="agl-row"><input id="icOut" value="${esc(ic.out_url)}" readonly><button class="btn" id="icCp">Copiar</button></div>${own?'<button class="lnk" id="icNew">Trocar o link</button> <span class="hint">· o antigo para de funcionar</span>':''}`
+     :own?'<p class="hint">Gera um link só seu, para os horários marcados aparecerem no Outlook ou no iPhone.</p><button class="btn" id="icNew">Gerar o link</button>':'<p class="note">Só o dono da conta gera o link.</p>'}</div>`;
+  const re=async()=>drawIcs(await api('/agenda/ical'),own);
+  if($('#icInGo'))$('#icInGo').onclick=async()=>{const bt=$('#icInGo'),v=$('#icIn').value.trim();$('#icE').textContent='';if(!v)return $('#icE').textContent='Cole o link da sua agenda.';
+    bt.disabled=true;bt.textContent='Lendo…';try{const r=await api('/agenda/ical',{method:'PUT',body:{url:v}});toast(r.next30?`Ligado! ${r.next30} compromissos nos próximos 30 dias já bloqueiam a agenda.`:'Ligado! Nada marcado nos próximos 30 dias.');re()}
+    catch(e){$('#icE').textContent=e.message;bt.disabled=false;bt.textContent='Ligar'}};
+  if($('#icInOff'))$('#icInOff').onclick=async()=>{if(!await sure('Desligar a agenda por link? Os compromissos de lá param de bloquear horários aqui.',{ok:'Desligar'}))return;await api('/agenda/ical',{method:'DELETE'});re()};
+  if($('#icNew'))$('#icNew').onclick=async()=>{if(ic.out_url&&!await sure('Trocar o link? Onde o link antigo estiver assinado, ele para de atualizar.',{ok:'Trocar'}))return;drawIcs(await api('/agenda/ical/out',{method:'POST'}),own)};
+  if($('#icCp'))$('#icCp').onclick=async()=>{try{await navigator.clipboard.writeText(ic.out_url);toast('Link copiado.')}catch(e){$('#icOut').select()}}}
 async function drawAgCfg(){
   const box=$('#agBody');const cfg=await agCfg();if(!STAGES)STAGES=await api('/funnel/stages');
   const own=ME.user.role==='owner';const g=cfg.google;
@@ -6933,10 +6953,12 @@ async function drawAgCfg(){
       <div class="field"><label>Agenda aberta para os próximos (dias)</label><input type="number" id="da" min="1" max="90" value="${cfg.days_ahead}"></div>
       <div class="field"><label>Intervalo entre horários (min)</label><input type="number" id="stp" min="5" max="240" value="${cfg.step}"></div></div></div></div>
    <div class="grid"><div class="card"><h3 style="margin-bottom:12px">Horário de funcionamento</h3><div class="hrs" id="hrs"></div></div>
-    <div class="card"><h3 style="margin-bottom:8px">Google Agenda</h3>
+    <div class="card agl" id="agLink"><h3 style="margin-bottom:4px">Ligar a sua agenda</h3><p class="hint" style="margin-bottom:12px">Seus compromissos bloqueiam horários aqui, para a Nanda nunca marcar em cima deles.</p>
+     <h4 class="agl-h"><span class="agl-ic g">G</span>Google Agenda</h4>
      ${g.connected?`<p><span class="pill ok">conectado</span> <b>${esc(g.email||'')}</b></p><p class="hint" style="margin-top:6px">Compromissos do Google bloqueiam a agenda, e cada agendamento aparece lá.</p>${g.error?`<p class="note" style="margin-top:8px">O Google parou de responder (${esc(g.error)}). Conecte de novo.</p>`:''}${own?'<button class="btn sm danger" id="gOff" style="margin-top:10px">Desconectar</button>':''}`
-      :g.configured?`<p class="hint" style="margin-bottom:10px">Os compromissos do seu Google bloqueiam horários aqui, e cada agendamento vira um evento lá.</p>${own?'<button class="btn" id="gOn">Conectar Google Agenda</button>':'<p class="note">Só o dono da conta conecta.</p>'}`
-      :'<p class="hint">A integração com o Google ainda está sendo ativada pelo Oi Nanda.</p>'}</div></div></div>
+      :g.configured?`<p class="hint" style="margin-bottom:10px">Os compromissos do seu Google bloqueiam horários aqui, e cada agendamento vira um evento lá.</p>${own?'<button class="btn" id="gOn">Conectar o Google</button>':'<p class="note">Só o dono da conta conecta.</p>'}`
+      :'<p class="hint">A integração com o Google ainda está sendo ativada pelo Oi Nanda.</p>'}
+     <div id="agIcs"></div></div></div></div>
    <div class="row" style="margin-top:14px"><button class="btn p" id="agSave">Salvar agenda</button><span class="err" id="agE"></span></div>`;
   const drawS=()=>{$('#svL').innerHTML=svcs.map((v,i)=>`<div class="svrow"><label class="svf svn"><small>Nome</small><input data-f="name" data-i="${i}" value="${esc(v.name)}" aria-label="Nome do serviço"></label><label class="svf"><small>Minutos</small><input data-f="duration" data-i="${i}" type="number" min="10" value="${v.duration}" aria-label="Minutos"></label><label class="svf"><small>Vagas</small><input data-f="capacity" data-i="${i}" type="number" min="1" value="${v.capacity||1}" aria-label="Vagas"></label><label class="svf"><small>Preço</small><input data-f="price" data-i="${i}" data-money inputmode="decimal" placeholder="R$ 0,00" value="${v.price!=null?fmtIn(v.price):''}" aria-label="Preço"></label><button class="btn sm svx" data-del="${i}" aria-label="Tirar serviço">×</button></div>`).join('');
     $('#svL').querySelectorAll('[data-f]').forEach(x=>x.oninput=()=>{const v=svcs[x.dataset.i];v[x.dataset.f]=x.dataset.money!=null?(x.value===''?null:parseIn(x.value)):x.type==='number'?(x.value===''?null:Number(x.value)):x.value});
@@ -6973,6 +6995,7 @@ async function drawAgCfg(){
     try{AG.cfg=await api('/agenda/settings',{method:'PUT',body:{services:svcs.map(v=>({id:v.id,name:v.name,duration:v.duration||30,capacity:v.capacity||1,price:v.price})),hours,
     nanda_books:$('#nb').checked,stage_on_book:$('#sob').value,min_notice_hours:Number($('#mn').value),days_ahead:Number($('#da').value),step:Number($('#stp').value)}});toast('Agenda salva.');$('#agE').textContent=''}catch(e){$('#agE').textContent=e.message}};
   if($('#gOn'))$('#gOn').onclick=async()=>{try{location.href=(await api('/google/connect',{method:'POST'})).url}catch(e){toast(e.message)}};
+  drawIcs(cfg.ical||{},own);
   if($('#gOff'))$('#gOff').onclick=async()=>{if(!await sure('Desconectar o Google Agenda?'))return;await api('/google',{method:'DELETE'});drawAgCfg()};
 }
 const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -11311,7 +11334,7 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
     if(s.act==='ensinar'){SU.ai=await api('/ai/settings').catch(()=>({}));return tqView(1)}
     if(s.act==='regras'){window.NZ_OPEN='limites';await go('nanda');return after()}
     if(s.act==='teste'){SU.cur=null;return testeReal()}
-    if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Google Agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
+    if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Ligar a sua agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
     if(s.act==='ativar')return ativarView();
     if(s.act==='conectar')return conectarView();
     if(s.act==='me'){SU.cur=null;return meModal()}
