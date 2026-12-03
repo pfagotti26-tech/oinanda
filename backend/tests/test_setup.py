@@ -33,3 +33,21 @@ def test_setup_status_skip_hide():
     assert {x['key']: x['done'] for x in s['steps']}['contar']
     assert c.get('/api/agenda/settings').json()['hours']['5'] == [['09:00', '20:00']]  # o horário da Nanda vale para a agenda
     assert c.post('/api/setup/hide', json={'hidden': True}).json()['hidden']
+
+def test_pronta_lembrete_e_funil():
+    from datetime import timedelta
+    from fastapi.testclient import TestClient
+    from main import app
+    import setup as S
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Lívia', 'email': 'pr1@x.com', 'password': 'senha-forte-1', 'company': 'Bella', 'segment': 'clinica'})
+        d = c.get('/api/setup').json(); assert d['ready_seen'] is False and d['nudge'] is None
+        c.post('/api/setup/skip', json={'key': 'regras'})
+        assert c.get('/api/setup').json()['nudge'] is None  # acabou de pular: nada de lembrete
+        co = c.get('/api/auth/me').json()['company']
+        c.portal.call(S.db.companies.update_one, {'id': co['id']}, {'$set': {'setup_skip_at.regras': S.now() - timedelta(days=4)}})
+        n = c.get('/api/setup').json()['nudge']; assert n['key'] == 'regras'
+        c.post('/api/setup/nudge_off'); assert c.get('/api/setup').json()['nudge'] is None
+        c.post('/api/setup/ready_seen'); assert c.get('/api/setup').json()['ready_seen'] is True
+        f = c.portal.call(S.funnel, 30)
+        r = {x['key']: x for x in f['steps']}; assert f['accounts'] >= 1 and r['regras']['skipped'] >= 1

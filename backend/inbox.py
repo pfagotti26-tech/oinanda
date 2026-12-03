@@ -48,6 +48,17 @@ def wait_from(li, hours, tz):
             if t < e: return max(t, o)
     return li
 
+async def open_now(company):
+    """Dentro do horário de atendimento agora? Sem horário definido: False (a Nanda segue atendendo)."""
+    import agenda
+    from datetime import datetime, time
+    try: s = await agenda.settings_for(company)
+    except Exception: return False
+    hours = s.get('hours') if s.get('hours_set', True) else None
+    if not hours or not any(hours.values()): return False
+    tz = agenda.tz_of(company); t = now().astimezone(tz)
+    return any(datetime.combine(t.date(), time.fromisoformat(a), tz) <= t < datetime.combine(t.date(), time.fromisoformat(b), tz) for a, b in hours.get(str(t.weekday())) or [])
+
 async def next_open(company):
     """Texto de quando o atendimento abre de novo ("amanhã às 9h", "segunda às 9h"); None se está aberto agora ou não há horário definido."""
     import agenda
