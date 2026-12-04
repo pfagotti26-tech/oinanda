@@ -153,6 +153,7 @@ class SaveIn(BaseModel):
     payment: str = Field(default='', max_length=300)
     rules: List[str] = Field(default_factory=list, max_length=20)  # regras tocadas (tolerância, sinal...)
     notes: List[str] = Field(default_factory=list, max_length=10)  # detalhes curtos (almoço, estacionamento, desconto no Pix)
+    handoff: List[str] = Field(default_factory=list, max_length=20)  # quando a Nanda chama o dono (tocado no fim do passo 1)
 
 def hours_text(grid):
     names = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
@@ -186,6 +187,10 @@ async def save(body: SaveIn, request: Request, user=Depends(managers)):
     if rules:
         cur = s.get('rules') or ''
         upd['rules'] = (cur.strip() + '\n' + '\n'.join(r for r in rules if r not in cur)).strip()
+    hand = [h.strip()[:200] for h in body.handoff if h.strip()]
+    if hand:
+        cur = s.get('handoff') or ''
+        upd['handoff'] = (cur.strip() + '\n' + '\n'.join(h for h in hand if h not in cur)).strip()
     if notes:
         k = s.get('knowledge') or ''
         upd['knowledge'] = (k.strip() + '\n' + '\n'.join(n for n in notes if n not in k)).strip()

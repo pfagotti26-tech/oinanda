@@ -18,12 +18,13 @@ PAY_SEGS = {'loja', 'lancamento'}
 # chave, etapa, título, por que importa, minutos, texto do "pular", rota, ação, botão
 STEPS = [
     ('contar', 1, 'Contar sobre o seu negócio', 'O que você faz, preços, horário e onde fica. É a base de tudo que a Nanda fala.', 3, 'Pular por agora', '', 'ensinar', 'Contar agora'),
-    ('regras', 1, 'Quando a Nanda chama você', 'As situações em que ela passa a conversa para você, e o que ela nunca faz.', 2, 'Pular por agora', 'nanda', 'regras', 'Definir'),
+    ('testar', 1, 'Testar a Nanda', 'Pergunte como se fosse um cliente e corrija o que não ficar bom.', 1, 'Pular teste', '', 'testar', 'Testar agora'),
+    ('regras', 2, 'Quando a Nanda chama você', 'As situações em que ela passa a conversa para você, e o que ela nunca faz.', 2, 'Pular por agora', 'nanda', 'regras', 'Definir'),
     ('whatsapp', 1, 'Ligar a Nanda no WhatsApp', 'Seu número continua o mesmo. Os 7 dias grátis começam aqui, sem cartão.', 10, 'Fazer depois', '', 'conectar', 'Ligar agora'),
     ('teste', 1, 'Primeiro teste de verdade', 'Mande um "oi" do seu celular pessoal e veja a Nanda responder.', 1, 'Pular teste', '', 'teste', 'Fazer o teste'),
-    ('time', 1, 'Chamar o seu time', 'Cada pessoa com o próprio acesso, e quem atende na agenda.', 2, 'Trabalho sozinho', 'equipe', '', 'Adicionar pessoa'),
-    ('plataformas', 1, 'Conectar sua plataforma de pagamento', 'Venda aprovada entra sozinha, e quem parou no pagamento é chamado de volta.', 5, 'Não uso', 'empresa', '', 'Conectar'),
-    ('lembretes', 1, 'Ligar os lembretes prontos', 'Confirmação, retomada e fora do horário, já escritos para o seu ramo.', 1, 'Agora não', 'automacoes', '', 'Ver lembretes'),
+    ('time', 2, 'Chamar o seu time', 'Cada pessoa com o próprio acesso, e quem atende na agenda.', 2, 'Trabalho sozinho', 'equipe', '', 'Adicionar pessoa'),
+    ('plataformas', 2, 'Conectar sua plataforma de pagamento', 'Venda aprovada entra sozinha, e quem parou no pagamento é chamado de volta.', 5, 'Não uso', 'empresa', '', 'Conectar'),
+    ('lembretes', 2, 'Ligar os lembretes prontos', 'Confirmação, retomada e fora do horário, já escritos para o seu ramo.', 1, 'Agora não', 'automacoes', '', 'Ver lembretes'),
     ('instagram', 2, 'Conectar o Instagram', 'As mensagens do Direct chegam junto com as do WhatsApp.', 3, 'Não uso Instagram', 'empresa', '', 'Conectar'),
     ('gagenda', 2, 'Ligar a sua agenda', 'Google, Outlook ou iPhone: seus compromissos bloqueiam horários e você vê tudo num lugar só.', 2, 'Não uso', 'agenda', 'gagenda', 'Conectar'),
     ('push', 2, 'Receber os avisos no celular', 'Cliente esperando e conversa passada para você, mesmo com o Oi Nanda fechado.', 1, 'Agora não', '', 'push', 'Ligar avisos'),
@@ -86,6 +87,7 @@ async def status(user):
     cov = await coverage(c); ck = {i['k'] for i in cov['items'] if i['ok']}
     done = {
         'contar': filled('about') and 'preco' in ck and 'horario' in ck,
+        'testar': bool(c.get('setup_tested') or wa),
         'regras': filled('handoff', 'rules'),
         'whatsapp': bool(wa),
         'teste': bool(wa and wa.get('last_in_at')),
@@ -203,6 +205,14 @@ async def ready_seen(user=Depends(current_user)):
     managers_only(user)
     await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_ready_seen': now()}})
     return {'ok': True}
+
+@router.post('/setup/tested')
+async def mark_tested(user=Depends(current_user)):
+    """Passo 2 da configuração: a pessoa testou a Nanda e seguiu."""
+    managers_only(user)
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_tested': now()}})
+    return {'ok': True}
+
 
 @router.post('/setup/home_seen')
 async def mark_home_seen(user=Depends(current_user)):

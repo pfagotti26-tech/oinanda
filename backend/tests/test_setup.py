@@ -14,14 +14,15 @@ def test_setup_status_skip_hide():
                                          'company': 'Studio X', 'segment': 'salao', 'phone': '11987654321'})
     assert r.status_code == 200, r.text
     s = c.get('/api/setup').json()
-    # um guia só: 5 passos para deixar a conta pronta (salão sozinho: sem time nem plataforma), o resto em "Deixar ainda melhor"
-    assert [x['key'] for x in s['core']] == ['contar', 'regras', 'whatsapp', 'teste', 'lembretes']
-    assert s['total'] == 5 and s['done'] == 0 and not s['ready'] and all(x['can_skip'] for x in s['steps'])
+    # um trilho só: 4 passos (contar, testar, WhatsApp, oi de teste); o resto em "Deixar ainda melhor"
+    assert [x['key'] for x in s['core']] == ['contar', 'testar', 'whatsapp', 'teste']
+    assert s['total'] == 4 and s['done'] == 0 and not s['ready'] and all(x['can_skip'] for x in s['steps'])
     assert [x['n'] for x in s['stages']] == [1, 2] and s['cover']['total'] == 10 and s['cover']['known'] == 0
     s = c.post('/api/setup/skip', json={'key': 'teste'}).json()
-    assert s['total'] == 4 and next(x for x in s['steps'] if x['key'] == 'teste')['skipped']
+    assert s['total'] == 3 and next(x for x in s['steps'] if x['key'] == 'teste')['skipped']
     s = c.post('/api/setup/skip', json={'key': 'teste', 'skip': False}).json()
-    assert s['total'] == 5
+    assert s['total'] == 4
+    assert c.post('/api/setup/tested').status_code == 200 and {x['key']: x['done'] for x in c.get('/api/setup').json()['steps']}['testar']
     assert c.post('/api/setup/skip', json={'key': 'xx'}).status_code == 400
     c.put('/api/ai/settings', json={'about': 'Salão na Rua Augusta, 900. Corte R$ 90, pagamento no Pix ou cartão.', 'handoff': 'Reclamação', 'default_mode': 'auto'})
     s = c.get('/api/setup').json()
@@ -42,15 +43,15 @@ def test_pronta_lembrete_e_funil():
     with TestClient(app, base_url='https://testserver') as c:
         c.post('/api/auth/signup', json={'name': 'Lívia', 'email': 'pr1@x.com', 'password': 'senha-forte-1', 'company': 'Bella', 'segment': 'clinica'})
         d = c.get('/api/setup').json(); assert d['ready_seen'] is False and d['nudge'] is None
-        c.post('/api/setup/skip', json={'key': 'regras'})
+        c.post('/api/setup/skip', json={'key': 'testar'})
         assert c.get('/api/setup').json()['nudge'] is None  # acabou de pular: nada de lembrete
         co = c.get('/api/auth/me').json()['company']
-        c.portal.call(S.db.companies.update_one, {'id': co['id']}, {'$set': {'setup_skip_at.regras': S.now() - timedelta(days=4)}})
-        n = c.get('/api/setup').json()['nudge']; assert n['key'] == 'regras'
+        c.portal.call(S.db.companies.update_one, {'id': co['id']}, {'$set': {'setup_skip_at.testar': S.now() - timedelta(days=4)}})
+        n = c.get('/api/setup').json()['nudge']; assert n['key'] == 'testar'
         c.post('/api/setup/nudge_off'); assert c.get('/api/setup').json()['nudge'] is None
         c.post('/api/setup/ready_seen'); assert c.get('/api/setup').json()['ready_seen'] is True
         f = c.portal.call(S.funnel, 30)
-        r = {x['key']: x for x in f['steps']}; assert f['accounts'] >= 1 and r['regras']['skipped'] >= 1
+        r = {x['key']: x for x in f['steps']}; assert f['accounts'] >= 1 and r['testar']['skipped'] >= 1
 
 
 def test_inicio_visto_e_rascunho_do_passo():
