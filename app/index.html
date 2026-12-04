@@ -4242,7 +4242,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .t-pg h1{font-size:23px;letter-spacing:-.02em}.t-sub{color:var(--ink2);font-size:14px;margin:4px 0 12px}
 .t-foot{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));margin-top:14px;padding-top:8px;background:linear-gradient(transparent,var(--bg) 30%)}.t-foot .btn{width:100%;height:50px;justify-content:center;font-size:15.5px;font-weight:800;border-radius:14px}
 @media(min-width:861px){.t-foot{bottom:12px}}
-.t-ok{text-align:center}.t-okb{width:64px;height:64px;border-radius:50%;background:var(--oksoft);color:var(--ok);display:grid;place-items:center;font-size:30px;font-weight:800;margin:24px auto 14px}.t-ok .t-done{text-align:left;margin-top:16px}.t-home{display:block;margin:14px auto 0;color:var(--ink3)}
+.t-ok{text-align:center}.t-okb{width:64px;height:64px;border-radius:50%;background:var(--oksoft);color:var(--ok);display:grid;place-items:center;font-size:30px;font-weight:800;margin:24px auto 14px}.t-ok .t-done{text-align:left;margin-top:16px}.t-pl{display:flex;justify-content:center;gap:10px;margin-top:14px;color:var(--ink3)}.t-pl .lnk{color:var(--ink2);font-weight:600}
 .ov.bs-ov{align-items:flex-end;justify-content:center}.bs{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:bsUp .22s ease both}
 @keyframes bsUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .bs-grab{width:40px;height:5px;border-radius:9px;background:#DDD3CA;margin:0 auto 12px}.bs-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}.bs-hd>div{flex:1}.bs-hd h3{font-size:18px;font-weight:800}.bs-hd p{color:var(--ink2);font-size:13px;margin-top:2px}
@@ -11578,7 +11578,7 @@ const TQ_RULES={clinica:['Avaliação gratuita','Precisa agendar antes','Cobra s
  outro:['Precisa agendar antes','Orçamento gratuito','Atende em domicílio','Garantia do serviço']};
 const TQ={};
 /* rascunho do passo "Contar sobre o seu negócio": guardado na conta, continua em qualquer aparelho */
-let TQK=null;const TQX={add:false},DRF={chk:null,dirty:false};
+let TQK=null;const TQX={add:false,edit:false},DRF={chk:null,dirty:false};
 /* guarda na hora no celular e logo em seguida na conta; ao trocar de app ou bloquear a tela, envia o que faltar */
 const drfKey=()=>ME&&ME.company?'drf_contar_'+ME.company.id:'';
 function drfData(){return {tq:TQ.seg?JSON.parse(JSON.stringify(TQ)):null,ds:DS.text||'',chk:DRF.chk?JSON.parse(JSON.stringify(DRF.chk)):null,at:Date.now()}}
@@ -11597,13 +11597,32 @@ function tqDraft(){const done=SU.d&&SU.d.core&&(SU.d.core.find(x=>x.key==='conta
   if(done){if(loc)try{localStorage.removeItem(drfKey())}catch(e){}return null}
   const srv=(SU.d&&SU.d.draft&&SU.d.draft.contar)||null;if(!loc)return srv;if(!srv)return loc;return (loc.at||0)>=(srv.at||0)?loc:srv}
 /* continuar exatamente de onde parou: na conferência, no texto ou no passo a passo */
-async function tqResume(){if(!SU.d)await suLoad(true);if(!SU.ai)SU.ai=await api('/ai/settings').catch(()=>({}));const dr=tqDraft();
+async function tqResume(){TQX.edit=false;if(!SU.d)await suLoad(true);if(!SU.ai)SU.ai=await api('/ai/settings').catch(()=>({}));const dr=tqDraft();
   if(dr&&dr.chk&&dr.chk.r){DS.text=DS.text||dr.ds||'';if(dr.tq&&dr.tq.seg)tqInit();return descCheck(dr.chk.r,dr.chk.src==='ds'?()=>descModal(1):null,true)}
   if(dr&&dr.ds&&!(dr.tq&&dr.tq.step>1)){DS.text=DS.text||dr.ds;return descModal(1)}
   tqInit();return tqView(dr&&dr.tq?TQ.step:1)}
+/* reabrir o passo 1 já com o que está salvo: serviços com preço, horário, endereço, pagamento, regras e quando chamar você */
+function tqFromSaved(ai,seg){const o={},cat=(ai.catalog||[]).filter(x=>x.name);
+  if(cat.length){o.sel=cat.slice(0,20).map(x=>x.name);o.items={};cat.slice(0,20).forEach(x=>o.items[x.name]={mode:x.price==null?'consulta':x.price_from?'apartir':'fixo',price:x.price==null?'':x.price,mins:null})}
+  const g=(ai.hours_grid||[]).filter(x=>(x.days||[]).length&&x.from&&x.to);
+  if(g.length){const wk=g.find(x=>x.days.some(d=>d<5))||g[0],sat=g.find(x=>x!==wk&&x.days.includes(5));const h=wk.from+'-'+wk.to;
+    o.days=[...new Set(g.flatMap(x=>x.days))].sort();if(['08:00-18:00','09:00-19:00','10:00-20:00'].includes(h))o.h=h;else{o.h='outro';o.hOther=[wk.from,wk.to]}
+    if(sat){o.sat=true;o.satH=sat.from+'-'+sat.to}}
+  const ab=(ai.about||'').split('\n'),wh=((ab.find(l=>l.startsWith('Onde fica / como atende:'))||'').slice(24)).trim();
+  if(wh){const ML={online:'online',delivery:'delivery',casa:'vou até o cliente'},parts=wh.split(' · ').map(x=>x.trim()).filter(Boolean),md=[],rest=[];
+    parts.forEach(x=>{const k=Object.keys(ML).find(k=>ML[k]===x.toLowerCase());k?md.push(k):rest.push(x)});
+    if(rest.length){md.unshift('fisico');o.street=rest.join(', ');o.num='';o.cep=''}if(md.length)o.modes=md}
+  const pay=(((ai.knowledge||'').split('\n').find(l=>/^Formas de pagamento:/.test(l))||'').replace(/^Formas de pagamento:\s*/,'')).toLowerCase();
+  if(pay){const P=[['pix',/pix/],['credito',/cr[eé]dito|cart[aã]o/],['debito',/d[eé]bito/],['dinheiro',/dinheiro/],['boleto',/boleto/],['link',/link/]].filter(x=>x[1].test(pay)).map(x=>x[0]);if(P.length)o.pay=P;
+    const pc=pay.match(/at[eé] (\d+)x/);o.parc=/s[oó] [aà] vista/.test(pay)?'1':pc?pc[1]:'3';const pd=pay.match(/(\d+)% de desconto/);o.pixd=pd?pd[1]:''}
+  const RL=TQ_RULES[seg]||TQ_RULES.outro,rl=(ai.rules||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(rl.length){o.rules=rl.filter(x=>RL.includes(x));o.custom=rl.filter(x=>!RL.includes(x)).slice(0,8)}
+  const ho=(ai.handoff||'').split('\n').map(x=>x.trim()).filter(x=>HAND_OPTS.includes(x));if(ai.handoff!=null&&String(ai.handoff).trim())o.hand=ho;
+  return o}
 function tqInit(){const seg=ME.company.segment||'outro';if(TQ.seg===seg)return;const dr=tqDraft();Object.assign(TQ,{seg,step:1,sel:[],items:{},days:[0,1,2,3,4],h:'09:00-19:00',hOther:['09:00','18:00'],sat:false,satH:'09:00-13:00',lunch:false,
   modes:['fisico'],cep:'',street:'',num:'',park:false,pay:['pix','credito'],parc:'3',pixd:'',rules:[],custom:[],hand:['Pediu para falar com uma pessoa','Reclamação']});
-  if(dr&&dr.tq&&dr.tq.seg===seg)Object.assign(TQ,dr.tq)}
+  if(dr&&dr.tq&&dr.tq.seg===seg)Object.assign(TQ,dr.tq);
+  else if(SU.ai&&SU.d&&(SU.d.core||[]).some(x=>x.key==='contar'&&x.done))Object.assign(TQ,tqFromSaved(SU.ai,seg))}
 function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/negocio');document.title='Contar sobre o seu negócio · Oi Nanda';setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',tqKeep);r.addEventListener('change',tqKeep)}},0);const seg=TQ.seg,c=ME.company,I=p=>svg(p),nanda=esc((SU.ai&&SU.ai.name)||'Nanda');
   const ag=['clinica','studio','salao','servicos','escola'].includes(seg);
   const money=v=>v==null||v===''?'':obMoney(Number(v)).replace(',00','');
@@ -11667,7 +11686,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
      <form id="tqAddF" class="pz-addf" hidden><input id="tqAddI" maxlength="120" placeholder="Ex.: crianças só com acompanhante"><button class="btn sm p">Adicionar</button></form>
      <p class="pz-hint">Tudo o que não estiver aqui, ela não inventa: chama o seu time.</p>`}
   $('#page').innerHTML=`<div class="tq"><section class="card pz-main"><div class="pz-bar">${[1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="pz-top"><span>PASSO ${st} DE 5</span><span class="sv-ind" aria-live="polite"></span><button class="lnk" id="tqOut">Continuar depois</button></div>${body}
-   <div class="pz-ft">${st>1?`<button class="btn" id="tqBk" aria-label="Voltar">${I('<path d="m15 6-6 6 6 6"/>')}</button>`:''}${st===5?'<button class="lnk" id="tqSk">Pular</button>':''}<span class="sp"></span><p class="err" id="tqE"></p><button class="btn p" id="tqNx">${st===5?'Ver o resumo':'Continuar'} ${I('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>
+   <div class="pz-ft">${st>1?`<button class="btn" id="tqBk" aria-label="Voltar">${I('<path d="m15 6-6 6 6 6"/>')}</button>`:''}${st===5?'<button class="lnk" id="tqSk">Pular</button>':''}<span class="sp"></span><p class="err" id="tqE"></p><button class="btn p" id="tqNx">${st===5||TQX.edit?'Ver o resumo':'Continuar'} ${I('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>
    <aside class="card pz-pvc"><div class="pz-pvh"><span class="pz-av">N</span><div><b>${nanda}</b><small>● assim ela responde agora</small></div></div><div class="pz-chat" id="tqPv"></div><div class="pz-kn" id="tqKn"></div></aside></div>`;
   drawPv();scrollTo({top:0});
   /* redesenhar sem voltar para o topo: mantém a rolagem e, depois de adicionar, a caixa continua aberta para o próximo */
@@ -11709,7 +11728,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
     if(st===3&&!TQ.modes.length)return e.textContent='Escolha pelo menos uma opção.';
     if(st===3&&TQ.modes.includes('fisico')&&!(TQ.street||'').trim())return e.textContent='Falta o endereço. Digite o CEP que o resto vem sozinho.';
     if(st===4&&!TQ.pay.length)return e.textContent='Escolha pelo menos uma forma de pagamento.';
-    st<5?tqView(st+1):tqDone()};
+    st<5&&!TQX.edit?tqView(st+1):tqDone()};
   function tqDone(){const segL=(SEG[seg]||'').split(',')[0].toLowerCase(),bairro=TQ.modes.includes('fisico')&&TQ.street?TQ.street.split(', ').slice(1,2).join(''):'';
     const notes=[TQ.lunch?'Fecha para almoço das 12h às 13h':'',TQ.park?'Tem estacionamento':'',TQ.modes.includes('casa')?'Atende na casa do cliente':''].filter(Boolean);
     const r={about:`${c.name}, ${segL}${bairro?' em '+bairro:''}.`,where:whereTxt(),payment:payTxt(),hours_grid:grid(),items:its().map(x=>({name:x.name,price:x.mode==='consulta'?null:x.price,from:x.mode==='apartir',consult:x.mode==='consulta',mins:x.mins})),
@@ -11853,7 +11872,7 @@ function bSheet(html){const o=document.createElement('div');o.className='ov bs-o
 function knowSheet(ai,after){const K=nzKnows(ai),nanda=esc(ai.name||'Nanda');
   const o=bSheet(`<div class="bs-hd"><div><h3>O que a ${nanda} sabe</h3><p>Toque para mudar. Ela usa na hora.</p></div><button type="button" class="sm-x" data-bsx aria-label="Fechar">×</button></div>
     ${K.map(k=>`<button type="button" class="f3-ki ${k[2]?'':'miss'}" data-kn="${k[3]}"><span class="f3-kic">${k[0]}</span><span><b>${k[1]}</b><small>${k[2]||'Ainda não ensinado · ela chama você'}</small></span><em>${k[2]?'Editar':'Adicionar'}</em></button>`).join('')}`);
-  o.querySelectorAll('[data-kn]').forEach(b=>b.onclick=()=>{const k=b.dataset.kn;o.remove();if(/^\d$/.test(k)){SU.ai=ai;tqInit();return tqView(+k)}editSheet(ai,k,after)})}
+  o.querySelectorAll('[data-kn]').forEach(b=>b.onclick=()=>{const k=b.dataset.kn;o.remove();if(/^\d$/.test(k)){SU.ai=ai;delete TQ.seg;tqInit();TQX.edit=true;return tqView(+k)}editSheet(ai,k,after)})}
 const HAND_OPTS=['Pediu para falar com uma pessoa','Reclamação','Pediu desconto','Quer cancelar','Urgência','Dúvida que ela não sabe responder'];
 function editSheet(ai,k,after){const nanda=esc(ai.name||'Nanda');
   const T={faq:['Dúvidas frequentes','Uma por linha: a pergunta e a resposta.','Ex.: Tem estacionamento? Sim, gratuito na frente.'],handoff:['Quando ela chama você','Nesses casos a '+nanda+' avisa com gentileza e passa a conversa para você. Um por linha.','Ex.: Pediu desconto']}[k];
@@ -11927,7 +11946,8 @@ async function passoPronto(sum){await suLoad(true);const d=SU.d||{},nx=(d.core||
     <section class="card t-done">${[it.length?[`${it.length} ${it.length===1?'serviço':'serviços'} com preço`,it.slice(0,2).map(x=>esc(x.name)+(x.consult?' sob consulta':x.price!=null?' '+brl(x.price):'')).join(' · ')+(it.length>2?` · +${it.length-2}`:'')]:null,
       sum.hrs?[esc(sum.hrs),'']:null,sum.where?[esc(sum.where),'']:null,(sum.hand||[]).length?[`Chama você em ${sum.hand.length} ${sum.hand.length===1?'situação':'situações'}`,'']:null].filter(Boolean).map(r=>`<div class="t-row"><em class="ok">✓</em><span><b>${r[0]}</b>${r[1]?`<small>${r[1]}</small>`:''}</span></div>`).join('')}</section>
     ${nx&&nx.key!=='contar'?`<button type="button" class="btn p t-go" id="tpNx">Próximo: ${TRL[nx.key]||esc(nx.title)} (${nx.mins} min) →</button>`:''}
-    <button type="button" class="lnk t-home" id="tpHm">Voltar ao Início</button></div>`;scrollTo(0,0);
+    <div class="t-pl"><button type="button" class="lnk" id="tpAj">Ajustar algo</button><span>·</span><button type="button" class="lnk" id="tpHm">Voltar ao Início</button></div></div>`;scrollTo(0,0);
+  $('#tpAj').onclick=()=>knowSheet(SU.ai||{},()=>go('inicio'));
   $('#tpHm').onclick=()=>go('inicio');
   if($('#tpNx'))$('#tpNx').onclick=()=>nx.key==='testar'?testarView():nx.key==='teste'?testeReal():suDo(nx)}
 const WAI_P='<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>';
