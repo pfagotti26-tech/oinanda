@@ -4221,6 +4221,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .ps-adv{display:block;margin:12px auto 0;font-size:13px}.ps-desk{max-width:640px;margin:0 0 18px}.ps-pk{display:flex;align-items:center;gap:12px;background:#FFF8E8;border:1px solid #F3E2B5;border-radius:16px;padding:13px 14px;margin:6px 0}.ps-pk span{flex:1}.ps-pk b{display:block;font-size:14.5px}.ps-pk small{display:block;color:var(--ink3);font-size:12.5px;line-height:1.45;margin-top:2px}
 /* Início (primeira entrada) no celular: o botão do passo vai para baixo do texto, sem espremer; a conversa de teste rola só quando precisa */
 @media (max-width:860px){.f3-s.now{flex-wrap:wrap}.f3-s.now>div{flex:1 1 calc(100% - 52px)}.f3-s.now>button{margin-left:44px}.f3-ms{max-height:260px;overscroll-behavior-y:auto}}
+.f3-tb{display:none}.f3-hero.f3-cl{padding:0}.f3-hero.f3-cl .f3-hb{display:none}.f3-hero.f3-cl .f3-tb{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.f3-tb>span:nth-child(2){flex:1;min-width:0}.f3-tb small{display:block;color:var(--ink2);font-size:13px}.f3-tb em{font-style:normal;font-size:22px;color:var(--ink3)}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -11754,10 +11755,13 @@ async function homeFirst(d){const t0=Date.now();
   const conn=ob&&ob.booked?`<section class="card f3-wa ok"><span class="f3-wi">${I(WAI_P)}</span><div><b>Chamada marcada: ${esc(ob.booked.label)}${ob.booked.pro_name?' com '+esc(ob.booked.pro_name.split(' ')[0]):''}</b><small>A gente liga a ${nanda} no seu WhatsApp junto com você. Deixe por perto o celular do WhatsApp do negócio e o login do Facebook da empresa.</small></div><button type="button" class="btn sm" data-cn="self">Fazer agora sozinha</button></section>`
     :`<section class="card f3-wa"><span class="f3-wi">${I(WAI_P)}</span><div><b>Quando quiser, ligue a ${nanda} no seu WhatsApp</b><small>${taught?'Ela já sabe seus preços e horários. ':''}Leva uns 10 minutos, ou 30 com a gente por vídeo. Os 7 dias grátis começam aqui, sem cartão.</small></div><button type="button" class="btn sm" data-cn="time">Fazer com a gente</button><button type="button" class="btn sm p" data-cn="self">Ligar agora</button></section>`;
   if(!taught){
-    $('#page').innerHTML=`<div class="f3"><div class="f3-hi"><h1>Oi, ${first}! 👋</h1><p>Antes de tudo, veja a ${nanda} atendendo ${aNoun} da ${esc(c.name)}.</p></div>
-     <div class="f3-g"><section class="card f3-hero"><span class="f3-eb">Experimente agora · 30 segundos</span><h2>Converse com a ${nanda} como se fosse ${aNoun}</h2>${chatH(false)}
-      <div class="f3-inv"><span class="f3-ii">✨</span><div><b>Agora faça ela responder com os SEUS preços</b><small>Ela só fala o que você ensinar. Sem isso, ela pode errar com o seu cliente.</small></div><button type="button" class="btn p" data-st="precos">Ensinar em 2 min →</button></div></section>
-     ${stepsH}</div></div>`}
+    const seenK='f3seen_'+c.id,mob=innerWidth<=860;let seen=false;try{seen=localStorage.getItem(seenK)==='1';localStorage.setItem(seenK,'1')}catch(e){}
+    const col=mob&&seen&&(FR.hist||[]).length<=2;
+    const heroH=`<section class="card f3-hero ${col?'f3-cl':''}"><button type="button" class="f3-tb" id="f3Tb"><span class="f3-sa">N<i></i></span><span><b>Testar a ${nanda} de novo</b><small>Converse com ela como se fosse ${aNoun}</small></span><em>›</em></button><div class="f3-hb"><span class="f3-eb">Experimente agora · 30 segundos</span><h2>Converse com a ${nanda} como se fosse ${aNoun}</h2>${chatH(false)}
+      <div class="f3-inv"><span class="f3-ii">✨</span><div><b>Agora faça ela responder com os SEUS preços</b><small>Ela só fala o que você ensinar. Comece pelo passo 1 ${col?"acima":mob?"abaixo":"ao lado"}.</small></div></div></div></section>`;
+    $('#page').innerHTML=`<div class="f3"><div class="f3-hi"><h1>Oi, ${first}! 👋</h1><p>${col?`Continue de onde parou: faltam ${steps.filter(x=>!x.done&&!x.skipped).length} passos para a ${nanda} atender seus clientes.`:`Antes de tudo, veja a ${nanda} atendendo ${aNoun} da ${esc(c.name)}.`}</p></div>
+     <div class="f3-g">${col?stepsH+heroH:heroH+stepsH}</div></div>`;
+    if($('#f3Tb'))$('#f3Tb').onclick=()=>{$('.f3-hero').classList.remove('f3-cl')}}
   else{
     const ab=(ai.about||'').split('\n'),line=pre=>(ab.find(l=>l.startsWith(pre))||'').slice(pre.length).trim(),kn=(ai.knowledge||'').split('\n');
     const pay=((kn.find(l=>/^Formas de pagamento:/.test(l))||'').replace(/^Formas de pagamento:\s*/,''));
