@@ -122,7 +122,14 @@ async def status(user):
     return {'core': core, 'core_done': cd, 'core_total': ct, 'core_pct': pct, 'core_ready': all(s['done'] or s['skipped'] for s in core),
             'steps': steps, 'stages': stages, 'done': cd, 'total': ct, 'pct': pct,
             'ready': all(s['done'] or s['skipped'] for s in core), 'hidden': bool(c.get('setup_hidden')),
-            'cover': cov, 'ready_seen': bool(c.get('setup_ready_seen')), 'nudge': nudge(c, core)}
+            'cover': cov, 'ready_seen': bool(c.get('setup_ready_seen')), 'nudge': nudge(c, core),
+            'home_seen': home_seen(c), 'draft': {k: v.get('data') for k, v in (c.get('setup_draft') or {}).items() if isinstance(v, dict)}}
+
+def home_seen(c):
+    """Já passou pelo Início antes? Vale para a conta, em qualquer aparelho. Contas criadas há mais de 1 hora já viram o Início no cadastro."""
+    if c.get('setup_home_seen'): return True
+    ca = aware(c.get('created_at'))
+    return bool(ca and now() - ca > timedelta(hours=1))
 
 NUDGE_DAYS, NUDGE_AGAIN = 3, 7
 
@@ -196,6 +203,35 @@ async def ready_seen(user=Depends(current_user)):
     managers_only(user)
     await db.companies.update_one({'id': user['company_id']}, {'$set': {'setup_ready_seen': now()}})
     return {'ok': True}
+
+@router.post('/setup/home_seen')
+async def mark_home_seen(user=Depends(current_user)):
+    await db.companies.update_one({'id': user['company_id'], 'setup_home_seen': {'$exists': False}}, {'$set': {'setup_home_seen': now()}})
+    return {'ok': True}
+
+
+DRAFT_KEYS = {'contar'}
+
+class DraftIn(BaseModel):
+    key: str
+    data: dict
+
+@router.put('/setup/draft')
+async def put_draft(body: DraftIn, user=Depends(current_user)):
+    """Guarda o que a pessoa já preencheu num passo, para continuar de onde parou em qualquer aparelho."""
+    managers_only(user)
+    if body.key not in DRAFT_KEYS: raise HTTPException(400, 'Passo inválido.')
+    import json
+    if len(json.dumps(body.data, default=str)) > 60000: raise HTTPException(413, 'Rascunho grande demais.')
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {f'setup_draft.{body.key}': {'data': body.data, 'at': now()}}})
+    return {'ok': True}
+
+@router.delete('/setup/draft/{key}')
+async def del_draft(key: str, user=Depends(current_user)):
+    managers_only(user)
+    await db.companies.update_one({'id': user['company_id']}, {'$unset': {f'setup_draft.{key}': ''}})
+    return {'ok': True}
+
 
 @router.post('/setup/nudge_off')
 async def nudge_off(user=Depends(current_user)):

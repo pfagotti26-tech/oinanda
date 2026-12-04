@@ -51,3 +51,24 @@ def test_pronta_lembrete_e_funil():
         c.post('/api/setup/ready_seen'); assert c.get('/api/setup').json()['ready_seen'] is True
         f = c.portal.call(S.funnel, 30)
         r = {x['key']: x for x in f['steps']}; assert f['accounts'] >= 1 and r['regras']['skipped'] >= 1
+
+
+def test_inicio_visto_e_rascunho_do_passo():
+    from datetime import timedelta
+    import setup as S
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Rita', 'email': 'rs1@x.com', 'password': 'senha-forte-1', 'company': 'Studio R', 'segment': 'clinica'})
+        d = c.get('/api/setup').json(); assert d['home_seen'] is False and d['draft'] == {}
+        c.post('/api/setup/home_seen'); assert c.get('/api/setup').json()['home_seen'] is True
+        # conta antiga, de antes da marca existir, conta como já vista
+        co = c.get('/api/auth/me').json()['company']
+        c.portal.call(S.db.companies.update_one, {'id': co['id']}, {'$unset': {'setup_home_seen': ''}, '$set': {'created_at': S.now() - timedelta(hours=3)}})
+        assert c.get('/api/setup').json()['home_seen'] is True
+        # rascunho: guarda, volta no status, recusa passo desconhecido, some ao salvar
+        tq = {'seg': 'clinica', 'step': 3, 'sel': ['Limpeza de pele'], 'items': {'Limpeza de pele': {'price': 180}}}
+        assert c.put('/api/setup/draft', json={'key': 'contar', 'data': {'tq': tq, 'ds': ''}}).status_code == 200
+        assert c.get('/api/setup').json()['draft']['contar']['tq']['step'] == 3
+        assert c.put('/api/setup/draft', json={'key': 'xyz', 'data': {}}).status_code == 400
+        r = c.post('/api/ai/describe/save', json={'about': 'Studio R', 'where': '', 'payment': 'Pix', 'hours_grid': [], 'items': [{'name': 'Limpeza de pele', 'price': 180}], 'rules': [], 'notes': []})
+        assert r.status_code == 200, r.text
+        assert c.get('/api/setup').json()['draft'] == {}
