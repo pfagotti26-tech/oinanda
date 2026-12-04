@@ -8165,7 +8165,8 @@ async function saleModal(opt){
       ${ro?'':`<details class="sm-cpw" ${((sale&&sale.promos)||[]).some(a=>a.code)?'open':''}><summary>Tenho um cupom</summary><div class="sm-cp"><input id="smCp" placeholder="Código" maxlength="30" value="${esc(((sale&&sale.promos)||[]).find(a=>a.code)?.code||'')}" aria-label="Código do cupom"><button type="button" class="btn sm" id="smCpB">Aplicar</button></div></details><span class="hint" id="smCpS"></span>`}</div>
      <div class="sm-sum"><div class="sm-br" id="smBr"></div><div class="sm-tt"><span>Total</span><b id="smT">R$ 0</b></div><small class="sm-pm" id="smPm"></small></div>
      <p class="note warnb" id="smAp" style="display:none;margin:0"></p>
-     ${ro?'':`<div class="sm-act"><button class="btn p" id="smGo">${sale?'Salvar alterações':'Registrar venda'}</button>${sale&&sale.status==='pending'&&isMgr()?'<button type="button" class="btn ok" id="smApv">Aprovar venda</button>':''}${sale?'<button type="button" class="lnk danger" id="smCx">Cancelar esta venda</button>':''}<span class="err" id="smE"></span></div>`}
+     ${ro?'':`<div class="sm-act"><button class="btn p" id="smGo">${sale?'Salvar alterações':'Registrar venda'}</button>${sale&&sale.status==='pending'&&isMgr()?'<button type="button" class="btn ok" id="smApv">Aprovar venda</button>':''}${sale?'<button type="button" class="lnk danger" id="smCx">Cancelar esta venda</button>':''}${sale&&ME.user.role==='owner'?'<button type="button" class="lnk danger" id="smDel">Excluir de vez</button>':''}<span class="err" id="smE"></span></div>`}
+     ${ro&&sale&&ME.user.role==='owner'?'<div class="sm-act"><button type="button" class="lnk danger" id="smDel">Excluir de vez</button><span class="err" id="smE"></span></div>':''}
      <ul class="sm-will" id="smWl"></ul>
     </div></aside></div>${ro?'':'<div class="sm-mb"><span><small>Total</small><b id="smMt">R$ 0</b></span><button type="submit" class="btn p" id="smMg">Registrar</button></div>'}</form>`);
   const f=o.querySelector('#smF');
@@ -8289,6 +8290,8 @@ async function saleModal(opt){
   if($('#smCpB')){const apC=()=>{coupon=$('#smCp').value.trim().toUpperCase();$('#smCp').value=coupon;if(!contact){$('#smCpS').textContent='Escolha o cliente primeiro.';return}evalP()};
     $('#smCpB').onclick=apC;$('#smCp').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apC()}}}
   if($('#smApv'))$('#smApv').onclick=async()=>{try{await api('/sales/'+sale.id+'/approve',{method:'POST'});o.remove();toast('Venda aprovada.');opt.onDone&&opt.onDone()}catch(x){$('#smE').textContent=x.message}};
+  if($('#smDel'))$('#smDel').onclick=async()=>{if(!await sure('Excluir esta venda de vez? Ela some dos relatórios, da comissão e da ficha do cliente, e não dá para desfazer.',{el:$('#smDel')}))return;
+    try{await api('/sales/'+sale.id,{method:'DELETE'});o.remove();toast('Venda excluída.');opt.onDone&&opt.onDone()}catch(x){if($('#smE'))$('#smE').textContent=x.message;else toast(x.message)}};
   if($('#smCx'))$('#smCx').onclick=async()=>{const why=await sure('Cancelar esta venda? Ela sai dos relatórios.',{input:true,placeholder:'Motivo (opcional)',ok:'Cancelar venda'});if(why===null)return;
     try{await api('/sales/'+sale.id+'/cancel',{method:'POST',body:{reason:why}});o.remove();toast('Venda cancelada.');opt.onDone&&opt.onDone()}catch(x){$('#smE').textContent=x.message}};
   if(!ro)f.onsubmit=async ev=>{ev.preventDefault();$('#smE').textContent='';
