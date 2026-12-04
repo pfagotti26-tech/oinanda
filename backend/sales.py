@@ -248,6 +248,21 @@ async def cancel_sale(sid: str, body: CancelIn, request: Request, user=Depends(c
     await audit(request, user, 'Cancelou venda', s.get('contact_name'))
     return {'ok': True}
 
+@router.delete('/sales/{sid}')
+async def delete_sale(sid: str, request: Request, user=Depends(current_user)):
+    """Apaga a venda de vez (cancelar só tira dos relatórios e deixa o registro). Só o dono da conta; quem apagou e o quê ficam na auditoria."""
+    if user['role'] != 'owner': raise HTTPException(403, 'Só o dono da conta pode excluir uma venda.')
+    s = await db.sales.find_one({'id': sid, 'company_id': user['company_id']}, {'_id': 0})
+    if not s: raise HTTPException(404, 'Venda não encontrada.')
+    await db.sales.delete_one({'id': sid, 'company_id': user['company_id']})
+    await db.opps.update_many({'company_id': user['company_id'], 'sale_id': sid}, {'$unset': {'sale_id': 1, 'won_value': 1}})
+    await refresh_contact(user['company'], s['contact_id'])
+    who = user.get('impersonated_by') or user['name']
+    brl = f'R$ {s.get("total") or 0:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+    await note(user['company_id'], s['contact_id'], f'{who} excluiu uma venda de {brl}')
+    await audit(request, user, 'Excluiu venda', f'{s.get("contact_name")} · {brl}')
+    return {'ok': True}
+
 @router.get('/contacts/{contact_id}/sales')
 async def contact_sales(contact_id: str, user=Depends(current_user)):
     await get_contact(user, contact_id)
