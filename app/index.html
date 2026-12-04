@@ -4256,6 +4256,8 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
  .hd-w>.hd-g,.hd-w>.hd-g2{display:contents}.hd-w .hd-v{grid-column:1;grid-row:1 / 3}.hd-w>.hd-g>:nth-child(2){grid-column:2;grid-row:1 / 3}
  .hd-w>.hd-g2>.h2-c{grid-column:3;grid-row:1;align-self:start}.hd-w>.hd-g2>.hd-more{grid-column:3;grid-row:2;align-self:start}
  .hd-w .h2-tl{grid-template-columns:1fr}}
+.ci-ds{margin-top:12px}.ci-ds textarea{resize:vertical;min-height:72px;font:inherit;line-height:1.45}.ci-l2{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.ci-mn{margin-top:14px}.ci-mn .ci-row{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px}.ci-card .ln.ds{color:var(--ink2);font-size:12.5px;line-height:1.4}
+.ci-card .pr{display:block;padding:0;border:0}.vm-ph{color:var(--ink2);font-size:14px;margin:2px 2px 12px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5242,7 +5244,7 @@ async function mpCard(host,o){
 /* ---------- casca ---------- */
 const modOn=k=>k==='metas'?(((ME.company.modules||{}).metas!==false)||gamOn()):((ME.company.modules||{})[k]!==false);
 const chOn=k=>!!((ME.company&&ME.company.channels||{})[k]);
-const NAV=[['inicio','Início'],['conversas','Conversas'],['nanda','Nanda (IA)'],['funil','Funil'],['agenda','Agenda'],['vendas','Vendas'],['clientes','Clientes'],['campanhas','Campanhas'],['metas','Metas'],['automacoes','Automações'],['relatorios','Relatórios'],['equipe','Equipe'],['jornada','Jornada'],['empresa','Empresa'],['atividade','Atividade'],['config','Configurações'],['msgauto','Mensagens automáticas'],['ajuda','Central de ajuda']];
+const NAV=[['inicio','Início'],['conversas','Conversas'],['nanda','Nanda (IA)'],['funil','Funil'],['agenda','Agenda'],['vendas','Vendas'],['produtos','Produtos e serviços'],['clientes','Clientes'],['campanhas','Campanhas'],['metas','Metas'],['automacoes','Automações'],['relatorios','Relatórios'],['equipe','Equipe'],['jornada','Jornada'],['empresa','Empresa'],['atividade','Atividade'],['config','Configurações'],['msgauto','Mensagens automáticas'],['ajuda','Central de ajuda']];
 const NI={inicio:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',conversas:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
   nanda:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   funil:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
@@ -5255,10 +5257,11 @@ const NI={inicio:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',conversa
   more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',dot:'<circle cx="12" cy="12" r="3"/>',
   'a-visao':'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>','a-jornada':'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>','a-alertas':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>','a-financeiro':'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>','a-avisos':'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2H4.500zM10 20h4"/>','a-clientes':'<path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16"/>','a-atividade':'<path d="M8 6h13M8 12h13M8 18h13"/>','a-erros':'<path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/>'};
 NI.config='<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';NI.buscar='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
+NI.produtos='<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
 NI.campanhas='<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/>';
 NI.ajuda='<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8h.01"/>';
 for(const k in NI)NI[k]=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NI[k]}</svg>`;
-const NAV_GROUPS=[['Atendimento',['inicio','conversas','funil','agenda']],['Vendas',['vendas','clientes','campanhas','automacoes','relatorios']],['Configurar',['nanda','jornada','equipe','empresa','atividade']]];
+const NAV_GROUPS=[['Atendimento',['inicio','conversas','funil','agenda']],['Vendas',['vendas','produtos','clientes','campanhas','automacoes','relatorios']],['Configurar',['nanda','jornada','equipe','empresa','atividade']]];
 const NAVG={get(){try{return JSON.parse(localStorage.getItem('navg')||'[]')}catch(e){return []}},
   set(v){try{localStorage.setItem('navg',JSON.stringify(v))}catch(e){}},
   closed(k){return this.get().includes(k)},
@@ -5274,7 +5277,7 @@ function gActions(){const m=['owner','manager'].includes(ME.user.role);return [
   ['Nova promoção','campanhas',()=>{CP.tab='promo';CP.sub=null;return go('campanhas').then(()=>promoModal(null))},m],
   ['Criar cupom','campanhas',()=>{CP.tab='promo';CP.sub=null;return go('campanhas')},m],
   ['Novo link rastreável / QR Code','vendas',()=>{VD.tab='origens';return go('vendas').then(async()=>linkModal(null,await orgLoad()))},m],
-  ['Produtos e serviços','vendas',()=>{VD.tab='produtos';return go('vendas')}],
+  ['Produtos e serviços','vendas',()=>{return go('produtos')}],
   ['Quem vence nos próximos 15 dias','clientes',()=>{CL.rules=[{field:'expires_in',op:'is',value:15}];CL.seg=null;return go('clientes')}],
   ['Quem venceu e não renovou','clientes',()=>{CL.rules=[{field:'expired_within',op:'is',value:30}];CL.seg=null;return go('clientes')}],
   ['Montar segmento de clientes','clientes',()=>{CL.tab='seg';return go('clientes')}],
@@ -5299,7 +5302,7 @@ function gActions(){const m=['owner','manager'].includes(ME.user.role);return [
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&$('#gOpen')){e.preventDefault();gPal()}});
 /* menu do dia a dia; o resto mora em Configurações */
 const DAILY=['inicio','conversas','agenda','funil','clientes','vendas','campanhas','relatorios'];
-const DAILY_G=[['inicio','conversas','agenda'],['funil','clientes','vendas'],['campanhas','relatorios']];  // dia a dia · vender · crescer (grupos sem título, separados por espaço)
+const DAILY_G=[['inicio','conversas','agenda'],['funil','clientes','vendas','produtos'],['campanhas','relatorios']];  // dia a dia · vender · crescer (grupos sem título, separados por espaço)
 const mtTabOk=()=>modOn('metas')&&(isMgr()||gamOn());
 const CFG_VIEWS=['msgauto','empresa','equipe','automacoes','atividade','jornada','avisos-conta','assinatura'];
 /* Nanda no menu: estado e pausa de um toque */
@@ -5390,7 +5393,7 @@ function cfgGroups(x={}){const u=ME.user,c=ME.company,own=u.role==='owner',mgr=[
     ['team','Time','Quem atende e como divide',[
       ['equipe','Pessoas e permissões',tm!=null?tm+(tm===1?' pessoa':' pessoas'):'','',()=>go('equipe'),'convidar atendente gestor equipe rodizio horario de trabalho avisos time']]],
     ['bag','Vendas','Produtos, preços e origens',[
-      ['catalogo','Produtos e serviços',cat!=null?cat+(cat===1?' item':' itens'):'','',()=>{VD.tab='produtos';return go('vendas')},'produtos servicos precos'],
+      ['catalogo','Produtos e serviços',cat!=null?cat+(cat===1?' item':' itens'):'','',()=>{return go('produtos')},'produtos servicos precos'],
       ['promocoes','Promoções e cupons','','',()=>{CP.tab='promo';CP.sub=null;return go('campanhas')},'desconto cupom oferta'],
       ['origens','Origens e links','Links e QR Code','',()=>{VD.tab='retorno';return go('vendas')},'link rastreavel qr code anuncio origem'],
       ['plataformas','Plataformas de venda','Hotmart, Kiwify…','',emGo('vendas'),'hotmart kiwify eduzz checkout pix boleto'],
@@ -5776,7 +5779,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   document.querySelectorAll('#page [data-to]').forEach(b=>b.onclick=()=>go(b.dataset.to));
   document.querySelectorAll('#page [data-open],#page [data-cv]').forEach(b=>b.onclick=e=>{e.stopPropagation();CV.filter='all';CV.kind='';CV.origin='';CV.open=b.dataset.open||b.dataset.cv;go('conversas')});
   document.querySelectorAll('#page .h2-q[data-q]').forEach(r=>r.onclick=e=>{if(innerWidth>860||e.target.closest('button,textarea,a,.h2-sg,.h2-sga'))return;CV.filter='all';CV.kind='';CV.origin='';CV.open=r.dataset.q;go('conversas')});  // celular: a linha inteira abre a conversa
-  if($('#h2Cat'))$('#h2Cat').onclick=()=>{VD.tab='produtos';go('vendas')};
+  if($('#h2Cat'))$('#h2Cat').onclick=()=>{go('produtos')};
   if($('#h2Fix'))$('#h2Fix').onclick=()=>{EM.tab='whatsapp';go('empresa')};
   if($('#h2Stale'))$('#h2Stale').onclick=()=>{FN.f='stale';go('funil')};
   document.querySelectorAll('#page [data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq;if(k==='hot'){CV.filter='all';CV.sit='hot';return go('conversas')}if(k==='stale'){FN.pipe='vendas';FN.f='stale';return go('funil')}if(k==='back'){FN.pipe='posvenda';if(!mgr)FN.pf='mine';return go('funil')}if(k==='pay')return go('automacoes')});
@@ -5826,7 +5829,8 @@ function readPath(){
   if(v==='agenda')AG.tab=parts[1]==='configurar'?'config':'semana';
   if(v==='automacoes')AU.tab={modelos:'modelos',historico:'hist'}[parts[1]]||'lista';
   if(v==='vendas'&&parts[1]==='metas'){MT.tab=['metas','desafios','premios','config'].includes(parts[2])?parts[2]:'painel';return 'metas'}
-  if(v==='vendas')VD.tab=['lista','registrar','produtos','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
+  if(v==='vendas'&&parts[1]==='produtos'){VD.tab='produtos';return 'produtos'}  // link antigo
+  if(v==='vendas')VD.tab=['lista','registrar','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
   if(v==='clientes'&&parts[1]==='campanhas'){CP.sub=null;return 'campanhas'}
   if(v==='campanhas'){const t={anuncios:'ads',promocoes:'promo'}[parts[1]];CP.tab=t||'wa';CP.sub=t?null:(parts[1]||null);}
   if(v==='clientes')CL.tab={renovacao:'ren'}[parts[1]]||'seg';
@@ -7761,11 +7765,11 @@ const SXV=['vendas','metas','campanhas','relatorios'];
 function sxOn(v){return !!ME&&!admOn()&&SXV.includes(v)&&!cfxOn(v)}
 function sxDraw(){const el=$('#cside');if(!el||!document.querySelector('.app.vx'))return;const mgr=isMgr();if(VIEW==='campanhas')return cpSide(el);if(VIEW==='relatorios')return rpSide(el);if(VIEW==='clientes')return clSide(el);
   const cur=VIEW==='metas'?'metas':(VD.tab==='origens'?'retorno':VD.tab);
-  const G=[['',[['registrar','Registrar']]],['Acompanhar',[['relatorio','Resumo'],['lista','Vendas registradas'],...(mtTabOk()?[['metas','Metas']]:[]),['comissoes',mgr?'Comissões':'Minha comissão']]],['O que você vende',[['produtos','Produtos e serviços'],...(mgr?[['retorno','Origens']]:[])]]];
+  const G=[['',[['registrar','Registrar']]],['Acompanhar',[['relatorio','Resumo'],['lista','Vendas registradas'],...(mtTabOk()?[['metas','Metas']]:[]),['comissoes',mgr?'Comissões':'Minha comissão']]],...(mgr?[['Origem das vendas',[['retorno','Origens']]]]:[])];
   el.innerHTML=`<div class="cx-t">Vendas</div>`+G.map(g=>(g[0]?`<div class="cx-g">${g[0]}</div>`:'')+g[1].map(t=>`<button type="button" class="cx-s only ${cur===t[0]?'on':''}" data-sx="${t[0]}">${svg(SX_IC[t[0]]||SX_IC.relatorio)}${t[1]}</button>`).join('')).join('');
   el.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const t=b.dataset.sx;if(t==='metas'){MT.tab='painel';return go('metas')}VD.tab=t;if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}go('vendas')});}
 function vdTabs(cur){const mgr=isMgr();
-  const tabs=[['relatorio','Resumo'],...(vdMobOn()?[]:[['registrar','Registrar']]),...(mtTabOk()?[['metas','Metas']]:[]),['lista',vdMobOn()?'Vendas':'Vendas registradas'],['comissoes',mgr?'Comissões':'Minha comissão'],['produtos','Produtos'],...(mgr?[['retorno','Origens']]:[])];
+  const tabs=[['relatorio','Resumo'],...(vdMobOn()?[]:[['registrar','Registrar']]),...(mtTabOk()?[['metas','Metas']]:[]),['lista',vdMobOn()?'Vendas':'Vendas registradas'],['comissoes',mgr?'Comissões':'Minha comissão'],...(mgr?[['retorno','Origens']]:[])];
   return `<nav class="utabs vd-tabs" role="tablist">${tabs.map(t=>{const on=cur===t[0];return `<button role="tab" aria-selected="${on}" class="${on?'on':''}" data-tab="${t[0]}">${t[1]}</button>`}).join('')}</nav>`}
 function vdTabsBind(){document.querySelectorAll('.utabs [data-tab]').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='metas'){MT.tab='painel';return go('metas')}VD.tab=t;if(VIEW==='vendas'){syncUrl();return vdView()}go('vendas')});
   $('.utabs .on')?.scrollIntoView({block:'nearest',inline:'center'})}
@@ -7782,9 +7786,9 @@ function vdmRows(items,lim){return vdmGroups(items).map(([d,xs])=>{const ok=xs.f
    ${xs.map(x=>{const it=(x.items||[]).map(i=>i.name).join(', ');const sl=(x.sellers||[])[0];return `<button class="vm-s ${x.status==='cancelled'?'cx':''}" data-s="${x.id}"><span class="av" style="background:${avc(x.contact_name||'?')}">${initials(x.contact_name||'?')}</span>
      <span class="t"><b>${esc(x.contact_name||'Cliente')}</b><small>${esc(it||'Venda')}${x.payment?' · '+(PAYN[x.payment]||''):''}${x.status==='pending'?' · <em>aguardando aprovação</em>':''}</small></span>
      <span class="v"><b>${brl0(x.total)}</b>${sl&&sl.name&&(VD.opts?.sellers||[]).length>1?`<small>${esc(sl.name.split(' ')[0])}</small>`:''}</span></button>`}).join('')}</section>`}).join('').slice(0,lim||1e9)}
-async function vdMob(){const mgr=isMgr();if(!['relatorio','lista','produtos'].includes(VD.tab))VD.tab='relatorio';
+async function vdMob(){const mgr=isMgr();if(VIEW==='produtos')return prodPage();if(!['relatorio','lista'].includes(VD.tab))VD.tab='relatorio';
   $('#page').innerHTML=`<div class="vm">
-    <div class="vm-tabs" role="tablist">${[['relatorio','Resumo'],['lista','Vendas'],['produtos','Produtos']].map(t=>`<button role="tab" class="${VD.tab===t[0]?'on':''}" data-vt="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="vm-tabs" role="tablist">${[['relatorio','Resumo'],['lista','Vendas']].map(t=>`<button role="tab" class="${VD.tab===t[0]?'on':''}" data-vt="${t[0]}">${t[1]}</button>`).join('')}</div>
     <div id="vdBody"></div>
     <button class="vm-fab" id="vmNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>${VD.tab==='produtos'?'Novo item':'Registrar venda'}</span></button></div>`;
   document.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{VD.tab=b.dataset.vt;syncUrl();vdMob()});
@@ -7850,17 +7854,26 @@ async function vdmProducts(){const B=$('#vdBody');B.innerHTML='<div class="vm-ld
     const it=all.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!cat||p.category===cat)).sort((a,b)=>(a.active===false)-(b.active===false)||a.name.localeCompare(b.name));
     B.innerHTML=`<label class="vm-q">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="vmQ" placeholder="Buscar produto ou serviço" value="${esc(q)}"></label>
      ${cats.length>1?`<div class="vm-ch"><button class="${!cat?'on':''}" data-c="">Todos</button>${cats.map(c=>`<button class="${cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
-     ${nop.length?`<div class="vm-al warn"><i>⚠️</i><span><b>${nop.length} ${nop.length===1?'item sem preço':'itens sem preço'}</b><small>A Nanda não responde quanto custa</small></span></div>`:''}
-     <div class="vm-pl">${it.map(p=>`<button data-p="${p.id}" class="${p.active===false?'off':''}"><span class="t"><b>${esc(p.name)}</b><small>${esc([p.category,p.service_id?'na agenda':'',p.duration_days?'validade '+p.duration_days+' dias':'',p.active===false?'inativo':''].filter(Boolean).join(' · '))||'&nbsp;'}</small></span><span class="v">${p.price!=null&&p.price!==''?brl0(p.price):'<em>sem preço</em>'}</span></button>`).join('')||'<p class="vm-e">Nenhum item.</p>'}</div>
+     ${nop.length?`<div class="vm-al warn"><i>⚠️</i><span><b>${nop.length} ${nop.length===1?'item sob consulta':'itens sob consulta'}</b><small>A Nanda não fala o valor: oferece avaliação ou chama você</small></span></div>`:''}
+     <div class="vm-pl">${it.map(p=>`<button data-p="${p.id}" class="${p.active===false?'off':''}"><span class="t"><b>${esc(p.name)}</b><small>${esc([p.category,p.service_id?'na agenda':'',p.duration_days?'validade '+p.duration_days+' dias':'',p.active===false?'inativo':''].filter(Boolean).join(' · '))||'&nbsp;'}</small></span><span class="v">${p.price!=null&&p.price!==''?(p.price_from?'<small>a partir de</small> ':'')+brl0(p.price):'<em>sob consulta</em>'}</span></button>`).join('')||'<p class="vm-e">Nenhum item.</p>'}</div>
      <button class="lnk vm-imp" id="vmImp">Importar de uma planilha</button>`;
     $('#vmQ').oninput=e=>{q=e.target.value.toLowerCase();const pos=e.target.selectionStart;draw();const n=$('#vmQ');n.focus();n.setSelectionRange(pos,pos)};
     B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
     B.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>productModal(all.find(p=>p.id===b.dataset.p),all));
     $('#vmImp').onclick=()=>catImport()};draw()}
 function vdReg(){if(vdMobOn())return saleModal({onDone:()=>vdView()});VD.tab='registrar';if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}return go('vendas')}  // registrar venda: no computador é uma página do menu
+/* Produtos e serviços: página própria, item do menu. É de onde a Nanda tira os preços */
+async function prodPage(){VD.tab='produtos';
+  if(vdMobOn()){$('#page').innerHTML=`<div class="vm"><p class="vm-ph">O que você vende e quanto custa. A Nanda responde com estes preços.</p><div id="vdBody"></div>
+    <button class="vm-fab" id="vmNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>Novo item</span></button></div>`;
+    $('#vmNew').onclick=()=>api('/products').then(all=>productModal(null,all));return vdmProducts()}
+  $('#page').innerHTML=`<div class="fz-hd vd-hd2"><div class="agt"><h1>Produtos e serviços</h1></div><span class="sp"></span></div><div id="vdBody"><div class="empty">Carregando...</div></div>`;
+  await vdOptions();return vdProducts()}
 async function vdView(){
   if(VD.tab==='registrar'&&vdMobOn())VD.tab='relatorio';
-  if(vdMobOn()&&['relatorio','lista','produtos'].includes(VD.tab)&&VIEW==='vendas')return vdMob();
+  if(VIEW==='produtos')return prodPage();
+  if(VD.tab==='produtos'){VD.tab='relatorio'}
+  if(vdMobOn()&&['relatorio','lista'].includes(VD.tab)&&VIEW==='vendas')return vdMob();
   if(VD.tab==='promocoes'){VD.tab='relatorio';CP.tab='promo';CP.sub=null;return go('campanhas')}  // link antigo de Promoções: vai para Campanhas e não prende Vendas
   const mgr=isMgr();
   const orgT=VD.tab==='retorno'||VD.tab==='origens';
@@ -8073,10 +8086,10 @@ async function vdProducts(){if(vdMobOn()&&$('.vm'))return vdMob();
   const nop=all.filter(p=>p.active!==false&&p.price==null&&!p.service_id).length,pl=all.filter(p=>p.kind==='plano'||p.duration_days).length;
   const hero=`<details class="lk-hero ci-how" ${hOpen?'open':''}><summary><span class="lk-hi">${svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/>')}</span><div><b>Cadastre uma vez, use em todo o sistema</b><span>O que você vende e quanto custa. A Nanda, as vendas, os clientes e as automações usam os mesmos itens.</span></div><em class="lk-ht">Onde é usado</em></summary>
     <div class="pm-facts cb-steps">${[['1','Na venda','Você escolhe o item e o preço já vem. Dá para vender algo que não está na lista também.'],['2','Na Nanda','Ela informa o preço quando o cliente pergunta. Item sem preço ela não informa: chama o time.'],['3','Em Clientes','Plano com validade mostra quando vence e quem pode renovar.'],['4','Nas automações','Lembrete de renovação e oferta do próximo item depois da compra.']].map(f=>`<div><i>${f[0]}</i><b>${f[1]}</b><span>${f[2]}</span></div>`).join('')}</div></details>`;
-  const kp=all.length?`<div class="eq-kp ci-kp"><div><b>${all.filter(p=>p.active!==false).length}</b><span>itens ativos</span></div><div><b>${pl}</b><span>${pl===1?'plano com validade':'planos com validade'}</span></div><div><b>${all.filter(p=>p.service_id).length}</b><span>da Agenda</span></div><div class="${nop?'warn':''}"><b>${nop}</b><span>sem preço${nop?' · a Nanda não informa':''}</span></div></div>`:'';
+  const kp=all.length?`<div class="eq-kp ci-kp"><div><b>${all.filter(p=>p.active!==false).length}</b><span>itens ativos</span></div><div><b>${pl}</b><span>${pl===1?'plano com validade':'planos com validade'}</span></div><div><b>${all.filter(p=>p.service_id).length}</b><span>da Agenda</span></div><div class="${nop?'warn':''}"><b>${nop}</b><span>sob consulta</span></div></div>`:'';
   $('#vdBody').innerHTML=hero+kp+`<div class="vd-c"><div class="hd"><h3>Produtos e serviços</h3><span class="hint">Os serviços da Agenda entram aqui sozinhos. Na venda dá para usar um item que não está na lista também.</span><span class="sp"></span>${mgr?`<button class="btn sm" id="pdImp" title="Cadastrar muitos itens de uma vez, de uma planilha Excel ou CSV">${svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>')}<span class="hm-m"> Importar planilha</span></button><button class="btn sm p" id="pdNew">+ Novo item</button>`:''}</div>${fl}
    ${ps.length?`<div style="overflow-x:auto"><table class="vtb"><thead><tr><th>Item</th><th>Categoria</th><th class="hm">Validade</th><th class="hm">Oferecer depois</th><th class="n">Preço</th><th></th></tr></thead><tbody>
-   ${ps.map(p=>`<tr class="${mgr?'ck':''} ${p.active?'':'cx'}" data-p="${p.id}"><td>${p.code?`<small class="sm-cd">${esc(p.code)}</small> `:''}<b>${esc(p.name)}</b>${p.service_id?' <span class="sx">agenda</span>':''}${p.kind==='plano'?' <span class="sx">plano</span>':p.kind==='produto'?' <span class="sx">produto</span>':''}</td><td>${p.category?esc(p.category):'<span class="hint">—</span>'}</td><td class="hm">${p.recurring?'a cada '+durTxt(p.duration_days||30).replace(/^1 /,'')+' <span class="sx">renova sozinho</span>':durTxt(p.duration_days)}</td><td class="hm">${(p.next_ids||[]).map(i=>(ps.find(y=>y.id===i)||{}).name).filter(Boolean).map(n=>`<span class="sx">${esc(n)}</span>`).join(' ')||'<span class="hint">—</span>'}</td><td class="n">${p.price!=null?brl2(p.price):p.service_id?'<span class="hint">varia</span>':'<span class="pill warn" title="A Nanda não informa preço deste item: chama o time">sem preço</span>'}</td><td class="n">${p.active?'':'<span class="hint">fora da venda</span>'}</td></tr>`).join('')}</tbody></table></div>`
+   ${ps.map(p=>`<tr class="${mgr?'ck':''} ${p.active?'':'cx'}" data-p="${p.id}"><td>${p.code?`<small class="sm-cd">${esc(p.code)}</small> `:''}<b>${esc(p.name)}</b>${p.service_id?' <span class="sx">agenda</span>':''}${p.kind==='plano'?' <span class="sx">plano</span>':p.kind==='produto'?' <span class="sx">produto</span>':''}</td><td>${p.category?esc(p.category):'<span class="hint">—</span>'}</td><td class="hm">${p.recurring?'a cada '+durTxt(p.duration_days||30).replace(/^1 /,'')+' <span class="sx">renova sozinho</span>':durTxt(p.duration_days)}</td><td class="hm">${(p.next_ids||[]).map(i=>(ps.find(y=>y.id===i)||{}).name).filter(Boolean).map(n=>`<span class="sx">${esc(n)}</span>`).join(' ')||'<span class="hint">—</span>'}</td><td class="n">${p.price!=null?(p.price_from?'<small class="hint">a partir de </small>':'')+brl2(p.price):p.service_id?'<span class="hint">sob consulta</span>':'<span class="pill warn" title="A Nanda não informa preço deste item: chama o time">sob consulta</span>'}</td><td class="n">${p.active?'':'<span class="hint">fora da venda</span>'}</td></tr>`).join('')}</tbody></table></div>`
    :`<div class="empty">Nenhum item ainda.${mgr?' Cadastre um por um ou <button type="button" class="lnk" id="pdImp2">importe tudo de uma planilha</button>.':''}</div>`}</div>`;
   document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{VD.pcat=b.dataset.pc==='*'?null:b.dataset.pc;vdProducts()});
   {const hw=$('#vdBody .ci-how');if(hw)hw.querySelector('summary').onclick=()=>{try{localStorage.setItem('ciHow',hw.open?'0':'1')}catch(e){}}}
@@ -8095,7 +8108,7 @@ const CI_DUR=[[30,'1 mês'],[90,'3 meses'],[180,'6 meses'],[365,'1 ano']];
 Object.assign(INFO,{
   ci_kind:['Tipo do item','Define o que o sistema faz com ele. Plano ou pacote tem validade: o Oi Nanda avisa antes de vencer e mostra quem precisa renovar.'],
   ci_cat:['Categoria','Junta itens parecidos, como “Planos” ou “Cabelo”. Serve para filtrar a lista e ver nos relatórios qual grupo vende mais. É opcional.'],
-  ci_price:['Preço','O valor que já vem preenchido na hora de registrar a venda (dá para mudar em cada venda). Se o preço muda a cada cliente, escolha “Varia”.'],
+  ci_price:['Preço','O valor que já vem preenchido na hora de registrar a venda (dá para mudar em cada venda). Se depende do caso, use “A partir de”. Se não quer que a Nanda fale valor, “Sob consulta”.'],
   ci_val:['Validade','Quanto tempo o plano ou pacote vale depois da compra. Perto de vencer, o cliente aparece em “Renovar” e a Nanda pode lembrar ele.'],
   cl_mrr:['Assinaturas ativas','Quem tem um plano marcado em Produtos e serviços como “Assinatura que renova sozinha” e não cancelou. O valor por mês soma o preço de cada plano dividido pelo período (um anual de R$ 1.200 conta R$ 100 por mês). Quando alguém cancelar o cartão, abra o cliente e marque “cancelou” no plano: ele sai daqui e entra em “cancelaram”.'],
   ci_rec:['Assinatura que renova sozinha','Para cobrança automática (cartão recorrente, débito). O cliente continua ativo sem você registrar a renovação todo mês, não recebe aviso de vencimento e não entra em “Renovar”.'],
@@ -8104,7 +8117,7 @@ Object.assign(INFO,{
 function productModal(p,ps,pre){pre=pre||{};
   const seg=(ME.company&&ME.company.segment)||'outro',ex=CI_EX[seg]||CI_EX.outro;
   const x=p||{name:'',category:pre.cat||'',price:null,kind:pre.kind||'servico',active:true,duration_days:null,next_ids:[]};
-  const S={kind:x.kind==='plano'||(x.kind!=='produto'&&x.duration_days)?'plano':x.kind==='produto'?'produto':'servico',cat:x.category||'',fixed:!p||x.price!=null,dur:x.duration_days||(p?0:30),custom:false,next:new Set(x.next_ids||[]),q:'',rec:!!x.recurring,catAuto:!p&&!!pre.cat};
+  const S={kind:x.kind==='plano'||(x.kind!=='produto'&&x.duration_days)?'plano':x.kind==='produto'?'produto':'servico',cat:x.category||'',fixed:!p||x.price!=null,pm:p&&x.price==null?'consulta':x.price_from?'apartir':'fixo',dur:x.duration_days||(p?0:30),custom:false,next:new Set(x.next_ids||[]),q:'',rec:!!x.recurring,catAuto:!p&&!!pre.cat};
   S.custom=!!S.dur&&!CI_DUR.some(d=>d[0]===S.dur);
   const cnt={};ps.forEach(y=>{if(y.category)cnt[y.category]=(cnt[y.category]||0)+1});
   const have=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));
@@ -8122,15 +8135,17 @@ function productModal(p,ps,pre){pre=pre||{};
     <section class="ci-s"><label class="ci-l" for="ciName">Nome</label>
      <input class="ci-in" id="ciName" name="name" maxlength="80" autocomplete="off" value="${esc(x.name)}" ${ag?'readonly':''}>
      <div class="ci-h" id="ciNameH">Do jeito que o cliente conhece. É o nome que aparece na venda e nas mensagens.</div>
+     <div class="ci-ds"><label class="ci-l2" for="ciDesc">Descrição <span class="op">opcional</span></label><textarea class="ci-in" id="ciDesc" maxlength="600" rows="3" placeholder="O que inclui, para quem é, quanto tempo leva. Ex.: Inclui extração e máscara calmante.">${esc(x.description||'')}</textarea><div class="ci-h">A Nanda usa para responder “o que inclui?” e “serve para mim?”.</div></div>
      <div class="ci-cd"><label for="ciCode">Código <span class="op">opcional</span></label><input class="ci-in" id="ciCode" maxlength="30" autocomplete="off" value="${esc(x.code||'')}" placeholder="Ex.: PL-01"></div></section>
     <section class="ci-s"><div class="ci-l">Categoria <span class="op">opcional</span> ${ii('ci_cat')}</div>
      <div id="ciCats"></div>
      <div class="ci-new" id="ciNew" hidden><input class="ci-in" id="ciNewIn" maxlength="40" placeholder="Nome da categoria, ex.: ${esc((CI_CATS[seg]||CI_CATS.outro)[0])}"><button type="button" class="btn sm p" id="ciNewOk">Usar</button><button type="button" class="btn sm" id="ciNewNo">Cancelar</button></div></section>
     </div><div class="ci-b"><div class="ci-bh"><i>2</i><div><b id="ciB2t">Preço</b><small id="ciB2s">Quanto custa.</small></div></div>
     <section class="ci-s"><div class="ci-l">Preço ${ii('ci_price')}</div>
-     <div class="seg ci-seg"><button type="button" data-fx="1">Valor fixo</button><button type="button" data-fx="0">Varia por cliente</button></div>
+     <div class="seg ci-seg"><button type="button" data-fx="fixo">Valor fixo</button><button type="button" data-fx="apartir">A partir de</button><button type="button" data-fx="consulta">Sob consulta</button></div>
      <div class="ci-money" id="ciMoney"><span>R$</span><input class="ci-in" id="ciPrice" data-money inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x.price!=null?fmtMoney(x.price):''}"></div>
-     <div class="ci-eq" id="ciEq" hidden></div><div class="ci-h" id="ciPriceH"></div></section>
+     <div class="ci-eq" id="ciEq" hidden></div><div class="ci-h" id="ciPriceH"></div>
+     <div class="ci-mn" id="ciMinW"><label class="ci-l2" for="ciMin">Duração <span class="op">opcional</span></label><div class="ci-row"><input class="ci-in" id="ciMin" type="number" min="5" max="600" step="5" inputmode="numeric" value="${x.mins||''}" placeholder="Ex.: 60" style="width:96px"><span>minutos</span></div><div class="ci-h">${['clinica','salao','studio','escola','servicos'].includes(seg)?'A agenda usa para marcar o horário certo.':'A Nanda informa quanto tempo leva.'}</div></div></section>
     <section class="ci-s" id="ciVal"><div class="ci-l"><span id="ciValL">Vale por</span> ${ii('ci_val')}</div>
      <div class="ci-chips" id="ciDur"></div>
      <div class="ci-row" id="ciCustom" hidden><input class="ci-in" id="ciDn" type="number" min="1" max="3650" value="${du[0]}" placeholder="Ex.: 2" style="width:96px"><select class="ci-in" id="ciDu" style="width:auto">${[['d','dias'],['m','meses'],['a','anos']].map(v=>`<option value="${v[0]}" ${du[1]===v[0]?'selected':''}>${v[1]}</option>`).join('')}</select></div>
@@ -8167,10 +8182,11 @@ function productModal(p,ps,pre){pre=pre||{};
   $$('#ciNewIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();newOk()}if(e.key==='Escape'){$$('#ciNew').hidden=true}};
   function kinds(){f.querySelectorAll('[data-k]').forEach(b=>{const on=b.dataset.k===S.kind;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
     $$('#ciName').placeholder='Ex.: '+ex[{servico:0,produto:1,plano:2}[S.kind]];const pl=S.kind==='plano';$$('#ciVal').hidden=!pl;$$('#ciB2t').textContent=pl?'Preço e validade':'Preço';$$('#ciB2s').textContent=pl?'Quanto custa e por quanto tempo vale.':'Quanto custa.'}
-  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.kind=b.dataset.k;if(S.kind==='plano'&&!durNow()){S.dur=30;S.custom=false;durs()}kinds();cats();pv()});
-  function price(){f.querySelectorAll('[data-fx]').forEach(b=>b.classList.toggle('on',(b.dataset.fx==='1')===S.fixed));$$('#ciMoney').hidden=!S.fixed;
-    $$('#ciPriceH').textContent=S.fixed?'Vem preenchido na venda. Dá para mudar em cada venda, se precisar.':'Sem preço fixo: o valor é digitado em cada venda (ex.: orçamento, sob medida).'}
-  f.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{S.fixed=b.dataset.fx==='1';price();pv();if(S.fixed)$$('#ciPrice').focus()});
+  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.kind=b.dataset.k;if(S.kind==='plano'&&!durNow()){S.dur=30;S.custom=false;durs()}kinds();price();cats();pv()});
+  function price(){f.querySelectorAll('[data-fx]').forEach(b=>b.classList.toggle('on',b.dataset.fx===S.pm));S.fixed=S.pm!=='consulta';$$('#ciMoney').hidden=!S.fixed;
+    $$('#ciPriceH').textContent={fixo:'A Nanda fala este valor. Na venda vem preenchido e dá para mudar, se precisar.',apartir:'A Nanda fala “a partir de” e explica que o valor final depende do caso.',consulta:'A Nanda não fala valor: oferece avaliação ou passa para você. Na venda, o valor é digitado.'}[S.pm];
+    $$('#ciMinW').hidden=S.kind!=='servico'}
+  f.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{S.pm=b.dataset.fx;price();pv();if(S.fixed)$$('#ciPrice').focus()});
   function durs(){if(S.rec&&!S.custom&&!S.dur)S.dur=30;$$('#ciValL').textContent=S.rec?'Cobra a cada':'Vale por';
     $$('#ciValH').innerHTML=S.rec?'O cliente fica <b>ativo</b> enquanto for assinante. Sem aviso de vencimento.':'Perto de vencer, o cliente aparece em <b>Renovar</b> e a Nanda pode lembrar ele.';
     $$('#ciDur').innerHTML=CI_DUR.concat(S.rec?[]:[[0,'Não vence']]).map(d=>`<button type="button" class="ci-chip ${!S.custom&&S.dur===d[0]?'on':''}" data-d="${d[0]}">${d[1]}</button>`).join('')+`<button type="button" class="ci-chip ${S.custom?'on':''}" data-d="x">Outro prazo</button>`;
@@ -8183,28 +8199,29 @@ function productModal(p,ps,pre){pre=pre||{};
   function pv(){const nm=$$('#ciName').value.trim(),pr=S.fixed?money():null,d=S.kind==='plano'?durNow():0,on=$$('#ciOn').checked,rec=S.kind==='plano'&&S.rec&&d>0;
     const kl=CI_KIND.find(k=>k[0]===S.kind)[1],nx=[...S.next].map(i=>(others.find(y=>y.id===i)||{}).name).filter(Boolean);
     $$('#ciPv').innerHTML=`<div class="ci-card ${on?'':'off'}"><div class="ci-tags"><span>${kl}</span>${S.cat?`<span class="c">${esc(S.cat)}</span>`:''}${on?'':'<span class="x">fora da venda</span>'}</div>
-      <div class="nm ${nm?'':'ph'}">${esc(nm||'Nome do item')}</div><div class="pr ${S.fixed&&pr!=null?'':'ph'}">${S.fixed?(pr!=null&&!isNaN(pr)?brl2(pr):'R$ 0,00'):'Valor na hora da venda'}</div>
+      <div class="nm ${nm?'':'ph'}">${esc(nm||'Nome do item')}</div><div class="pr ${S.fixed&&pr!=null?'':'ph'}">${S.fixed?(S.pm==='apartir'?'a partir de ':'')+(pr!=null&&!isNaN(pr)?brl2(pr):'R$ 0,00'):'Sob consulta'}</div>
+      ${$$('#ciDesc').value.trim()?`<div class="ln ds">${esc($$('#ciDesc').value.trim().slice(0,120))}</div>`:''}${S.kind==='servico'&&+$$('#ciMin').value?`<div class="ln">${IC.clock}${+$$('#ciMin').value} min</div>`:''}
       ${S.kind==='plano'?`<div class="ln">${IC.clock}${rec?'Assinatura · renova sozinha a cada '+durLbl(d).replace(/^1 /,''):d?'Vale '+durLbl(d)+' · avisa antes de vencer':'Não vence'}</div>`:''}
       ${nx.length?`<div class="ln">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}Depois: ${esc(nx.join(', '))}</div>`:''}</div>`;
     const eq=S.kind==='plano'&&d>=60&&pr?`≈ ${brl2(pr/(d/30))} por mês`:'';$$('#ciEq').hidden=!eq||!S.fixed;$$('#ciEq').textContent=eq;
-    $$('#ciSum').innerHTML=`<b>${esc(nm||'Novo item')}</b><span>${[S.fixed?(pr!=null&&!isNaN(pr)?brl2(pr):''):'preço varia',rec?'assinatura':S.kind==='plano'&&d?durLbl(d):'',S.cat].filter(Boolean).map(esc).join(' · ')||kl}</span>`;
+    $$('#ciSum').innerHTML=`<b>${esc(nm||'Novo item')}</b><span>${[S.fixed?(pr!=null&&!isNaN(pr)?(S.pm==='apartir'?'a partir de ':'')+brl2(pr):''):'sob consulta',rec?'assinatura':S.kind==='plano'&&d?durLbl(d):'',S.cat].filter(Boolean).map(esc).join(' · ')||kl}</span>`;
     $$('#ciB3s').textContent=(nx.length?'Depois oferece '+nx.join(', '):'Sem próxima oferta')+' · '+(on?'disponível para vender':'fora da venda');
     $$('#ciWhere').innerHTML=[['Na venda',' com o preço já preenchido'],S.cat?['Nos relatórios',' dentro de “'+esc(S.cat)+'”']:['Nos relatórios',' por item vendido'],rec?['Na carteira',' como assinatura ativa']:S.kind==='plano'&&d?['Em Renovar',' quando estiver perto de vencer']:null,nx.length?['Na carteira',' como próxima oferta']:null].filter(Boolean).map(w=>`<li>${IC.check}<span><b>${w[0]}</b>${w[1]}</span></li>`).join('')}
   const NH=$$('#ciNameH').textContent;
   $$('#ciName').oninput=()=>{const n=$$('#ciName'),h=$$('#ciNameH'),nm=n.value.trim().toLowerCase();n.classList.remove('bad');h.classList.remove('bad');
     const dup=nm&&ps.some(y=>y.id!==(p&&p.id)&&y.name.trim().toLowerCase()===nm);h.classList.toggle('warn',!!dup);h.textContent=dup?'Já existe um item com esse nome. Use um nome diferente para não confundir na venda.':NH;if(!S.cat||S.catAuto)cats();pv()};
   const b3=open=>{$$('#ciB3').classList.toggle('shut',!open);$$('#ciB3h').setAttribute('aria-expanded',open)};b3(!!p||S.next.size>0||!x.active);$$('#ciB3h').onclick=()=>b3($$('#ciB3').classList.contains('shut'));
-  $$('#ciPrice').oninput=pv;$$('#ciPrice').onblur=()=>{const v=money();if(v!=null&&!isNaN(v))$$('#ciPrice').value=v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};$$('#ciRec').onchange=()=>{S.rec=$$('#ciRec').checked;durs();pv()};$$('#ciOn').onchange=pv;$$('#ciDn').oninput=pv;$$('#ciDu').onchange=pv;
+  $$('#ciPrice').oninput=pv;$$('#ciDesc').oninput=pv;$$('#ciMin').oninput=pv;$$('#ciPrice').onblur=()=>{const v=money();if(v!=null&&!isNaN(v))$$('#ciPrice').value=v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};$$('#ciRec').onchange=()=>{S.rec=$$('#ciRec').checked;durs();pv()};$$('#ciOn').onchange=pv;$$('#ciDn').oninput=pv;$$('#ciDu').onchange=pv;
   cats();kinds();price();durs();nexts();pv();
-  const snap=()=>JSON.stringify([S.kind,S.cat,S.fixed,$$('#ciName').value,$$('#ciPrice').value,durNow(),[...S.next],$$('#ciOn').checked,S.rec]),s0=snap();
+  const snap=()=>JSON.stringify([S.kind,S.cat,S.pm,$$('#ciDesc').value,$$('#ciMin').value,$$('#ciName').value,$$('#ciPrice').value,durNow(),[...S.next],$$('#ciOn').checked,S.rec]),s0=snap();
   const leave=async()=>{if(snap()!==s0&&!await sure('Sair sem salvar o que você preencheu?'))return;o.remove()};
   $$('#ciCancel').onclick=leave;o.querySelector('.ov-back').onclick=leave;
   if($$('#pdDel'))$$('#pdDel').onclick=async()=>{if(!await sure('Apagar este item? Se já foi vendido, ele só fica fora da venda.'))return;const r=await api('/products/'+p.id,{method:'DELETE'});o.remove();toast(r.deactivated?'Já foi vendido: ficou fora da venda.':'Item apagado.');vdProducts()};
   f.onsubmit=async ev=>{ev.preventDefault();$$('#pdE').textContent='';
     const nm=$$('#ciName').value.trim();if(nm.length<2){$$('#ciName').classList.add('bad');const h=$$('#ciNameH');h.classList.remove('warn');h.classList.add('bad');h.textContent='Dê um nome ao item (pelo menos 2 letras).';$$('#ciName').focus();return}
-    const pr=S.fixed?money():null;if(S.fixed&&(pr==null||isNaN(pr)||pr<0)){$$('#pdE').textContent=pr==null?'Informe o preço ou escolha “Varia por cliente”.':'Preço inválido.';$$('#ciPrice').focus();return}
+    const pr=S.fixed?money():null;if(S.fixed&&(pr==null||isNaN(pr)||pr<0)){$$('#pdE').textContent=pr==null?'Informe o preço ou escolha “Sob consulta”.':'Preço inválido.';$$('#ciPrice').focus();return}
     const d=S.kind==='plano'?durNow():0;if(S.kind==='plano'&&(S.custom||S.rec)&&!d){$$('#pdE').textContent='Informe o prazo de validade.';$$('#ciDn').focus();return}
-    const body={name:nm,code:($$('#ciCode')?.value||'').trim(),category:S.cat,price:pr,kind:S.kind,active:$$('#ciOn').checked,duration_days:d||null,next_ids:[...S.next],recurring:S.kind==='plano'&&S.rec&&d>0};
+    const body={name:nm,code:($$('#ciCode')?.value||'').trim(),category:S.cat,price:pr,kind:S.kind,active:$$('#ciOn').checked,duration_days:d||null,next_ids:[...S.next],recurring:S.kind==='plano'&&S.rec&&d>0,price_from:S.pm==='apartir',description:$$('#ciDesc').value.trim(),mins:S.kind==='servico'&&+$$('#ciMin').value>=5?Math.min(600,Math.round(+$$('#ciMin').value)):null};
     const b=f.querySelector('.ci-ft .btn.p');b.disabled=true;
     try{await api(p?'/products/'+p.id:'/products',{method:p?'PUT':'POST',body});const again=!p&&$$('#ciAgain').checked;o.remove();toast(p?'Item salvo.':'Item cadastrado.');await vdProducts();if(again)productModal(null,await api('/products'),{kind:S.kind,cat:S.cat,again:true})}catch(e){$$('#pdE').textContent=e.message;b.disabled=false}};
 }
@@ -10220,6 +10237,7 @@ const VIEWS={
  campanhas:()=>cpView(),
  metas:()=>mtView(),
  vendas:()=>vdView(),
+ produtos:()=>{VD.tab='produtos';return vdView()},
  clientes:()=>clView(),
  async automacoes(){
   const [d,tpls,aps]=await Promise.all([api('/automations'),api('/templates'),api('/products').catch(()=>[])]);
@@ -10464,7 +10482,7 @@ const VIEWS={
   const nzK='drf_nz_'+ME.company.id;try{const b=JSON.parse(localStorage.getItem(nzK)||'null');if(b&&b.base===saved&&JSON.stringify(b.v)!==saved&&Date.now()-b.at<14*864e5){Object.assign(V,b.v);setTimeout(()=>toast('Recuperamos o que você tinha escrito e não salvou. Confira e salve.'),400)}else if(b)localStorage.removeItem(nzK)}catch(e){}
   // passo a passo: um passo aberto por vez; o último liga a Nanda
   const LIG=()=>{try{return localStorage.getItem('nzlig_'+ME.company.id)==='1'}catch(e){return false}};
-  const STEPS=[['negocio','Seu negócio','O que você faz, onde fica e o que o cliente deve fazer'],['precos','Preços','O que você vende, quanto custa e como dá para pagar'],['duvidas','Dúvidas que os clientes sempre fazem','Ela responde na hora, sem chamar o time'],['limites','O que ela não trata','Esses assuntos ela passa para o time'],['ligar','Teste e ligue a Nanda','Converse como cliente e escolha como ela atende']];
+  const STEPS=[['negocio','Seu negócio','O que você faz, onde fica e o que o cliente deve fazer'],['precos','Produtos e serviços','O que você vende, quanto custa e como dá para pagar'],['duvidas','Dúvidas que os clientes sempre fazem','Ela responde na hora, sem chamar o time'],['limites','O que ela não trata','Esses assuntos ela passa para o time'],['ligar','Teste e ligue a Nanda','Converse como cliente e escolha como ela atende']];
   const stepOk=id=>id==='ligar'?(V.default_mode==='auto'||LIG()):SEC.find(x=>x[0]===id)[4](V);
   const done=()=>STEPS.filter(x=>stepOk(x[0])).length,total=STEPS.length;
   if(window.NZ_OPEN){open=window.NZ_OPEN;window.NZ_OPEN=null}  // vindo do guia: abre direto no assunto
@@ -10502,7 +10520,7 @@ const VIEWS={
     ${chipsFor(k)?`<div class="nz-qc">${chipsFor(k).filter(c=>!V[k].toLowerCase().includes(c.toLowerCase())).map(c=>`<button type="button" data-qc="${k}">+ ${esc(c)}</button>`).join('')}</div>`:''}
     ${r===1?`<input id="nz_${k}" name="${k}" value="${esc(V[k])}" maxlength="1000" placeholder="${esc(ex[k]||'')}">`:`<textarea id="nz_${k}" name="${k}" rows="${r}" placeholder="${esc(ex[k]||'')}">${esc(V[k])}</textarea>`}<span class="hint">${h}</span></div>`;
   const catH=()=>`<div class="nz-cat"><div class="nz-fl"><label>O que vende e quanto custa</label><button type="button" class="nz-ex" id="aiCat">${cat.length?`Ver os ${cat.length} itens`:'Cadastrar produtos e serviços'}</button></div>
-    ${cat.length?`<ul>${cat.slice(0,8).map(p=>`<li><span>${esc(p.name)}</span><b>${p.price!=null?brl(p.price):'<i>sem preço</i>'}</b></li>`).join('')}</ul>${cat.length>8?`<p class="hint">e mais ${cat.length-8} itens</p>`:''}`
+    ${cat.length?`<ul>${cat.slice(0,8).map(p=>`<li><span>${esc(p.name)}</span><b>${p.price!=null?(p.price_from?'a partir de ':'')+brl(p.price):'<i>sob consulta</i>'}</b></li>`).join('')}</ul>${cat.length>8?`<p class="hint">e mais ${cat.length-8} itens</p>`:''}`
     :'<p>Ainda vazio. Cadastre serviços e preços uma vez só: a Nanda usa os mesmos valores das vendas.</p>'}<span class="hint">Item sem preço ela não informa: chama o time.</span></div>`;
   const body=id=>{if(id==='jeito')return `<div class="nz-modes">${MODES.map(m=>{const lock=m[0]==='auto'&&ME.access&&!(ME.access.features||[]).includes('auto');return `<label class="${V.default_mode===m[0]?'on':''} ${lock?'lock':''}"><input type="radio" name="default_mode" value="${m[0]}" ${V.default_mode===m[0]?'checked':''} ${lock?'disabled':''}><i>${m[3]}</i><b>${m[1]}</b><span>${lock?'Peça ao dono da conta para ver em Sua conta › Plano.':m[2]}</span></label>`}).join('')}</div>${`<label class="nz-oh" ${V.default_mode==='auto'?'':'hidden'}><input type="checkbox" name="off_hours_only" ${V.off_hours_only?'checked':''}><span><b>Só fora do horário de atendimento</b><small>À noite, no fim de semana e no almoço ela atende sozinha. No horário do time, ela só sugere.</small></span></label>`}
      <p class="hint" style="margin:-4px 0 0">Vale para conversas novas. Dá para mudar conversa por conversa, e quando alguém do time responde ela sai de cena.</p>
@@ -10605,7 +10623,7 @@ const VIEWS={
      $('#nzQadd').onclick=()=>addR('');document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{addR(b.dataset.fs);b.remove()})}}
    document.querySelectorAll('.nz-sh').forEach(h=>h.onclick=()=>{const id=h.parentNode.dataset.s;open=open===id?null:id;draw();const el=document.querySelector(`.nz-s[data-s="${id}"]`);if(open&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:'smooth'})});
    document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const k=b.dataset.ex;V[k]=ex[k];draw();toast('Exemplo colocado. Troque pelos dados do seu negócio.')});
-   if($('#aiCat'))$('#aiCat').onclick=()=>{VD.tab='produtos';go('vendas')};
+   if($('#aiCat'))$('#aiCat').onclick=()=>{go('produtos')};
    if($('#aiEx'))$('#aiEx').onclick=()=>{let n=0;SEC.forEach(x=>x[3].forEach(([k])=>{if(!V[k].trim()&&ex[k]){V[k]=ex[k];n++}}));open=(SEC.find(x=>!x[4](V))||SEC[1])[0];draw();toast(n?'Exemplo colocado nos campos vazios. Troque pelos dados do seu negócio e salve.':'Os campos já estão preenchidos.')};
    if($('#nzTry'))$('#nzTry').onclick=()=>{if(innerWidth<=1100)document.querySelector('[data-mt=r]').click();else $('#plT').focus()};
    $('#nzOk').onclick=()=>save();$('#nzUndo').onclick=()=>{Object.assign(V,JSON.parse(saved));draw()};showSave();
@@ -11875,7 +11893,7 @@ function nzKnows(ai){
   const pay=((kn.find(l=>/^Formas de pagamento:/.test(l))||'').replace(/^Formas de pagamento:\s*/,''));
   const cat=(ai.catalog||[]).filter(x=>x.active!==false),faq=(ai.faq||'').split('\n').filter(x=>x.trim()),ho=((ai.handoff||'')+'\n'+(ai.rules||'')).split('\n').map(x=>x.trim()).filter(x=>x&&!/:$/.test(x));
   const TONE={proximo:'Próximo e direto',descontraido:'Descontraído',formal:'Mais formal'};
-  return [['🏷️','Serviços e preços',cat.length?cat.slice(0,3).map(x=>esc(x.name)+(x.price!=null?' '+brl(x.price):'')).join(' · ')+(cat.length>3?` · +${cat.length-3}`:''):'','1'],
+  return [['🏷️','Produtos e serviços',cat.length?cat.slice(0,3).map(x=>esc(x.name)+(x.price!=null?' '+brl(x.price):'')).join(' · ')+(cat.length>3?` · +${cat.length-3}`:''):'','1'],
     ['🕘','Horário',esc(line('Horário de atendimento:')),'2'],['📍','Onde fica',esc(line('Onde fica / como atende:')),'3'],['💳','Pagamento',esc(pay),'4'],
     ['❓','Dúvidas frequentes',faq.length?faq.length+(faq.length===1?' pergunta':' perguntas'):'','faq'],['🛟','Quando ela chama você',ho.length?esc(ho.slice(0,2).join(' · ')):'','handoff'],['💬','Jeito de falar',TONE[ai.tone]||TONE.proximo,'tone']]}
 function bSheet(html){const o=document.createElement('div');o.className='ov bs-ov';o.innerHTML=`<div class="bs" role="dialog"><div class="bs-grab"></div>${html}</div>`;
@@ -11954,12 +11972,12 @@ async function passoPronto(sum){await suLoad(true);const d=SU.d||{},nx=(d.core||
   try{history.replaceState({sub:1,from:'/'},'','/configurar/pronto')}catch(e){}document.title='Pronto · Oi Nanda';
   const it=sum.items||[];
   $('#page').innerHTML=`<div class="t-pg t-ok"><span class="t-okb">✓</span><h1>A ${nanda} já sabe!</h1><p class="t-sub">Ela vai responder com os seus preços e horários.</p>
-    <section class="card t-done">${[it.length?[`${it.length} ${it.length===1?'serviço':'serviços'} com preço`,it.slice(0,2).map(x=>esc(x.name)+(x.consult?' sob consulta':x.price!=null?' '+brl(x.price):'')).join(' · ')+(it.length>2?` · +${it.length-2}`:'')]:null,
-      sum.hrs?[esc(sum.hrs),'']:null,sum.where?[esc(sum.where),'']:null,(sum.hand||[]).length?[`Chama você em ${sum.hand.length} ${sum.hand.length===1?'situação':'situações'}`,'']:null].filter(Boolean).map(r=>`<div class="t-row"><em class="ok">✓</em><span><b>${r[0]}</b>${r[1]?`<small>${r[1]}</small>`:''}</span></div>`).join('')}</section>
+    <section class="card t-done">${[it.length?[`${it.length} ${it.length===1?'serviço':'serviços'} com preço`,it.slice(0,2).map(x=>esc(x.name)+(x.consult?' sob consulta':x.price!=null?' '+brl(x.price):'')).join(' · ')+(it.length>2?` · +${it.length-2}`:''),'pr']:null,
+      sum.hrs?[esc(sum.hrs),'']:null,sum.where?[esc(sum.where),'']:null,(sum.hand||[]).length?[`Chama você em ${sum.hand.length} ${sum.hand.length===1?'situação':'situações'}`,'']:null].filter(Boolean).map(r=>`<div class="t-row"><em class="ok">✓</em><span><b>${r[0]}</b>${r[1]?`<small>${r[1]}</small>`:''}</span>${r[2]?'<button type="button" class="lnk" id="tpPr">ver todos</button>':''}</div>`).join('')}</section>
     ${nx&&nx.key!=='contar'?`<button type="button" class="btn p t-go" id="tpNx">Próximo: ${TRL[nx.key]||esc(nx.title)} (${nx.mins} min) →</button>`:''}
     <div class="t-pl"><button type="button" class="lnk" id="tpAj">Ajustar algo</button><span>·</span><button type="button" class="lnk" id="tpHm">Voltar ao Início</button></div></div>`;scrollTo(0,0);
   $('#tpAj').onclick=()=>knowSheet(SU.ai||{},()=>go('inicio'));
-  $('#tpHm').onclick=()=>go('inicio');
+  $('#tpHm').onclick=()=>go('inicio');if($('#tpPr'))$('#tpPr').onclick=()=>go('produtos');
   if($('#tpNx'))$('#tpNx').onclick=()=>nx.key==='testar'?testarView():nx.key==='teste'?testeReal():suDo(nx)}
 const WAI_P='<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>';
 /* Ligar a Nanda no WhatsApp: fazer junto com o time (horário livre da agenda do Oi Nanda) ou sozinha */
@@ -12008,7 +12026,7 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
     if(s.act==='rapida'){CV.open=null;await go('conversas');toast('Abra uma conversa e digite / na caixa de mensagem.');return after()}
     if(s.act==='push'){await pushOn();await api('/push/test',{method:'POST'}).catch(()=>{});toast('Avisos ligados. Mandamos um teste.');SU.cur=null;await suLoad(true);return suRefresh()}
     if(s.act==='venda'){SU.cur=null;return saleModal({onDone:async()=>{await suLoad(true);suRefresh()}})}
-    if(s.act==='catalogo'){VD.tab='produtos';await go('vendas');return after()}
+    if(s.act==='catalogo'){await go('produtos');return after()}
     if(s.act==='meta'){if(!modOn('metas')){await api('/company/modules',{method:'PUT',body:{metas:true}});ME.company.modules={...(ME.company.modules||{}),metas:true};shell()}MT.tab='painel';await go('metas');return after()}
     if(s.to==='empresa')EM.tab={whatsapp:'whatsapp',instagram:'instagram',plataformas:'vendas'}[s.key]||'negocio';
     await go(s.to);after()}catch(e){toast(e.message)}}

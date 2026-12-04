@@ -32,6 +32,29 @@ class ProductIn(BaseModel):
     duration_days: Optional[int] = Field(default=None, ge=1, le=3650)  # validade: plano, módulo, assinatura
     next_ids: List[str] = Field(default_factory=list, max_length=10)     # o que oferecer depois
     recurring: bool = False                                              # assinatura: cobra sozinha a cada período, não vence nem entra em Renovar
+    price_from: bool = False                                             # "a partir de": o valor final depende do caso
+    description: str = Field(default='', max_length=600)                 # o que inclui, para quem é: a Nanda usa para responder
+    mins: Optional[int] = Field(default=None, ge=5, le=600)              # duração do serviço (vai para a agenda)
+
+AGENDA_SEGS = {'clinica', 'salao', 'studio', 'escola', 'servicos'}
+
+async def _agenda_mins(company, rows):
+    """Duração dos serviços que vêm da agenda, para mostrar e editar no mesmo lugar."""
+    s = await agenda.settings_for(company); svs = {x['id']: x for x in s.get('services') or []}
+    byname = {x['name'].strip().lower(): x for x in svs.values()}
+    for r in rows:
+        sv = svs.get(r.get('service_id')) or (byname.get(r['name'].strip().lower()) if r.get('kind') == 'servico' else None)
+        if sv and sv.get('duration') and not r.get('mins'): r['mins'] = sv['duration']
+    return rows
+
+async def _save_mins(company, body):
+    if body.kind == 'servico' and body.mins and (company.get('segment') or '') in AGENDA_SEGS:
+        await agenda.merge_services(company, [{'name': body.name.strip(), 'mins': body.mins, 'price': body.price}])
+        if body.price is None:  # sob consulta: a agenda também fica sem preço, senão o preço antigo volta
+            st = await agenda.settings_for(company); svs = [dict(x) for x in st.get('services') or []]
+            for x in svs:
+                if x['name'].strip().lower() == body.name.strip().lower(): x['price'] = None
+            await db.agenda_settings.update_one({'company_id': company['id']}, {'$set': {'services': svs}})
 
 async def sync_agenda(company):
     """Os serviços da agenda entram no catálogo (e o preço acompanha)."""
@@ -50,14 +73,17 @@ async def sync_agenda(company):
 @router.get('/products')
 async def products(user=Depends(current_user)):
     await sync_agenda(user['company'])
-    return await db.products.find({'company_id': user['company_id']}, {'_id': 0}).sort([('category', 1), ('name', 1)]).to_list(1000)
+    rows = await db.products.find({'company_id': user['company_id']}, {'_id': 0}).sort([('category', 1), ('name', 1)]).to_list(1000)
+    return await _agenda_mins(user['company'], rows)
 
 @router.post('/products')
 async def add_product(body: ProductIn, request: Request, user=Depends(managers)):
     if await db.products.count_documents({'company_id': user['company_id']}) >= 1000: raise HTTPException(400, 'Limite de 1000 produtos e serviços.')
     if await db.products.find_one({'company_id': user['company_id'], 'name': body.name.strip()}): raise HTTPException(409, 'Já existe um item com esse nome.')
-    p = {'id': uid(), 'company_id': user['company_id'], **body.model_dump(), 'name': body.name.strip(), 'category': body.category.strip(), 'code': body.code.strip(), 'created_at': now()}
+    p = {'id': uid(), 'company_id': user['company_id'], **body.model_dump(), 'name': body.name.strip(), 'category': body.category.strip(), 'code': body.code.strip(),
+         'description': body.description.strip(), 'price_from': body.price_from and body.price is not None, 'created_at': now()}
     await db.products.insert_one(p.copy())
+    await _save_mins(user['company'], body)
     await audit(request, user, 'Cadastrou no catálogo', p['name'])
     p.pop('_id', None)
     return p
@@ -66,8 +92,14 @@ async def add_product(body: ProductIn, request: Request, user=Depends(managers))
 async def edit_product(pid: str, body: ProductIn, request: Request, user=Depends(managers)):
     p = await db.products.find_one({'id': pid, 'company_id': user['company_id']}, {'_id': 0})
     if not p: raise HTTPException(404, 'Item não encontrado.')
-    upd = {**body.model_dump(), 'name': body.name.strip(), 'category': body.category.strip(), 'code': body.code.strip(), 'next_ids': [i for i in body.next_ids if i != pid]}
+    upd = {**body.model_dump(), 'name': body.name.strip(), 'category': body.category.strip(), 'code': body.code.strip(), 'next_ids': [i for i in body.next_ids if i != pid],
+           'description': body.description.strip(), 'price_from': body.price_from and body.price is not None}
     await db.products.update_one({'id': pid}, {'$set': upd})
+    await _save_mins(user['company'], body)
+    if p.get('service_id') and body.price is None:  # serviço da agenda passou a sob consulta: tira o preço lá também
+        st = await agenda.settings_for(user['company'])
+        svs = [{**x, 'price': None} if x.get('id') == p['service_id'] else dict(x) for x in st.get('services') or []]
+        await db.agenda_settings.update_one({'company_id': user['company_id']}, {'$set': {'services': svs}})
     if p.get('duration_days') != body.duration_days or p.get('name') != upd['name'] or bool(p.get('recurring')) != body.recurring:
         from wallet import recompute_product
         await recompute_product(user['company_id'], pid)

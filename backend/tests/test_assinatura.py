@@ -91,3 +91,21 @@ def test_assinatura_cancelada():
         assert w['items'][0]['state'] == 'ativo'
         # item que não é assinatura não pode ser "cancelado" aqui
         assert c.post(f'/api/contacts/{ids[0]}/subscription', json={'product_id': 'x'}).status_code == 400
+
+
+def test_produto_com_descricao_tipo_de_preco_e_duracao():
+    from fastapi.testclient import TestClient
+    from main import app
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Rita', 'email': 'pd1@x.com', 'password': 'senha-forte-1', 'company': 'Studio R', 'segment': 'clinica'})
+        r = c.post('/api/products', json={'name': 'Limpeza de pele', 'price': 180, 'price_from': True, 'kind': 'servico', 'description': 'Inclui extração e máscara calmante.', 'mins': 60})
+        assert r.status_code == 200, r.text
+        p = next(x for x in c.get('/api/products').json() if x['name'] == 'Limpeza de pele')
+        assert p['price_from'] and p['description'].startswith('Inclui') and p['mins'] == 60
+        cat = c.get('/api/ai/settings').json()['catalog']
+        txt = ai.catalog_text(cat)
+        assert 'a partir de' in txt and 'Inclui extração' in txt
+        # sob consulta: sem preço não fica "a partir de"
+        c.put('/api/products/' + p['id'], json={'name': 'Limpeza de pele', 'price': None, 'price_from': True, 'kind': 'servico', 'description': 'Inclui extração.', 'mins': 50})
+        p = next(x for x in c.get('/api/products').json() if x['name'] == 'Limpeza de pele')
+        assert p['price'] is None and not p['price_from'] and p['mins'] == 50
