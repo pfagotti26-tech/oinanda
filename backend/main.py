@@ -29,6 +29,7 @@ from promos import router as promos_router
 from wallet import router as wallet_router
 from campaigns import router as campaigns_router
 from opps import router as opps_router
+from tasks import router as tasks_router
 from goals import router as goals_router
 from journey import router as journey_router
 from media import router as media_router
@@ -51,6 +52,8 @@ for _n in ('httpx', 'httpcore'): logging.getLogger(_n).setLevel(logging.WARNING)
 async def lifespan(app):
     await db.users.create_index('email', unique=True)
     await db.users.create_index('company_id')
+    await db.tasks.create_index([('company_id', 1), ('owner_id', 1), ('done_at', 1), ('due_at', 1)])
+    await db.tasks.create_index('id', unique=True)
     await db.import_rows.create_index([('job_id', 1), ('n', 1)])
     from instagram import PLATFORM  # contas oficiais da plataforma nunca são clientes (vale também para as que já chegaram)
     await db.contacts.update_many({'ig_username': {'$in': sorted(PLATFORM)}, 'internal': {'$exists': False}}, {'$set': {'internal': True}})
@@ -191,6 +194,7 @@ app.include_router(campaigns_router, prefix="/api")
 import checkout as _checkout
 app.include_router(_checkout.router, prefix="/api")
 app.include_router(opps_router, prefix="/api")
+app.include_router(tasks_router, prefix="/api")
 app.include_router(goals_router, prefix="/api")
 app.include_router(journey_router, prefix="/api")
 app.include_router(media_router, prefix="/api")

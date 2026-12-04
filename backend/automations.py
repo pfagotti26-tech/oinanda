@@ -594,6 +594,10 @@ async def loop():
             await billing_tick()
         except Exception: log.exception('falha na conferência das assinaturas')
         try:
+            from tasks import tick as tasks_tick
+            await tasks_tick()
+        except Exception: log.exception('falha nos lembretes de tarefas')
+        try:
             from opps import tick as opps_tick
             await opps_tick()
         except Exception: log.exception('falha na renovação automática do pós-venda')
