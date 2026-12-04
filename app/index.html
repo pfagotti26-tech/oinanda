@@ -910,7 +910,7 @@ td>.sure,tr+.sure{margin:4px}
 .hd-sq .av{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}.hd-sq b{max-width:100%;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-sq small{font-size:11px;font-weight:700;color:var(--ink2);background:#EDE4DD;border-radius:99px;padding:1px 8px}.hd-sq small.late{color:#9E2B1E;background:var(--badsoft)}
 .hd-sq.more b{font-size:22px}.hd-sq.all{background:none;border:2px dashed #E6D9CF;color:var(--c2)}.hd-sq.all svg{width:22px;height:22px}.hd-sq.all b{white-space:normal;text-align:center;line-height:1.2}
-.hd-pn{flex-basis:100%;background:var(--tint);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}.hd-pn[hidden]{display:none}
+.hd-pn{flex-basis:100%;background:var(--tint);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}.hd-pn[hidden]{display:none}.hd-wc{background:#FFFAF0;border:1px solid #F1DFB4;border-radius:14px;padding:11px 14px}.hd-wc b{font-size:14px;color:var(--warn);display:block}.hd-wc p{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45}
 .hd-pi{flex:1 1 240px;min-width:0}.hd-pi b{font-size:15px}.hd-pi small{display:block;color:var(--ink3);font-size:12px;margin-top:2px}.hd-pi p{margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.45}
 .hd-pa{flex:2 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px}.hd-pa .hd-sg{margin:0;background:#fff}.hd-pb2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hd-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--ink3);font-size:20px;line-height:1;cursor:pointer}
@@ -2267,7 +2267,7 @@ body:has(.nz-save) #toast{bottom:92px}
 .hcard .hi{width:36px;height:36px;border-radius:10px;background:var(--badsoft);display:grid;place-items:center;font-size:18px;flex:none}.hcard .ht{flex:1 1 260px;min-width:0}.hcard b{font-size:14px;display:block}.hcard p{font-size:13px;color:var(--ink2);line-height:1.4}
 .hcard .lnk{white-space:nowrap;font-weight:700;color:var(--ink2);text-decoration:underline}.hcard .btn{white-space:nowrap;flex:none}.hcard.urg{border-color:var(--bad);background:#FFF7F6}
 .m .m-na{color:var(--ink3);font-size:13px}
-@media (min-width:1201px){.cv.lmin .cvt,.cv.lmin .cvsb,.cv.lmin .cz-rt,.cv.lmin .cz-g{display:none}}
+@media (min-width:1201px){.cv.lmin .cv-list .cvt,.cv.lmin .cv-list.narrow .cvt,.cv.lmin .cvsb,.cv.lmin .cz-rt,.cv.lmin .cz-g{display:none}}
 @media (max-width:700px){.hcard{flex-wrap:wrap;margin:10px 10px 0}.hcard .ht{flex-basis:calc(100% - 50px)}.hcard .btn{flex:1;justify-content:center}}
 .cv-chat{container-type:inline-size}
 .ch-top .ib.lbd .lb{display:none}
@@ -5703,12 +5703,17 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
        <div class="hd-pb2"><button type="button" class="btn sm p hd-send" disabled>Enviar sugestão</button><button type="button" class="btn sm hd-edit" disabled>Editar e enviar</button><button type="button" class="lnk hd-open">Abrir conversa</button></div></div>
        <button type="button" class="hd-x" aria-label="Fechar">×</button>`;
       pn.querySelector('.hd-x').onclick=()=>{cur=null;pn.hidden=true;b.classList.remove('on')};pn.querySelector('.hd-open').onclick=()=>openCv(r.id);
+      if(r.window_open===false){const f1=esc((r.name||'o cliente').split(' ')[0]),ch=CHI[r.channel];
+        pn.querySelector('.hd-pa').innerHTML=`<div class="hd-wc"><b>${ch?'Passaram 24 h desde a última mensagem':'A janela de 24 h do WhatsApp fechou'}</b><p>${ch?`No ${ch[1]} só dá para escrever quando ${f1} chamar de novo. Se não precisa de resposta, tire da fila.`:`Agora só dá para chamar ${f1} com um modelo de mensagem aprovado pela Meta. Abra a conversa para escolher um.`}</p></div>
+         <div class="hd-pb2">${ch?'':'<button type="button" class="btn sm p hd-open2">Abrir conversa</button>'}<button type="button" class="btn sm${ch?' p':''} hd-nor">Tirar da fila</button>${ch?'<button type="button" class="lnk hd-open2">Abrir conversa</button>':''}</div>`;
+        pn.querySelector('.hd-open2').onclick=()=>openCv(r.id);
+        pn.querySelector('.hd-nor').onclick=async e=>{e.currentTarget.disabled=true;try{await api('/conversations/'+r.id+'/no-reply',{method:'POST'});toast('Saiu da fila de espera.');VIEWS.inicio()}catch(x){toast(x.message);e.currentTarget.disabled=false}};return}
       let sg=null;try{sg=await api('/conversations/'+r.id+'/suggest?cached=true',{method:'POST'})}catch(e){}
       if(cur!==id||VIEW!=='inicio'||!pn.querySelector('.hd-sgt'))return;
       const Tx=pn.querySelector('.hd-sgt'),Sd=pn.querySelector('.hd-send'),Ed=pn.querySelector('.hd-edit');
       if(!sg||!sg.reply||sg.handoff){pn.querySelector('.hd-sg').remove();Ed.remove();Sd.textContent='Responder';Sd.disabled=false;Sd.onclick=()=>openCv(r.id);return}
       Tx.classList.remove('h2-ld');Tx.textContent=sg.reply;Sd.disabled=false;Ed.disabled=false;
-      const send=async txt=>{Sd.disabled=true;Sd.textContent='Enviando…';try{await api('/conversations/'+r.id+'/send',{method:'POST',body:{text:txt}});toast('Enviada para '+(r.name||'o cliente').split(' ')[0]+'.');VIEWS.inicio()}catch(x){toast(x.message);Sd.disabled=false;Sd.textContent='Enviar'}};
+      const send=async txt=>{Sd.disabled=true;Sd.textContent='Enviando…';try{await api('/conversations/'+r.id+'/send',{method:'POST',body:{text:txt}});toast('Enviada para '+(r.name||'o cliente').split(' ')[0]+'.');VIEWS.inicio()}catch(x){toast(x.message);Sd.disabled=false;Sd.textContent='Enviar sugestão'}};
       Sd.onclick=()=>send(sg.reply);
       Ed.onclick=()=>{Tx.outerHTML=`<textarea class="hd-ta" rows="3" maxlength="1500">${esc(sg.reply)}</textarea>`;const ta=pn.querySelector('.hd-ta');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);Ed.remove();Sd.textContent='Enviar';Sd.onclick=()=>{const v=ta.value.trim();if(v)send(v)}}})};
   $('#page').innerHTML=innerWidth<=860?hmMob():mgr?hmDesk():`<div class="h2">
@@ -6429,7 +6434,7 @@ async function cvChat(full){
    ${c.needs_human?`<div class="hcard ${c.handoff_urgent?'urg':''}"><span class="hi">${c.handoff_urgent?'🚨':'🙋'}</span><div class="ht"><b>${c.handoff_urgent?'Urgente: ':''}${first} pediu para falar com alguém${c.needs_human_at?' · há '+agoShort(c.needs_human_at):''}</b><p>${c.handoff_reason?'Motivo que a Nanda anotou: '+esc(c.handoff_reason):'A Nanda passou a conversa para o time.'}${c.assigned_to&&c.assigned_to!==ME.user.id&&c.assigned_name?' Está com '+esc(c.assigned_name.split(' ')[0])+'.':''}</p></div>${!c.assigned_to?'<button type="button" class="btn sm p" id="cvTake">Assumir conversa</button>':''}<button type="button" class="lnk" id="cvGiveBack" title="A Nanda volta a atuar como antes nesta conversa">Devolver para a Nanda</button></div>`
      :c.ai_mode==='off'?`<div class="paused">⏸ Nanda pausada nesta conversa${c.ai_paused==='handoff'?' desde que passou para o time':''}. Ela só cobre o básico (endereço, horário) enquanto o time não responde.<button type="button" class="lnk" id="cvGiveBack">Religar a Nanda</button></div>`:''}
    ${(()=>{const li=(CV.list||[]).find(x=>x.id===c.id);if(c.internal)return `<div class="cv-nc on"><span>🚫</span><p><b>Fora da base de vendas</b>Não conta como prospect nem cliente: fica fora da fila, de Clientes e dos relatórios.</p><button class="btn sm" id="cvNcU">Voltar para a base</button></div>`;
-     if(li&&li.maybe_auto&&['owner','manager'].includes(ME.user.role))return `<div class="cv-nc"><span>🤖</span><p><b>Parece mensagem automática de outro perfil</b>Só chegou anexo, link ou texto de divulgação e ninguém do time respondeu ainda.</p><button class="btn sm p" id="cvNcY">Tirar da base</button><button class="btn sm" id="cvNcN" title="É uma pessoa de verdade: continua como prospect e o aviso não volta">É um prospect</button></div>`;return ''})()}
+     if(li&&li.maybe_auto&&['owner','manager'].includes(ME.user.role))return `<div class="cv-nc"><span>🤖</span><p><b>Parece mensagem automática de outro perfil</b>${li.auto_hold?'A última mensagem tem cara de robô, então a Nanda não respondeu.':'Só chegou anexo, link ou texto de divulgação e ninguém do time respondeu ainda.'}</p><button class="btn sm p" id="cvNcY">Tirar da base</button><button class="btn sm" id="cvNcN" title="É uma pessoa de verdade: continua como prospect e o aviso não volta">É um prospect</button></div>`;return ''})()}
    <div class="msgs" id="cvMsgs">${msgsHtml(d.messages)}</div>
    <div class="cmp" id="cvCmp"></div>`;
   const ncSet=async(v,msg)=>{try{await api('/contacts/not-client',{method:'POST',body:{ids:[c.id],value:v}});toast(msg);CV.sig='';CV.pnFor=null;cvChat(true);cvList();cvCounts();pollCounts()}catch(e){toast(e.message)}};

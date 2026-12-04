@@ -46,7 +46,9 @@ async def todo(user=Depends(managers)):
     by = {}
     for m in await db.messages.find({'company_id': cid, 'contact_id': {'$in': cand}, 'dir': {'$in': ['in', 'out']}}, {'_id': 0, 'contact_id': 1, 'dir': 1, 'text': 1, 'type': 1, 'by_id': 1}).to_list(20000):
         by.setdefault(m['contact_id'], []).append(m)
-    auto = sum(1 for k, v in by.items() if looks_auto(v))
+    from inbox import auto_held
+    held = {c['id'] for c in await db.contacts.find({'company_id': cid, 'id': {'$in': cand}, 'auto_hold_at': {'$exists': True}}, {'_id': 0, 'id': 1, 'auto_hold_at': 1, 'last_in_at': 1, 'bot_ok': 1}).to_list(2000) if auto_held(c)}
+    auto = len(held | {k for k, v in by.items() if looks_auto(v)})
     if auto:
         out.append({'k': 'auto', 'tone': 'info', 'n': auto, 'to': 'conversas', 'cta': 'Revisar',
                     'title': f'{auto} {plural(auto, "conversa parece", "conversas parecem")} mensagem automática de outro perfil',

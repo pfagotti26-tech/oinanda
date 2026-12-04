@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from core import db, now, uid, audit, current_user, managers
 import whatsapp
 from whatsapp import get_contact, deliver, note, aware
-from datetime import datetime
+from datetime import datetime, timedelta
 import agenda
 
 log = logging.getLogger('oinanda.ai')
@@ -505,6 +505,15 @@ async def auto_reply(company_id, contact_id, msg_id):
         if not last or last['id'] != msg_id: return  # chegou mensagem mais nova: a resposta sai na vez dela
         if await db.messages.find_one({'contact_id': contact_id, 'dir': 'out', 'at': {'$gt': last['received_at']}}): return  # alguém já respondeu
         if await db.messages.find_one({'contact_id': contact_id, 'dir': 'in', 'pending': True, 'id': {'$ne': msg_id}}): return  # áudio ainda sendo transcrito: a resposta sai quando terminar
+        if not contact.get('bot_ok') and not contact.get('sales_count'):  # robô de outro perfil: ela não conversa com máquina
+            from inbox import bot_msg
+            earlier = await db.messages.find({'contact_id': contact_id, 'dir': 'in', 'id': {'$ne': msg_id}}, {'_id': 0, 'text': 1}).sort('received_at', -1).to_list(30)
+            if bot_msg(last, earlier):
+                prev = aware(contact.get('auto_hold_at'))
+                await db.contacts.update_one({'id': contact_id}, {'$set': {'auto_hold_at': now()}})
+                if not prev or now() - prev > timedelta(hours=24):
+                    await note(company_id, contact_id, 'Parece mensagem automática de outro perfil, então a Nanda não respondeu. Se for uma pessoa de verdade, toque em "É um prospect" e ela volta a atender.')
+                return
         asks_human = bool(HUMAN_WORDS.search(last.get('text') or ''))
         if cover:  # conversa no time: só cobre o factual, uma mensagem curta, sem repassar de novo
             if mode != 'auto' or asks_human or not key_ok(): return

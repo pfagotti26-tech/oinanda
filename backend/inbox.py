@@ -28,6 +28,24 @@ def waiting(c):
 
 AUTO_RX = re.compile(r'https?://|www\.|📎|🔗|^↩️', re.I)
 
+# frases que só robô de atendimento de outro perfil escreve
+BOT_RX = re.compile(r'conversa (foi )?(finalizada|encerrada)|atendimento (foi )?(finalizado|encerrado)|(mensagem|resposta) autom[aá]tica'
+                    r'|n[aã]o responda (a )?esta mensagem|\bdigite \d|apert(e|ar) (n?o )?bot[aã]o|(clique|toque) no bot[aã]o'
+                    r'|n[uú]mero d[eo] protocolo|protocolo[: ]+\d|hor[aá]rio de atendimento [eé]\b|fora do (nosso )?hor[aá]rio de atendimento'
+                    r'|retornaremos (o mais breve|em breve|assim que)|voc[eê] pediu .{0,40} nos coment[aá]rios|agradecemos (o |a |seu |sua )?(contato|mensagem|prefer[eê]ncia)', re.I)
+
+def bot_msg(last, earlier=()):
+    """A última mensagem do cliente tem cara de robô de outro perfil: frase típica de atendimento automático, ou o mesmo texto longo que ele já mandou antes."""
+    t = ((last or {}).get('text') or '').strip()
+    if not t: return False
+    if BOT_RX.search(t): return True
+    return len(t) >= 25 and any((m.get('text') or '').strip() == t for m in earlier)
+
+def auto_held(c):
+    """A Nanda deixou de responder a última mensagem por parecer robô (e ninguém disse que é uma pessoa de verdade)."""
+    h, li = aware(c.get('auto_hold_at')), aware(c.get('last_in_at'))
+    return bool(h and not c.get('bot_ok') and (not li or h >= li))
+
 def looks_auto(msgs):
     """Parece mensagem automática de outro perfil: só chegou anexo, link ou texto longo de divulgação, e ninguém do time respondeu."""
     ins = [m for m in msgs if m['dir'] == 'in']
