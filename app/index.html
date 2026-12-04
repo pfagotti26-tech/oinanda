@@ -11545,7 +11545,7 @@ const TQ_RULES={clinica:['Avaliação gratuita','Precisa agendar antes','Cobra s
  outro:['Precisa agendar antes','Orçamento gratuito','Atende em domicílio','Garantia do serviço']};
 const TQ={};
 /* rascunho do passo "Contar sobre o seu negócio": guardado na conta, continua em qualquer aparelho */
-let TQK=null;
+let TQK=null;const TQX={add:false};
 function tqKeep(){clearTimeout(TQK);TQK=setTimeout(()=>{if(!ME||!['owner','manager'].includes(ME.user.role))return;
   const data={tq:TQ.seg?JSON.parse(JSON.stringify(TQ)):null,ds:DS.text||''};if(!data.tq&&!data.ds)return;
   if(SU.d){SU.d.draft=SU.d.draft||{};SU.d.draft.contar=data}api('/setup/draft',{method:'PUT',body:{key:'contar',data}}).catch(()=>{})},700)}
@@ -11617,7 +11617,8 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
    <div class="pz-ft">${st>1?`<button class="btn" id="tqBk" aria-label="Voltar">${I('<path d="m15 6-6 6 6 6"/>')}</button>`:''}${st===5?'<button class="lnk" id="tqSk">Pular</button>':''}<span class="sp"></span><p class="err" id="tqE"></p><button class="btn p" id="tqNx">${st===5?'Ver o resumo':'Continuar'} ${I('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>
    <aside class="card pz-pvc"><div class="pz-pvh"><span class="pz-av">N</span><div><b>${nanda}</b><small>● assim ela responde agora</small></div></div><div class="pz-chat" id="tqPv"></div><div class="pz-kn" id="tqKn"></div></aside></div>`;
   drawPv();scrollTo({top:0});
-  const re=()=>tqView(st),pg=$('#page');
+  /* redesenhar sem voltar para o topo: mantém a rolagem e, depois de adicionar, a caixa continua aberta para o próximo */
+  const re=()=>{const y=scrollY;tqView(st);scrollTo({top:y,behavior:'instant'});if(TQX.add&&$('#tqAddF')){$('#tqAddF').hidden=false;$('#tqAddI').focus({preventScroll:true})}},pg=$('#page');
   // passo 1
   pg.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;if(TQ.sel.includes(v))TQ.sel=TQ.sel.filter(x=>x!==v);else{TQ.sel.push(v);TQ.items[v]=TQ.items[v]||{mode:'fixo',price:'',mins:null}}re()});
   pg.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const [i,m]=b.dataset.md.split(',');TQ.items[TQ.sel[+i]].mode=m;re();const p=pg.querySelector(`[data-pr="${i}"]`);if(p&&!p.value)p.focus()});
@@ -11625,7 +11626,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
   pg.querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>{const [i,d]=b.dataset.du.split(',');const it=TQ.items[TQ.sel[+i]];it.mins=it.mins===+d?null:+d;re()});
   if($('#tqAdd'))$('#tqAdd').onclick=()=>{$('#tqAddF').hidden=false;$('#tqAddI').focus()};
   if($('#tqAddF'))$('#tqAddF').onsubmit=e=>{e.preventDefault();const v=obCap($('#tqAddI').value.trim());if(!v)return;
-    if(st===1){if(!TQ.sel.includes(v)){TQ.sel.push(v);TQ.items[v]={mode:'fixo',price:'',mins:null}}}else if(!TQ.custom.includes(v))TQ.custom.push(v);re()};
+    if(st===1){if(!TQ.sel.includes(v)){TQ.sel.push(v);TQ.items[v]={mode:'fixo',price:'',mins:null}}}else if(!TQ.custom.includes(v))TQ.custom.push(v);TQX.add=true;re();TQX.add=false};
   if($('#tqWr'))$('#tqWr').onclick=()=>descModal(SU.d&&SU.d.core&&SU.d.core.find(x=>x.key==='contar'));
   // passo 2
   pg.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>{const d=+b.dataset.dy;TQ.days=TQ.days.includes(d)?TQ.days.filter(x=>x!==d):[...TQ.days,d].sort();re()});
