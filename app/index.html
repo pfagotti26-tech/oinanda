@@ -1136,7 +1136,7 @@ body.tv .app{display:none}.tvw{position:fixed;inset:0;background:#17212B;color:#
 .ov.inpage.inl{max-width:none;margin:0 0 18px}.ov.inpage.inl .modal{padding:20px 22px}.ov.inpage.inl .fm-hd h2{font-size:18px}.vd-fx{margin-left:auto;align-self:flex-start;font-size:13px}
 .vd-fc{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1.5px dashed #E6CFC4;border-radius:16px;padding:14px 18px;margin:0 0 18px;text-align:left;font-family:inherit;cursor:pointer;transition:.15s}.vd-fc:hover{border-color:var(--c);background:#FFF9F6}
 .vd-fc i{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}.vd-fc i svg{width:18px;height:18px}.vd-fc b{display:block;font-size:14.5px}.vd-fc small{color:var(--ink3);font-size:12.5px}.vd-fc em{margin-left:auto;font-style:normal;color:var(--c2);font-weight:600;font-size:13px;white-space:nowrap}
-.vd-lh{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}.vd-lh h3{font-size:16px;margin:0}.vd-lh span{font-size:12.5px;color:var(--ink3)}@media (max-width:860px){.vd-lh span{display:none}}
+.vd-pg .fm-hd{display:none}.ov.inpage.pgf{max-width:none;margin:0 0 24px}.vd-lh{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}.vd-lh h3{font-size:16px;margin:0}.vd-lh span{font-size:12.5px;color:var(--ink3)}@media (max-width:860px){.vd-lh span{display:none}}
 .sm2,.pf2{container-type:inline-size;gap:14px}
 .fm-hd{display:flex;align-items:center;gap:10px}.fm-hd h2{font-size:22px;letter-spacing:-.4px;margin:0}
 #smQ{width:100%;border:1px solid #DCD2C9;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:0}#smQ:focus{border-color:var(--c)}
@@ -5774,7 +5774,7 @@ function readPath(){
   if(v==='agenda')AG.tab=parts[1]==='configurar'?'config':'semana';
   if(v==='automacoes')AU.tab={modelos:'modelos',historico:'hist'}[parts[1]]||'lista';
   if(v==='vendas'&&parts[1]==='metas'){MT.tab=['metas','desafios','premios','config'].includes(parts[2])?parts[2]:'painel';return 'metas'}
-  if(v==='vendas')VD.tab=['lista','produtos','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
+  if(v==='vendas')VD.tab=['lista','registrar','produtos','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
   if(v==='clientes'&&parts[1]==='campanhas'){CP.sub=null;return 'campanhas'}
   if(v==='campanhas'){const t={anuncios:'ads',promocoes:'promo'}[parts[1]];CP.tab=t||'wa';CP.sub=t?null:(parts[1]||null);if(CP.sub==='nova'&&!CP.draft)CP.sub=null}
   if(v==='clientes')CL.tab={renovacao:'ren'}[parts[1]]||'seg';
@@ -7235,8 +7235,8 @@ async function drawAgCfg(){
 }
 const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 /* telas de edição abrem dentro da página (sem janela por cima), com "Voltar" */
-function inlineOv(host,html){const o=document.createElement('div');o.className='ov inpage inl';o.innerHTML=html;host.innerHTML='';host.append(o);o.remove=()=>{};
-  const hd=o.querySelector('.fm-hd');if(hd&&!o.querySelector('#smF .pill')){const b=document.createElement('button');b.type='button';b.className='lnk vd-fx';b.textContent='Recolher';b.onclick=()=>{try{localStorage.setItem('vdFormOff','1')}catch(e){}vdFormDraw()};hd.append(b)}
+function inlineOv(host,html,pg){const o=document.createElement('div');o.className=pg?'ov inpage pgf':'ov inpage inl';o.innerHTML=html;host.innerHTML='';host.append(o);o.remove=()=>{};
+  const hd=o.querySelector('.fm-hd');if(hd&&!pg&&!o.querySelector('#smF .pill')){const b=document.createElement('button');b.type='button';b.className='lnk vd-fx';b.textContent='Recolher';b.onclick=()=>{try{localStorage.setItem('vdFormOff','1')}catch(e){}vdFormDraw()};hd.append(b)}
   return o}
 function overlay(html){
   const o=document.createElement('div');o.className='ov inpage';
@@ -7669,22 +7669,21 @@ async function vdViews(onChange){
     VD.p={preset:'30d',start:'',end:'',group:'seller',seller:'',team:'',product:'',category:'',payment:'',source:'',kind:'',promo:'',metric:'value',chart:'bars',...v.params};onChange();toast(`Visão "${v.name}" aplicada.`)};
 }
 
-const VD_SEC={relatorio:['Resumo','Quanto entrou, ticket médio e quem vendeu mais.'],metas:['Metas','Quanto falta para bater a meta da empresa, de cada equipe e de cada pessoa.'],lista:['Vendas','Registre uma venda e veja todas as que já entraram.'],
+const VD_SEC={relatorio:['Resumo','Quanto entrou, ticket médio e quem vendeu mais.'],metas:['Metas','Quanto falta para bater a meta da empresa, de cada equipe e de cada pessoa.'],lista:['Vendas registradas','Consulte, edite, cancele ou exclua uma venda já lançada.'],registrar:['Registrar venda','Cliente, o que foi vendido e o valor. Leva menos de um minuto.'],
   comissoes:['Comissões','Quanto cada pessoa ganha pelo que vendeu.'],produtos:['Produtos e serviços','O que você vende e quanto custa. A Nanda e as vendas usam os mesmos itens.'],promocoes:['Promoções','Descontos e cupons que entram certos na venda.'],retorno:['Origens','De onde vieram os clientes e quanto voltou do que foi investido.'],origens:['Origens','De onde vieram os clientes e quanto voltou do que foi investido.']};
 function vdHead(t){const x=VD_SEC[t]||VD_SEC.relatorio,mgr=isMgr();const ttl=t==='comissoes'&&!mgr?'Minha comissão':x[0];
   return `<div class="agt"><span class="vd-eb">Vendas</span><h1>${ttl}</h1><p>${!mgr&&t==='relatorio'?'Suas vendas e os seus números.':x[1]}</p></div>`}
-const SX_IC={relatorio:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',metas:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',comissoes:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3.2 3.2 0 0 1-3-1.6M12 6v2m0 8v2"/>',
+const SX_IC={registrar:'<path d="M12 5v14M5 12h14"/>',relatorio:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',metas:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',comissoes:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3.2 3.2 0 0 1-3-1.6M12 6v2m0 8v2"/>',
   produtos:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/>',promocoes:'<path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M9 9h.01M15 15h.01M15 9l-6 6"/>',retorno:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'};
 const SXV=['vendas','metas','campanhas','relatorios'];
 function sxOn(v){return !!ME&&!admOn()&&SXV.includes(v)&&!cfxOn(v)}
 function sxDraw(){const el=$('#cside');if(!el||!document.querySelector('.app.vx'))return;const mgr=isMgr();if(VIEW==='campanhas')return cpSide(el);if(VIEW==='relatorios')return rpSide(el);if(VIEW==='clientes')return clSide(el);
   const cur=VIEW==='metas'?'metas':(VD.tab==='origens'?'retorno':VD.tab);
-  const G=[['Acompanhar',[['relatorio','Resumo'],['lista','Vendas'],...(mtTabOk()?[['metas','Metas']]:[]),['comissoes',mgr?'Comissões':'Minha comissão']]],['O que você vende',[['produtos','Produtos e serviços'],...(mgr?[['retorno','Origens']]:[])]]];
-  el.innerHTML=`<div class="cx-t">Vendas</div><button type="button" class="btn p sm sx-new" id="sxNew">+ Registrar venda</button>`+G.map(g=>`<div class="cx-g">${g[0]}</div>`+g[1].map(t=>`<button type="button" class="cx-s only ${cur===t[0]?'on':''}" data-sx="${t[0]}">${svg(SX_IC[t[0]]||SX_IC.relatorio)}${t[1]}</button>`).join('')).join('');
-  el.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const t=b.dataset.sx;if(t==='metas'){MT.tab='painel';return go('metas')}VD.tab=t;if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}go('vendas')});
-  $('#sxNew').onclick=()=>{if(VIEW==='vendas'&&VD.tab==='lista'&&$('#vdF'))return vdFormOpen();VD.tab='lista';try{localStorage.setItem('vdFormOff','0')}catch(e){}if(VIEW==='vendas'){syncUrl();sxDraw();vdView().then(()=>vdFormOpen())}else go('vendas').then(()=>vdFormOpen())}}
+  const G=[['',[['registrar','Registrar']]],['Acompanhar',[['relatorio','Resumo'],['lista','Vendas registradas'],...(mtTabOk()?[['metas','Metas']]:[]),['comissoes',mgr?'Comissões':'Minha comissão']]],['O que você vende',[['produtos','Produtos e serviços'],...(mgr?[['retorno','Origens']]:[])]]];
+  el.innerHTML=`<div class="cx-t">Vendas</div>`+G.map(g=>(g[0]?`<div class="cx-g">${g[0]}</div>`:'')+g[1].map(t=>`<button type="button" class="cx-s only ${cur===t[0]?'on':''}" data-sx="${t[0]}">${svg(SX_IC[t[0]]||SX_IC.relatorio)}${t[1]}</button>`).join('')).join('');
+  el.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const t=b.dataset.sx;if(t==='metas'){MT.tab='painel';return go('metas')}VD.tab=t;if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}go('vendas')});}
 function vdTabs(cur){const mgr=isMgr();
-  const tabs=[['relatorio','Resumo'],...(mtTabOk()?[['metas','Metas']]:[]),['lista','Vendas'],['comissoes',mgr?'Comissões':'Minha comissão'],['produtos','Produtos'],...(mgr?[['retorno','Origens']]:[])];
+  const tabs=[['relatorio','Resumo'],...(vdMobOn()?[]:[['registrar','Registrar']]),...(mtTabOk()?[['metas','Metas']]:[]),['lista',vdMobOn()?'Vendas':'Vendas registradas'],['comissoes',mgr?'Comissões':'Minha comissão'],['produtos','Produtos'],...(mgr?[['retorno','Origens']]:[])];
   return `<nav class="utabs vd-tabs" role="tablist">${tabs.map(t=>{const on=cur===t[0];return `<button role="tab" aria-selected="${on}" class="${on?'on':''}" data-tab="${t[0]}">${t[1]}</button>`}).join('')}</nav>`}
 function vdTabsBind(){document.querySelectorAll('.utabs [data-tab]').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='metas'){MT.tab='painel';return go('metas')}VD.tab=t;if(VIEW==='vendas'){syncUrl();return vdView()}go('vendas')});
   $('.utabs .on')?.scrollIntoView({block:'nearest',inline:'center'})}
@@ -7776,7 +7775,9 @@ async function vdmProducts(){const B=$('#vdBody');B.innerHTML='<div class="vm-ld
     B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
     B.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>productModal(all.find(p=>p.id===b.dataset.p),all));
     $('#vmImp').onclick=()=>catImport()};draw()}
+function vdReg(){if(vdMobOn())return saleModal({onDone:()=>vdView()});VD.tab='registrar';if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}return go('vendas')}  // registrar venda: no computador é uma página do menu
 async function vdView(){
+  if(VD.tab==='registrar'&&vdMobOn())VD.tab='relatorio';
   if(vdMobOn()&&['relatorio','lista','produtos'].includes(VD.tab)&&VIEW==='vendas')return vdMob();
   if(VD.tab==='promocoes'){VD.tab='relatorio';CP.tab='promo';CP.sub=null;return go('campanhas')}  // link antigo de Promoções: vai para Campanhas e não prende Vendas
   const mgr=isMgr();
@@ -7788,11 +7789,12 @@ async function vdView(){
    <div id="vdBody"><div class="empty">Carregando...</div></div>`;
   vdTabsBind();sxDraw();
   document.querySelectorAll('.vd-sub [data-tab]').forEach(b=>b.onclick=()=>{VD.tab=b.dataset.tab;syncUrl();vdView()});
-  $('#vdNew').onclick=()=>VD.tab==='lista'&&$('#vdF')?vdFormOpen():saleModal({onDone:()=>vdView()});
+  $('#vdNew').onclick=()=>vdReg();$('#vdNew').style.display=VD.tab==='registrar'?'none':'';
   $('#vdExp').onclick=()=>{location.href='/api/sales/export?'+vdQs()};
   $('#vdExp').style.display=['relatorio','lista'].includes(VD.tab)?'':'none';
   $('.utabs .on')?.scrollIntoView({block:'nearest',inline:'center'});
   await vdOptions();
+  if(VD.tab==='registrar'){$('#vdBody').innerHTML='<div id="vdF" class="vd-pg"></div>';return saleModal({host:$('#vdF'),page:true,onDone:()=>{VD.tab='lista';syncUrl();sxDraw();vdView()}})}
   if(VD.tab==='lista')return vdList();
   if(VD.tab==='produtos')return vdProducts();
   if(VD.tab==='comissoes')return vdCommissions();
@@ -7829,7 +7831,7 @@ function vdFirst(){
     <div class="vr-fr" aria-hidden="true"><span class="pill grey">exemplo de como fica · não são seus dados</span><small>Vendido em ${mes}</small><b class="vr-big">${brl(ex.value)}</b><div class="vr-sub"><span class="dl up">↑ 18%</span><span>vs. o mesmo dia do mês passado</span></div>
      <div class="vr-fbars">${[30,48,22,60,40,72,35,58,80,46,66,90,54,100].map(h=>`<i style="height:${h}%"></i>`).join('')}</div>
      <div class="vr-fk"><div><b>${ex.count}</b><small>vendas</small></div><div><b>${brl(ex.ticket)}</b><small>ticket médio</small></div><div><b>${ex.new}</b><small>clientes novos</small></div></div></div></div>`;
-  $('#vdR').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='new')return saleModal({onDone:()=>vdView()});go(w)})}
+  $('#vdR').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='new')return vdReg();go(w)})}
 async function vdReport(){
   const P=VD.p,mgr=isMgr();if(!VD.gset&&P.group==='seller'&&(VD.opts?.sellers||[]).length<=1){P.group='product';}VD.gset=true;
   $('#vdBody').innerHTML=`<div class="vd-bar" id="vdBar"></div><div id="vdR"><div class="empty">Carregando...</div></div>`;
@@ -7912,7 +7914,7 @@ function vdFormDraw(){const h=$('#vdF');if(!h)return;
 function vdFormOpen(){try{localStorage.setItem('vdFormOff','0')}catch(e){}vdFormDraw();setTimeout(()=>{const h=$('#vdF');if(h){h.scrollIntoView({behavior:'smooth',block:'start'});const i=h.querySelector('input:not([type=hidden])');i&&i.focus({preventScroll:true})}},250)}
 async function vdList(){if(vdMobOn()&&$('.vm'))return vdMob();
   VD.st=VD.st||'open';
-  if(!$('#vdF')){$('#vdBody').innerHTML=`<div id="vdF"></div><div class="vd-lh"><h3>Vendas registradas</h3><span>clique numa venda para ver, editar ou cancelar</span></div><div class="vd-bar" id="vdBar"></div><div id="vdL"><div class="empty">Carregando...</div></div>`;vdFormDraw()}
+  if(!$('#vdL')){$('#vdBody').innerHTML=`<div class="vd-bar" id="vdBar"></div><div id="vdL"><div class="empty">Carregando...</div></div>`}
   await vdOptions();vdBar(()=>vdList(),true);
   const r=await api('/sales?'+vdQs({q:VD.q,status:VD.st})+(VD.imp?'&imported=hide':''));const it=r.items;const anyImp=VD.imp||it.some(x=>x.imported);
   const okc=it.filter(x=>x.status!=='cancelled'),tot=okc.reduce((a,x)=>a+x.total,0),pend=it.filter(x=>x.status==='pending').length;
@@ -7925,7 +7927,7 @@ async function vdList(){if(vdMobOn()&&$('.vm'))return vdMob();
       <td class="its">${x.items.map(i=>`${num(i.qty)}× ${esc(i.name)}`).join(', ')}</td><td>${sellers(x)}</td><td>${esc(x.payment_label||'—')}</td><td class="n"><b>${brl2(x.total)}</b>${x.discount?`<small>− ${brl2(x.discount)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>
     <div class="ls-cards">${it.map(x=>`<button class="ls-card ${x.status==='cancelled'?'cx':''}" data-s="${x.id}"><span class="t"><b>${esc(x.contact_name||'')}</b><b>${brl2(x.total)}</b></span>
       <span class="i">${x.items.map(i=>`${num(i.qty)}× ${esc(i.name)}`).join(', ')}</span><span class="m">${fmtD(ymd(new Date(x.date)))} · ${sellers(x)}${x.payment_label?' · '+esc(x.payment_label):''}</span>${tags(x)?`<span class="tgs">${tags(x)}</span>`:''}</button>`).join('')}</div>`
-    :`<div class="aempty"><div><b>${VD.st==='pending'?'Nenhuma venda esperando aprovação':VD.st==='cancelled'?'Nenhuma venda cancelada':FKEYS.some(k=>VD.p[k])||VD.q?'Nenhuma venda com esses filtros':'Nenhuma venda neste período'}</b><p>${VD.st==='open'?(FKEYS.some(k=>VD.p[k])||VD.q?'Tire os filtros ou mude o período.':'Registre a venda no formulário acima e ela aparece aqui na hora.'):'Tudo em dia por aqui.'}</p></div></div>`}`;
+    :`<div class="aempty"><div><b>${VD.st==='pending'?'Nenhuma venda esperando aprovação':VD.st==='cancelled'?'Nenhuma venda cancelada':FKEYS.some(k=>VD.p[k])||VD.q?'Nenhuma venda com esses filtros':'Nenhuma venda neste período'}</b><p>${VD.st==='open'?(FKEYS.some(k=>VD.p[k])||VD.q?'Tire os filtros ou mude o período.':'Registre uma venda e ela aparece aqui na hora.'):'Tudo em dia por aqui.'}</p></div></div>`}`;
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{VD.st=b.dataset.st;vdList()});
   if($('#vdImp'))$('#vdImp').onchange=e=>{VD.imp=e.target.checked;vdList()};
   $('#vdL').querySelectorAll('[data-s]').forEach(b=>{const go=()=>saleModal({sale:it.find(x=>x.id===b.dataset.s),onDone:vdList});b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter')go()}});
@@ -8139,7 +8141,7 @@ async function saleModal(opt){
   const today=ymd(new Date()),yest=ymd(new Date(Date.now()-864e5));let date=sale?ymd(new Date(sale.date)):today;
   const ctCard=c=>`<div class="sm-ct"><span class="av" style="background:${avc(c.name)}">${initials(c.name)}</span><span class="sm-ctn"><b>${esc(c.name)}</b>${c.wa_id?`<small>${esc(fmtPhone(c.wa_id))}</small>`:''}</span>${VIEW!=='conversas'?`<button type="button" class="lnk" data-oc="${c.id}">abrir conversa</button>`:''}${!sale&&!opt.contact?'<button type="button" class="lnk" id="smCh">trocar</button>':''}</div>`;
   const st=sale?(sale.status==='pending'?'<span class="pill warn">aguardando aprovação</span>':sale.status==='cancelled'?'<span class="pill grey">cancelada</span>':''):'';
-  const o=(opt.host?h=>inlineOv(opt.host,h):overlay)(`<form class="modal sm2 sm3" id="smF"><div class="fm-hd"><div><h2>${sale?(ro?'Venda':'Editar venda'):'Registrar venda'}</h2>${sale?'':'<p class="sm-sub">Entra no relatório, na comissão de quem vendeu e marca o contato como cliente.</p>'}</div>${st}<button type="button" class="x" aria-label="Fechar">×</button></div>
+  const o=(opt.host?h=>inlineOv(opt.host,h,opt.page):overlay)(`<form class="modal sm2 sm3" id="smF"><div class="fm-hd"><div><h2>${sale?(ro?'Venda':'Editar venda'):'Registrar venda'}</h2>${sale?'':'<p class="sm-sub">Entra no relatório, na comissão de quem vendeu e marca o contato como cliente.</p>'}</div>${st}<button type="button" class="x" aria-label="Fechar">×</button></div>
     ${opt.moved?'<p class="note" style="margin:0">Card movido para a etapa de venda. Registre o que foi vendido para entrar no relatório.</p>':''}
     ${sale&&sale.status==='cancelled'?'<p class="note warnb" style="margin:0">Venda cancelada. Não conta nos relatórios.</p>':''}
     ${sale&&sale.status==='pending'?`<p class="note warnb" style="margin:0">O desconto manual passou do limite. ${isMgr()?'Confira e aprove para entrar nos relatórios.':'Ela entra nos relatórios depois que o gestor aprovar.'}</p>`:''}
@@ -8307,13 +8309,13 @@ async function saleModal(opt){
     try{const r=await api(sale?'/sales/'+sale.id:'/sales',{method:sale?'PUT':'POST',body});VD.opts=null;
       if(sale||r.status==='pending'){o.remove();toast(r.status==='pending'?'Venda registrada. Vai para aprovação do gestor por causa do desconto.':'Venda atualizada.');opt.onDone&&opt.onDone();return}
       const tv=final(),fn=contact.name.split(' ')[0];
-      if(opt.host){toast(`Venda registrada: ${brl2(tv)} de ${contact.name}.`);opt.onDone&&opt.onDone();return}
+      if(opt.host&&!opt.page){toast(`Venda registrada: ${brl2(tv)} de ${contact.name}.`);opt.onDone&&opt.onDone();return}
       f.innerHTML=`<div class="sm-ok"><div class="sm-okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div><h2>Venda registrada!</h2><p><b>${brl2(tv)}</b> de ${esc(contact.name)}. ${esc(fn)} já aparece como cliente e a venda entrou no relatório.</p>
         <div class="sm-okb"><button type="button" class="btn p" id="smOn">Registrar outra venda</button>${VIEW!=='conversas'?`<button type="button" class="btn" id="smOc">Abrir conversa com ${esc(fn)}</button>`:''}<button type="button" class="btn" id="smCpy">Copiar comprovante</button><button type="button" class="lnk" id="smOx">Fechar</button></div></div>`;
       const done=()=>{opt.onDone&&opt.onDone()};
       const rc=[`*${ME.company.name}*`,`Comprovante de compra · ${(date===today?new Date():new Date(date+'T12:00')).toLocaleDateString('pt-BR')}`,'',...body.items.map(i=>`${num(i.qty)}× ${i.name} — ${brl2(Math.max(0,i.qty*i.price-i.discount))}`),...(EV&&EV.discount?[`Promoções: − ${brl2(EV.discount)}`]:[]),`*Total: ${brl2(tv)}*`,(PAYS.find(x=>x.id===pay)||{}).name?`Pagamento: ${PAYS.find(x=>x.id===pay).name}${pay==='cartao_credito'&&parc>1?` em ${parc}x de ${brl2(tv/parc)}`:''}`:'','',`Obrigado pela compra, ${fn}! 😊`].filter((x,k,a)=>x!==''||a[k-1]!=='').join('\n');
       $('#smCpy').onclick=async()=>{try{await navigator.clipboard.writeText(rc);$('#smCpy').textContent='Copiado ✓'}catch(e){toast('Não consegui copiar.')}};
-      $('#smOn').onclick=()=>{o.remove();saleModal({onDone:opt.onDone,host:opt.host})};if($('#smOc'))$('#smOc').onclick=()=>{o.remove();CV.open=contact.id;CV.filter='all';go('conversas')};$('#smOx').onclick=()=>{o.remove();done()};
+      $('#smOn').onclick=()=>{o.remove();saleModal({onDone:opt.onDone,host:opt.host,page:opt.page})};if($('#smOc'))$('#smOc').onclick=()=>{o.remove();CV.open=contact.id;CV.filter='all';go('conversas')};$('#smOx').onclick=()=>{o.remove();done()};
       o.querySelector('.x')&&o.querySelector('.x').addEventListener('click',done)}catch(x){b.disabled=false;$('#smE').textContent=x.message}};
 }
 
