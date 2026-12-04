@@ -190,4 +190,5 @@ async def save(body: SaveIn, request: Request, user=Depends(managers)):
         k = s.get('knowledge') or ''
         upd['knowledge'] = (k.strip() + '\n' + '\n'.join(n for n in notes if n not in k)).strip()
     if upd: await db.ai_settings.update_one({'company_id': cid}, {'$set': upd}, upsert=True)
+    await db.companies.update_one({'id': cid}, {'$unset': {'setup_draft.contar': ''}})
     return {'ok': True}
