@@ -38,3 +38,18 @@ def test_dono_exclui_venda_de_vez(monkeypatch):
         c.post(f'/api/sales/{b["id"]}/cancel', json={'reason': 'teste'})
         assert c.delete(f'/api/sales/{b["id"]}').json() == {'ok': True}
         assert c.get(f'/api/contacts/{cid}/sales').json() == []
+
+def test_cliente_de_balcao_sem_whatsapp(monkeypatch):
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Dona Y', 'email': 'dy@x.com', 'password': 'senha-forte-1', 'company': 'Loja Y', 'segment': 'outro'})
+        a = c.post('/api/contacts', json={'name': 'Balcão Um', 'phone': ''})
+        assert a.status_code == 200 and 'wa_id' not in a.json()
+        b = c.post('/api/contacts', json={'name': 'Balcão Dois'})  # dois sem número não brigam entre si
+        assert b.status_code == 200
+        assert c.post('/api/contacts', json={'name': 'Curto', 'phone': '123'}).status_code == 400
+        assert c.post('/api/contacts', json={'name': 'Com Zap', 'phone': '11 90000-5001'}).status_code == 200
+        assert c.post('/api/contacts', json={'name': 'Repetido', 'phone': '11 90000-5001'}).status_code == 409
+        s = c.post('/api/sales', json={'contact_id': a.json()['id'], 'items': [{'name': 'Avulso', 'price': 80}]})
+        assert s.status_code == 200 and s.json()['total'] == 80
+        assert [x['id'] for x in c.get(f"/api/contacts/{a.json()['id']}/sales").json()] == [s.json()['id']]
+        assert any(x['name'] == 'Balcão Um' for x in c.get('/api/conversations?filter=all').json())  # a ficha abre sem quebrar

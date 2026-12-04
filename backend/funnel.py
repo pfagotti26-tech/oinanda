@@ -171,7 +171,7 @@ async def patch_contact(contact_id: str, body: ContactPatch, request: Request, u
 
 class ContactIn(BaseModel):
     name: str = Field(min_length=1, max_length=80)
-    phone: str = Field(min_length=8, max_length=24)
+    phone: str = Field(default='', max_length=24)  # vazio: cliente de balcão, sem WhatsApp (dá para registrar venda; mensagem só depois de salvar o número)
     value: Optional[float] = Field(default=None, ge=0)
     notes: Optional[str] = Field(default=None, max_length=5000)
     stage: Optional[str] = None
@@ -183,14 +183,15 @@ def norm_phone(p):
 
 @router.post('/contacts')
 async def new_contact(body: ContactIn, request: Request, user=Depends(current_user)):
-    wa_id = norm_phone(body.phone)
-    if len(wa_id) < 10: raise HTTPException(400, 'Telefone inválido. Use DDD + número.')
-    if await db.contacts.find_one({'company_id': user['company_id'], 'wa_id': wa_id}):
+    if not body.name.strip(): raise HTTPException(400, 'Informe o nome do cliente.')
+    wa_id = norm_phone(body.phone) if body.phone.strip() else None
+    if wa_id is not None and len(wa_id) < 10: raise HTTPException(400, 'Telefone inválido. Use DDD + número, ou deixe em branco.')
+    if wa_id and await db.contacts.find_one({'company_id': user['company_id'], 'wa_id': wa_id}):
         raise HTTPException(409, 'Esse telefone já está no funil.')
     stages = await stages_for(user['company'])
     stage = body.stage if body.stage in {s['id'] for s in stages} else stages[0]['id']
-    c = {'id': uid(), 'company_id': user['company_id'], 'wa_id': wa_id, 'name': body.name.strip(), 'assigned_to': user['id'] if user['role'] == 'agent' else None,
-         'unread': 0, 'created_at': now(), 'last_at': now(), 'last_text': 'Contato adicionado manualmente', 'last_dir': 'sys', 'source': 'manual',
+    c = {'id': uid(), 'company_id': user['company_id'], **({'wa_id': wa_id} if wa_id else {}), 'name': body.name.strip(), 'assigned_to': user['id'] if user['role'] == 'agent' else None,
+         'unread': 0, 'created_at': now(), 'last_at': now(), 'last_text': 'Contato adicionado manualmente' if wa_id else 'Cliente cadastrado sem WhatsApp', 'last_dir': 'sys', 'source': 'manual',
          'stage': stage, 'stage_at': now(), 'value': body.value, 'notes': body.notes}
     await db.contacts.insert_one(c.copy())
     await audit(request, user, 'Adicionou contato', c['name'])
