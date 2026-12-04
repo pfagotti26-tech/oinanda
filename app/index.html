@@ -4223,6 +4223,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 @media (max-width:860px){.f3-s.now{flex-wrap:wrap}.f3-s.now>div{flex:1 1 calc(100% - 52px)}.f3-s.now>button{margin-left:44px}.f3-ms{max-height:260px;overscroll-behavior-y:auto}}
 .f3-tb{display:none}.f3-hero.f3-cl{padding:0}.f3-hero.f3-cl .f3-hb{display:none}.f3-hero.f3-cl .f3-tb{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.f3-tb>span:nth-child(2){flex:1;min-width:0}.f3-tb small{display:block;color:var(--ink2);font-size:13px}.f3-tb em{font-style:normal;font-size:22px;color:var(--ink3)}
 .f3-dr{color:var(--c2);font-weight:600}
+.f3-ms .fx-go,.f3-ms .fx-ok{align-self:flex-end;margin-top:-2px}.f3-ms .fx{align-self:stretch;flex-shrink:0}.f3-ms.fx-ed{max-height:none!important}.f3-ms .fx-ok{max-width:86%}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5799,9 +5800,20 @@ function readPath(){
   return VIEWS[v]?v:'inicio'}
 function syncUrl(replace){
   if(!ME)return;const p=pathFor(VIEW);
-  if(location.pathname!==p)history[replace?'replaceState':'pushState'](null,'',p);
+  if(location.pathname!==p){const st=history.state;if(!replace&&st&&st.sub&&st.from===p){HX.ign++;history.back()}else history[replace?'replaceState':'pushState'](null,'',p)}
   const n=[...NAV,...ADMIN_NAV].find(x=>x[0]===VIEW);const k=CV.counts?(CV.counts.waiting||0)+(CV.counts.human||0)+(CV.counts.transfers||[]).length:0;document.title=(k?`(${k}) `:'')+(n&&VIEW!=='inicio'?n[1]+' · ':'')+'Oi Nanda'}
-addEventListener('popstate',()=>{if(!ME||!$('#page'))return;document.querySelectorAll('.ov').forEach(o=>o.remove());go(readPath(),true)});
+/* o "voltar" do celular nunca sai do app: telas de configuração e janelas abertas por cima entram no histórico do navegador */
+const HX={ign:0},OVSEL='.ov:not(.inl):not(.pgf)';
+const SUBP={'/configurar/negocio':()=>{tqInit();tqView(TQ.step||1)},'/conectar':()=>conectarView()};
+function subPush(p){const from=location.pathname;if(from!==p)history.pushState({sub:1,from},'',p)}
+new MutationObserver(rs=>{if(!ME)return;if(!rs.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&n.classList.contains('ov'))))return;
+  const open=!!document.querySelector(OVSEL),st=history.state;
+  if(open&&!(st&&st.ov))history.pushState({ov:1,from:location.pathname},'',location.pathname);
+  else if(!open&&st&&st.ov){HX.ign++;history.back()}}).observe(document.body,{childList:true,subtree:true});
+addEventListener('popstate',()=>{if(HX.ign){HX.ign--;return}if(!ME||!$('#page'))return;
+  if(document.querySelector(OVSEL)){document.querySelectorAll(OVSEL).forEach(o=>o.remove());return}
+  if(SUBP[location.pathname])return SUBP[location.pathname]();
+  go(readPath(),true)});
 function go(v,fromHistory){if(!TOUR.on)$('#trPill')?.remove();if(ME&&!['owner','manager'].includes(ME.user.role)&&['atividade','nanda','automacoes','relatorios','jornada','empresa','campanhas','assinatura'].includes(v))v='inicio';if(ME&&['metas','jornada'].includes(v)&&!modOn(v))v='inicio';if(ME&&!ME.user.is_admin&&v.startsWith('a-'))v='inicio';
   if(ME&&ME.user.is_admin&&!ME.user.impersonated_by&&$('.side')){const want=v.startsWith('a-')||(v==='ajuda'&&$('.side').classList.contains('adm'));if(want!==$('.side').classList.contains('adm')){ADMODE.set(v.startsWith('a-'));VIEW=v;return shell()}}
   VIEW=v;syncUrl(fromHistory);const sd=document.querySelector('.side');if(sd){sd.classList.remove('open');$('#mnu').setAttribute('aria-expanded','false');const n=[...NAV,...ADMIN_NAV].find(x=>x[0]===(v==='metas'?'vendas':v));$('#curV').textContent=n?n[1]:''}clearInterval(POLL);$('#page').classList.toggle('wide',v==='conversas');$('#page').classList.remove('emsec');$('#page').classList.toggle('board',v==='funil'||v==='agenda');if(CFX.pend){CFX.item=CFX.pend;CFX.itemView=v;CFX.pend=null}
@@ -11541,7 +11553,7 @@ const tqDraft=()=>(SU.d&&SU.d.draft&&SU.d.draft.contar)||null;
 function tqInit(){const seg=ME.company.segment||'outro';if(TQ.seg===seg)return;const dr=tqDraft();Object.assign(TQ,{seg,step:1,sel:[],items:{},days:[0,1,2,3,4],h:'09:00-19:00',hOther:['09:00','18:00'],sat:false,satH:'09:00-13:00',lunch:false,
   modes:['fisico'],cep:'',street:'',num:'',park:false,pay:['pix','credito'],parc:'3',pixd:'',rules:[],custom:[]});
   if(dr&&dr.tq&&dr.tq.seg===seg)Object.assign(TQ,dr.tq)}
-function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',tqKeep);r.addEventListener('change',tqKeep)}},0);const seg=TQ.seg,c=ME.company,I=p=>svg(p),nanda=esc((SU.ai&&SU.ai.name)||'Nanda');
+function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/negocio');document.title='Contar sobre o seu negócio · Oi Nanda';setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',tqKeep);r.addEventListener('change',tqKeep)}},0);const seg=TQ.seg,c=ME.company,I=p=>svg(p),nanda=esc((SU.ai&&SU.ai.name)||'Nanda');
   const ag=['clinica','studio','salao','servicos','escola'].includes(seg);
   const money=v=>v==null||v===''?'':obMoney(Number(v)).replace(',00','');
   const D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
@@ -11790,8 +11802,11 @@ async function homeFirst(d){const t0=Date.now();
      <div class="f3-g2" ${isMin()?'hidden':''}><section class="card f3-stage">${wow?`<span class="f3-eb">Agora é a ${nanda} da ${esc(c.name)}</span>`:''}${chatH(true)}</section>${knowH}</div>
      <h3 class="f3-sec">Explore enquanto isso</h3><div class="f3-ex">${[['<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>','Tour de 2 minutos','Um dia com a '+nanda+', do primeiro "oi" até a venda.','Ver o tour','tour'],['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','Sua agenda','Os horários que a '+nanda+' marca aparecem aqui.','Ver agenda','agenda'],['<path d="M4 5h16l-6 7v6l-4 2v-8z"/>','O funil de vendas','Cada cliente na etapa certa, sem planilha.','Ver funil','funil']].map(t=>`<button type="button" class="card f3-x" ${t[4]==='tour'?'data-tour':`data-to="${t[4]}"`}><span class="f3-xi">${I(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small><em>${t[3]} →</em></span></button>`).join('')}</div></div>`}
   const box=$('#frMs'),inp=$('#frIn');
-  const draw=t=>{box.innerHTML=FR.hist.length?FR.hist.map(m=>m.dir==='sys'?`<div class="fr-sys">${esc(m.text)}</div>`:`<div class="fr-m ${m.dir}">${esc(m.text)}${m.dir==='out'?`<small><b>${nanda}</b> · ${esc(m.at||'')}</small>`:''}</div>${m.ex?'<span class="f3-tg">Preço de exemplo, não é o seu</span>':m.dir==='out'&&taught&&wow?'<span class="f3-tg ok">✓ Com os seus dados</span>':''}`).join('')+(t?'<div class="fr-ty"><i></i><i></i><i></i></div>':'')
-    :`<p class="fr-empty">Toque numa pergunta abaixo ou escreva a sua.</p>`;box.scrollTop=box.scrollHeight};draw();
+  const FS=FR.fs=FR.fs||{edit:null},canFx=ME&&['owner','manager'].includes(ME.user.role);
+  const fxH=(m,i)=>m.dir!=='out'||!canFx||FR.busy?'':(m.lesson?`<div class="fx-ok"><i>✓</i><span><b>Refeita com o que você ensinou.</b> Ela já responde assim.</span></div>`:'')+(FS.edit&&FS.edit.i===i?fxBox(m,FS.edit):`<button type="button" class="fx-go" data-fx="${i}">${svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>')}Corrigir resposta</button>`);
+  const draw=(t,keep)=>{box.classList.toggle('fx-ed',!!FS.edit);box.innerHTML=FR.hist.length?FR.hist.map((m,i)=>m.dir==='sys'?`<div class="fr-sys">${esc(m.text)}</div>`:`<div class="fr-m ${m.dir}">${esc(m.text)}${m.dir==='out'?`<small><b>${nanda}</b> · ${esc(m.at||'')}</small>`:''}</div>${m.ex&&!m.lesson?'<span class="f3-tg">Preço de exemplo, não é o seu</span>':m.dir==='out'&&taught&&wow?'<span class="f3-tg ok">✓ Com os seus dados</span>':''}${fxH(m,i)}`).join('')+(t?'<div class="fr-ty"><i></i><i></i><i></i></div>':'')
+    :`<p class="fr-empty">Toque numa pergunta abaixo ou escreva a sua.</p>`;if(!keep)box.scrollTop=box.scrollHeight;
+    if(canFx)fxBind(box,{hist:FR.hist,nanda:ai.name||'Nanda',state:FS,redraw:()=>draw(false,true),done:r=>{if(r.reply)FR.hist.push({dir:'out',text:r.reply,at:obHour(),lesson:r.lesson||1});if(r.book)FR.hist.push({dir:'sys',text:'📅 Aqui ela marcaria '+(r.book_label||'o horário')+' na sua agenda'});if(r.handoff)FR.hist.push({dir:'sys',text:'🙋 Aqui ela passaria a conversa para o seu time'});draw()}})};draw();
   const send=async q=>{q=(q||'').trim();if(!q||FR.busy)return;FR.busy=true;inp.value='';FR.hist.push({dir:'in',text:q});draw(true);
     try{const r=await api('/ai/test',{method:'POST',body:{messages:FR.hist.filter(m=>m.dir!=='sys').map(m=>({dir:m.dir,text:m.text})),example:!taught}});
       if(r.reply)FR.hist.push({dir:'out',text:r.reply,at:obHour(),ex:r.example?1:0});if(r.book)FR.hist.push({dir:'sys',text:'📅 Aqui ela marcaria '+(r.book_label||'o horário')+' na sua agenda'});if(r.handoff)FR.hist.push({dir:'sys',text:'🙋 Aqui ela passaria a conversa para o seu time'})}
@@ -11812,7 +11827,7 @@ async function homeFirst(d){const t0=Date.now();
   if(taught&&wow&&!FR.hist.length){if(isMin())mn(false);send(cx[0])}}
 const WAI_P='<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>';
 /* Ligar a Nanda no WhatsApp: fazer junto com o time (horário livre da agenda do Oi Nanda) ou sozinha */
-async function conectarView(mode){CN_T=Date.now();if(mode!=='self')history.pushState(null,'','/conectar');document.title='Ligar a Nanda no WhatsApp · Oi Nanda';
+async function conectarView(mode){CN_T=Date.now();subPush('/conectar');document.title='Ligar a Nanda no WhatsApp · Oi Nanda';
   if(!$('#page')){VIEW='inicio';await shell()}
   const c=ME.company,nanda=esc((SU.ai&&SU.ai.name)||(ME.nanda||{}).name||'Nanda'),I=p=>svg(p);
   if(mode==='self'){EM.tab='whatsapp';return go('empresa')}
