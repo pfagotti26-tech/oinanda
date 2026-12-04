@@ -7461,6 +7461,7 @@ function moveMenu(id){
 }
 async function drawBoard(local){
   if(fmOn()&&$('.fm'))return fmDraw(local);
+  if(FN.pipe==='posvenda')return;  // a tela é do pós-venda: o quadro de vendas não pode desenhar por cima
   if(!local||!FN.data){const [d,sm]=await Promise.all([api('/funnel'),api('/funnel/summary').catch(()=>null)]);FN.data=d;FN.sum=sm;STAGES=d.stages}
   const d=FN.data,me=ME.user.id;const q=FN.q.trim().toLowerCase(),qd=q.replace(/\D/g,'');
   const isStale=c=>{const st=d.stages.find(s=>s.id===c.stage);return st&&st.kind==='open'&&c.last_at&&(Date.now()-new Date(c.last_at))>STALE_D*864e5};
@@ -7512,7 +7513,7 @@ async function drawBoard(local){
 const fmOn=()=>innerWidth<=860;
 const FMF=[['all','Todos'],['mine','Meus'],['unassigned','Sem dono'],['waiting','Esperando'],['stale','Parados'],['hot','🔥 Quentes']];
 const daysIn=c=>{const t=c.stage_at||c.created_at;if(!t)return null;return Math.floor((Date.now()-new Date(t))/864e5)};
-async function fmView(){const mgr=['owner','manager'].includes(ME.user.role),post=FN.pipe==='posvenda';
+async function fmView(){clearInterval(POLL);const mgr=['owner','manager'].includes(ME.user.role),post=FN.pipe==='posvenda';
   $('#page').innerHTML=`<div class="vm fm">
     <div class="fm-top"><div class="fm-seg" role="tablist"><button class="${post?'':'on'}" data-pp="vendas">Vendas</button><button class="${post?'on':''}" data-pp="posvenda">Pós-venda</button></div><span class="sp"></span>
       <button class="fm-ib ${FN.q?'on':''}" id="fmSb" aria-label="Buscar">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button>
@@ -10344,6 +10345,7 @@ const VIEWS={
   POLL=setInterval(()=>{if(VIEW==='agenda'&&AG.tab==='semana'&&!document.hidden&&!document.querySelector('.ov'))drawWeek().catch(()=>{})},15000);
  },
  async funil(){
+  clearInterval(POLL);
   if(fmOn())return fmView();
   const canManage=['owner','manager'].includes(ME.user.role);
   if(FN.pipe==='posvenda'){
