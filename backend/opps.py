@@ -79,6 +79,66 @@ async def bulk(body: BulkIn, request: Request, user=Depends(managers)):
     await audit(request, user, 'Criou oportunidades de pós-venda', f'{KINDS[body.kind]} · {made}')
     return {'ok': True, 'created': made, 'skipped': skipped}
 
+# ===== sugestões prontas (tela vazia do pós-venda) e renovação automática =====
+SUGG = [
+    ('vencendo', 'renovacao', 'Vencem nos próximos 15 dias', 'Chame para renovar antes de vencer.', [Rule(field='expires_in', value=15)]),
+    ('sumidos', 'reativacao', 'Não compram há mais de 60 dias', 'Uma mensagem de saudade costuma trazer de volta.', [Rule(field='purchases', op='gte', value=1), Rule(field='last_purchase', op='more', value=60)]),
+    ('uma_vez', 'upsell', 'Compraram uma vez e não voltaram', 'Faz de 30 a 60 dias. Ofereça o próximo passo.', [Rule(field='purchases', op='gte', value=1), Rule(field='purchases', op='lte', value=1), Rule(field='last_purchase', op='more', value=30), Rule(field='last_purchase', op='less', value=60)]),
+]
+
+async def _open_pairs(cid):
+    return {(o['contact_id'], o['kind']) for o in await db.opps.find({'company_id': cid, 'closed_at': None}, {'_id': 0, 'contact_id': 1, 'kind': 1}).to_list(50000)}
+
+@router.get('/opps/suggestions')
+async def suggestions(user=Depends(managers)):
+    """Listas prontas a partir de quem já comprou, com quantas pessoas cairiam em cada (sem contar quem já tem card aberto do mesmo tipo)."""
+    have = await _open_pairs(user['company_id']); out = []
+    for key, kind, title, why, rules in SUGG:
+        n = sum(1 for c in await run_segment(user, rules) if (c['id'], kind) not in have and not c.get('opt_out'))
+        out.append({'key': key, 'kind': kind, 'title': title, 'why': why, 'count': n, 'rules': [r.model_dump() for r in rules]})
+    buyers = await db.contacts.count_documents({'company_id': user['company_id'], 'sales_count': {'$gt': 0}})
+    from billing import has, TEAM
+    return {'items': out, 'buyers': buyers, 'auto_renew': bool(user['company'].get('opps_auto_renew')), 'allowed': has(user['company'], 'posvenda'), 'pack_price': TEAM}
+
+class AutoIn(BaseModel):
+    on: bool
+
+@router.put('/opps/auto')
+async def set_auto(body: AutoIn, request: Request, user=Depends(managers)):
+    from billing import require; require(user, 'posvenda')
+    await db.companies.update_one({'id': user['company_id']}, {'$set': {'opps_auto_renew': body.on}})
+    await audit(request, user, 'Renovação automática no pós-venda', 'ligada' if body.on else 'desligada')
+    if body.on: await auto_renew(user['company'])
+    return {'ok': True, 'on': body.on}
+
+async def auto_renew(company):
+    """Quem tem plano ou serviço vencendo em 15 dias ganha o card de renovação em "A contatar", com o responsável do cliente."""
+    u = {'company': company, 'company_id': company['id'], 'role': 'owner', 'id': None, 'name': 'Oi Nanda'}
+    rows = await run_segment(u, [Rule(field='expires_in', value=15)])
+    products = {p['id']: p for p in await db.products.find({'company_id': company['id']}, {'_id': 0}).to_list(2000)}
+    made = 0; t = now()
+    for c in rows:
+        if c.get('opt_out'): continue
+        for h in [x for x in (c.get('holdings') or []) if x.get('expires_at') and t <= aware(x['expires_at']) <= t + timedelta(days=15)]:
+            pid = h.get('product_id')
+            if await db.opps.find_one({'company_id': company['id'], 'contact_id': c['id'], 'kind': 'renovacao', 'product_id': pid, 'closed_at': None}): continue
+            p = products.get(pid) or {}
+            await db.opps.insert_one({'id': uid(), 'company_id': company['id'], 'contact_id': c['id'], 'contact_name': c['name'], 'kind': 'renovacao',
+                                      'product_id': pid, 'product_name': p.get('name') or h.get('name'), 'value': p.get('price'), 'due_at': h.get('expires_at'),
+                                      'stage_id': 'todo', 'assigned_to': c.get('assigned_to'), 'team_id': None, 'note': '', 'created_at': now(), 'by': 'Automático', 'closed_at': None, 'auto': True})
+            made += 1
+    return made
+
+_last = {}
+async def tick():
+    """No ciclo das automações: de 6 em 6 horas, cria os cards de renovação de quem ligou a opção."""
+    t = now()
+    for c in await db.companies.find({'status': 'active', 'opps_auto_renew': True}, {'_id': 0}).to_list(5000):
+        if _last.get(c['id']) and t - _last[c['id']] < timedelta(hours=6): continue
+        _last[c['id']] = t
+        try: await auto_renew(c)
+        except Exception: pass
+
 class OppPatch(BaseModel):
     stage_id: Optional[str] = None
     assigned_to: Optional[str] = None
