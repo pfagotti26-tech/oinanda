@@ -3353,7 +3353,8 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 @media(max-width:860px){.fr-grid,.fr-row{grid-template-columns:minmax(0,1fr)}.banner.su-tb{padding:10px 16px;flex-wrap:wrap}.su-tb .tb-pb,.su-tb .tb-pl{display:none}.su-tb .btn{width:100%;justify-content:center}.fr-hd h1{font-size:23px}}
 /* monte com toques */
 .tq{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;max-width:1120px}.tq>*{min-width:0}
-.pz-main{padding:26px}.pz-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pz-bar i{height:5px;border-radius:9px;background:#EEE8E3}.pz-bar i.on{background:var(--c)}
+.pz-main{padding:26px}.pz-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pz-bar button{background:none;border:0;padding:12px 0;margin:-12px 0;cursor:pointer;display:block}.pz-bar button:disabled{cursor:default}.pz-bar i{display:block;height:5px;border-radius:9px;background:#EEE8E3;transition:height .15s}
+.pz-bar button.on i{background:#F5BFAD}.pz-bar button.cur i{background:var(--c);height:8px;margin-top:-1.5px}.pz-bar button:not(:disabled):not(.cur):hover i{background:var(--c2)}
 .pz-top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px;font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em}.pz-top .lnk{font-size:13px;letter-spacing:0;color:var(--ink3)}
 .tq h1{font-size:23px;letter-spacing:-.03em;line-height:1.2}.pz-sub{color:var(--ink2);margin:4px 0 16px}
 .pz-mode{display:flex;gap:6px;margin-bottom:16px;background:var(--bg);padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}.pz-mode button{border:0;background:none;padding:8px 14px;border-radius:9px;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}.pz-mode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -11631,7 +11632,8 @@ function tqInit(){const seg=ME.company.segment||'outro';if(TQ.seg===seg)return;c
   modes:['fisico'],cep:'',street:'',num:'',park:false,pay:['pix','credito'],parc:'3',pixd:'',rules:[],custom:[],hand:['Pediu para falar com uma pessoa','Reclamação']});
   if(dr&&dr.tq&&dr.tq.seg===seg)Object.assign(TQ,dr.tq);
   else if(SU.ai&&SU.d&&(SU.d.core||[]).some(x=>x.key==='contar'&&x.done))Object.assign(TQ,tqFromSaved(SU.ai,seg))}
-function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/negocio');document.title='Contar sobre o seu negócio · Oi Nanda';setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',tqKeep);r.addEventListener('change',tqKeep)}},0);const seg=TQ.seg,c=ME.company,I=p=>svg(p),nanda=esc((SU.ai&&SU.ai.name)||'Nanda');
+const TQ_PARTS=['Serviços','Horário','Onde fica','Pagamento','Regras'];
+function tqView(n){tqInit();TQ.step=n||TQ.step||1;TQ.max=Math.max(TQ.max||1,TQ.step);tqKeep();subPush('/configurar/negocio');document.title='Contar sobre o seu negócio · Oi Nanda';setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',tqKeep);r.addEventListener('change',tqKeep)}},0);const seg=TQ.seg,c=ME.company,I=p=>svg(p),nanda=esc((SU.ai&&SU.ai.name)||'Nanda');
   const ag=['clinica','studio','salao','servicos','escola'].includes(seg);
   const money=v=>v==null||v===''?'':obMoney(Number(v)).replace(',00','');
   const D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
@@ -11693,7 +11695,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
      <div class="pz-chips">${[...(TQ_RULES[seg]||TQ_RULES.outro),...TQ.custom].map(x=>chip(TQ.rules.includes(x)||TQ.custom.includes(x),x,`data-rl="${esc(x)}"`)).join('')}<button type="button" class="pz-ch add" id="tqAdd">+ Outra regra</button></div>
      <form id="tqAddF" class="pz-addf" hidden><input id="tqAddI" maxlength="120" placeholder="Ex.: crianças só com acompanhante"><button class="btn sm p">Adicionar</button></form>
      <p class="pz-hint">Tudo o que não estiver aqui, ela não inventa: chama o seu time.</p>`}
-  $('#page').innerHTML=`<div class="tq"><section class="card pz-main"><div class="pz-bar">${[1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="pz-top"><span>PASSO ${st} DE 5</span><span class="sv-ind" aria-live="polite"></span><button class="lnk" id="tqOut">Continuar depois</button></div>${body}
+  $('#page').innerHTML=`<div class="tq"><section class="card pz-main"><div class="pz-bar" role="tablist">${[1,2,3,4,5].map(i=>{const ok=i===st||TQX.edit||i<=(TQ.max||1)+0||i===st+1;return `<button type="button" class="${i<st||i<=(TQ.max||1)&&i!==st?'on':''} ${i===st?'cur':''}" data-pt="${i}" ${ok?'':'disabled'} title="${TQ_PARTS[i-1]}" aria-label="Parte ${i}: ${TQ_PARTS[i-1]}" ${i===st?'aria-current="step"':''}><i></i></button>`}).join('')}</div><div class="pz-top"><span>${st} de 5 · ${TQ_PARTS[st-1]}</span><span class="sv-ind" aria-live="polite"></span><button class="lnk" id="tqOut">Continuar depois</button></div>${body}
    <div class="pz-ft">${st>1?`<button class="btn" id="tqBk" aria-label="Voltar">${I('<path d="m15 6-6 6 6 6"/>')}</button>`:''}${st===5?'<button class="lnk" id="tqSk">Pular</button>':''}<span class="sp"></span><p class="err" id="tqE"></p><button class="btn p" id="tqNx">${st===5||TQX.edit?'Ver o resumo':'Continuar'} ${I('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>
    <aside class="card pz-pvc"><div class="pz-pvh"><span class="pz-av">N</span><div><b>${nanda}</b><small>● assim ela responde agora</small></div></div><div class="pz-chat" id="tqPv"></div><div class="pz-kn" id="tqKn"></div></aside></div>`;
   drawPv();scrollTo({top:0});
@@ -11724,6 +11726,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
   pg.querySelectorAll('[data-py]').forEach(b=>b.onclick=()=>{const k=b.dataset.py;TQ.pay=TQ.pay.includes(k)?TQ.pay.filter(x=>x!==k):[...TQ.pay,k];re()});
   pg.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{TQ.parc=b.dataset.pc;re()});pg.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{TQ.pixd=b.dataset.pd;re()});
   // passo 5
+  pg.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pt;if(i===st)return;if(i===st+1&&i>(TQ.max||1))return $('#tqNx').click();tqView(i)});
   pg.querySelectorAll('[data-ho2]').forEach(b=>b.onclick=()=>{const v=b.dataset.ho2;TQ.hand=TQ.hand||[];TQ.hand=TQ.hand.includes(v)?TQ.hand.filter(x=>x!==v):[...TQ.hand,v];re()});
   pg.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const v=b.dataset.rl;if(TQ.custom.includes(v))TQ.custom=TQ.custom.filter(x=>x!==v);else TQ.rules=TQ.rules.includes(v)?TQ.rules.filter(x=>x!==v):[...TQ.rules,v];re()});
   // navegação
