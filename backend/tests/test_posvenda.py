@@ -81,3 +81,29 @@ def test_pos_venda(monkeypatch):
         assert rr['due'] >= 2 and rr['renewed'] >= 1 and rr['by_product'][0]['name'] == 'Mensalidade'
         assert rr['upsell'][0]['name'] == 'Mensalidade' and rr['upsell'][0]['converted'] == 0
         assert rr['opps_won'] == 1
+
+def test_sugestoes_e_renovacao_automatica(monkeypatch):
+    async def fake_graph(method, path, token, payload=None, params=None): return {'success': True, 'display_phone_number': '+55', 'messages': [{'id': 'x'}]}
+    monkeypatch.setattr(whatsapp, 'graph', fake_graph)
+    import opps
+    with TestClient(app, base_url='https://testserver') as c:
+        c.post('/api/auth/signup', json={'name': 'Dona SG', 'email': 'sg@x.com', 'password': 'senha-forte-1', 'company': 'Studio SG', 'segment': 'studio'})
+        c.post('/api/wa/connect', json={'phone_number_id': '3330011', 'waba_id': '3330012', 'token': 'EAA' + 'q' * 30})
+        mens = c.post('/api/products', json={'name': 'Mensal', 'price': 200, 'duration_days': 30}).json()
+        aula = c.post('/api/products', json={'name': 'Aula avulsa', 'price': 60}).json()
+        for wa, nm in [('5511930000001', 'Duda'), ('5511930000002', 'Edu'), ('5511930000003', 'Fabi')]: inbound(c, wa, nm, 'oi')
+        cv = {x['name']: x['id'] for x in c.get('/api/conversations').json()}
+        sale = lambda who, prod, d: c.post('/api/sales', json={'contact_id': cv[who], 'date': ago(d), 'items': [{'product_id': prod['id'], 'name': prod['name'], 'price': prod['price']}]}).json()
+        sale('Duda', mens, 20)   # vence em ~10 dias
+        sale('Edu', aula, 80)    # sumido
+        sale('Fabi', aula, 40)   # comprou uma vez há 40 dias
+        sg = c.get('/api/opps/suggestions').json(); by = {x['key']: x for x in sg['items']}
+        assert sg['buyers'] == 3 and by['vencendo']['count'] == 1 and by['sumidos']['count'] == 1 and by['uma_vez']['count'] == 1
+        r = c.post('/api/opps/bulk', json={'rules': by['sumidos']['rules'], 'kind': 'reativacao'}).json(); assert r['created'] == 1
+        assert {x['key']: x for x in c.get('/api/opps/suggestions').json()['items']}['sumidos']['count'] == 0  # quem já tem card some da conta
+        # renovação automática: liga e o card nasce sozinho, sem repetir
+        assert c.put('/api/opps/auto', json={'on': True}).json()['on'] is True
+        its = c.get('/api/opps').json()['items']; ren = [o for o in its if o['kind'] == 'renovacao']
+        assert len(ren) == 1 and ren[0]['contact_name'] == 'Duda' and ren[0]['stage_id'] == 'todo'
+        co = c.get('/api/auth/me').json()['company']
+        assert c.portal.call(opps.auto_renew, co) == 0

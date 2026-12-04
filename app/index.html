@@ -4153,6 +4153,12 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .fm-st .on,.vm-per .on,.vm-st .on,.vm-ch .on{background:#E9E3DD!important;border-color:#DCD3CB!important;color:var(--ink)!important}
 .fm-st .on b{background:#fff!important;color:var(--ink)!important}
 .fm-ib.on{background:#E9E3DD;border-color:#DCD3CB;color:var(--ink)}.fm-fc{background:#E9E3DD;color:var(--ink)}
+.fm-l.fm-nb{background:none;border:0;border-radius:0;overflow:visible}
+.ps-hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}.ps-hero b{font-size:16px}.ps-hero p{color:var(--ink2);font-size:14px;line-height:1.5;margin-top:6px}.ps-hero .lnk{font:inherit;font-weight:700}
+.ps-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:4px 2px 8px}
+.ps-s{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:8px}.ps-s .ic{font-size:20px;flex:none}.ps-s .t{flex:1;min-width:0}.ps-s b{display:block;font-size:14.5px}.ps-s small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}.ps-s.z{opacity:.6}
+.ps-auto{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0 6px;cursor:pointer}.ps-auto span{flex:1}.ps-auto b{display:block;font-size:14.5px}.ps-auto small{display:block;color:var(--ink3);font-size:12.5px;line-height:1.45;margin-top:2px}.ps-auto input{width:20px;height:20px;accent-color:var(--c);margin-top:2px;flex:none}
+.ps-adv{display:block;margin:12px auto 0;font-size:13px}.ps-desk{max-width:640px;margin:0 0 18px}.ps-pk{display:flex;align-items:center;gap:12px;background:#FFF8E8;border:1px solid #F3E2B5;border-radius:16px;padding:13px 14px;margin:6px 0}.ps-pk span{flex:1}.ps-pk b{display:block;font-size:14.5px}.ps-pk small{display:block;color:var(--ink3);font-size:12.5px;line-height:1.45;margin-top:2px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -7389,13 +7395,13 @@ async function fmView(){const mgr=['owner','manager'].includes(ME.user.role),pos
     <label class="vm-q fm-q" id="fmQw" ${FN.q?'':'hidden'}>${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="fmQ" placeholder="Buscar cliente" value="${esc(FN.q||'')}"><button type="button" id="fmQx" aria-label="Fechar busca">×</button></label>
     <div class="fm-sum" id="fmSum"></div><span id="fmFl" hidden></span>
     <div class="fm-st" id="fmSt" role="tablist"></div><div id="fmAl"></div><div class="fm-sh2" id="fmSh"></div><div id="fmL" class="fm-l ${post?'fm-pv':''}"></div>
-    <button class="vm-fab" id="fmNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>${post?'Oportunidade':'Contato'}</span></button></div>`;
+    <button class="vm-fab" id="fmNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>${post?'Criar lista':'Contato'}</span></button></div>`;
   $('#fmSb').onclick=()=>{const w=$('#fmQw');w.hidden=!w.hidden;if(!w.hidden)$('#fmQ').focus();else if(FN.q){FN.q='';$('#fmQ').value='';fmDraw(true)}};
   $('#fmQx').onclick=()=>{FN.q='';$('#fmQ').value='';$('#fmQw').hidden=true;$('#fmSb').classList.remove('on');fmDraw(true)};
   document.querySelectorAll('.fm [data-pp]').forEach(b=>b.onclick=()=>{FN.pipe=b.dataset.pp;FN.ms=null;syncUrl();fmView()});
   if($('#fmMore')){const mn=$('#fmMn');$('#fmMore').onclick=e=>{e.stopPropagation();mn.classList.toggle('hide')};document.addEventListener('click',()=>mn.classList.add('hide'),{once:true});
     mn.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const k=b.dataset.fx;if(k==='st')stagesEditor();if(k==='seg'){CL.tab='seg';go('clientes')}if(k==='help'&&HP_VIEW.funil)hpOpen(HP_VIEW.funil)})}
-  $('#fmNew').onclick=()=>post?(CL.tab='seg',go('clientes')):newContact();
+  $('#fmNew').onclick=()=>post?fmSuggSheet():newContact();
   $('#fmQ').oninput=e=>{FN.q=e.target.value;clearTimeout(FN.t);FN.t=setTimeout(()=>fmDraw(true),150)};
   $('#fmFb').onclick=()=>{const o=overlay(`<div class="modal vm-pk"><h3>Mostrar</h3>${FMF.filter(f=>!post||['all','mine'].includes(f[0])).map(f=>`<button data-f="${f[0]}" class="${(FN.f||'all')===f[0]?'on':''}">${f[1]}<span class="hint">${FN.cnt&&FN.cnt[f[0]]?' · '+FN.cnt[f[0]]:''}</span></button>`).join('')}</div>`);
     o.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FN.f=b.dataset.f;o.remove();fmDraw(true)})};
@@ -7438,6 +7444,8 @@ async function fmDraw(local){const post=FN.pipe==='posvenda',me=ME.user.id;
   {const cs=vis.find(s=>s.id===FN.ms)||{},xs=items.filter(x=>x.stage===FN.ms),v=xs.reduce((a,x)=>a+(x.value||0),0),ix=vis.indexOf(cs);
    $('#fmSh').innerHTML=cs.id?`<span class="dot" style="background:${cs.color}"></span><b>${esc(cs.name)}</b><span class="n">${xs.length} ${xs.length===1?'cliente':'clientes'}${v?' · '+brl(v):''}</span><span class="sp"></span><span class="pg">${vis.map((s,i)=>`<i class="${i===ix?'on':''}"></i>`).join('')}</span>`:''}
   $('#fmAl').innerHTML=alert;
+  if(post&&!FN.pd.items.length&&!FN.q&&(FN.f||'all')==='all'){$('#fmSt').innerHTML='';$('#fmSh').innerHTML='';$('#fmSum').innerHTML='';$('#fmAl').innerHTML='';$('#fmL').classList.add('fm-nb');return fmSuggInto($('#fmL'),true)}
+  $('#fmL').classList.remove('fm-nb');
   const cur=items.filter(x=>x.stage===FN.ms);
   $('#fmL').innerHTML=cur.length?cur.map(x=>`<div class="fm-c" data-k="${x.id}" role="button" tabindex="0"><span class="av" style="background:${avc(x.name)}">${initials(x.name)}${x.unread?'<em></em>':''}</span>
      <span class="t"><span class="r1"><b>${esc(x.name)}</b>${x.value?`<span class="vl">${brl(x.value)}</span>`:''}</span>${x.line?`<span class="r2">${esc(x.line)}</span>`:''}
@@ -7448,6 +7456,22 @@ async function fmDraw(local){const post=FN.pipe==='posvenda',me=ME.user.id;
   document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{FN.f=b.dataset.sf;FN.ms=null;fmDraw(true)});
   document.querySelectorAll('#fmL [data-qc]').forEach(b=>b.onclick=e=>{e.stopPropagation();CV.open=b.dataset.qc;CV.filter='all';CV.sub='';CV.ch='';go('conversas')});
   document.querySelectorAll('#fmL [data-k]').forEach(b=>b.onclick=()=>{const x=items.find(i=>i.id===b.dataset.k);post?oppDetail(x.raw):fmSheet(x.raw)})}
+/* pós-venda: listas prontas de quem já comprou + renovação automática */
+async function fmSuggInto(box,empty){box.innerHTML='<div class="vm-ld"></div>';let d;try{d=await api('/opps/suggestions')}catch(e){box.innerHTML=`<p class="vm-e">${esc(e.message)}</p>`;return}
+  const KI={renovacao:'🔁',reativacao:'👋',upsell:'✨'};
+  box.innerHTML=`${empty?`<div class="ps-hero"><b>Pós-venda é para quem já comprou</b><p>Suas conversas e contatos novos ficam em <button class="lnk" id="psV">Vendas</button>. Aqui você monta a lista de quem chamar de volta: renovar, voltar a comprar ou levar o próximo produto.</p></div>`:''}
+   ${d.buyers?`<h4 class="ps-h">Listas prontas com os seus clientes</h4>${d.items.map(x=>`<div class="ps-s ${x.count?'':'z'}"><span class="ic">${KI[x.kind]}</span><span class="t"><b>${x.count?`${x.count} ${x.count===1?'cliente':'clientes'} · `:''}${esc(x.title)}</b><small>${x.count?esc(x.why):'Ninguém agora.'}</small></span>${x.count&&d.allowed?`<button class="btn sm p" data-sg="${x.key}">Criar</button>`:''}</div>`).join('')}${d.allowed?'':`<div class="ps-pk"><span><b>Pós-venda faz parte do Pacote Time</b><small>+ R$ ${d.pack_price}/mês: pós-venda, equipes e metas. As listas acima ficam prontas para quando você ativar.</small></span><button class="btn sm" id="psPk">Ver plano</button></div>`}`
+     :`<div class="ps-s z"><span class="ic">🛍️</span><span class="t"><b>Ainda não tem vendas registradas</b><small>Quando registrar vendas, as listas aparecem aqui sozinhas.</small></span></div>`}
+   ${d.allowed?'':'<!--'}<label class="ps-auto"><span><b>Criar renovações sozinho</b><small>Quando um plano ou serviço com validade estiver a 15 dias de vencer, o cliente entra em "A contatar".</small></span><input type="checkbox" id="psAuto" ${d.auto_renew?'checked':''}></label>${d.allowed?'':'-->'}
+   <button class="lnk ps-adv" id="psAdv">Montar uma lista do meu jeito</button>`;
+  if($('#psV'))$('#psV').onclick=()=>{FN.pipe='vendas';FN.ms=null;syncUrl();fmOn()?fmView():go('funil')};
+  box.querySelectorAll('[data-sg]').forEach(b=>b.onclick=async()=>{const x=d.items.find(i=>i.key===b.dataset.sg);b.disabled=true;b.textContent='Criando…';
+    try{const r=await api('/opps/bulk',{method:'POST',body:{rules:x.rules,kind:x.kind,assign:'owner'}});document.querySelectorAll('.ov.ps-ov').forEach(o=>o.remove());toast(`${r.created} ${r.created===1?'cliente entrou':'clientes entraram'} em "A contatar".`);FN.pd=null;FN.ms='todo';fmDraw()}
+    catch(e){toast(e.message);b.disabled=false;b.textContent='Criar'}});
+  if($('#psPk'))$('#psPk').onclick=()=>{document.querySelectorAll('.ov.ps-ov').forEach(o=>o.remove());go('assinatura')};
+  if($('#psAuto'))$('#psAuto').onchange=async e=>{try{await api('/opps/auto',{method:'PUT',body:{on:e.target.checked}});toast(e.target.checked?'Ligado. Quem estiver a 15 dias de vencer entra sozinho em "A contatar".':'Desligado.');if(e.target.checked){FN.pd=null;fmDraw()}}catch(er){e.target.checked=!e.target.checked;toast(er.message)}};
+  $('#psAdv').onclick=()=>{document.querySelectorAll('.ov.ps-ov').forEach(o=>o.remove());CL.tab='seg';go('clientes')}}
+function fmSuggSheet(){const o=overlay(`<div class="modal"><div class="row"><h2 style="font-size:19px">Quem chamar de volta</h2><button class="x" aria-label="Fechar">×</button></div><div id="psBox"></div></div>`);o.classList.add('ps-ov');fmSuggInto($('#psBox'),false)}
 function fmSheet(c){const st=STAGES,cur=st.find(s=>s.id===c.stage),won=st.find(s=>s.kind==='won'),lost=st.find(s=>s.kind==='lost');
   const o=overlay(`<div class="modal fm-sh"><div class="fm-sh-h"><span class="av" style="background:${avc(c.name)}">${initials(c.name)}</span><span><b>${esc(dispName(c.name))}</b><small>${esc(cur?cur.name:'')}${c.value&&!c.bought?' · '+brl(c.value):''}${c.temp?' · '+(TEMP[c.temp]||['',''])[1]:''}</small></span><button class="x" aria-label="Fechar">×</button></div>
     <button class="fm-a p" data-a="chat">${svg('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>')}Abrir conversa</button>
@@ -8859,6 +8883,7 @@ async function fnPost(){
   const mgr=isMgr();FN.pf=FN.pf||'all';
   const d=await api('/opps'+(FN.pf==='mine'?'?mine=1':''));FN.pd=d;
   const its=d.items.filter(o=>FN.pk?o.kind===FN.pk:true);
+  {let b=$('#psDesk');if(!d.items.length){if(!b){b=document.createElement('div');b.id='psDesk';b.className='ps-desk';$('#kb').before(b)}fmSuggInto(b,true)}else if(b)b.remove()}
   const due=o=>{if(!o.due_at)return '';const n=Math.round((new Date(o.due_at)-Date.now())/864e5);return n<0?`venceu há ${-n} d`:n===0?'vence hoje':`vence em ${n} d`};
   $('#fnSum').innerHTML=`<div class="s"><b>${d.totals.todo?.count||0}</b>a contatar</div><div class="s"><b>${d.totals.talking?.count||0}</b>em conversa</div><div class="s ok"><b>${d.totals.won?.count||0}${d.totals.won?.value?' · '+brl(d.totals.won.value):''}</b>renovaram / compraram</div><div class="s"><b>${d.totals.lost?.count||0}</b>não quiseram</div>`;
   $('#fnBar').innerHTML=`${[['all','Todos'],['mine','Minha lista']].map(f=>`<button class="chip ${FN.pf===f[0]?'on':''}" data-pf="${f[0]}">${f[1]}</button>`).join('')}<span class="hint" style="margin:0 4px">·</span>${[['','Todos os tipos'],...Object.entries(OPK).map(([k,v])=>[k,v[0]])].map(f=>`<button class="chip ${(FN.pk||'')===f[0]?'on':''}" data-pk="${f[0]}">${f[1]}</button>`).join('')}`;
