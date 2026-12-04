@@ -46,9 +46,9 @@ def brl(v): return f'R$ {v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X
 
 async def catalog_items(company_id):
     """Itens ativos do Catálogo: a fonte oficial de preços que a Nanda usa."""
-    rows = await db.products.find({'company_id': company_id, 'active': {'$ne': False}}, {'_id': 0, 'name': 1, 'category': 1, 'price': 1, 'price_from': 1, 'duration_days': 1, 'service_id': 1, 'recurring': 1}).sort('name', 1).to_list(300)
+    rows = await db.products.find({'company_id': company_id, 'active': {'$ne': False}}, {'_id': 0, 'name': 1, 'category': 1, 'price': 1, 'price_from': 1, 'duration_days': 1, 'service_id': 1, 'recurring': 1, 'description': 1}).sort('name', 1).to_list(300)
     # serviço da agenda sem preço: já aparece na AGENDA; aqui só confundiria ("preço sob consulta" ao lado de "aula experimental grátis")
-    return [{'name': r['name'], 'category': r.get('category') or '', 'price': r.get('price'), 'price_from': bool(r.get('price_from')), 'duration_days': r.get('duration_days'), 'recurring': bool(r.get('recurring'))} for r in rows
+    return [{'name': r['name'], 'category': r.get('category') or '', 'price': r.get('price'), 'price_from': bool(r.get('price_from')), 'duration_days': r.get('duration_days'), 'recurring': bool(r.get('recurring')), 'description': (r.get('description') or '').strip()} for r in rows
             if not (r.get('service_id') and r.get('price') is None)]
 
 def catalog_text(items):
@@ -58,7 +58,7 @@ def catalog_text(items):
         d = r.get('duration_days'); per = {30: 'por mês', 90: 'por trimestre', 180: 'por semestre', 365: 'por ano'}.get(d)
         if r.get('recurring'): bits[0] += ' ' + per if per and r.get('price') is not None else ''; bits.append('assinatura' + ('' if per else f', cobrada a cada {d or 30} dias'))
         elif d: bits.append({30: 'vale 1 mês', 90: 'vale 3 meses', 180: 'vale 6 meses', 365: 'vale 1 ano'}.get(d, f'vale {d} dias'))
-        out.append(f"- {r['name']}" + (f" ({r['category']})" if r['category'] else '') + ': ' + ' · '.join(bits))
+        out.append(f"- {r['name']}" + (f" ({r['category']})" if r['category'] else '') + ': ' + ' · '.join(bits) + (f" — {r['description']}" if r.get('description') else ''))
     return '\n'.join(out)
 
 def cached(system):
