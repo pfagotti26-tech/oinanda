@@ -4224,6 +4224,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .f3-tb{display:none}.f3-hero.f3-cl{padding:0}.f3-hero.f3-cl .f3-hb{display:none}.f3-hero.f3-cl .f3-tb{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.f3-tb>span:nth-child(2){flex:1;min-width:0}.f3-tb small{display:block;color:var(--ink2);font-size:13px}.f3-tb em{font-style:normal;font-size:22px;color:var(--ink3)}
 .f3-dr{color:var(--c2);font-weight:600}
 .f3-ms .fx-go,.f3-ms .fx-ok{align-self:flex-end;margin-top:-2px}.f3-ms .fx{align-self:stretch;flex-shrink:0}.f3-ms.fx-ed{max-height:none!important}.f3-ms .fx-ok{max-width:86%}
+.sv-ind{font-size:12px;font-weight:600;color:var(--ink3);margin-left:auto;margin-right:10px}.sv-ind.ok{color:var(--ok)}.sv-ind:empty{display:none}small .sv-ind{margin:0 0 0 4px}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5777,6 +5778,7 @@ function pathFor(v){
   if(v==='nanda'&&NZV.tab==='voz')p+='/voz';
   return p}
 function readPath(){
+  if(location.pathname==='/configurar/negocio'||location.pathname==='/conectar'){HX.pend=location.pathname;return 'inicio'}
   const parts=location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
   if(!parts.length)return 'inicio';
   if(parts[0]==='admin'){AD.open=parts[1]==='clientes'?(parts[2]||null):null;if(parts[1]==='avisos')AD.av.tab=['textos','enviados','fila'].includes(parts[2])?parts[2]:'visao';return VIEWS['a-'+(parts[1]||'visao')]?'a-'+(parts[1]||'visao'):'a-visao'}
@@ -5792,7 +5794,7 @@ function readPath(){
   if(v==='vendas'&&parts[1]==='metas'){MT.tab=['metas','desafios','premios','config'].includes(parts[2])?parts[2]:'painel';return 'metas'}
   if(v==='vendas')VD.tab=['lista','registrar','produtos','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
   if(v==='clientes'&&parts[1]==='campanhas'){CP.sub=null;return 'campanhas'}
-  if(v==='campanhas'){const t={anuncios:'ads',promocoes:'promo'}[parts[1]];CP.tab=t||'wa';CP.sub=t?null:(parts[1]||null);if(CP.sub==='nova'&&!CP.draft)CP.sub=null}
+  if(v==='campanhas'){const t={anuncios:'ads',promocoes:'promo'}[parts[1]];CP.tab=t||'wa';CP.sub=t?null:(parts[1]||null);}
   if(v==='clientes')CL.tab={renovacao:'ren'}[parts[1]]||'seg';
   if(v==='funil')FN.pipe=parts[1]==='pos-venda'?'posvenda':'vendas';
   if(v==='metas')MT.tab=['metas','desafios','premios','config'].includes(parts[1])?parts[1]:'painel';
@@ -5804,7 +5806,7 @@ function syncUrl(replace){
   const n=[...NAV,...ADMIN_NAV].find(x=>x[0]===VIEW);const k=CV.counts?(CV.counts.waiting||0)+(CV.counts.human||0)+(CV.counts.transfers||[]).length:0;document.title=(k?`(${k}) `:'')+(n&&VIEW!=='inicio'?n[1]+' · ':'')+'Oi Nanda'}
 /* o "voltar" do celular nunca sai do app: telas de configuração e janelas abertas por cima entram no histórico do navegador */
 const HX={ign:0},OVSEL='.ov:not(.inl):not(.pgf)';
-const SUBP={'/configurar/negocio':()=>{tqInit();tqView(TQ.step||1)},'/conectar':()=>conectarView()};
+const SUBP={'/configurar/negocio':()=>tqResume(),'/conectar':()=>conectarView()};
 function subPush(p){const from=location.pathname;if(from!==p)history.pushState({sub:1,from},'',p)}
 new MutationObserver(rs=>{if(!ME)return;if(!rs.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&n.classList.contains('ov'))))return;
   const open=!!document.querySelector(OVSEL),st=history.state;
@@ -9919,11 +9921,16 @@ const CP_GOALS=[['agendar','Agendar horários','Lotar a agenda'],['vender','Vend
 const CP_ADV=[['avisar','Prazo importante','IR, documentos, audiência'],['avisar','Mudança no escritório','Endereço, horário, contato'],['avisar','Conteúdo informativo','Lei nova que afeta o cliente'],['avisar','Pedir documentos','Para um processo em andamento']];
 const CP_ST={sending:['Enviando','go'],scheduled:['Agendada','ag'],waiting_approval:['Aguardando a Meta','ag'],done:['Terminou','ok'],full:['Vagas preenchidas','ok'],stopped:['Parada','gr'],paused:['Pausada','wa'],rejected:['Meta recusou','bad']};
 const cpPer=()=>CP.cache.per||0.32;
-function cpNew(pre={}){CP.draft={goal:'agendar',name:'',rules:pre.rules||null,segment_id:pre.segment_id||null,audKey:pre.rules?'_cl':null,audLabel:pre.audLabel||'',service_id:null,pro_id:null,offer:'',stock:null,
+/* campanha em criação: guardada neste celular até criar ou desistir */
+const cpK=()=>'drf_cp_'+ME.company.id;
+function cpKeep(){if(!CP.draft)return;try{const d={...CP.draft,imgFile:null};localStorage.setItem(cpK(),JSON.stringify({d,step:CP.step,at:Date.now()}))}catch(e){}}
+function cpLoad(){try{const r=JSON.parse(localStorage.getItem(cpK())||'null');if(r&&r.d&&Date.now()-r.at<14*864e5&&(r.d.text||r.d.name||r.d.offer||r.d.audKey||r.d.segment_id||r.step>1))return r}catch(e){}return null}
+function cpDrop(){try{localStorage.removeItem(cpK())}catch(e){}}
+function cpNew(pre={}){const old=!pre.rules&&!pre.segment_id&&cpLoad();if(old){CP.draft=old.d;CP.step=old.step||1;CP.sub='nova';toast('Continuando a campanha que você começou.');return go('campanhas')}CP.draft={goal:'agendar',name:'',rules:pre.rules||null,segment_id:pre.segment_id||null,audKey:pre.rules?'_cl':null,audLabel:pre.audLabel||'',service_id:null,pro_id:null,offer:'',stock:null,
   text:'',buttons:[],textBy:null,variant:0,image:null,imgFile:null,crop:null,when:'now',date:'',time:'09:00',after:{nudge_hours:2,remind_days:3,remind:false,resend_unread:false},advTopic:0};CP.step=1;CP.sub='nova';go('campanhas')}
 async function cpView(){
   if(!isMgr())return go('inicio');
-  if(CP.sub==='nova'){if(!CP.draft)return cpNew();return cpWizard()}
+  if(CP.sub==='nova'){if(!CP.draft){const r=cpLoad();if(!r){CP.sub=null;syncUrl(true);return cpView()}CP.draft=r.d;CP.step=r.step||1}return cpWizard()}
   if(CP.sub)return cpDetail(CP.sub);
   return cpList()}
 const cpBar=c=>{const t=c.sent||0;if(!t)return '<small class="hint">—</small>';const p=x=>Math.round(100*(x||0)/t);
@@ -10000,13 +10007,13 @@ function cpRender(t){const s=cpSample();return esc(t||'').replace(/\{(\w+)\}/g,(
 function cpPhone(){const d=CP.draft;const goalReply={agendar:['Quero! Tem sábado?',`Tem sim, Mariana! Sábado às 10h ou 14h. Qual prefere?`],voltar:['Quero voltar','Que bom, Mariana! Tenho quinta às 18h ou sábado às 10h. Qual fica melhor?'],vender:['Quero!','Ótimo, Mariana! Separo para você. Prefere retirar ou receber em casa?'],avisar:['Tenho dúvida','Claro, Mariana! Qual é a sua dúvida?']}[d.goal];
   return `<div class="cp2-ph"><h6>Como chega no WhatsApp</h6><div class="cp2-wa">${d.text?`<div class="m">${d.image?`<img src="${d.image.url}" alt="">`:''}<p>${cpRender(d.text)}</p></div><div class="qr">${(d.buttons||[]).map(b=>`<span>${esc(b)}</span>`).join('')}</div>
     <div class="rep">${goalReply[0]}</div><div class="nz"><small>✦ Nanda</small>${goalReply[1]}</div>`:`<div class="cp2-wa-e">A mensagem aparece aqui no próximo passo, já com o nome de quem recebe.</div>`}</div></div>`}
-async function cpWizard(){
+async function cpWizard(){cpKeep();setTimeout(()=>{const r=$('#page')&&$('#page').firstElementChild;if(r&&!r.dataset.kp){r.dataset.kp=1;r.addEventListener('input',cpKeep);r.addEventListener('change',cpKeep);r.addEventListener('click',()=>setTimeout(cpKeep,0))}},0);
   const d=CP.draft;
   if(!CP.cache.presets){const [p,ag,rt]=await Promise.all([api('/campaigns/presets'),api('/agenda/settings').catch(()=>null),api('/meta/rates').catch(()=>null)]);CP.cache.presets=p;CP.cache.agenda=ag;CP.cache.per=rt&&rt.MARKETING||0.32}
   const P=CP.cache.presets,kind=P.practice,adv=kind==='advocacia';if(adv)d.goal='avisar';
   const body=CP.step===1?cpS1(P,kind):CP.step===2?cpS2():CP.step===3?cpS3():cpS4();
   $('#page').innerHTML=`<div class="cp2"><div class="cp2-top"><button type="button" class="cn-bk" id="cpBack">${svg('<path d="m15 6-6 6 6 6"/>')}Campanhas</button>${cpStepper()}</div><div class="cp2-wz"><div id="cpBody">${body}</div><div id="cpPh">${cpPhone()}</div></div></div>`;
-  $('#cpBack').onclick=async()=>{if(d.text&&!await sure('Sair sem criar a campanha? O que você preencheu se perde.',{ok:'Sair'}))return;CP.draft=null;CP.sub=null;syncUrl();cpView()};
+  $('#cpBack').onclick=async()=>{if(d.text&&!await sure('Sair sem criar a campanha? O que você preencheu se perde.',{ok:'Sair'}))return;CP.draft=null;cpDrop();CP.sub=null;syncUrl();cpView()};
   document.querySelectorAll('[data-cps]').forEach(b=>b.onclick=()=>{CP.step=+b.dataset.cps;cpWizard()});
   ({1:cpB1,2:cpB2,3:cpB3,4:cpB4})[CP.step]()}
 function cpS1(P,kind){const d=CP.draft,adv=kind==='advocacia',seg=P.segment;const svcs=((CP.cache.agenda||{}).services||[]).filter(s=>!s.internal);
@@ -10143,7 +10150,7 @@ function cpB4(){const d=CP.draft;$('#cpNm').oninput=e=>{d.name=e.target.value};$
     const start=d.when==='at'?new Date(d.date+'T'+d.time).toISOString():null;
     try{const c=await api('/campaigns',{method:'POST',body:{name:d.name.trim(),rules:d.rules||[],segment_id:d.segment_id,text:d.text,buttons:d.buttons.filter(Boolean),image_id:d.image?d.image.id:null,goal:d.goal,
         service_id:(d.goal==='agendar'||d.goal==='voltar')?d.service_id:null,pro_id:d.pro_id,offer:d.offer,stock:d.stock,start_at:start,after:{nudge_hours:d.after.nudge_hours,remind_days:d.after.remind?d.after.remind_days:null,resend_unread:false}}});
-      CP.draft=null;CP.sub=c.id;toast(c.status==='waiting_approval'?'Campanha criada. Sai sozinha quando a Meta aprovar a mensagem.':'Campanha criada.');syncUrl();cpView()}
+      CP.draft=null;cpDrop();CP.sub=c.id;toast(c.status==='waiting_approval'?'Campanha criada. Sai sozinha quando a Meta aprovar a mensagem.':'Campanha criada.');syncUrl();cpView()}
     catch(x){toast(x.message);b.disabled=false;b.textContent=d.when==='at'?'Agendar campanha':'Criar campanha'}}}
 /* resultado */
 async function cpDetail(id){
@@ -10420,6 +10427,7 @@ const VIEWS={
   if(s.knowledge)SEC.push(['outras','Outras informações','📎',[['knowledge','Texto que você já tinha ensinado','Pode ir distribuindo nas seções acima.',6]],v=>true]);
   const V={};['name','tone','default_mode','about','goal','offer','faq','qualify','rules','handoff','knowledge'].forEach(k=>V[k]=s[k]||'');V.off_hours_only=!!s.off_hours_only;
   let saved=JSON.stringify(V),open=null,MT='l';
+  const nzK='drf_nz_'+ME.company.id;try{const b=JSON.parse(localStorage.getItem(nzK)||'null');if(b&&b.base===saved&&JSON.stringify(b.v)!==saved&&Date.now()-b.at<14*864e5){Object.assign(V,b.v);setTimeout(()=>toast('Recuperamos o que você tinha escrito e não salvou. Confira e salve.'),400)}else if(b)localStorage.removeItem(nzK)}catch(e){}
   // passo a passo: um passo aberto por vez; o último liga a Nanda
   const LIG=()=>{try{return localStorage.getItem('nzlig_'+ME.company.id)==='1'}catch(e){return false}};
   const STEPS=[['negocio','Seu negócio','O que você faz, onde fica e o que o cliente deve fazer'],['precos','Preços','O que você vende, quanto custa e como dá para pagar'],['duvidas','Dúvidas que os clientes sempre fazem','Ela responde na hora, sem chamar o time'],['limites','O que ela não trata','Esses assuntos ela passa para o time'],['ligar','Teste e ligue a Nanda','Converse como cliente e escolha como ela atende']];
@@ -10526,7 +10534,7 @@ const VIEWS={
     </div>`;
    bind()};
   const dirty=()=>JSON.stringify(V)!==saved;
-  const showSave=()=>{const b=$('#nzSave');if(b)b.hidden=!dirty()};
+  const showSave=()=>{const b=$('#nzSave'),d=dirty();if(b)b.hidden=!d;try{d?localStorage.setItem(nzK,JSON.stringify({v:V,base:saved,at:Date.now()})):localStorage.removeItem(nzK)}catch(e){}};
   const save=async quiet=>{const b=$('#nzOk');if(b)b.disabled=true;try{await api('/ai/settings',{method:'PUT',body:V});saved=JSON.stringify(V);if(!quiet)toast('Nanda atualizada.');showSave();return true}catch(e){toast(e.message);return false}finally{if(b)b.disabled=false}};
   const refreshHead=()=>{const keep=[...document.querySelectorAll('.nz-s.open textarea,.nz-s.open input')].find(e=>e===document.activeElement);
    SEC.forEach(x=>{const el=document.querySelector(`.nz-s[data-s="${x[0]}"]`);if(!el)return;const ok=x[4](V);el.querySelector('.nz-sh small').className=ok?'':'miss';el.querySelector('.nz-sh small').innerHTML=summary(x);const em=el.querySelector('.nz-sh em');em.className=ok?'ok':'';em.textContent=ok?'✓':em.dataset.n});
@@ -11545,11 +11553,29 @@ const TQ_RULES={clinica:['Avaliação gratuita','Precisa agendar antes','Cobra s
  outro:['Precisa agendar antes','Orçamento gratuito','Atende em domicílio','Garantia do serviço']};
 const TQ={};
 /* rascunho do passo "Contar sobre o seu negócio": guardado na conta, continua em qualquer aparelho */
-let TQK=null;const TQX={add:false};
-function tqKeep(){clearTimeout(TQK);TQK=setTimeout(()=>{if(!ME||!['owner','manager'].includes(ME.user.role))return;
-  const data={tq:TQ.seg?JSON.parse(JSON.stringify(TQ)):null,ds:DS.text||''};if(!data.tq&&!data.ds)return;
-  if(SU.d){SU.d.draft=SU.d.draft||{};SU.d.draft.contar=data}api('/setup/draft',{method:'PUT',body:{key:'contar',data}}).catch(()=>{})},700)}
-const tqDraft=()=>(SU.d&&SU.d.draft&&SU.d.draft.contar)||null;
+let TQK=null;const TQX={add:false},DRF={chk:null,dirty:false};
+/* guarda na hora no celular e logo em seguida na conta; ao trocar de app ou bloquear a tela, envia o que faltar */
+const drfKey=()=>ME&&ME.company?'drf_contar_'+ME.company.id:'';
+function drfData(){return {tq:TQ.seg?JSON.parse(JSON.stringify(TQ)):null,ds:DS.text||'',chk:DRF.chk?JSON.parse(JSON.stringify(DRF.chk)):null,at:Date.now()}}
+function drfInd(t){document.querySelectorAll('.sv-ind').forEach(e=>{e.textContent=t;e.classList.toggle('ok',/Salvo/.test(t))})}
+function drfSend(data,beacon){const body=JSON.stringify({key:'contar',data});
+  if(beacon){try{fetch('/api/setup/draft',{method:'PUT',headers:{'Content-Type':'application/json'},body,credentials:'same-origin',keepalive:true})}catch(e){}return Promise.resolve()}
+  return api('/setup/draft',{method:'PUT',body:{key:'contar',data}})}
+function tqKeep(){if(!ME||!['owner','manager'].includes(ME.user.role))return;const data=drfData();if(!data.tq&&!data.ds&&!data.chk)return;
+  if(SU.d){SU.d.draft=SU.d.draft||{};SU.d.draft.contar=data}try{localStorage.setItem(drfKey(),JSON.stringify(data))}catch(e){}
+  DRF.dirty=true;drfInd('Salvando…');clearTimeout(TQK);TQK=setTimeout(()=>drfSend(data).then(()=>{DRF.dirty=false;drfInd('Salvo ✓')}).catch(()=>drfInd('Salvo neste celular ✓')),300)}
+function drfFlush(){if(!DRF.dirty)return;clearTimeout(TQK);DRF.dirty=false;let d=null;try{d=JSON.parse(localStorage.getItem(drfKey())||'null')}catch(e){}if(d)drfSend(d,true)}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')drfFlush()});addEventListener('pagehide',drfFlush);
+function drfClear(){DRF.chk=null;DRF.dirty=false;clearTimeout(TQK);try{localStorage.removeItem(drfKey())}catch(e){}if(SU.d&&SU.d.draft)delete SU.d.draft.contar}
+/* o rascunho mais recente entre o da conta e o deste celular; passo já feito não tem rascunho */
+function tqDraft(){const done=SU.d&&SU.d.core&&(SU.d.core.find(x=>x.key==='contar')||{}).done;let loc=null;try{loc=JSON.parse(localStorage.getItem(drfKey())||'null')}catch(e){}
+  if(done){if(loc)try{localStorage.removeItem(drfKey())}catch(e){}return null}
+  const srv=(SU.d&&SU.d.draft&&SU.d.draft.contar)||null;if(!loc)return srv;if(!srv)return loc;return (loc.at||0)>=(srv.at||0)?loc:srv}
+/* continuar exatamente de onde parou: na conferência, no texto ou no passo a passo */
+async function tqResume(){if(!SU.d)await suLoad(true);if(!SU.ai)SU.ai=await api('/ai/settings').catch(()=>({}));const dr=tqDraft();
+  if(dr&&dr.chk&&dr.chk.r){DS.text=DS.text||dr.ds||'';if(dr.tq&&dr.tq.seg)tqInit();return descCheck(dr.chk.r,dr.chk.src==='ds'?()=>descModal(1):null,true)}
+  if(dr&&dr.ds&&!(dr.tq&&dr.tq.step>1)){DS.text=DS.text||dr.ds;return descModal(1)}
+  tqInit();return tqView(dr&&dr.tq?TQ.step:1)}
 function tqInit(){const seg=ME.company.segment||'outro';if(TQ.seg===seg)return;const dr=tqDraft();Object.assign(TQ,{seg,step:1,sel:[],items:{},days:[0,1,2,3,4],h:'09:00-19:00',hOther:['09:00','18:00'],sat:false,satH:'09:00-13:00',lunch:false,
   modes:['fisico'],cep:'',street:'',num:'',park:false,pay:['pix','credito'],parc:'3',pixd:'',rules:[],custom:[]});
   if(dr&&dr.tq&&dr.tq.seg===seg)Object.assign(TQ,dr.tq)}
@@ -11613,7 +11639,7 @@ function tqView(n){tqInit();TQ.step=n||TQ.step||1;tqKeep();subPush('/configurar/
      <div class="pz-chips">${[...(TQ_RULES[seg]||TQ_RULES.outro),...TQ.custom].map(x=>chip(TQ.rules.includes(x)||TQ.custom.includes(x),x,`data-rl="${esc(x)}"`)).join('')}<button type="button" class="pz-ch add" id="tqAdd">+ Outra regra</button></div>
      <form id="tqAddF" class="pz-addf" hidden><input id="tqAddI" maxlength="120" placeholder="Ex.: crianças só com acompanhante"><button class="btn sm p">Adicionar</button></form>
      <p class="pz-hint">Tudo o que não estiver aqui, ela não inventa: chama o seu time.</p>`}
-  $('#page').innerHTML=`<div class="tq"><section class="card pz-main"><div class="pz-bar">${[1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="pz-top"><span>PASSO ${st} DE 5</span><button class="lnk" id="tqOut">Continuar depois</button></div>${body}
+  $('#page').innerHTML=`<div class="tq"><section class="card pz-main"><div class="pz-bar">${[1,2,3,4,5].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="pz-top"><span>PASSO ${st} DE 5</span><span class="sv-ind" aria-live="polite"></span><button class="lnk" id="tqOut">Continuar depois</button></div>${body}
    <div class="pz-ft">${st>1?`<button class="btn" id="tqBk" aria-label="Voltar">${I('<path d="m15 6-6 6 6 6"/>')}</button>`:''}${st===5?'<button class="lnk" id="tqSk">Pular</button>':''}<span class="sp"></span><p class="err" id="tqE"></p><button class="btn p" id="tqNx">${st===5?'Ver o resumo':'Continuar'} ${I('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>
    <aside class="card pz-pvc"><div class="pz-pvh"><span class="pz-av">N</span><div><b>${nanda}</b><small>● assim ela responde agora</small></div></div><div class="pz-chat" id="tqPv"></div><div class="pz-kn" id="tqKn"></div></aside></div>`;
   drawPv();scrollTo({top:0});
@@ -11689,7 +11715,7 @@ function descModal(step){
       <label class="lnk ds-up">ou mande um áudio que já tem<input type="file" id="dsAF" accept="audio/*" hidden></label></div>`,
     f:`<label class="ds-ph" for="dsPF"><span>📷</span><b>Tirar foto ou escolher imagem</b><small>Tabela de preços, cardápio, cartaz ou print do Instagram. A Nanda lê o que está escrito.</small></label><input type="file" id="dsPF" accept="image/*" hidden>
       <p class="hint">Dica: mande a foto com os preços bem visíveis. Horário e endereço você completa depois.</p>`}[md];
-   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic">✨</span><div><h2>Conte do seu jeito</h2><small>A Nanda organiza tudo e você confere antes de salvar</small></div><button class="x" aria-label="Fechar">×</button></div>
+   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic">✨</span><div><h2>Conte do seu jeito</h2><small>A Nanda organiza tudo e você confere antes de salvar <span class="sv-ind" aria-live="polite"></span></small></div><button class="x" aria-label="Fechar">×</button></div>
     <div class="ds-mode" role="tablist">${MODES.map(m=>`<button type="button" role="tab" aria-selected="${m[0]===md}" class="${m[0]===md?'on':''}" data-md="${m[0]}"><i>${m[1]}</i>${m[2]}</button>`).join('')}</div>
     <div class="ds-body">${body}</div>
     <div class="ds-wait" id="dsWait" hidden><i class="spin"></i><b>Organizando…</b><small>Leva uns segundos.</small></div>
@@ -11715,10 +11741,10 @@ function descModal(step){
      rec.start(250)}}};
   const check=r=>descCheck(r,write);
   write()}
-function descCheck(r,back){
-  {const hrs=r.hours_grid.map(g=>`${obCap(obHrsParts([g]).join(''))}`).join(' · ');
+function descCheck(r,back,resumed){
+  {DRF.chk={r:JSON.parse(JSON.stringify(r)),src:back?'ds':(DRF.chk&&resumed?DRF.chk.src:'tq')};const hrs=r.hours_grid.map(g=>`${obCap(obHrsParts([g]).join(''))}`).join(' · ');
    r.items.forEach(x=>{x.mode=x.consult?'consulta':x.from?'apartir':'fixo'});
-   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic ok">✓</span><div><h2>A Nanda entendeu assim</h2><small>Ajuste o que precisar. Nada vai para os clientes antes de você ligar a Nanda.</small></div><button class="x" aria-label="Fechar">×</button></div>
+   const o=overlay(`<div class="modal ds"><div class="ds-hh"><span class="ds-ic ok">✓</span><div><h2>A Nanda entendeu assim</h2><small>${resumed?'Você parou aqui. Está tudo guardado: confira e salve.':'Ajuste o que precisar. Nada vai para os clientes antes de você ligar a Nanda.'} <span class="sv-ind" aria-live="polite"></span></small></div><button class="x" aria-label="Fechar">×</button></div>
     ${r.heard?`<details class="ds-heard"><summary>O que a Nanda ouviu</summary><p>${esc(r.heard)}</p></details>`:''}
     <div class="ds-b"><h4>Sobre o negócio</h4><input id="dsA" value="${esc(r.about)}" maxlength="300" placeholder="O que é o negócio e onde fica"></div>
     <div class="ds-b"><h4>Serviços e preços</h4><div id="dsI"></div><button type="button" class="ob-add" id="dsAdd">+ Adicionar item</button></div>
@@ -11729,6 +11755,8 @@ function descCheck(r,back){
     ${r.missing.length?`<div class="ds-w">⚠️ Faltou: ${esc(r.missing.join('; '))}. Se um cliente perguntar, a Nanda chama o seu time.</div>`:''}
     <div class="ds-ft"><button type="button" class="lnk" id="dsBk">${back?'Voltar e reescrever':'Voltar e ajustar'}</button><button class="btn p" id="dsSv">Está certo, salvar</button></div><p class="err" id="dsE2"></p></div>`);
    const its=r.items.map(x=>({...x}));const box=$('#dsI');
+   const keepChk=()=>{const c=DRF.chk.r;c.items=its.map(x=>({name:x.name,price:x.price,mins:x.mins,from:x.mode==='apartir',consult:x.mode==='consulta'}));c.about=$('#dsA')?$('#dsA').value:c.about;if($('#dsW'))c.where=$('#dsW').value;if($('#dsP'))c.payment=$('#dsP').value;tqKeep()};
+   o.addEventListener('input',keepChk);o.addEventListener('click',e=>{if(e.target.closest('[data-md],[data-x],#dsAdd'))setTimeout(keepChk,0)});keepChk();
    const draw=()=>{box.innerHTML=its.map((x,i)=>`<div class="ds-it2"><div class="ds-it"><input data-n="${i}" value="${esc(x.name)}" maxlength="80" aria-label="Item">${x.mode==='consulta'?'<span class="ds-pr ds-sc">sob consulta</span>':`<span class="ds-pr">${x.mode==='apartir'?'<em>a partir de</em>':''}<i>R$</i><input data-p="${i}" value="${x.price!=null?String(x.price).replace('.',','):''}" inputmode="decimal" placeholder="—" aria-label="Preço"></span>`}${x.mins?`<small>${x.mins} min</small>`:'<small></small>'}<button type="button" class="ob-x" data-x="${i}" aria-label="Tirar">×</button></div>
      <div class="pz-seg sm">${[['fixo','Preço fixo'],['apartir','A partir de'],['consulta','Sob consulta']].map(m=>`<button type="button" class="${x.mode===m[0]?'on':''}" data-md="${i},${m[0]}">${m[1]}</button>`).join('')}</div></div>`).join('')||'<p class="hint">Nenhum item. Adicione o que você vende.</p>';
     box.querySelectorAll('[data-md]').forEach(e=>e.onclick=()=>{const [i,m]=e.dataset.md.split(',');its[+i].mode=m;draw()});
@@ -11736,13 +11764,13 @@ function descCheck(r,back){
     box.querySelectorAll('[data-p]').forEach(e=>e.oninput=()=>{e.value=e.value.replace(/[^\d.,]/g,'');const n=Number(e.value.replace(/\./g,'').replace(',','.'));its[+e.dataset.p].price=e.value&&isFinite(n)?n:null});
     box.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{its.splice(+e.dataset.x,1);draw()})};draw();
    $('#dsAdd').onclick=()=>{its.push({name:'',price:null,mode:'fixo',mins:null});draw();box.querySelector(`[data-n="${its.length-1}"]`).focus()};
-   $('#dsBk').onclick=()=>{o.remove();back?back():tqView(5)};
+   $('#dsBk').onclick=()=>{o.remove();DRF.chk=null;tqKeep();back?back():tqView(5)};
    $('#dsSv').onclick=async()=>{const b=$('#dsSv'),v=its.filter(x=>x.name.trim());if(!v.length&&!$('#dsA').value.trim())return $('#dsE2').textContent='Escreva pelo menos o que é o negócio ou um item.';
      b.disabled=true;b.textContent='Salvando…';
      const bad=v.find(x=>x.mode!=='consulta'&&(x.price==null||x.price===''));if(bad){b.disabled=false;b.textContent='Está certo, salvar';return $('#dsE2').textContent=`Falta o preço de ${bad.name} (ou escolha "Sob consulta").`}
      try{await api('/ai/describe/save',{method:'POST',body:{about:$('#dsA').value,where:$('#dsW')?$('#dsW').value:'',payment:$('#dsP').value,hours_grid:r.hours_grid,rules:r.rules||[],notes:r.notes||[],
          items:v.map(x=>({name:x.name.trim(),price:x.mode==='consulta'?null:x.price,mins:x.mins,from:x.mode==='apartir',consult:x.mode==='consulta'}))}});
-       DS.text='';DS.url='';FR.seg=null;FR.wow=true;FR.hist=[];delete TQ.seg;o.remove();await suLoad(true);go('inicio')}
+       drfClear();DS.text='';DS.url='';FR.seg=null;FR.wow=true;FR.hist=[];delete TQ.seg;o.remove();await suLoad(true);go('inicio')}
      catch(e){$('#dsE2').textContent=e.message;b.disabled=false;b.textContent='Está certo, salvar'}}}}
 /* Início da primeira entrada: ver a Nanda funcionando antes de configurar + os 5 passos essenciais */
 const FR={hist:null,busy:false,seg:null};
@@ -11768,7 +11796,7 @@ async function homeFirst(d){const t0=Date.now();
   const wow=!!FR.wow;FR.wow=false;
   const minK='f3min_'+c.id,isMin=()=>{try{return localStorage.getItem(minK)==='1'}catch(e){return false}},setMin=v=>{try{localStorage.setItem(minK,v?'1':'0')}catch(e){}};
   const steps=d.core||[],nx=steps.find(x=>!x.done&&!x.skipped);
-  const dft=x=>{if(x.done||x.key!=='contar')return '';const r=d.draft&&d.draft.contar;if(!r)return '';if(r.tq&&r.tq.sel&&r.tq.sel.length)return ['Serviços e preços','Horários','Onde fica','Pagamento','Regras'][(r.tq.step||1)-1]||'Serviços e preços';return r.ds?'Conte do seu jeito':''};
+  const dft=x=>{if(x.done||x.key!=='contar')return '';const r=tqDraft();if(!r)return '';if(r.chk&&r.chk.r)return 'A Nanda entendeu assim';if(r.tq&&r.tq.sel&&r.tq.sel.length)return ['Serviços e preços','Horários','Onde fica','Pagamento','Regras'][(r.tq.step||1)-1]||'Serviços e preços';return r.ds?'Conte do seu jeito':''};
   const stepsH=`<section class="card f3-st"><h3>Para a ${nanda} atender seus clientes</h3><small>${d.core_done} de ${d.core_total}${nx?' · uns '+steps.filter(x=>!x.done&&!x.skipped).reduce((a,x)=>a+x.mins,0)+' minutos no total · pode pular qualquer passo':''}</small><div class="f3-pb"><i style="width:${d.core_pct}%"></i></div>
     ${steps.map((x,i)=>`<div class="f3-s ${x.done?'ok':x===nx?'now':'nx'}"><em>${x.done?'✓':i+1}</em><div><b>${esc(x.title)}</b><small>${x.done?'Feito':dft(x)?'<span class="f3-dr">Você parou em '+dft(x)+'.</span> O que já preencheu está guardado.':x.skipped?'Pulado · dá para voltar':esc(x.mins+' min · '+x.why)}</small></div>${x===nx?`<button type="button" class="btn sm p" data-sd="${x.key}">${dft(x)?'Continuar':esc(x.cta)}</button>`:''}</div>`).join('')}</section>`;
   const chatH=(big)=>`<div class="f3-ch ${big?'big':''}"><div class="f3-dh"><span class="f3-av">${esc(noun[0].toUpperCase())}</span>${obCap(noun)} de teste<em>● ${nanda} atendendo</em>${big?'<button type="button" class="lnk" id="f3Clr">Limpar</button>':''}</div><div class="f3-ms" id="frMs"></div>
@@ -11825,7 +11853,8 @@ async function homeFirst(d){const t0=Date.now();
   if($('#f3Min'))$('#f3Min').onclick=()=>mn(true);if($('#f3Open'))$('#f3Open').onclick=()=>mn(false);
   if($('#f3Add'))$('#f3Add').onsubmit=async e=>{e.preventDefault();const t=$('#f3AddIn').value.trim();if(t.length<3)return $('#f3AddIn').focus();
     try{await api('/ai/settings',{method:'PUT',body:{knowledge:((ai.knowledge||'').trim()+'\n'+t).trim()}});ai.knowledge=((ai.knowledge||'').trim()+'\n'+t).trim();$('#f3AddIn').value='';toast('Pronto: a '+(ai.name||'Nanda')+' já sabe. Teste no chat.')}catch(x){toast(x.message)}};
-  if(taught&&wow&&!FR.hist.length){if(isMin())mn(false);send(cx[0])}}
+  if(taught&&wow&&!FR.hist.length){if(isMin())mn(false);send(cx[0])}
+  if(HX.pend){const p=HX.pend;HX.pend=null;SUBP[p]&&SUBP[p]()}}
 const WAI_P='<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>';
 /* Ligar a Nanda no WhatsApp: fazer junto com o time (horário livre da agenda do Oi Nanda) ou sozinha */
 async function conectarView(mode){CN_T=Date.now();subPush('/conectar');document.title='Ligar a Nanda no WhatsApp · Oi Nanda';
@@ -11862,7 +11891,7 @@ async function suDo(s){$('.su-dw-bg')?.remove();SU.cur=s.key;
   const after=()=>{suBar()};
   try{
     if(s.act==='comecar')return comecarView();
-    if(s.act==='ensinar'){SU.ai=await api('/ai/settings').catch(()=>({}));const dr=tqDraft();if(dr&&dr.ds&&!(dr.tq&&dr.tq.step>1)){DS.text=DS.text||dr.ds;return descModal(1)}tqInit();return tqView(dr&&dr.tq?TQ.step:1)}
+    if(s.act==='ensinar'){SU.ai=await api('/ai/settings').catch(()=>({}));return tqResume()}
     if(s.act==='regras'){window.NZ_OPEN='limites';await go('nanda');return after()}
     if(s.act==='teste'){SU.cur=null;return testeReal()}
     if(s.act==='gagenda'){AG.tab='config';await go('agenda');setTimeout(()=>{const g=[...document.querySelectorAll('#page h3,#page h2')].find(x=>/Ligar a sua agenda/.test(x.textContent));g&&g.scrollIntoView({block:'center',behavior:'smooth'})},600);return after()}
