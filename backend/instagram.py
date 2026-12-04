@@ -542,7 +542,7 @@ async def send(company_id, contact, message, human, ch='instagram'):
     body = {'recipient': {'id': contact[CID[ch]]}, 'message': message}
     if not normal:
         if not (human and hum):
-            raise HTTPException(400, f'No {nome} só dá para responder até 24 h depois da última mensagem do cliente (ou até 7 dias, por uma pessoa do time).')
+            raise HTTPException(400, f'No {nome} só dá para responder até 24 h depois da última mensagem do cliente' + (' (ou até 7 dias, por uma pessoa do time).' if human_window() > WINDOW else '. Quando a pessoa escrever de novo, a conversa abre.'))
         body.update(messaging_type='MESSAGE_TAG', tag='HUMAN_AGENT')
     try: return await ig('POST', msg_path(a, ch), decrypt(a['token_enc']), payload=body)
     except HTTPException as e:
