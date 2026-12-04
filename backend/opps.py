@@ -14,7 +14,7 @@ from whatsapp import aware, note
 from wallet import Rule, run_segment, state_of
 
 router = APIRouter()
-KINDS = {'renovacao': 'Renovação', 'upsell': 'Próximo produto', 'reativacao': 'Reativação'}
+KINDS = {'renovacao': 'Renovação', 'upsell': 'Próximo produto', 'reativacao': 'Reativação', 'indicacao': 'Indicação'}
 DEFAULT_STAGES = [('todo', 'A contatar', 'open'), ('talking', 'Em conversa', 'open'), ('won', 'Renovou / comprou', 'won'), ('lost', 'Não quis', 'lost')]
 
 def stages_of(company):
@@ -42,7 +42,7 @@ async def list_opps(mine: bool = False, kind: str = '', user=Depends(current_use
 
 class BulkIn(BaseModel):
     rules: List[Rule] = Field(default_factory=list, max_length=12)
-    kind: Literal['renovacao', 'upsell', 'reativacao'] = 'renovacao'
+    kind: Literal['renovacao', 'upsell', 'reativacao', 'indicacao'] = 'renovacao'
     product_id: Optional[str] = None
     assign: Literal['owner', 'team', 'user', 'none'] = 'owner'
     team_id: Optional[str] = None
@@ -80,11 +80,26 @@ async def bulk(body: BulkIn, request: Request, user=Depends(managers)):
     return {'ok': True, 'created': made, 'skipped': skipped}
 
 # ===== sugestões prontas (tela vazia do pós-venda) e renovação automática =====
-SUGG = [
-    ('vencendo', 'renovacao', 'Vencem nos próximos 15 dias', 'Chame para renovar antes de vencer.', [Rule(field='expires_in', value=15)]),
-    ('sumidos', 'reativacao', 'Não compram há mais de 60 dias', 'Uma mensagem de saudade costuma trazer de volta.', [Rule(field='purchases', op='gte', value=1), Rule(field='last_purchase', op='more', value=60)]),
-    ('uma_vez', 'upsell', 'Compraram uma vez e não voltaram', 'Faz de 30 a 60 dias. Ofereça o próximo passo.', [Rule(field='purchases', op='gte', value=1), Rule(field='purchases', op='lte', value=1), Rule(field='last_purchase', op='more', value=30), Rule(field='last_purchase', op='less', value=60)]),
-]
+def _R(**k): return Rule(**k)
+BUY = _R(field='purchases', op='gte', value=1)
+def _ago(a=None, b=None):  # última compra entre a e b dias atrás
+    return ([_R(field='last_purchase', op='more', value=a)] if a else []) + ([_R(field='last_purchase', op='less', value=b)] if b else [])
+VENCE = ('vencendo', 'renovacao', 'Vencem nos próximos 15 dias', 'Chame para renovar antes de vencer.', [_R(field='expires_in', value=15)])
+VENCEU = ('venceu', 'renovacao', 'Venceu e não renovou', 'Venceu nos últimos 30 dias. Ainda dá para trazer de volta.', [_R(field='expired_within', value=30)])
+UMA = ('uma_vez', 'upsell', 'Compraram uma vez e não voltaram', 'Faz de 30 a 60 dias. Ofereça o próximo passo.', [BUY, _R(field='purchases', op='lte', value=1)] + _ago(30, 60))
+def SUMIU(d, why='Uma mensagem de saudade costuma trazer de volta.'): return ('sumidos', 'reativacao', f'Não compram há mais de {d} dias', why, [BUY] + _ago(d))
+# listas prontas no ritmo de cada negócio
+SUGG_SEG = {
+    'clinica': [('retorno', 'reativacao', 'Hora do retorno', 'Fizeram um procedimento há 30 a 90 dias. Bom momento para marcar a próxima sessão.', [BUY] + _ago(30, 90)), SUMIU(90), VENCE],
+    'salao': [('retorno', 'reativacao', 'Faz mais de 5 semanas do último atendimento', 'Hora de marcar o próximo antes que procurem outro lugar.', [BUY] + _ago(35, 60)), SUMIU(60)],
+    'studio': [VENCE, VENCEU, SUMIU(45, 'Pararam de vir. Chame para voltar ao ritmo.')],
+    'escola': [VENCE, VENCEU, SUMIU(60, 'Pararam de estudar com você. Ofereça a próxima turma.')],
+    'loja': [('recompra', 'reativacao', 'Hora da recompra', 'Compraram há 60 a 90 dias. Bom momento para oferecer de novo.', [BUY] + _ago(60, 90)), UMA, SUMIU(120)],
+    'lancamento': [('proximo', 'upsell', 'Compraram e ainda não levaram o próximo', 'Compraram um produto há mais de 7 dias. Apresente o próximo.', [BUY, _R(field='purchases', op='lte', value=1)] + _ago(7)), VENCE, VENCEU],
+    'imobiliaria': [('indicacao', 'indicacao', 'Pedir indicação', 'Fecharam negócio há 30 a 90 dias. Cliente satisfeito indica.', [BUY] + _ago(30, 90)), SUMIU(365, 'Faz mais de um ano. Pode ser hora de um novo imóvel.')],
+}
+SUGG_DEF = [VENCE, SUMIU(60), UMA]
+SUGG = SUGG_DEF  # compatibilidade
 
 async def _open_pairs(cid):
     return {(o['contact_id'], o['kind']) for o in await db.opps.find({'company_id': cid, 'closed_at': None}, {'_id': 0, 'contact_id': 1, 'kind': 1}).to_list(50000)}
@@ -93,7 +108,7 @@ async def _open_pairs(cid):
 async def suggestions(user=Depends(managers)):
     """Listas prontas a partir de quem já comprou, com quantas pessoas cairiam em cada (sem contar quem já tem card aberto do mesmo tipo)."""
     have = await _open_pairs(user['company_id']); out = []
-    for key, kind, title, why, rules in SUGG:
+    for key, kind, title, why, rules in SUGG_SEG.get(user['company'].get('segment') or '', SUGG_DEF):
         n = sum(1 for c in await run_segment(user, rules) if (c['id'], kind) not in have and not c.get('opt_out'))
         out.append({'key': key, 'kind': kind, 'title': title, 'why': why, 'count': n, 'rules': [r.model_dump() for r in rules]})
     buyers = await db.contacts.count_documents({'company_id': user['company_id'], 'sales_count': {'$gt': 0}})

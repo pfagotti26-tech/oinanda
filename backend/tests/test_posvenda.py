@@ -98,7 +98,8 @@ def test_sugestoes_e_renovacao_automatica(monkeypatch):
         sale('Edu', aula, 80)    # sumido
         sale('Fabi', aula, 40)   # comprou uma vez há 40 dias
         sg = c.get('/api/opps/suggestions').json(); by = {x['key']: x for x in sg['items']}
-        assert sg['buyers'] == 3 and by['vencendo']['count'] == 1 and by['sumidos']['count'] == 1 and by['uma_vez']['count'] == 1
+        assert sg['buyers'] == 3 and list(by) == ['vencendo', 'venceu', 'sumidos']  # studio: renovação primeiro
+        assert by['vencendo']['count'] == 1 and by['sumidos']['count'] == 1 and by['venceu']['count'] == 0 and 'há mais de 45 dias' in by['sumidos']['title']
         r = c.post('/api/opps/bulk', json={'rules': by['sumidos']['rules'], 'kind': 'reativacao'}).json(); assert r['created'] == 1
         assert {x['key']: x for x in c.get('/api/opps/suggestions').json()['items']}['sumidos']['count'] == 0  # quem já tem card some da conta
         # renovação automática: liga e o card nasce sozinho, sem repetir
