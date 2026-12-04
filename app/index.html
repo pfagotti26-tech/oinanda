@@ -7585,11 +7585,11 @@ async function fmDraw(local){const post=FN.pipe==='posvenda',me=ME.user.id;
   document.querySelectorAll('#fmL [data-k]').forEach(b=>b.onclick=()=>{const x=items.find(i=>i.id===b.dataset.k);post?oppDetail(x.raw):fmSheet(x.raw)})}
 /* pós-venda: listas prontas de quem já comprou + renovação automática */
 async function fmSuggInto(box,empty){box.innerHTML='<div class="vm-ld"></div>';let d;try{d=await api('/opps/suggestions')}catch(e){box.innerHTML=`<p class="vm-e">${esc(e.message)}</p>`;return}
-  const KI={renovacao:'🔁',reativacao:'👋',upsell:'✨'};
+  const KI={renovacao:'🔁',reativacao:'👋',upsell:'✨',indicacao:'🤝'};
   box.innerHTML=`${empty?`<div class="ps-hero"><b>Pós-venda é para quem já comprou</b><p>Suas conversas e contatos novos ficam em <button class="lnk" id="psV">Vendas</button>. Aqui você monta a lista de quem chamar de volta: renovar, voltar a comprar ou levar o próximo produto.</p></div>`:''}
    ${d.buyers?`<h4 class="ps-h">Listas prontas com os seus clientes</h4>${d.items.map(x=>`<div class="ps-s ${x.count?'':'z'}"><span class="ic">${KI[x.kind]}</span><span class="t"><b>${x.count?`${x.count} ${x.count===1?'cliente':'clientes'} · `:''}${esc(x.title)}</b><small>${x.count?esc(x.why):'Ninguém agora.'}</small></span>${x.count&&d.allowed?`<button class="btn sm p" data-sg="${x.key}">Criar</button>`:''}</div>`).join('')}${d.allowed?'':`<div class="ps-pk"><span><b>Pós-venda faz parte do Pacote Time</b><small>+ R$ ${d.pack_price}/mês: pós-venda, equipes e metas. As listas acima ficam prontas para quando você ativar.</small></span><button class="btn sm" id="psPk">Ver plano</button></div>`}`
      :`<div class="ps-s z"><span class="ic">🛍️</span><span class="t"><b>Ainda não tem vendas registradas</b><small>Quando registrar vendas, as listas aparecem aqui sozinhas.</small></span></div>`}
-   ${d.allowed?'':'<!--'}<label class="ps-auto"><span><b>Criar renovações sozinho</b><small>Quando um plano ou serviço com validade estiver a 15 dias de vencer, o cliente entra em "A contatar".</small></span><input type="checkbox" id="psAuto" ${d.auto_renew?'checked':''}></label>${d.allowed?'':'-->'}
+   ${d.allowed&&d.items.some(x=>x.kind==='renovacao')?'':'<!--'}<label class="ps-auto"><span><b>Criar renovações sozinho</b><small>Quando um plano ou serviço com validade estiver a 15 dias de vencer, o cliente entra em "A contatar".</small></span><input type="checkbox" id="psAuto" ${d.auto_renew?'checked':''}></label>${d.allowed&&d.items.some(x=>x.kind==='renovacao')?'':'-->'}
    <button class="lnk ps-adv" id="psAdv">Montar uma lista do meu jeito</button>`;
   if($('#psV'))$('#psV').onclick=()=>{FN.pipe='vendas';FN.ms=null;syncUrl();fmOn()?fmView():go('funil')};
   box.querySelectorAll('[data-sg]').forEach(b=>b.onclick=async()=>{const x=d.items.find(i=>i.key===b.dataset.sg);b.disabled=true;b.textContent='Criando…';
@@ -8806,7 +8806,7 @@ async function clRun(more){const box=$('#clRes');if(!box)return;const my=++CL.n;
 }
 
 /* pós-venda, campanhas e renovação */
-const OPK={renovacao:['Renovação','kc'],upsell:['Próximo produto','kp'],reativacao:['Reativação','ki']};
+const OPK={renovacao:['Renovação','kc'],upsell:['Próximo produto','kp'],reativacao:['Reativação','ki'],indicacao:['Indicação','kp']};
 function clCur(){const cur=JSON.stringify(CL.rules);
   if(CL.seg){const x=(CL.segs||[]).find(y=>y.id===CL.seg);if(x)return {t:x.name,s:'Público salvo. A lista se atualiza sozinha.'}}
   const Q={total:['Todos','Quem já falou com você ou foi importado.'],prospect:['Prospects','Ainda não compraram.'],cliente:['Clientes','Já compraram.'],inativo:['Inativos','Clientes sem comprar há um tempo.'],due30:['Vencem em 30 dias','Hora de oferecer a renovação.'],subs:['Assinaturas ativas',''],subsLost:['Assinaturas canceladas',''],agenda:['Só na agenda','Nunca falaram com a empresa.']};
@@ -9038,7 +9038,7 @@ async function fnPost(){
   const mgr=isMgr();FN.pf=FN.pf||'all';
   const d=await api('/opps'+(FN.pf==='mine'?'?mine=1':''));FN.pd=d;
   const its=d.items.filter(o=>FN.pk?o.kind===FN.pk:true);
-  {let b=$('#psDesk');if(!d.items.length){if(!b){b=document.createElement('div');b.id='psDesk';b.className='ps-desk';$('#kb').before(b)}fmSuggInto(b,true)}else if(b)b.remove()}
+  {let b=$('#psDesk');const z=!d.items.length;$('#kb').style.display=z?'none':'';if($('#fnSum'))$('#fnSum').style.display=z?'none':'';if(z){if(!b){b=document.createElement('div');b.id='psDesk';b.className='ps-desk';$('#kb').before(b)}fmSuggInto(b,true)}else if(b)b.remove()}
   const due=o=>{if(!o.due_at)return '';const n=Math.round((new Date(o.due_at)-Date.now())/864e5);return n<0?`venceu há ${-n} d`:n===0?'vence hoje':`vence em ${n} d`};
   $('#fnSum').innerHTML=`<div class="s"><b>${d.totals.todo?.count||0}</b>a contatar</div><div class="s"><b>${d.totals.talking?.count||0}</b>em conversa</div><div class="s ok"><b>${d.totals.won?.count||0}${d.totals.won?.value?' · '+brl(d.totals.won.value):''}</b>renovaram / compraram</div><div class="s"><b>${d.totals.lost?.count||0}</b>não quiseram</div>`;
   $('#fnBar').innerHTML=`${[['all','Todos'],['mine','Minha lista']].map(f=>`<button class="chip ${FN.pf===f[0]?'on':''}" data-pf="${f[0]}">${f[1]}</button>`).join('')}<span class="hint" style="margin:0 4px">·</span>${[['','Todos os tipos'],...Object.entries(OPK).map(([k,v])=>[k,v[0]])].map(f=>`<button class="chip ${(FN.pk||'')===f[0]?'on':''}" data-pk="${f[0]}">${f[1]}</button>`).join('')}`;
