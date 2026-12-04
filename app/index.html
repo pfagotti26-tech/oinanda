@@ -1329,7 +1329,7 @@ ul.li{padding-left:18px;font-size:13.5px;color:var(--ink2)}
 @media (max-width:860px){.wk{grid-template-columns:1fr}.day{min-height:0}.svrow{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;border:1px solid var(--line);border-radius:14px;padding:10px 46px 10px 10px;gap:8px}.svrow.hint{display:none}.svf small{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 0 3px 2px}.svn{grid-column:1/-1}.svx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0}}
 @media (max-width:860px){.cv{grid-template-columns:1fr;height:auto}.cv-chat{min-height:70vh}.ai-wrap,.modes{grid-template-columns:1fr}}
 
-@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}.g4{grid-template-columns:1fr 1fr}.g2,.form2{grid-template-columns:1fr}.page{padding:20px 16px}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}.g4{grid-template-columns:1fr 1fr}.g2,.form2{grid-template-columns:1fr}.page{padding:20px 16px calc(92px + env(safe-area-inset-bottom))}.page.wide{padding-bottom:0}
  .side{position:sticky;top:0;height:auto;z-index:35;padding:10px 14px;gap:2px;max-height:100vh;overflow:auto}
  .sbar{display:flex;align-items:center;gap:12px}.sbar .logo{margin:0;transform:scale(.85);transform-origin:left center}
  .sbar .cur{display:block;color:#fff;font-weight:700;font-size:15px;flex:1}.sbar .mnu{display:flex}
@@ -4152,7 +4152,7 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .in-home{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,#5B7DB1,#2D4C7A);border-radius:14px;padding:12px 18px}.in-home small{color:#fff;font-size:11px;font-weight:600}
 .in-p{color:var(--ink2);font-size:14px;line-height:1.5;margin-bottom:14px}.in-go{width:100%;justify-content:center}.in-no{display:block;margin:8px auto 0}
 /* Vendas no celular */
-.vm{padding-bottom:84px}
+.vm{padding-bottom:40px}
 .vm-tabs{display:flex;gap:4px;background:#F1EBE5;border-radius:14px;padding:4px;margin:2px 0 16px}.vm-tabs button{flex:1;border:0;background:none;border-radius:10px;padding:9px 0;font:inherit;font-weight:700;font-size:14px;color:var(--ink3)}.vm-tabs .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,33,43,.08)}
 .vm-per{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.vm-per button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2)}.vm-per .on{background:var(--ink);border-color:var(--ink);color:#fff}
 .vm-hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;margin-bottom:12px}.vm-hero>small{color:var(--ink3);font-size:13px;font-weight:600}.vm-hero>b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
@@ -4219,6 +4219,8 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .ps-s{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:8px}.ps-s .ic{font-size:20px;flex:none}.ps-s .t{flex:1;min-width:0}.ps-s b{display:block;font-size:14.5px}.ps-s small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}.ps-s.z{opacity:.6}
 .ps-auto{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0 6px;cursor:pointer}.ps-auto span{flex:1}.ps-auto b{display:block;font-size:14.5px}.ps-auto small{display:block;color:var(--ink3);font-size:12.5px;line-height:1.45;margin-top:2px}.ps-auto input{width:20px;height:20px;accent-color:var(--c);margin-top:2px;flex:none}
 .ps-adv{display:block;margin:12px auto 0;font-size:13px}.ps-desk{max-width:640px;margin:0 0 18px}.ps-pk{display:flex;align-items:center;gap:12px;background:#FFF8E8;border:1px solid #F3E2B5;border-radius:16px;padding:13px 14px;margin:6px 0}.ps-pk span{flex:1}.ps-pk b{display:block;font-size:14.5px}.ps-pk small{display:block;color:var(--ink3);font-size:12.5px;line-height:1.45;margin-top:2px}
+/* Início (primeira entrada) no celular: o botão do passo vai para baixo do texto, sem espremer; a conversa de teste rola só quando precisa */
+@media (max-width:860px){.f3-s.now{flex-wrap:wrap}.f3-s.now>div{flex:1 1 calc(100% - 52px)}.f3-s.now>button{margin-left:44px}.f3-ms{max-height:260px;overscroll-behavior-y:auto}}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
