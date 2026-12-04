@@ -1390,7 +1390,7 @@ ul.li{padding-left:18px;font-size:13.5px;color:var(--ink2)}
 .w-ok .wtm{background:var(--ok)}.w-amber .wtm{background:#E0A82E}.w-red .wtm{background:var(--bad)}
 .cv.lmin .wtm{display:block}.cv.lmin .ci{padding:12px 0 14px}
 .bd2.grey{background:#EEF1F4;color:var(--ink3)}
-.side .nav .nb.calm,.bnav .nb.calm{background:#E0A82E}
+.side .nav .nb.calm,.bnav .nb.calm{background:var(--c)}.nb.late{background:#B3261E}
 .wbar{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:10px;margin-bottom:8px;background:var(--oksoft);color:var(--ok)}
 .wbar i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}.wbar span{flex:1;color:var(--ink2)}.wbar b{color:inherit}
 .wbar.amber{background:var(--warnsoft);color:var(--warn)}.wbar.red{background:var(--badsoft);color:var(--bad)}.wbar.off{background:#EEF1F4;color:var(--ink3)}
@@ -4284,6 +4284,39 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 @media(max-width:860px){.pd-tb{flex-direction:column;align-items:stretch}.pd-s{flex:none}.pd-ch{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.pd-ch::-webkit-scrollbar{display:none}.pd{max-width:100%;min-width:0}.pd-s{width:100%}.pd-ch .chip{flex:none}.pd-it{padding:12px 14px;gap:12px}.pd-th{width:38px;height:38px}.pd{padding-bottom:70px}}
 @media(max-width:860px){.ci2 .ci-kinds2{display:flex;width:100%}.ci2 .ci-kinds2 .ci-k{flex:1;justify-content:center;padding:9px 4px;font-size:12.5px;white-space:nowrap}.ci2 .ci-kinds2 .ci-k svg{display:none}
  .ci2 .ci-pr2{flex-wrap:nowrap}.ci2 .ci-pr2 .ci-money{flex:1 1 0;min-width:0}.ci2 .ci-mn input{width:92px}}
+.tk{max-width:1080px}.tk-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}.tk-hd h1{font-size:25px;letter-spacing:-.02em}.tk-hd .sp{flex:1}
+.tk-sc{display:inline-flex;background:#F1EBE5;border-radius:11px;padding:3px;gap:2px}.tk-sc button{border:0;background:none;padding:7px 13px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}.tk-sc button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.tk-scm{margin-bottom:12px}
+.tk-qa{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;height:46px;padding:0 14px;margin-bottom:16px}.tk-qa:focus-within{border-color:var(--c)}.tk-qa span{color:var(--c);display:flex}.tk-qa svg{width:17px;height:17px}.tk-qa input{flex:1;border:0;outline:0;font:inherit;font-size:14.5px;background:none;min-width:0}.tk-qa kbd{font:inherit;font-size:11.5px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.tk-sg{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#FFF4EE,#fff);border:1px solid #F6DCD1;border-radius:14px;padding:12px 14px;margin-bottom:12px}.tk-sg .ic,.tk-cvs .ic{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}.tk-sg .ic svg,.tk-cvs .ic svg{width:17px;height:17px}
+.tk-sg>div{flex:1;font-size:13.5px;color:var(--ink2)}.tk-sg>div b{display:block;color:var(--ink);font-size:14px}.tk-sg .btn{height:34px}.tk-sgl{margin-bottom:16px}.tk-sgl .tk-it{cursor:default}
+.tk-g{margin-bottom:16px}.tk-g h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin:0 2px 8px}.tk-g h3 i{font-style:normal;background:#F1EBE5;border-radius:99px;padding:1px 8px;letter-spacing:0;color:var(--ink2)}.tk-g h3.late{color:#B3261E}.tk-g h3.late i{background:#FDE7DD;color:#B3261E}
+.tk-ls{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tk-it{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}.tk-it:last-child{border-bottom:0}.tk-it:hover{background:#FCFAF8}
+.tk-cb{width:22px;height:22px;border-radius:7px;border:2px solid #D6CBC1;background:#fff;flex:none;cursor:pointer;position:relative;padding:0}.tk-cb:hover{border-color:var(--ok)}.tk-cb.ok{background:var(--ok);border-color:var(--ok)}.tk-cb.ok::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tk-ty{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}.tk-ty svg{width:17px;height:17px}.tk-ty.wa{background:#E6F5EE;color:#137A4B}.tk-ty.ph{background:#EEF2F8;color:#3F5B8C}.tk-ty.dc{background:#FBF3E6;color:#8A6420}.tk-ty.rp{background:#F3F1F7;color:#5A4E86}.tk-ty.ot{background:#F1EBE5;color:var(--ink2)}
+.tk-tt{flex:1;min-width:0}.tk-tt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk-tt b.late{color:#B3261E}.tk-tt small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink3);font-size:12.5px;margin-top:2px}.tk-tt small em{font-style:normal}.tk-tt small em.late{color:#B3261E;font-weight:700}
+.tk-src{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#9A3412;background:var(--tint);border-radius:6px;padding:1px 6px}.tk-src svg{width:11px;height:11px}
+.tk-wh{text-align:right;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;min-width:64px}.tk-wh small{display:block;font-weight:600;color:var(--ink3);font-size:11.5px}.tk-wh.late{color:#B3261E}
+.tk-go{border:0;background:none;color:var(--c2);font:inherit;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;min-width:120px;text-align:right}
+.tk-it.done{opacity:.5}.tk-it.done .tk-tt b{text-decoration:line-through}
+.tk-e{padding:30px;text-align:center;color:var(--ink2);background:#fff;border:1px dashed #E3D6CB;border-radius:16px;display:grid;gap:6px;justify-items:center}
+.ov.tk-ov{align-items:stretch;justify-content:flex-end;padding:0}.tk-pn{width:440px;max-width:100%;background:#fff;height:100%;display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.25);animation:tkIn .2s ease both}
+@keyframes tkIn{from{transform:translateX(30px);opacity:.5}to{transform:none;opacity:1}}
+.tk-ph{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.tk-ph b{font-size:18px}
+.tk-pc{flex:1;overflow:auto;padding:16px 22px}.tk-l{display:block;font-size:13px;font-weight:800;margin:14px 0 7px}.tk-l:first-child{margin-top:0}
+.tk-in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;height:44px;padding:0 12px;font:inherit;font-size:14.5px}.tk-in:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px rgba(232,96,63,.12)}
+.tk-chs{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.tk-chs:first-child{margin-top:0}.tk-ch{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;position:relative}.tk-ch svg{width:15px;height:15px}.tk-ch.on{border-color:var(--c);color:var(--c2);background:var(--tint)}
+.tk-dt input{position:absolute;inset:0;opacity:0;cursor:pointer}.tk-tm{width:auto;height:36px;border-radius:99px;font-size:13px;font-weight:700}.tk-tm.on{border-color:var(--c);color:var(--c2);background:var(--tint)}
+.tk-cc{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:11px;padding:8px 12px}.tk-cc>span:nth-child(2){flex:1}.tk-cc b{display:block;font-size:14.5px}.tk-cc small{color:var(--ink3);font-size:12.5px}.tk-cc .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.tk-cs{position:relative}.tk-cr{display:flex;flex-direction:column;margin-top:4px}.tk-cr button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer;display:flex;justify-content:space-between}.tk-cr button:hover{background:#F6F1EC}.tk-cr small{color:var(--ink3)}
+.tk-meta{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13.5px;color:var(--ink2)}.tk-meta b{color:var(--ink)}.tk-meta select{margin-left:6px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit}
+.tk-cvl{display:block;margin-top:16px;font-weight:700}
+.tk-pf{display:flex;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}.tk-pf .sp{flex:1}
+.tk-cvs{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #F6DCD1;border-radius:14px;padding:11px 12px;margin:8px 12px;box-shadow:0 6px 16px -10px rgba(196,74,44,.4)}.tk-cvs .ic{width:28px;height:28px;border-radius:8px}.tk-cvs .ic svg{width:15px;height:15px}
+.tk-cvs>div{flex:1;font-size:13px;color:var(--ink2)}.tk-cvs>div b{display:block;color:var(--ink);font-size:13.5px}.tk-cvs .bts{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.tk-cvs .bts .btn{height:32px}
+.tk-hc{padding:16px 20px;margin:0 0 16px}.tk-hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.tk-hh h2{font-size:16px;display:flex;align-items:center;gap:8px}.tk-hh h2 i{font-style:normal;font-size:12px;background:var(--c);color:#fff;border-radius:99px;padding:1px 8px}
+.tk-hr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.tk-hh+.tk-hr{border-top:0}
+@media(max-width:860px){.tk-pn{width:100%;animation:none}.tk-it{padding:11px 12px;gap:11px}.tk-ty{width:32px;height:32px}.tk{padding-bottom:70px}.tk-sg{padding:10px 12px}}
 /* ===== Celular, etapa 1: topo claro, "Mais" em folha, listas mais limpas ===== */
 @media (max-width:860px){
  .side:not(.adm){background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:6px 8px 6px 16px;box-shadow:none}
@@ -5270,7 +5303,7 @@ async function mpCard(host,o){
 /* ---------- casca ---------- */
 const modOn=k=>k==='metas'?(((ME.company.modules||{}).metas!==false)||gamOn()):((ME.company.modules||{})[k]!==false);
 const chOn=k=>!!((ME.company&&ME.company.channels||{})[k]);
-const NAV=[['inicio','Início'],['conversas','Conversas'],['nanda','Nanda (IA)'],['funil','Funil'],['agenda','Agenda'],['vendas','Vendas'],['produtos','Produtos e serviços'],['clientes','Clientes'],['campanhas','Campanhas'],['metas','Metas'],['automacoes','Automações'],['relatorios','Relatórios'],['equipe','Equipe'],['jornada','Jornada'],['empresa','Empresa'],['atividade','Atividade'],['config','Configurações'],['msgauto','Mensagens automáticas'],['ajuda','Central de ajuda']];
+const NAV=[['inicio','Início'],['conversas','Conversas'],['nanda','Nanda (IA)'],['funil','Funil'],['agenda','Agenda'],['vendas','Vendas'],['produtos','Produtos e serviços'],['tarefas','Tarefas'],['clientes','Clientes'],['campanhas','Campanhas'],['metas','Metas'],['automacoes','Automações'],['relatorios','Relatórios'],['equipe','Equipe'],['jornada','Jornada'],['empresa','Empresa'],['atividade','Atividade'],['config','Configurações'],['msgauto','Mensagens automáticas'],['ajuda','Central de ajuda']];
 const NI={inicio:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',conversas:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
   nanda:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   funil:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
@@ -5283,6 +5316,7 @@ const NI={inicio:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',conversa
   more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',dot:'<circle cx="12" cy="12" r="3"/>',
   'a-visao':'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>','a-jornada':'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>','a-alertas':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>','a-financeiro':'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>','a-avisos':'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2H4.500zM10 20h4"/>','a-clientes':'<path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16"/>','a-atividade':'<path d="M8 6h13M8 12h13M8 18h13"/>','a-erros':'<path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/>'};
 NI.config='<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';NI.buscar='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
+NI.tarefas='<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/>';
 NI.produtos='<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
 NI.campanhas='<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/>';
 NI.ajuda='<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8h.01"/>';
@@ -5328,9 +5362,9 @@ function gActions(){const m=['owner','manager'].includes(ME.user.role);return [
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&$('#gOpen')){e.preventDefault();gPal()}});
 /* menu do dia a dia; o resto mora em Configurações */
 const DAILY=['inicio','conversas','agenda','funil','clientes','vendas','campanhas','relatorios'];
-const DAILY_G=[['inicio','conversas','agenda'],['funil','clientes','vendas','produtos'],['campanhas','relatorios']];  // dia a dia · vender · crescer (grupos sem título, separados por espaço)
+const DAILY_G=[['inicio','conversas','agenda','tarefas'],['funil','clientes','vendas','produtos'],['campanhas','automacoes','relatorios']];  // dia a dia · vender · crescer (grupos sem título, separados por espaço)
 const mtTabOk=()=>modOn('metas')&&(isMgr()||gamOn());
-const CFG_VIEWS=['msgauto','empresa','equipe','automacoes','atividade','jornada','avisos-conta','assinatura'];
+const CFG_VIEWS=['msgauto','empresa','equipe','atividade','jornada','avisos-conta','assinatura'];
 /* Nanda no menu: estado e pausa de um toque */
 const nzHm=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 function nzUntil(n){if(!n.pause_until)return 'até alguém ligar de novo';const d=new Date(n.pause_until),t=new Date();const tm=new Date(t);tm.setDate(t.getDate()+1);
@@ -5437,7 +5471,7 @@ function cfgFlat(){return cfgGroups(CFGD).flatMap(g=>g[3].map(i=>({k:i[0],l:i[1]
 let CFGD={};
 /* Configurações com segundo menu: o menu principal recolhe em ícones e abre ao lado um menu só de ajustes */
 const CFX={keep:false,pend:null,item:null,itemView:null,open:null,loaded:false};
-const CFX_VIEWS=['config','msgauto','empresa','equipe','automacoes','atividade','jornada','avisos-conta','assinatura','nanda'];
+const CFX_VIEWS=['config','msgauto','empresa','equipe','atividade','jornada','avisos-conta','assinatura','nanda'];
 const CFX_SECS=[['nanda',null,['nz-sabe','nz-modo','nz-apr']],['store','Seu negócio',['negocio','horario']],['plug','Canais',['whatsapp','instagram','messenger','canais']],['msg','Atendimento',['automsg','qr','encerrar','automacoes']],['team','Time',['equipe']],['bag','Vendas',['catalogo','promocoes','origens','plataformas','metas','jornada']],0,['card','Sua conta',['plano','avisos','atividade','me','ajuda']]];
 function cfxOn(v){if(!ME||admOn())return false;return CFX_VIEWS.includes(v)||(CFX.keep&&['vendas','agenda','metas','ajuda'].includes(v))}
 function cfxCur(){const v=VIEW;if(CFX.item&&CFX.itemView===v)return CFX.item;
@@ -5550,7 +5584,7 @@ function admSw(){if($('#admP')){$('#admP').remove();return}const c=ME.company,on
     ADMODE.set(t==='adm');go(t==='adm'?'a-visao':'inicio')})}
 // celular: os 4 atalhos de baixo mudam com o ramo (quem trabalha com horário marcado ganha a Agenda)
 const AGENDA_SEG=['clinica','salao','studio','escola'];
-function bnavItems(allowed){const seg=(ME.company||{}).segment||'outro';return (AGENDA_SEG.includes(seg)?['inicio','conversas','agenda','funil']:['inicio','conversas','funil','vendas']).filter(allowed)}
+function bnavItems(allowed){const seg=(ME.company||{}).segment||'outro';return (AGENDA_SEG.includes(seg)?['inicio','conversas','agenda','tarefas']:['inicio','conversas','tarefas','funil']).filter(allowed)}
 // celular: o botão "Testar a Nanda" encolhe para um círculo enquanto a pessoa desce a página (Material: extended FAB)
 const nzFabFit=()=>{const f=document.getElementById('nzFab');if(!f)return;f.classList.toggle('sm',scrollY>140);const b=document.querySelector('.nz-sft');let hid=false;
   if(b&&innerWidth<=860){const r=b.getBoundingClientRect();hid=r.top<innerHeight&&r.bottom>innerHeight-170}f.classList.toggle('hid',hid)};  // nunca em cima do "Pular" / "Salvar"
@@ -5560,8 +5594,8 @@ function maisSheet(allowed,lbl){
   if($('#mshOv'))return;const u=ME.user,c=ME.company,bn=bnavItems(allowed);
   const NM={equipe:'Time',config:'Ajustes',ajuda:'Ajuda',nanda:(ME.nanda&&ME.nanda.name)||'Nanda',relatorios:'Relatórios'};
   const tile=(v,cfg)=>`<button type="button" class="${cfg?'cfg':''}" data-mv="${v}"><span>${NI[v]||NI.dot}</span>${esc(NM[v]||lbl[v]||v)}</button>`;
-  const sell=['funil','agenda','vendas','clientes','campanhas','relatorios'].filter(v=>!bn.includes(v)&&allowed(v));
-  const conf=['nanda','automacoes','equipe','config'].filter(v=>v==='config'||v==='equipe'?['owner','manager'].includes(u.role)||v==='config':allowed(v));
+  const sell=['funil','agenda','tarefas','vendas','produtos','clientes','campanhas','automacoes','relatorios'].filter(v=>!bn.includes(v)&&allowed(v));
+  const conf=['nanda','equipe','config'].filter(v=>v==='config'||v==='equipe'?['owner','manager'].includes(u.role)||v==='config':allowed(v));
   const adm=u.is_admin&&!u.impersonated_by;
   const ov=document.createElement('div');ov.className='ov msh-ov';ov.id='mshOv';
   ov.innerHTML=`<div class="msh" role="dialog" aria-modal="true" aria-label="Mais opções"><i class="msh-grab"></i>
@@ -5577,7 +5611,7 @@ function maisSheet(allowed,lbl){
 function shell(){
   const u=ME.user,c=ME.company,adm=u.is_admin,am=admOn();
   const canManage=['owner','manager'].includes(u.role);
-  const allowed=v=>(canManage||!['atividade','nanda','automacoes','relatorios','jornada','empresa','campanhas'].includes(v))&&(v!=='metas'||canManage||gamOn())&&(!['metas','jornada'].includes(v)||modOn(v));
+  const allowed=v=>!(v==='agenda'&&['loja','lancamento'].includes((ME.company||{}).segment))&&(canManage||!['atividade','nanda','automacoes','relatorios','jornada','empresa','campanhas'].includes(v))&&(v!=='metas'||canManage||gamOn())&&(!['metas','jornada'].includes(v)||modOn(v));
   const hiddenX=canManage&&(!modOn('metas')||!modOn('jornada'));
   const navBtn=(v,l)=>`<button class="nav" data-v="${v}" title="${esc(l)}">${NI[v]||NI.dot}<span class="lb">${l}</span></button>`;
   const lbl=Object.fromEntries(NAV.map(n=>[n[0],n[1]]));
@@ -5709,7 +5743,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     return `<div class="h2 hq">
    ${wa?`<button type="button" class="hq-al ${wa.tone==='warn'?'warn':''}" id="h2Fix"><i>${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</i><b>${esc(wa.title)}</b><span>${wa.tone==='warn'?'Verificar':'Resolver'}</span></button>`:''}
    <div class="hq-hi"><h1>${hi}, ${first}</h1><small>${esc(dia)}</small></div>
-   <div id="inPush"></div>
+   <div id="inPush"></div><div id="inTk"></div>
    ${Q.length?`<button type="button" class="hq-p" data-to="conversas"><span class="hq-pn"><b>${Q.length}</b><span>${Q.length===1?'cliente esperando você':'clientes esperando você'}<small class="${hum||lt?'hot':''}">${why}</small></span></span>
      ${p.closing?`<span class="hq-win">${I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}${p.closing} ${p.closing===1?'conversa fecha':'conversas fecham'} a janela do WhatsApp em até 3 h</span>`:''}
      <span class="hq-pf"><span class="hq-avs">${avs}</span><span class="hq-go">Responder ${I(ARW)}</span></span></button>`
@@ -5748,7 +5782,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
     return `<div class="h2 hd">
    ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
    <div class="hd-top"><div class="hd-hi"><span class="hd-na">N<i class="${paused||mode==='off'?'off':mode==='copilot'?'cp':''}"></i></span><div><h1>${hi}, ${first}! Que bom te ver.</h1><p>${hsub}</p></div></div><div class="hd-pd" role="group" aria-label="Período dos números">${pds}</div></div>
-   <div id="inPush"></div>
+   <div id="inPush"></div><div id="inTk"></div>
    <section class="card hd-st"><div class="hd-sh"><h2>Esperando você${Q.length?`<span class="h2-n">${Q.length}</span>`:''}</h2><small>${Q.length?'Toque em alguém para responder daqui mesmo.':`Quando alguém precisar de você, aparece aqui. A ${nm} cuida do resto.`}</small></div>
     <div class="hd-sqs">${Q.slice(0,6).map(sq).join('')}${Q.length>6?`<button type="button" class="hd-sq more" data-to="conversas"><b>+${Q.length-6}</b><small>ver todos</small></button>`:''}<button type="button" class="hd-sq all" data-to="conversas">${I('<path d="M4 6h16v10H9l-5 4z"/>')}<b>Todas as conversas</b></button></div>
     <div class="hd-pn" id="hdPn" hidden></div></section>
@@ -5793,7 +5827,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   $('#page').innerHTML=innerWidth<=860?hmMob():mgr?hmDesk():`<div class="h2">
    ${wa?`<div class="h2-alert ${wa.tone==='warn'?'warn':''}"><span class="h2-ai">${I('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}</span><div><b>${esc(wa.title)}</b><small>${esc(wa.sub)}</small></div><button type="button" class="btn" id="h2Fix">${wa.tone==='warn'?'Verificar empresa':'Resolver agora'}</button></div>`:''}
    <div class="h2-hi"><small>${esc(dia)}</small><h1>${hi}, ${first}</h1><p>${sub}</p></div>
-   <div id="inPush"></div>
+   <div id="inPush"></div><div id="inTk"></div>
    <div class="h2-g"><section class="card h2-c"><div class="h2-ch"><h2>Esperando você</h2>${Q.length?`<span class="h2-n">${Q.length}</span>`:''}<button type="button" class="lnk" data-to="conversas">Ver todas as conversas →</button></div>
      ${Q.length?Q.slice(0,5).map(row).join('')+`<div class="h2-more">${Q.length>5?`E mais ${Q.length-5}. <button type="button" class="lnk" data-to="conversas">Ver todos</button>`:`Depois ${Q.length===1?'desse':Q.length===2?'desses dois':'desses'}, ninguém está esperando. <b>A ${nm} cuida do resto.</b>`}</div>${stLine}`
       :`<div class="h2-ok"><span>${I('<path d="m5 12 5 5 9-10"/>')}</span><b>Tudo em dia</b><small>Quando um cliente pedir alguém ou esperar resposta, aparece aqui.</small></div>${stLine}`}</section>
@@ -5809,7 +5843,7 @@ async function homeV2({mgr,td,ap,rp,sm,ai,cvs}){
   if($('#h2Fix'))$('#h2Fix').onclick=()=>{EM.tab='whatsapp';go('empresa')};
   if($('#h2Stale'))$('#h2Stale').onclick=()=>{FN.f='stale';go('funil')};
   document.querySelectorAll('#page [data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq;if(k==='hot'){CV.filter='all';CV.sit='hot';return go('conversas')}if(k==='stale'){FN.pipe='vendas';FN.f='stale';return go('funil')}if(k==='back'){FN.pipe='posvenda';if(!mgr)FN.pf='mine';return go('funil')}if(k==='pay')return go('automacoes')});
-  pushNudge&&pushNudge();
+  pushNudge&&pushNudge();tkHome();
   if(mgr&&innerWidth>860)return hdWire();  // dono e gestor no computador: quadradinhos
   const top=Q[0];if(!top||innerWidth<=860)return;  // celular: o Início só resume; a sugestão da Nanda fica dentro da conversa
   const hide=()=>{$('#h2Sg')?.remove();$('#h2SgA')?.remove();const r=document.querySelector('.h2-q.top');if(r&&!r.querySelector('[data-open].btn')){r.insertAdjacentHTML('beforeend',`<button type="button" class="btn sm p h2-rb" data-open="${top.id}">Responder</button>`);r.querySelector('.h2-rb').onclick=()=>{CV.filter='all';CV.open=top.id;go('conversas')}}};
@@ -6512,11 +6546,12 @@ async function cvChat(full){
     <div class="act">
      <label class="nsw ${mode}" title="Como a Nanda atua nesta conversa. ${MODE_DESC[mode]||''}"><span>Nanda</span><select id="cvMode"><option value="" ${!c.ai_mode?'selected':''}>${MODES[CV.ai?.default_mode||'copilot']}${innerWidth<860?'':' (padrão)'}</option>${Object.entries(MODES).map(([k,v])=>`<option value="${k}" ${c.ai_mode===k?'selected':''}>${v}</option>`).join('')}</select></label>
      ${!c.assigned_to?'<button class="btn sm p" id="cvMine" '+(c.needs_human?'hidden style="display:none" ':'')+'title="A conversa passa a ser sua: você vira o responsável e recebe os avisos dela">Assumir</button>':''}
+     <button class="ib hide-m" id="cvTk" title="Criar uma tarefa com este cliente" aria-label="Criar tarefa">${NI.tarefas}</button>
      <button class="ib lbd" id="cvTr" title="Transferir para outra equipe ou pessoa" aria-label="Transferir">${svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>')}<span class="lb">Transferir</span></button>
      <button class="ib lbd hide-m" id="cvBook" title="Agendar horário" aria-label="Agendar horário">${svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<span class="lb">Agendar</span></button>
      <button class="ib lbd res hide-m ${resolved?'on':''}" id="cvRes" title="${resolved?'Resolvida · clique para reabrir':'Marcar como resolvida'}" aria-label="${resolved?'Reabrir conversa':'Marcar como resolvida'}">${IC.check}<span class="lb">${resolved?'Resolvida':'Resolver'}</span></button>
      <div class="mnw"><button class="ib" id="cvMore" title="Mais ações" aria-label="Mais ações" aria-haspopup="true">⋯</button>
-      <div class="mn hide" id="cvMn"><div class="mn-n">${Object.entries(MODES).map(([k,v])=>`<button data-md="${k}" class="${mode===k?'on':''}">Nanda ${v.toLowerCase()}${mode===k?' ✓':''}<small>${MODE_SHORT[k]}</small></button>`).join('')}</div><button data-mn="tr">Transferir</button><button data-mn="book">Agendar</button><button data-mn="res">${resolved?'Reabrir conversa':'Encerrar conversa'}</button>${mgr?'<button data-mn="q">Avaliar atendimento (IA)</button>':''}<button data-mn="pn" class="only-m">Dados do cliente</button><button data-mn="det">Detalhes completos</button></div></div>
+      <div class="mn hide" id="cvMn"><div class="mn-n">${Object.entries(MODES).map(([k,v])=>`<button data-md="${k}" class="${mode===k?'on':''}">Nanda ${v.toLowerCase()}${mode===k?' ✓':''}<small>${MODE_SHORT[k]}</small></button>`).join('')}</div><button data-mn="tr">Transferir</button><button data-mn="tk">Criar tarefa</button><button data-mn="book">Agendar</button><button data-mn="res">${resolved?'Reabrir conversa':'Encerrar conversa'}</button>${mgr?'<button data-mn="q">Avaliar atendimento (IA)</button>':''}<button data-mn="pn" class="only-m">Dados do cliente</button><button data-mn="det">Detalhes completos</button></div></div>
      <button class="ib pn-t ${CV.panel?'on':''}" id="cvPan" aria-label="Painel do cliente" title="Painel do cliente">${svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>')}</button>
     </div></div>
    ${c.needs_human?`<div class="hcard ${c.handoff_urgent?'urg':''}"><span class="hi">${c.handoff_urgent?'🚨':'🙋'}</span><div class="ht"><b>${c.handoff_urgent?'Urgente: ':''}${first} pediu para falar com alguém${c.needs_human_at?' · há '+agoShort(c.needs_human_at):''}</b><p>${c.handoff_reason?'Motivo que a Nanda anotou: '+esc(c.handoff_reason):'A Nanda passou a conversa para o time.'}${c.assigned_to&&c.assigned_to!==ME.user.id&&c.assigned_name?' Está com '+esc(c.assigned_name.split(' ')[0])+'.':''}</p></div>${!c.assigned_to?'<button type="button" class="btn sm p" id="cvTake">Assumir conversa</button>':''}<button type="button" class="lnk" id="cvGiveBack" title="A Nanda volta a atuar como antes nesta conversa">Devolver para a Nanda</button></div>`
@@ -6545,7 +6580,7 @@ async function cvChat(full){
   $('#cvPan').onclick=()=>{if(innerWidth<1200){$('.cv').classList.toggle('pn-open');return}CV.panel=!CV.panel;try{localStorage.setItem('oinanda.cvPanel2',CV.panel?'1':'0')}catch(e){}CV.fitW&&setTimeout(CV.fitW);$('.cv').classList.toggle('nopanel',!CV.panel);$('#cvPan').classList.toggle('on',CV.panel)};
   if($('#cvMode'))$('#cvMode').onchange=async e=>{try{await api('/conversations/'+CV.open+'/mode',{method:'POST',body:{mode:e.target.value||null}});cvChat(true);cvList()}catch(x){toast(x.message)}};
   if($('#cvMine'))$('#cvMine').onclick=async()=>{try{await api('/conversations/'+CV.open+'/take',{method:'POST'});toast('A conversa agora é sua.');CV.pnFor=null;cvChat(true);cvList();cvCounts()}catch(x){toast(x.message);cvList()}};
-  $('#cvTr').onclick=()=>transferModal(c);
+  $('#cvTr').onclick=()=>transferModal(c);if($('#cvTk'))$('#cvTk').onclick=()=>taskPanel({contact:c});tkSuggestIn(c);
   const doRes=async()=>{if(!resolved)return closePop(c,$('#cvRes'));await api('/conversations/'+CV.open+'/resolve',{method:'POST',body:{resolved:false}});toast('Conversa reaberta.');cvCounts();cvList();cvChat(true)};
   const doBook=()=>bookModal({contact:{id:c.id,name:c.name}},async ap=>{CV.pnFor=null;await cvChat(true);if(ap&&ap.start)confirmBook(c,ap)});
   $('#cvRes').onclick=doRes;$('#cvBook').onclick=doBook;
@@ -6553,7 +6588,7 @@ async function cvChat(full){
   document.addEventListener('click',()=>mn.classList.add('hide'),{once:true});
   mn.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{mn.classList.add('hide');try{await api('/conversations/'+CV.open+'/mode',{method:'POST',body:{mode:b.dataset.md}});toast('Nanda '+MODES[b.dataset.md].toLowerCase()+' nesta conversa.');cvChat(true);cvList()}catch(x){toast(x.message)}});
   mn.querySelectorAll('[data-mn]').forEach(b=>b.onclick=async()=>{mn.classList.add('hide');const k=b.dataset.mn;
-    if(k==='tr')transferModal(c);if(k==='pn')$('#cvPan').click();if(k==='book')doBook();if(k==='res')doRes();if(k==='det')contactDrawer(CV.open,()=>{CV.pnFor=null;cvChat(true);cvList()});
+    if(k==='tk')taskPanel({contact:c});if(k==='tr')transferModal(c);if(k==='pn')$('#cvPan').click();if(k==='book')doBook();if(k==='res')doRes();if(k==='det')contactDrawer(CV.open,()=>{CV.pnFor=null;cvChat(true);cvList()});
     if(k==='q'){toast('Avaliando o atendimento...');try{qualityModal(await api('/quality/'+CV.open,{method:'POST'}))}catch(x){toast(x.message)}}});
   if(CV.pnFor!==c.id||full)cvPanel(c);
   maybeSuggest(c,d.messages,mode);
@@ -6730,7 +6765,8 @@ let NOTIF={seen:null,t:null};
 async function pollCounts(){if(!ME)return;let n;try{n=await api('/inbox/counts')}catch(e){return}CV.counts=n;
   const badge=(v,k,t)=>document.querySelectorAll(`.side [data-v=${v}],.bnav [data-v=${v}]`).forEach(b=>{let s=b.querySelector('.nb');if(!s){s=document.createElement('span');s.className='nb';b.appendChild(s)}s.textContent=k>99?'99+':k||'';s.title=t||'';s.classList.toggle('hide',!k)});
   badge('conversas',n.need!=null?n.need:(n.transfers||[]).length+(n.human||0)+(n.waiting||0),'esperando resposta, pediram atendente ou transferidas para você');
-  document.querySelectorAll('.side [data-v=conversas] .nb,.bnav [data-v=conversas] .nb').forEach(b=>{b.classList.toggle('calm',!n.late);b.title=(n.late?n.late+(n.late===1?' passou':' passaram')+' do tempo de resposta · ':'')+b.title});
+  if(Date.now()-(NOTIF.tk||0)>60000){NOTIF.tk=Date.now();api('/tasks/count').then(r=>badge('tarefas',r.due,'tarefas para hoje ou atrasadas')).catch(()=>{})}
+  document.querySelectorAll('.side [data-v=conversas] .nb,.bnav [data-v=conversas] .nb').forEach(b=>{b.classList.toggle('calm',!n.late);b.classList.toggle('late',!!n.late);b.title=(n.late?n.late+(n.late===1?' passou':' passaram')+' do tempo de resposta · ':'')+b.title});
   if(NOTIF.unread!=null&&(n.unread||0)>NOTIF.unread&&soundOn())beep();NOTIF.unread=n.unread||0;
   NOTIF.waiting=n.waiting||0;badge('vendas',n.sales_pending||0,'vendas aguardando aprovação');
   const ids=(n.transfers||[]).map(t=>t.id);
@@ -7888,6 +7924,123 @@ async function vdmProducts(){const B=$('#vdBody');B.innerHTML='<div class="vm-ld
     B.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>productModal(all.find(p=>p.id===b.dataset.p),all));
     $('#vmImp').onclick=()=>catImport()};draw()}
 function vdReg(){if(vdMobOn())return saleModal({onDone:()=>vdView()});VD.tab='registrar';if(VIEW==='vendas'){syncUrl();sxDraw();return vdView()}return go('vendas')}  // registrar venda: no computador é uma página do menu
+/* ===== Tarefas: o que fazer e quando. A Nanda sugere retornos; nunca cria sozinha ===== */
+const TK={scope:'mine',all:null,sg:null,sgOpen:false};
+const TK_KIND={ligar:['Ligar','<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>','ph'],
+  mensagem:['Mensagem','<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>','wa'],orcamento:['Orçamento','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>','dc'],
+  retornar:['Retornar','<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>','rp'],outro:['Outro','<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/>','ot']};
+const tkDay=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const tkDiff=d=>Math.round((tkDay(d)-tkDay(new Date()))/864e5);
+const tkHM=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const tkWhen=d=>{const n=tkDiff(d);return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':n<0?`há ${-n} dias`:new Date(d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')};
+function tkAt(days,hm){const d=new Date();d.setDate(d.getDate()+days);const [h,m]=(hm||'10:00').split(':');d.setHours(+h,+m,0,0);return d}
+async function tkPage(){const mob=innerWidth<=860,mgr=isMgr();
+  $('#page').innerHTML=`<div class="tk" id="tkWrap">${mob?'':`<div class="tk-hd"><h1>Tarefas</h1>${mgr?`<div class="seg tk-sc"><button type="button" data-sc="mine">Minhas</button><button type="button" data-sc="team">Do time</button></div>`:''}<span class="sp"></span><button class="btn p" id="tkNew">+ Nova tarefa</button></div>`}
+   ${mob&&mgr?`<div class="seg tk-sc tk-scm"><button type="button" data-sc="mine">Minhas</button><button type="button" data-sc="team">Do time</button></div>`:''}
+   <form class="tk-qa" id="tkQa"><span>${svg('<path d="M12 5v14M5 12h14"/>')}</span><input id="tkQi" placeholder="${mob?'Adicionar tarefa…':'Adicionar tarefa… ex.: “ligar para a Júlia amanhã às 10h”'}" autocomplete="off" maxlength="200"><kbd>Enter</kbd></form>
+   <div id="tkSg"></div><div id="tkList"><div class="vm-ld"></div></div>
+   ${mob?`<button class="vm-fab" id="tkNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>Tarefa</span></button>`:''}</div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>{b.classList.toggle('on',b.dataset.sc===TK.scope);b.onclick=()=>{TK.scope=b.dataset.sc;tkPage()}});
+  $('#tkNew').onclick=()=>taskPanel({});
+  $('#tkQa').onsubmit=async e=>{e.preventDefault();const v=$('#tkQi').value.trim();if(!v)return;const t=await tkParse(v);$('#tkQi').value='';
+    try{await api('/tasks',{method:'POST',body:t});toast('Tarefa criada'+(t.contact_id?'':'.')+(t.contact_id?' com '+t._who+'.':''));tkLoad()}catch(err){toast(err.message)}};
+  tkLoad()}
+async function tkLoad(){const [all,sg]=await Promise.all([api('/tasks?scope='+TK.scope).catch(()=>[]),api('/tasks/suggestions').catch(()=>[])]);TK.all=all;TK.sg=sg;tkDraw();
+  NOTIF.tk=0}
+function tkRow(t,mob){const k=TK_KIND[t.kind]||TK_KIND.outro,done=!!t.done_at,late=!done&&new Date(t.due_at)<new Date(),team=TK.scope==='team';
+  const src=t.source==='nanda'?`<span class="tk-src">${svg('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/>')}Nanda</span>`:t.source==='automacao'?'<span class="tk-src">Automação</span>':'';
+  const sub=[t.contact_name?esc(t.contact_name):'',t.reason?esc(t.reason):'',team&&t.owner_name?'com '+esc(t.owner_name.split(' ')[0]):''].filter(Boolean).join(' · ');
+  return `<div class="tk-it ${done?'done':''}" data-t="${t.id}"><button type="button" class="tk-cb ${done?'ok':''}" data-ck="${t.id}" aria-label="${done?'Reabrir':'Concluir'}"></button>
+   <span class="tk-ty ${k[2]}">${svg(k[1])}</span><span class="tk-tt"><b>${esc(t.title)}</b><small>${mob?`<em class="${late?'late':''}">${done?'feito':Math.abs(tkDiff(t.due_at))<=1?tkHM(t.due_at):tkWhen(t.due_at)+' '+tkHM(t.due_at)}</em>${sub?' · ':''}`:''}${sub||(mob?'':'&nbsp;')}${src}</small></span>
+   ${mob?'':`<span class="tk-wh ${late?'late':''}">${done?'feito':`${Math.abs(tkDiff(t.due_at))>0?tkWhen(t.due_at)+'<small>'+tkHM(t.due_at)+'</small>':tkHM(t.due_at)}`}</span>
+   ${t.contact_id?`<button type="button" class="tk-go" data-cv="${t.contact_id}">Abrir conversa ›</button>`:'<span class="tk-go"></span>'}`}</div>`}
+function tkDraw(){const box=$('#tkList');if(!box)return;const mob=innerWidth<=860,all=TK.all||[];
+  const G=[['late','Atrasadas',t=>!t.done_at&&new Date(t.due_at)<new Date()&&tkDiff(t.due_at)<0],['hoje','Hoje',t=>tkDiff(t.due_at)===0&&!(t.done_at&&tkDiff(t.done_at)<0)],['amanha','Amanhã',t=>!t.done_at&&tkDiff(t.due_at)===1],['depois','Próximos dias',t=>!t.done_at&&tkDiff(t.due_at)>1]];
+  const used=new Set();const html=G.map(([k,l,f])=>{const xs=all.filter(t=>!used.has(t.id)&&f(t));xs.forEach(t=>used.add(t.id));if(!xs.length)return '';
+    return `<section class="tk-g"><h3 class="${k==='late'?'late':''}">${l}<i>${xs.length}</i></h3><div class="tk-ls">${xs.map(t=>tkRow(t,mob)).join('')}</div></section>`}).join('');
+  box.innerHTML=html||`<div class="tk-e"><b>Nada pendente.</b><span>Crie uma tarefa para não esquecer de retornar um cliente. A Nanda também sugere quem merece um retorno.</span></div>`;
+  const sg=TK.sg||[],sb=$('#tkSg');
+  sb.innerHTML=sg.length?`<div class="tk-sg"><span class="ic">${svg('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/>')}</span><div><b>A Nanda sugere ${sg.length} ${sg.length===1?'retorno':'retornos'}</b>${mob?'':'<span>Clientes que pediram para pensar ou não responderam depois do preço.</span>'}</div><button type="button" class="btn" id="tkSgV">${TK.sgOpen?'Fechar':'Ver'}</button>${mob?'':`<button type="button" class="btn p" id="tkSgA">Criar ${sg.length===1?'':'as '+sg.length}</button>`}</div>
+    ${TK.sgOpen?`<div class="tk-ls tk-sgl">${sg.map(x=>`<div class="tk-it"><span class="tk-ty rp">${svg(TK_KIND.retornar[1])}</span><span class="tk-tt"><b>${esc(x.title)}</b><small>${esc(x.contact_name)} · ${esc(x.reason)} · ${tkWhen(x.due_at)} ${tkHM(x.due_at)}</small></span><button type="button" class="btn sm p" data-sa="${x.contact_id}">Criar</button><button type="button" class="lnk" data-ss="${x.contact_id}">Agora não</button></div>`).join('')}</div>`:''}`:'';
+  if($('#tkSgV'))$('#tkSgV').onclick=()=>{TK.sgOpen=!TK.sgOpen;tkDraw()};
+  const make=async x=>api('/tasks',{method:'POST',body:{title:x.title,kind:'retornar',contact_id:x.contact_id,due_at:x.due_at,source:'nanda',reason:x.reason}});
+  if($('#tkSgA'))$('#tkSgA').onclick=async()=>{for(const x of sg)await make(x).catch(()=>{});toast(sg.length===1?'Tarefa criada.':sg.length+' tarefas criadas.');TK.sgOpen=false;tkLoad()};
+  sb.querySelectorAll('[data-sa]').forEach(b=>b.onclick=async()=>{await make(sg.find(x=>x.contact_id===b.dataset.sa));toast('Tarefa criada.');tkLoad()});
+  sb.querySelectorAll('[data-ss]').forEach(b=>b.onclick=async()=>{await api('/tasks/suggestions/skip',{method:'POST',body:{contact_id:b.dataset.ss}});tkLoad()});
+  box.querySelectorAll('[data-ck]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const t=all.find(x=>x.id===b.dataset.ck);b.classList.toggle('ok');
+    try{await api('/tasks/'+t.id,{method:'PUT',body:{done:!t.done_at}});if(!t.done_at)toast('Feito.');tkLoad()}catch(err){toast(err.message)}});
+  box.querySelectorAll('[data-cv]').forEach(b=>b.onclick=e=>{e.stopPropagation();CV.open=b.dataset.cv;go('conversas')});
+  box.querySelectorAll('[data-t]').forEach(r=>r.onclick=()=>{const t=all.find(x=>x.id===r.dataset.t);if(mob&&t.contact_id){CV.open=t.contact_id;return go('conversas')}taskPanel({task:t})})}
+/* "ligar para a Júlia amanhã às 10h" vira tarefa com data, hora, tipo e cliente */
+async function tkParse(v){let t=' '+v+' ',days=0,hm=null;const low=t.toLowerCase();
+  const B='(?=[\\s,.!?]|$)';
+  if(/\samanh[ãa](?=[\s,.!?]|$)/i.test(t)){days=1;t=t.replace(/\samanh[ãa](?=[\s,.!?]|$)/i,' ')}else if(/\shoje(?=[\s,.!?]|$)/i.test(t))t=t.replace(/\shoje(?=[\s,.!?]|$)/i,' ');
+  else{const W=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];const i=W.findIndex(w=>low.includes(w));if(i>=0){days=(i-new Date().getDay()+7)%7||7;t=t.replace(new RegExp('\\s(na |no )?'+W[i]+'(-feira)?'+B,'i'),' ')}}
+  const m=t.match(/(?:\s(?:às|as|a))?\s(\d{1,2})(?:h|:)(\d{2})?(?:h|hs|horas)?(?=[\s,.!?]|$)/i);if(m&&+m[1]<24){hm=String(m[1]).padStart(2,'0')+':'+(m[2]||'00');t=t.replace(m[0],' ')}
+  let due=tkAt(days,hm||'10:00');if(!hm&&!days&&due<new Date()){due=new Date();due.setMinutes(0,0,0);due.setHours(due.getHours()+2)}
+  const kind=/\bliga|telefon/i.test(v)?'ligar':/or[çc]amento|proposta/i.test(v)?'orcamento':/retorn/i.test(v)?'retornar':/mensag|whats|mandar|enviar/i.test(v)?'mensagem':'outro';
+  const body={title:t.replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase()),kind,due_at:due.toISOString()};
+  const nm=(v.match(/(?:\bpara\s+(?:a|o)\s+|\bpro\s+|\bpra\s+|\bcom\s+(?:a|o)?\s*)([A-ZÀ-Ú][\wÀ-ú]+)/)||[])[1];
+  if(nm){const r=await api('/tasks/contacts?q='+encodeURIComponent(nm)).catch(()=>[]);if(r.length===1){body.contact_id=r[0].id;body._who=r[0].name}}
+  return body}
+/* nova tarefa / editar: painel ao lado no computador, tela cheia no celular */
+async function taskPanel({task,contact,sug}){const t=task||{},mob=innerWidth<=860,mgr=isMgr();
+  const S={kind:t.kind||(sug?'retornar':'ligar'),contact:contact?{id:contact.id,name:contact.name,phone:contact.phone}:t.contact_id?{id:t.contact_id,name:t.contact_name}:null,
+    due:t.due_at?new Date(t.due_at):sug?new Date(sug.due_at):tkAt(1,'10:00'),owner:t.owner_id||ME.user.id};
+  const team=mgr?(await api('/team').catch(()=>[])).filter(u=>u.active!==false):[];
+  const o=document.createElement('div');o.className='ov tk-ov';o.innerHTML=`<form class="tk-pn" novalidate><div class="tk-ph"><b>${task?'Tarefa':'Nova tarefa'}</b><button type="button" class="sm-x" data-x aria-label="Fechar">×</button></div><div class="tk-pc">
+    <label class="tk-l" for="tkT">O que fazer</label><input class="tk-in" id="tkT" maxlength="200" value="${esc(t.title||(sug?sug.title:''))}" placeholder="Ex.: Ligar para falar do pacote de 10 sessões">
+    <div class="tk-chs" id="tkK">${Object.entries(TK_KIND).filter(k=>k[0]!=='outro').map(([k,v])=>`<button type="button" class="tk-ch" data-k="${k}">${svg(v[1])}${v[0]}</button>`).join('')}</div>
+    <label class="tk-l">Com quem</label><div id="tkC"></div>
+    <label class="tk-l">Quando</label><div class="tk-chs" id="tkD"></div><div class="tk-chs" id="tkH"></div>
+    <div class="tk-meta">${mgr&&team.length>1?`<label>Quem faz <select id="tkO">${team.map(u=>`<option value="${u.id}" ${u.id===S.owner?'selected':''}>${u.id===ME.user.id?'Você':esc(u.name)}</option>`).join('')}</select></label>`:'<span>Quem faz: <b>Você</b></span>'}<span>Avisa <b>15 min antes</b></span></div>
+    ${task&&t.contact_id?`<button type="button" class="lnk tk-cvl" id="tkCv">Abrir a conversa com ${esc(t.contact_name)}</button>`:''}
+   </div><div class="tk-pf">${task?'<button type="button" class="btn danger sm" id="tkDel">Apagar</button>':''}<span class="sp"></span><button type="button" class="btn" data-x>Cancelar</button><button class="btn p">${task?'Salvar':'Criar tarefa'}</button></div></form>`;
+  document.body.appendChild(o);const f=o.querySelector('form'),$$=q=>o.querySelector(q);
+  const kinds=()=>o.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===S.kind));kinds();
+  o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.kind=b.dataset.k;kinds()});
+  const cDraw=()=>{const c=S.contact;$$('#tkC').innerHTML=c?`<div class="tk-cc"><span class="av" style="background:${avc(c.name)}">${initials(c.name)}</span><span><b>${esc(c.name)}</b>${c.phone?`<small>${esc(fmtPhone?fmtPhone(c.phone):c.phone)}</small>`:''}</span>${contact||task?'':'<button type="button" class="lnk" id="tkCx">trocar</button>'}</div>`
+      :`<div class="tk-cs"><input class="tk-in" id="tkCq" placeholder="Buscar cliente pelo nome ou telefone (opcional)" autocomplete="off"><div class="tk-cr" id="tkCr"></div></div>`;
+    if($$('#tkCx'))$$('#tkCx').onclick=()=>{S.contact=null;cDraw()};
+    const q=$$('#tkCq');if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(async()=>{const r=q.value.trim().length<2?[]:await api('/tasks/contacts?q='+encodeURIComponent(q.value.trim())).catch(()=>[]);
+      $$('#tkCr').innerHTML=r.map(c=>`<button type="button" data-c="${c.id}"><b>${esc(c.name||'Sem nome')}</b><small>${esc(c.phone||'')}</small></button>`).join('');
+      $$('#tkCr').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=r.find(x=>x.id===b.dataset.c);S.contact={id:c.id,name:c.name||'Cliente',phone:c.phone};cDraw()})},250)}}};cDraw();
+  const DAYS=[['Hoje',0],['Amanhã',1],...(()=>{const d=new Date().getDay(),n=(8-d)%7||7;return n>1?[['Segunda',n]]:[]})(),['Em 1 semana',7]];
+  const dDraw=()=>{const cur=tkDiff(S.due),hm=tkHM(S.due);
+    $$('#tkD').innerHTML=DAYS.map(([l,n])=>`<button type="button" class="tk-ch ${cur===n?'on':''}" data-d="${n}">${l}</button>`).join('')+`<label class="tk-ch tk-dt ${DAYS.some(x=>x[1]===cur)?'':'on'}">${svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<span>${DAYS.some(x=>x[1]===cur)?'Escolher':new Date(S.due).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><input type="date" id="tkDd"></label>`;
+    $$('#tkH').innerHTML=['09:00','10:00','14:00','18:00'].map(h=>`<button type="button" class="tk-ch ${hm===h?'on':''}" data-h="${h}">${h}</button>`).join('')+`<label class="tk-ch tk-dt ${['09:00','10:00','14:00','18:00'].includes(hm)?'':'on'}">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>${['09:00','10:00','14:00','18:00'].includes(hm)?'Outro':hm}</span><input type="time" id="tkHm" value="${hm}"></label>`;
+    o.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.due=tkAt(+b.dataset.d,tkHM(S.due));dDraw()});
+    $$('#tkDd').onchange=e=>{if(!e.target.value)return;const [y,m,d]=e.target.value.split('-');const x=new Date(S.due);x.setFullYear(+y,+m-1,+d);S.due=x;dDraw()};
+    o.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const [h,m]=b.dataset.h.split(':');const x=new Date(S.due);x.setHours(+h,+m,0,0);S.due=x;dDraw()});
+    $$('#tkHm').onchange=e=>{if(!e.target.value)return;const [h,m]=e.target.value.split(':');const x=new Date(S.due);x.setHours(+h,+m,0,0);S.due=x;dDraw()}};dDraw();
+  const close=()=>o.remove();o.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);o.onclick=e=>{if(e.target===o)close()};
+  if($$('#tkCv'))$$('#tkCv').onclick=()=>{close();CV.open=t.contact_id;go('conversas')};
+  if($$('#tkDel'))$$('#tkDel').onclick=async()=>{if(!await sure('Apagar esta tarefa?'))return;await api('/tasks/'+t.id,{method:'DELETE'});close();toast('Tarefa apagada.');tkRefresh()};
+  setTimeout(()=>{if(!task)$$('#tkT').focus()},50);
+  f.onsubmit=async e=>{e.preventDefault();const title=$$('#tkT').value.trim();if(!title){$$('#tkT').focus();return toast('Escreva o que fazer.')}
+    const owner=$$('#tkO')?$$('#tkO').value:null;
+    try{if(task)await api('/tasks/'+t.id,{method:'PUT',body:{title,kind:S.kind,due_at:S.due.toISOString(),...(owner?{owner_id:owner}:{})}});
+      else await api('/tasks',{method:'POST',body:{title,kind:S.kind,contact_id:S.contact?S.contact.id:null,due_at:S.due.toISOString(),source:sug?'nanda':'manual',reason:sug?sug.reason:'',...(owner?{owner_id:owner}:{})}});
+      close();toast(task?'Tarefa salva.':'Tarefa criada para '+tkWhen(S.due)+' às '+tkHM(S.due)+'.');tkRefresh();if(CV.open)tkSuggestIn({id:CV.open})}catch(err){toast(err.message)}}}
+function tkRefresh(){NOTIF.tk=0;pollCounts&&pollCounts();if(VIEW==='tarefas')tkLoad();if($('#inTk'))tkHome()}
+/* na conversa: a Nanda propõe o retorno quando o cliente pediu para pensar ou sumiu depois do preço */
+async function tkSuggestIn(c){document.querySelectorAll('.tk-cvs').forEach(x=>x.remove());const cmp=$('#cvCmp');if(!cmp||!c||!c.id)return;
+  const r=await api('/tasks/suggestions?contact_id='+c.id).catch(()=>[]);const x=r[0];if(!x||CV.open!==c.id||!$('#cvCmp'))return;
+  const el=document.createElement('div');el.className='tk-cvs';const dn=tkWhen(x.due_at);
+  el.innerHTML=`<span class="ic">${svg('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/>')}</span><div><b>Retornar ${x.days===1?'amanhã':'em '+x.days+' dias'}?</b><span>${x.reason==='pediu para pensar'?'Ele pediu para pensar. Um retorno mantém a conversa viva.':'Não respondeu depois do preço.'}</span>
+    <div class="bts"><button type="button" class="btn sm p" data-y>Criar para ${dn} ${tkHM(x.due_at)}</button><button type="button" class="lnk" data-e>Ajustar</button><button type="button" class="lnk" data-n>Agora não</button></div></div>`;
+  $('#cvCmp').parentNode.insertBefore(el,$('#cvCmp'));
+  el.querySelector('[data-y]').onclick=async()=>{await api('/tasks',{method:'POST',body:{title:x.title,kind:'retornar',contact_id:x.contact_id,due_at:x.due_at,source:'nanda',reason:x.reason}});el.remove();toast('Tarefa criada para '+dn+' às '+tkHM(x.due_at)+'.');tkRefresh()};
+  el.querySelector('[data-e]').onclick=()=>{el.remove();taskPanel({contact:{id:x.contact_id,name:x.contact_name},sug:x})};
+  el.querySelector('[data-n]').onclick=async()=>{el.remove();await api('/tasks/suggestions/skip',{method:'POST',body:{contact_id:x.contact_id}}).catch(()=>{})}}
+/* Início: o que vence hoje e o que está atrasado */
+async function tkHome(){const box=$('#inTk');if(!box)return;const all=await api('/tasks?scope=mine').catch(()=>null);if(!all||!$('#inTk'))return;
+  const xs=all.filter(t=>!t.done_at&&tkDiff(t.due_at)<=0);if(!xs.length){box.innerHTML='';return}
+  box.innerHTML=`<section class="card tk-hc"><div class="tk-hh"><h2>Para hoje<i>${xs.length}</i></h2><button type="button" class="lnk" data-to="tarefas">Ver todas →</button></div>${xs.slice(0,4).map(t=>{const late=new Date(t.due_at)<new Date()&&tkDiff(t.due_at)<0;
+    return `<div class="tk-hr"><button type="button" class="tk-cb" data-hk="${t.id}" aria-label="Concluir"></button><span class="tk-tt"><b class="${late?'late':''}">${esc(t.title)}${t.contact_name&&!t.title.includes(t.contact_name.split(' ')[0])?' · '+esc(t.contact_name.split(' ')[0]):''}</b><small>${late?'atrasada · '+tkWhen(t.due_at)+' '+tkHM(t.due_at):tkHM(t.due_at)}</small></span>${t.contact_id?`<button type="button" class="lnk" data-hc="${t.contact_id}">Abrir</button>`:''}</div>`}).join('')}</section>`;
+  box.querySelector('[data-to]').onclick=()=>go('tarefas');
+  box.querySelectorAll('[data-hk]').forEach(b=>b.onclick=async()=>{b.classList.add('ok');await api('/tasks/'+b.dataset.hk,{method:'PUT',body:{done:true}}).catch(()=>{});toast('Feito.');tkRefresh()});
+  box.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{CV.open=b.dataset.hc;go('conversas')})}
 /* Produtos e serviços: página própria, item do menu. É de onde a Nanda tira os preços */
 const PD={q:''};
 const PD_IC={servico:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',produto:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -10299,6 +10452,7 @@ const VIEWS={
  metas:()=>mtView(),
  vendas:()=>vdView(),
  produtos:()=>{VD.tab='produtos';return vdView()},
+ tarefas:()=>tkPage(),
  clientes:()=>clView(),
  async automacoes(){
   const [d,tpls,aps]=await Promise.all([api('/automations'),api('/templates'),api('/products').catch(()=>[])]);
@@ -10825,7 +10979,7 @@ const VIEWS={
    <div id="suHome"></div>
    <div id="inPush"></div><div id="inMeta"></div>
    ${num&&!nowK.some(k=>k[1]&&k[4]!=='b')&&!(td||[]).some(x=>x.tone==='bad')?`<section class="hn-ok"><span>✓</span><div><b>Tudo em dia</b><small>Nenhum cliente esperando resposta.${upcoming.length?` Ainda ${upcoming.length===1?'tem 1 horário':'tem '+upcoming.length+' horários'} hoje.`:''}</small></div></section>`:num&&nowK.some(k=>k[1])?`<section class="hn-now">${nowK.map(k=>`<button class="hn-k ${k[1]?k[4]:'calm'}" data-to="${k[5]}"><span class="hn-ki">${I(IC2[k[0]])}</span><span class="hn-kt">${k[1]?`<b>${k[1]}</b><small>${k[2]}</small>`:`<small class="z">${k[3]}</small>`}</span>${k[1]?`<em>${I(IC2.arrow)}</em>`:''}</button>`).join('')}</section>`:''}
-   <div class="hn-grid"><div class="hn-main">
+   <div class="hn-grid"><div class="hn-main"><div id="inTk"></div>
     ${td&&td.length?`<section class="card hn-c"><div class="hn-ch"><h3>Precisa de você</h3><span class="hn-n">${td.length}</span></div><div class="hn-td">${td.slice(0,4).map((x,i)=>`<button type="button" class="hn-ti ${x.tone}" data-td="${i}"><i>${tdIc[x.k]||'•'}</i><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><em>${esc(x.cta)}</em></button>`).join('')}</div>${td.length>4?`<p class="hint" style="margin:10px 0 0">+${td.length-4} ${td.length-4===1?'item':'itens'} abaixo da linha. Resolva os primeiros e eles aparecem aqui.</p>`:''}</section>`:''}
     <section class="card hn-c"><div class="hn-ch"><h3>Agenda de hoje</h3><button class="lnk" data-to="agenda">Abrir agenda</button></div>
      ${apps.length?(()=>{const lim=new Date(Date.now()-30*6e4),past=apps.filter(a=>new Date(a.start)<lim),fut=apps.filter(a=>new Date(a.start)>=lim);
@@ -10848,7 +11002,7 @@ const VIEWS={
   if($('#hnMode'))$('#hnMode').onclick=()=>go('nanda');
   document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{CV.filter='all';CV.kind='';CV.origin='';CV.open=b.dataset.cv;go('conversas')});
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>steps[+b.dataset.st][6]());
-  document.querySelectorAll('#page [data-to]').forEach(b=>b.onclick=()=>{if(b.dataset.to==='ajuda')HP.art=null;go(b.dataset.to)});
+  document.querySelectorAll('#page [data-to]').forEach(b=>b.onclick=()=>{if(b.dataset.to==='ajuda')HP.art=null;go(b.dataset.to)});tkHome();
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>b.dataset.q==='venda'?saleModal({onDone:()=>VIEWS.inicio()}):go('agenda').then(()=>bookModal({},()=>VIEWS.agenda())));
   document.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const x=td[+b.dataset.td];if(x.to==='conversas'){CV.filter=x.filter||'all';CV.kind='';CV.origin='';CV.open=null}if(x.to==='funil')FN.f=x.filter||'all';go(x.to)});
   inicioMeta();suHome();
