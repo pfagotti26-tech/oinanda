@@ -284,7 +284,6 @@ def gerar(slug, n, base):
     s = re.sub(r'(<h1>).*?(</h1>)', lambda m: m.group(1) + n['h1'] + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'(<header class="hero"><div class="wrap">\s*<span class="badge"><i>.*?</i>)[^<]*', lambda m: m.group(1) + E(n['badge']), s, count=1, flags=re.S)
     s = re.sub(r'(<header class="hero">.*?<p class="lead">).*?(</p>)', lambda m: m.group(1) + E(n['lead']) + m.group(2), s, count=1, flags=re.S)
-    sub('Conversa de exemplo. Escolha o seu tipo de negócio acima.', 'Conversa de exemplo.')
     sub("const K=Object.keys(N);", DEMOS + "const K=Object.keys(N);")
     sub("play('clinica');", f"auto=false;play('{n['demo']}');")
     sub('\n<section id="como">', secoes(slug, n) + '\n<section id="como">')
