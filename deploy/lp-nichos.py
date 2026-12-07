@@ -321,3 +321,5 @@ if __name__ == '__main__':
     base = open(os.path.join(ROOT, 'site', 'index.html')).read()
     for slug, n in NICHOS.items():
         print(f'site/{slug}/index.html', gerar(slug, n, base), 'bytes')
+    # canônico, dados estruturados, sitemap e robots ficam sempre em dia com as páginas
+    import runpy; runpy.run_path(os.path.join(ROOT, 'deploy', 'seo.py'), run_name='__main__')
