@@ -24,6 +24,7 @@ class Acq(BaseModel):
     ref: str = Field(default='', max_length=200)      # site que mandou a pessoa
     gclid: str = Field(default='', max_length=200)
     fbclid: str = Field(default='', max_length=300)
+    ga: str = Field(default='', max_length=40)        # identificador do Google Analytics (só vem do site quando a pessoa aceitou os cookies); não é guardado
 Signup.model_rebuild()
 class Login(BaseModel):
     email: EmailStr

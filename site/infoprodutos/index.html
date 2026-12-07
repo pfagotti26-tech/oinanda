@@ -331,7 +331,12 @@ footer.ft .wrap{display:block}
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 window.oiTrack=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
 window.oiGA=function(){if(window.oiGAon)return;window.oiGAon=1;gtag('js',new Date());gtag('config','G-R0DJQRKMH0');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-R0DJQRKMH0';document.head.appendChild(s)};
-try{if(localStorage.getItem('oi_ck')==='1')oiGA()}catch(e){}
+/* Pixel da Meta: mesma regra, só depois do aceite */
+window.OI_FB='';
+window.oiFB=function(n,p){try{if(window.fbq)fbq('track',n,p||{})}catch(e){}};
+window.oiFBload=function(){if(!OI_FB||window.fbq)return;var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};f.push=f;f.loaded=!0;f.version='2.0';f.queue=[];window._fbq=f;
+ var s=document.createElement('script');s.async=1;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);fbq('init',OI_FB);fbq('track','PageView')};
+try{if(localStorage.getItem('oi_ck')==='1'){oiGA();oiFBload()}}catch(e){}
 </script>
 <style id="nx">
 .nx-dor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -693,11 +698,19 @@ if($('#cx')){$('#cxN').value=2;cxSeg(typeof cur!=='undefined'&&CX[cur]?cur:'clin
 <div class="ck" id="ck" hidden><p>Usamos cookies para medir as visitas e melhorar o site. <a href="/privacidade/#cookies">Saiba mais</a></p><div><button type="button" class="ck-n" data-ck="0">Recusar</button><button type="button" class="ck-y" data-ck="1">Aceitar</button></div></div>
 <script>
 (function(){var b=document.getElementById('ck'),v=null;try{v=localStorage.getItem('oi_ck')}catch(e){}if(v===null)b.hidden=false;
-b.querySelectorAll('[data-ck]').forEach(function(x){x.onclick=function(){var k=x.dataset.ck;try{localStorage.setItem('oi_ck',k)}catch(e){}b.hidden=true;if(k==='1')oiGA()}});
+b.querySelectorAll('[data-ck]').forEach(function(x){x.onclick=function(){var k=x.dataset.ck;try{localStorage.setItem('oi_ck',k)}catch(e){}b.hidden=true;if(k==='1'){oiGA();oiFBload()}}});
 /* cliques que importam: começar o teste grátis e falar no WhatsApp */
+/* de onde a pessoa veio (anúncio, campanha) fica guardado só nesta visita e segue no link de cadastro */
+var SRC=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
+try{var q=new URLSearchParams(location.search),o={};SRC.forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});if(Object.keys(o).length)sessionStorage.setItem('oi_src',JSON.stringify(o))}catch(e){}
+function cad(a,lp){try{var u=new URL(a.href),o={};try{o=JSON.parse(sessionStorage.getItem('oi_src')||'{}')}catch(e){}
+ Object.keys(o).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,o[k])});if(!u.searchParams.has('lp'))u.searchParams.set('lp',lp);
+ /* identificador do Analytics só com os cookies aceitos: liga o cadastro feito no sistema à visita do site */
+ var ok=null;try{ok=localStorage.getItem('oi_ck')}catch(e){}var m=ok==='1'&&document.cookie.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/);if(m)u.searchParams.set('ga',m[1]);
+ a.href=u.toString()}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';var lp=location.pathname.split('/')[1]||'principal';
- if(h.indexOf('app.oinanda.com.br/cadastro')>-1)oiTrack('teste_gratis_clique',{lp:lp,texto:(a.textContent||'').trim().slice(0,40)});
- else if(h.indexOf('wa.me/')>-1)oiTrack('whatsapp_clique',{lp:lp})},true)})();
+ if(h.indexOf('app.oinanda.com.br/cadastro')>-1){cad(a,lp);oiTrack('teste_gratis_clique',{lp:lp,texto:(a.textContent||'').trim().slice(0,40)});oiFB('Lead',{content_name:lp})}
+ else if(h.indexOf('wa.me/')>-1){oiTrack('whatsapp_clique',{lp:lp});oiFB('Contact',{content_name:lp})}},true)})();
 </script>
 <script>
 (()=>{const q=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],ex=new URLSearchParams({segmento:'lancamento',lp:'infoprodutos'});
@@ -708,7 +721,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando...';
   try{const r=await fetch('/api/site/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name').trim(),phone:d.get('phone'),segment:'lancamento',consent:true,source:'lp-infoprodutos '+[...ex].filter(([k])=>k.startsWith('utm')||k.endsWith('clid')).map(([k,v])=>k+'='+v).join('&'),website:d.get('website')||''})});
    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Não deu para enviar. Tente de novo.');
-   window.oiTrack&&oiTrack('generate_lead',{lp:'infoprodutos',segmento:'lancamento'});
+   window.oiTrack&&oiTrack('generate_lead',{lp:'infoprodutos',segmento:'lancamento'});window.oiFB&&oiFB('Lead',{content_name:'infoprodutos',content_category:'formulario'});
    f.outerHTML='<div class="ok">Recebido! Uma pessoa do time te chama no WhatsApp no horário comercial. Se preferir agora, <a href="https://wa.me/5511939425660">chame a Nanda</a>.</div>'}
   catch(x){b.disabled=false;b.textContent='Quero que me chamem';er.textContent=x.message}}})();
 </script></body>

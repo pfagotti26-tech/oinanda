@@ -283,7 +283,7 @@ async def create_account(request, response, *, name, email, company, segment, ph
           'wa_optin': {'on': wa_optin, 'at': now(), 'ip': client_ip(request), 'text': 'Quero receber pelo WhatsApp os avisos da minha conta e dicas para vender mais.'},
           'modules': {'metas': False, 'jornada': False}, 'channels': {},
           'terms': {'at': now(), 'ip': client_ip(request), 'version': TERMS_VERSION},
-          **({'acq': {k: v for k, v in acq.items() if v}} if acq and any(acq.values()) else {})}  # de onde veio (UTM e página do site); conta nova começa enxuta; liga em Empresa › Recursos extras e Mais canais
+          **({'acq': {k: v for k, v in acq.items() if v and k != 'ga'}} if acq and any(v for k, v in acq.items() if k != 'ga') else {})}  # de onde veio (UTM e página do site); conta nova começa enxuta; liga em Empresa › Recursos extras e Mais canais
     user = {'id': uid(), 'company_id': co['id'], 'name': name.strip(), 'email': email, 'role': 'owner', 'active': True,
             'password_hash': hash_password(password or secrets.token_urlsafe(32)), 'auth_version': 0, 'created_at': now(), 'last_login_at': now()}
     if google_sub: user.update(google_sub=google_sub, no_password=not password)
@@ -295,6 +295,8 @@ async def create_account(request, response, *, name, email, company, segment, ph
     import mailer
     from push import later
     later(mailer.send_welcome(user, co))
+    import conversions
+    later(conversions.signup(co, acq, 'google' if google_sub else 'email'))  # cadastro como conversão no Google Analytics (servidor, sem cookie no sistema)
     return user, co
 
 @app.post('/api/auth/signup')
