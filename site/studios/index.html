@@ -332,7 +332,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 window.oiTrack=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
 window.oiGA=function(){if(window.oiGAon)return;window.oiGAon=1;gtag('js',new Date());gtag('config','G-R0DJQRKMH0');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-R0DJQRKMH0';document.head.appendChild(s)};
 /* Pixel da Meta: mesma regra, só depois do aceite */
-window.OI_FB='';
+window.OI_FB='1060786680378642';
 window.oiFB=function(n,p){try{if(window.fbq)fbq('track',n,p||{})}catch(e){}};
 window.oiFBload=function(){if(!OI_FB||window.fbq)return;var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};f.push=f;f.loaded=!0;f.version='2.0';f.queue=[];window._fbq=f;
  var s=document.createElement('script');s.async=1;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);fbq('init',OI_FB);fbq('track','PageView')};
