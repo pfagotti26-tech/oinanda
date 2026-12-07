@@ -266,6 +266,22 @@ def leadjs(seg, slug):
   catch(x){{b.disabled=false;b.textContent='Quero que me chamem';er.textContent=x.message}}}}}})();
 </script>'''
 
+# conversa no celular do topo, por ramo (nomes fictícios)
+PH = {
+ 'clinica': ('Clínica Bella','CB',[('me','Oi! Quanto custa a limpeza de pele?','22:47'),('it','Oi, Helena! A limpeza de pele é R$ 180 e leva uns 60 minutos. Tenho sábado às 9h ou 10h30. Qual fica melhor?','22:47'),('me','10h30!','22:48'),('it','Marcado: sábado, 10h30. Te lembro na sexta.','22:48')]),
+ 'salao': ('Bella Hair','BH',[('me','Oi! Tem horário pra escova amanhã?','21:12'),('it','Oi, Bruna! Tenho amanhã às 14h e às 16h. A escova sai por R$ 70. Qual prefere?','21:12'),('me','16h!','21:13'),('it','Marcado: amanhã, 16h. Te lembro de manhã.','21:13')]),
+ 'studio': ('Studio Movimento','SM',[('me','Quanto é o pilates 2x por semana?','20:31'),('it','Oi, Carla! O plano 2x por semana é R$ 280 por mês. Quer fazer uma aula experimental grátis?','20:31'),('me','Quero!','20:32'),('it','Tenho quinta às 7h ou às 18h. Qual fica melhor?','20:32')]),
+ 'imob': ('Lar Imóveis','LI',[('me','O apê da Rua das Flores ainda está disponível?','23:02'),('it','Está sim, Rafael! 2 quartos, R$ 2.300 + condomínio. Quer visitar?','23:02'),('me','Amanhã dá?','23:03'),('it','Dá sim! O corretor vai te chamar agora para combinar o horário.','23:03')]),
+ 'loja': ('Loja Aurora','LA',[('me','Tem o vestido azul no M?','22:15'),('it','Tem sim, Juliana! Sai por R$ 189 e chega amanhã. Quer que eu separe?','22:15'),('me','Quero!','22:16'),('it','Separado! Te mando o link de pagamento agora.','22:16')]),
+ 'info': ('Método Leve','ML',[('me','O curso tem certificado?','00:40'),('it','Tem sim, Patrícia! São 8 módulos, acesso por 1 ano e certificado. Sai por R$ 497, à vista ou parcelado no cartão.','00:40'),('me','Como faço pra comprar?','00:41'),('it','Te mando o link agora. Qualquer dúvida, é só chamar.','00:41')]),
+}
+def phone(k):
+    n,ini,ms=PH[k]
+    c=''.join(f'<p class="{d}">{t}<i>{h}{" ✓✓" if d=="me" else ""}</i></p>' for d,t,h in ms)
+    return (f'<div class="ph"><div class="ph-s"><span>9:41</span><i></i></div><div class="ph-h"><span class="bk">‹</span><span class="pa">{ini}</span><span><b>{n}</b><small>online</small></span></div>'
+            f'<div class="ph-c"><span class="dt">Hoje</span>{c}</div><div class="ph-f"><span>Mensagem</span></div></div><!--/ph-->')
+
+
 def gerar(slug, n, base):
     s = base
     def sub(old, new, count=1):
@@ -285,6 +301,7 @@ def gerar(slug, n, base):
     s = re.sub(r'(<header class="hero"><div class="wrap">\s*<span class="badge"><i>.*?</i>)[^<]*', lambda m: m.group(1) + E(n['badge']), s, count=1, flags=re.S)
     s = re.sub(r'(<header class="hero">.*?<p class="lead">).*?(</p>)', lambda m: m.group(1) + E(n['lead']) + m.group(2), s, count=1, flags=re.S)
     sub("const K=Object.keys(N);", DEMOS + "const K=Object.keys(N);")
+    s = re.sub(r'<div class="ph">.*?<!--/ph-->', lambda m: phone(n['demo']), s, count=1, flags=re.S)
     sub("play('clinica');", f"auto=false;play('{n['demo']}');")
     sub('\n<section id="como">', secoes(slug, n) + '\n<section id="como">')
     sub('\n<section class="fin">', LEAD + '\n<section class="fin">')
