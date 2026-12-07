@@ -95,6 +95,12 @@ def main():
     today = date.today().isoformat()
     urls = ''.join(f'  <url><loc>{BASE}/{path}</loc><lastmod>{today}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>\n'
                    for path, _, pr, cf in PAGES)
+    # blog (gerado por deploy/blog.py): índice e cada artigo, com a data de atualização de cada um
+    pj = SITE / 'blog' / 'posts.json'
+    if pj.exists():
+        posts = json.loads(pj.read_text())
+        urls += f'  <url><loc>{BASE}/blog/</loc><lastmod>{max([p["atualizado"] for p in posts] or [today])}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n'
+        urls += ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{p["atualizado"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n' for p in posts)
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     (SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /l/\n\nSitemap: %s/sitemap.xml\n' % BASE)
