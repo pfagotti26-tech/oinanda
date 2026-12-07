@@ -320,7 +320,19 @@ footer.ft .wrap{display:block}
 .ft-l{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 @media(max-width:980px){.ft-g{grid-template-columns:1fr 1fr}.ft-b{grid-column:1/-1}}
 @media(max-width:520px){footer.ft{padding-block:40px 24px}.ft-g{gap:28px 18px}}
+
+.ck{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:60;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px -24px rgba(23,33,43,.45);display:flex;flex-direction:column;gap:10px}
+.ck p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}.ck a{color:var(--ink);font-weight:700}
+.ck div{display:flex;gap:8px;justify-content:flex-end}.ck button{font:inherit;font-size:13.5px;font-weight:800;border-radius:10px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2)}.ck .ck-y{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:520px){.ck{left:12px;right:84px;bottom:12px;max-width:none;padding:12px 14px}}
 </style>
+<script>
+/* Google Analytics só carrega depois que a pessoa aceita os cookies de medição (ver /privacidade/#cookies) */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+window.oiTrack=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
+window.oiGA=function(){if(window.oiGAon)return;window.oiGAon=1;gtag('js',new Date());gtag('config','G-R0DJQRKMH0');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-R0DJQRKMH0';document.head.appendChild(s)};
+try{if(localStorage.getItem('oi_ck')==='1')oiGA()}catch(e){}
+</script>
 <style id="nx">
 .nx-dor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nx-d{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
@@ -674,6 +686,15 @@ function cxCalc(){const v=+$('#cxV').value||0,n=+$('#cxN').value||0,m=v*n*4.3;$(
 function cxSeg(k){if(!$('#cx')||cxTouched||!CX||!CX[k])return;$('#cxV').value=CX[k][0];$('#cxS').textContent='ex.: '+CX[k][1];cxCalc()}
 if($('#cx')){$('#cxN').value=2;cxSeg(typeof cur!=='undefined'&&CX[cur]?cur:'clinica');['cxV','cxN'].forEach(id=>$('#'+id).addEventListener('input',()=>{cxTouched=true;cxCalc()}));}
 </script>
+<div class="ck" id="ck" hidden><p>Usamos cookies para medir as visitas e melhorar o site. <a href="/privacidade/#cookies">Saiba mais</a></p><div><button type="button" class="ck-n" data-ck="0">Recusar</button><button type="button" class="ck-y" data-ck="1">Aceitar</button></div></div>
+<script>
+(function(){var b=document.getElementById('ck'),v=null;try{v=localStorage.getItem('oi_ck')}catch(e){}if(v===null)b.hidden=false;
+b.querySelectorAll('[data-ck]').forEach(function(x){x.onclick=function(){var k=x.dataset.ck;try{localStorage.setItem('oi_ck',k)}catch(e){}b.hidden=true;if(k==='1')oiGA()}});
+/* cliques que importam: começar o teste grátis e falar no WhatsApp */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';var lp=location.pathname.split('/')[1]||'principal';
+ if(h.indexOf('app.oinanda.com.br/cadastro')>-1)oiTrack('teste_gratis_clique',{lp:lp,texto:(a.textContent||'').trim().slice(0,40)});
+ else if(h.indexOf('wa.me/')>-1)oiTrack('whatsapp_clique',{lp:lp})},true)})();
+</script>
 <script>
 (()=>{const q=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],ex=new URLSearchParams({segmento:'loja',lp:'lojas'});
  keep.forEach(k=>{if(q.get(k))ex.set(k,q.get(k))});if(!q.get('utm_source'))ex.set('utm_source','site');if(!q.get('utm_campaign'))ex.set('utm_campaign','lp-lojas');
@@ -683,6 +704,7 @@ if($('#cx')){$('#cxN').value=2;cxSeg(typeof cur!=='undefined'&&CX[cur]?cur:'clin
   const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando...';
   try{const r=await fetch('/api/site/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name').trim(),phone:d.get('phone'),segment:'loja',consent:true,source:'lp-lojas '+[...ex].filter(([k])=>k.startsWith('utm')||k.endsWith('clid')).map(([k,v])=>k+'='+v).join('&'),website:d.get('website')||''})});
    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Não deu para enviar. Tente de novo.');
+   window.oiTrack&&oiTrack('generate_lead',{lp:'lojas',segmento:'loja'});
    f.outerHTML='<div class="ok">Recebido! Uma pessoa do time te chama no WhatsApp no horário comercial. Se preferir agora, <a href="https://wa.me/5511939425660">chame a Nanda</a>.</div>'}
   catch(x){b.disabled=false;b.textContent='Quero que me chamem';er.textContent=x.message}}})();
 </script></body>
