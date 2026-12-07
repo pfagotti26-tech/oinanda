@@ -1,7 +1,10 @@
-import json, re, runpy, shutil
+import json, re, runpy
 from pathlib import Path
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+# no servidor os testes rodam dentro do contêiner, só com o backend: o gerador do site fica de fora
+pytestmark = pytest.mark.skipif(not (ROOT / 'deploy' / 'blog.py').exists(), reason='gerador do site não está neste ambiente')
 
 
 def test_blog_gera_paginas_com_dados_estruturados_e_fila(tmp_path, monkeypatch):
