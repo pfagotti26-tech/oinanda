@@ -180,11 +180,49 @@ def reply(a):
     return a['modelos'][0] if a.get('modelos') else 'Oi! Atendemos sim 😊 Tenho horário hoje às 16h ou amanhã às 10h. Qual fica melhor?'
 
 
+CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
+
+
+def scene(a):
+    """Cena de cada capa: um pedaço de tela do dia a dia daquele ramo (guias) ou do formato (satélites), para nenhuma capa repetir."""
+    t, r = a['tipo'], a['ramo']
+    if t == 'modelos':
+        n = len(a.get('modelos') or [])
+        return (f'<div class="sn sn-mod"><div class="stw"><div class="stk b2"></div><div class="stk b1"></div><div class="stk"><span class="stl">Modelo 1</span><i></i><i></i><i class="s"></i><em>{ICONS["copy"]}Copiar</em></div></div>'
+                f'<div class="big"><b>{n}</b><span>mensagens<br>prontas</span></div></div>')
+    if t == 'resposta':
+        q = a.get('pergunta') or ASK[r]
+        return (f'<div class="sn sn-q"><div class="qb">{esc(q)}</div><div class="qs">Visto às 21:04 <em>✓✓</em></div>'
+                f'<div class="qt"><span></span><span></span><span></span></div></div>')
+    if r == 'clinicas':
+        rows = [('09:00', 'Avaliação · Ana', 'ok', 'Confirmado'), ('10:00', 'Limpeza de pele · Júlia', 'ok', 'Confirmado'), ('11:00', 'Horário livre', 'free', 'Encaixar'), ('14:00', 'Botox · Carla', 'wait', 'Aguardando')]
+        li = ''.join(f'<li class="{c}"><time>{h}</time><span>{esc(n)}</span><em>{esc(st)}</em></li>' for h, n, c, st in rows)
+        return f'<div class="sn sn-ag"><div class="pn"><b>Agenda · quinta</b><ul>{li}</ul></div></div>'
+    if r == 'saloes':
+        cells = ''.join(f'<span>{h}</span>' for h in ['9h', '10h', '11h', '13h', '14h', '15h', '16h', '17h'])
+        return f'<div class="sn sn-sl"><div class="pn"><b>Sábado <small>lotado</small></b><div class="gd">{cells}</div><div class="wl">{ICONS["clock"]}3 na lista de espera</div></div></div>'
+    if r == 'studios':
+        st = [('Pediu informação', 'd'), ('Aula experimental', 'd'), ('Matrícula', 'n')]
+        li = ''.join(f'<li class="{c}"><i>{CHK}</i><span>{esc(x)}</span></li>' for x, c in st)
+        return f'<div class="sn sn-st"><div class="pn"><b>Mariana · Pilates</b><ol>{li}</ol><div class="pl">Plano 2x por semana</div></div></div>'
+    if r == 'imobiliarias':
+        return ('<div class="sn sn-im"><div class="pn"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+                f'{RAMOS[r][3]}</svg><span>4 leads novos</span></div><b>Apê 2 quartos · Pinheiros</b><small>R$ 680 mil · 68 m²</small><div class="vs">{CHK}Visita sábado, 10h</div></div></div>')
+    if r == 'lojas':
+        sz = ''.join(f'<span class="{"on" if z == "M" else ""}">{z}</span>' for z in ['P', 'M', 'G', 'GG'])
+        return ('<div class="sn sn-lj"><div class="pn"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+                f'{RAMOS[r][3]}</svg></div><div class="pi"><b>Vestido midi</b><small>R$ 189 · 3x sem juros</small><div class="sz">{sz}</div><div class="ok">{CHK}Pedido confirmado</div></div></div></div>')
+    if r == 'infoprodutos':
+        return ('<div class="sn sn-px"><div class="pn"><small>Curso Método Leve</small><b>Pix gerado · R$ 497</b>'
+                f'<div class="pw">{ICONS["clock"]}Aguardando pagamento · há 12 min</div><div class="bar"><i></i></div><div class="ok">{CHK}Pago depois do lembrete</div></div></div>')
+    nt = [('Ana', 'Oi! Vocês atendem hoje?', '3 h'), ('Rafael', 'Quanto custa?', '5 h'), ('Bia', 'Tem horário amanhã?', 'ontem')]
+    li = ''.join(f'<li><span class="av2">{n[0]}</span><div><b>{n}</b><small>{esc(m)}</small></div><em>{w}</em></li>' for n, m, w in nt)
+    return f'<div class="sn sn-nt"><div class="pn"><b>Sem resposta <small>3</small></b><ul>{li}</ul></div></div>'
+
+
 def cover(a, size=''):
-    nome, _, cor, ico = RAMOS[a['ramo']]
-    return (f'<div class="cv {size}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>'
-            f'<svg class="cvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ico}</svg>'
-            f'<div class="cvc"><div class="m i">{esc(ASK[a["ramo"]])}</div><div class="m o">{bubble_txt(reply(a), 62)}</div></div></div>')
+    cor = RAMOS[a['ramo']][2]
+    return (f'<div class="cv {size}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>{scene(a)}</div>')
 
 
 def meta_line(a):
@@ -258,9 +296,7 @@ def article_page(a, all_posts, tracking):
 <header class="ah"><div class="aht"><span class="tg">{esc(TIPOS.get(a['tipo'], 'Artigo'))} · {esc(nome)}</span><h1>{esc(a['titulo'])}</h1><p class="ld">{inline(a['lead'])}</p>
 <div class="by"><span class="av" aria-hidden="true">PF</span><div><b>{AUTOR['name']}</b><small>{AUTOR['role']} · {data_br(a.get('atualizado', a['publicado']))}</small></div></div>
 <div class="fx"><span>{meta_line(a)}</span></div></div>
-<div class="hv" aria-hidden="true"><div class="hvh"><span class="hva"></span><div><b>Cliente</b><small>online</small></div></div>
-<div class="hvb"><div class="m i">{esc(ASK[a['ramo']])}<time>21:04</time></div><div class="m o">{bubble_txt(reply(a), 170)}<time>21:04 <em>✓✓</em></time></div><div class="m i">Perfeito, obrigada! 😊<time>21:05</time></div></div>
-<div class="hvf"><span>{ICONS['bolt']}Respondido em segundos</span></div></div></header>
+<div class="hv">{cover(a, "hero")}</div></header>
 <div class="ag"><article>
 {serie}
 <section class="rs" aria-label="Resumo"><b>Resumo em 30 segundos</b><ul>{resumo}</ul></section>
@@ -366,30 +402,47 @@ td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
 .ct{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.ct .tg{align-self:flex-start;--k:var(--ink2);font-size:12px}.ct h3{font-size:19px;line-height:1.3;letter-spacing:-.02em}.big .ct h3{font-size:23px}
 .ct p{font-size:15px;color:var(--ink2);line-height:1.5}.ct small{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3);font-weight:600}.ct small svg{width:15px;height:15px}
 .cd[data-r] .ct .tg{color:var(--ink2);background:#F4EFEB}
-/* capas e ilustrações de conversa */
-.cv{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden;background:radial-gradient(70% 100% at 100% 0,color-mix(in srgb,var(--k) 30%,#fff) 0,transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--k) 7%,#fff),color-mix(in srgb,var(--k) 16%,#fff));color:var(--k)}
-.cv .cvt{position:absolute;left:16px;top:14px;z-index:2;font-size:11.5px;font-weight:800;background:#fff;color:var(--k);border-radius:99px;padding:4px 10px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.cv .cvi{position:absolute;right:-18px;top:-14px;width:46%;height:auto;opacity:.16}
-.cvc{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:6px}
-.m{font-size:12.5px;line-height:1.35;padding:7px 10px;border-radius:12px;max-width:82%;box-shadow:0 1px 1px rgba(0,0,0,.07);color:#111B21}
-.m.i{background:#fff;align-self:flex-start;border-top-left-radius:3px}.m.o{background:#D9FDD3;align-self:flex-end;border-top-right-radius:3px}
-.m mark{background:transparent;color:#9A3A20;font-weight:700}
-.big .cv{aspect-ratio:16/7}.big .m{font-size:13.5px}
+/* capas: uma cena de tela por ramo (guias) e por formato (satélites) */
+.cv{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 100% at 100% 0,color-mix(in srgb,var(--k) 26%,#fff) 0,transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--k) 6%,#fff),color-mix(in srgb,var(--k) 15%,#fff));color:var(--k)}
+.cv .cvt{position:absolute;left:14px;top:12px;z-index:3;font-size:11px;font-weight:800;background:#fff;color:var(--k);border-radius:99px;padding:4px 10px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.sn{width:76%;max-width:330px;font-size:12px;line-height:1.3;color:var(--ink);margin-top:16px}
+.pn{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 14px 30px -14px rgba(23,33,43,.35),0 1px 2px rgba(0,0,0,.05);transform:rotate(-1.5deg)}
+.pn>b{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:8px}.pn>b small{font-size:10px;font-weight:800;color:#fff;background:var(--k);border-radius:99px;padding:2px 7px}
+.sn ul,.sn ol{list-style:none;padding:0;margin:0}
+.sn-ag li{display:grid;grid-template-columns:38px 1fr auto;gap:6px;align-items:center;padding:5px 4px;border-top:1px solid #F2ECE7}.sn-ag li:first-child{border:0}
+.sn-ag time{font-weight:800;color:var(--ink3);font-size:11px}.sn-ag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn-ag em{font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:2px 7px}
+.sn-ag .ok em{background:#E6F6F0;color:var(--ok)}.sn-ag .wait em{background:#FFF4DC;color:#9A6A00}.sn-ag .free span{color:var(--k);font-weight:800}.sn-ag .free em{background:var(--k);color:#fff}.sn-ag .free{background:color-mix(in srgb,var(--k) 8%,#fff);border-radius:8px;border-top-color:transparent}
+.sn-sl .gd{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.sn-sl .gd span{font-size:11px;font-weight:800;text-align:center;padding:6px 0;border-radius:8px;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k)}
+.sn-sl .wl,.sn-px .pw{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:700;color:var(--ink2)}.sn-sl .wl svg,.sn-px .pw svg{width:13px;height:13px}
+.sn-st ol li{display:flex;align-items:center;gap:8px;padding:5px 0;font-weight:700}.sn-st li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff}.sn-st li i svg{width:12px;height:12px}
+.sn-st li.n i{background:var(--k)}.sn-st li.n span{color:var(--k)}.sn-st .pl{margin-top:8px;font-size:11px;font-weight:800;color:var(--ok);background:#E6F6F0;border-radius:8px;padding:5px 8px;display:inline-block}
+.sn-im .ph,.sn-lj .ph{position:relative;height:60px;border-radius:10px;background:color-mix(in srgb,var(--k) 16%,#fff);display:grid;place-items:center;margin-bottom:8px}.sn-im .ph svg,.sn-lj .ph svg{width:32px;height:32px}
+.sn-im .ph span{position:absolute;right:6px;top:6px;font-size:10px;font-weight:800;background:#fff;color:var(--k);border-radius:99px;padding:2px 7px}
+.sn-im b,.sn-lj b,.sn-px b{display:block;font-size:13px}.sn-im small,.sn-lj small,.sn-px small{display:block;color:var(--ink3);font-size:11px;font-weight:600;margin-top:2px}
+.vs,.ok{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;font-weight:800;color:var(--ok);background:#E6F6F0;border-radius:8px;padding:5px 8px}.vs svg,.ok svg{width:12px;height:12px}
+.sn-lj .pn{display:flex;gap:12px;align-items:center}.sn-lj .ph{flex:0 0 70px;height:92px;margin:0}.sn-lj .pi{min-width:0}.sn-lj .sz{display:flex;gap:4px;margin-top:7px}.sn-lj .sz span{font-size:10px;font-weight:800;border:1.5px solid #E9E2DC;border-radius:6px;padding:2px 6px;color:var(--ink2)}.sn-lj .sz .on{border-color:var(--k);background:var(--k);color:#fff}
+.sn-px .pn>small{margin:0 0 2px}.sn-px .bar{height:6px;border-radius:99px;background:#F2ECE7;margin-top:8px;overflow:hidden}.sn-px .bar i{display:block;width:62%;height:100%;background:var(--k);border-radius:99px}
+.sn-nt li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #F2ECE7}.sn-nt li:first-child{border:0}.sn-nt li div{flex:1;min-width:0}.sn-nt li b{display:block;font-size:12px}.sn-nt li small{display:block;color:var(--ink3);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-nt em{font-style:normal;font-size:10px;font-weight:800;color:#C0392B}.av2{flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--k) 18%,#fff);color:var(--k);display:grid;place-items:center;font-weight:800;font-size:11px}
+.sn-mod{display:flex;align-items:center;gap:18px;width:80%}.stw{position:relative;flex:1;min-width:0}
+.stk{position:relative;z-index:2;background:#D9FDD3;border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 26px -12px rgba(23,33,43,.35);transform:rotate(-2deg)}
+.stk.b1,.stk.b2{position:absolute;inset:0;z-index:1;background:#fff}.stk.b1{transform:rotate(3deg) translate(8px,4px)}.stk.b2{transform:rotate(7deg) translate(16px,8px);opacity:.7}
+.stl{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#5B4B3B;margin-bottom:6px}.stk i{display:block;height:7px;border-radius:99px;background:rgba(17,27,33,.14);margin:5px 0}.stk i.s{width:60%}
+.stk em{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-style:normal;font-size:10.5px;font-weight:800;background:#fff;border-radius:99px;padding:3px 8px;color:var(--ink)}.stk em svg{width:11px;height:11px}
+.sn-mod .big{flex:none;display:flex;flex-direction:column;align-items:center;color:var(--k)}.sn-mod .big b{font-size:46px;line-height:1;letter-spacing:-.04em}.sn-mod .big span{font-size:10.5px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:4px}
+.sn-q{display:flex;flex-direction:column;align-items:flex-start;width:78%}.qb{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:17px;font-weight:800;line-height:1.3;box-shadow:0 14px 30px -14px rgba(23,33,43,.35);letter-spacing:-.01em}
+.qs{margin:6px 0 0 6px;font-size:10.5px;color:var(--ink3);font-weight:600}.qs em{font-style:normal;color:#53BDEB}.qt{display:flex;gap:4px;margin:10px 0 0 6px;opacity:.35}.qt span{width:7px;height:7px;border-radius:50%;background:var(--ink2)}
+.cv.hero{aspect-ratio:5/4.4;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(23,33,43,.35)}.cv.hero .sn{transform:scale(1.42);margin-top:0}.cv.hero .cvt{display:none}
+.cd.fe .cv .sn{transform:scale(1.25)}
+.cd:not(.fe) .cv{aspect-ratio:16/10}.cd:not(.fe) .cv .sn{transform:scale(.88);margin-top:22px}
 .ct small i{width:3px;height:3px;border-radius:50%;background:var(--ink3);margin:0 4px}
-.ah{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center;max-width:none}
+.ah{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center;max-width:none}
 .aht{max-width:780px}.fx{margin-top:18px}.fx span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);background:#F6F2EE;border-radius:99px;padding:6px 12px}
 .fx svg{width:15px;height:15px}.fx i{width:3px;height:3px;border-radius:50%;background:var(--ink3);margin:0 4px}
-.hv{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(23,33,43,.35);background:#EFE7DD;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;transform:rotate(1.5deg)}
-.hvh{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 16px;border-bottom:1px solid var(--line)}.hvh b{display:block;font-size:14px}.hvh small{font-size:12px;color:var(--ok);font-weight:700}
-.hva{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--k) 22%,#fff)}
-.hvb{display:flex;flex-direction:column;gap:8px;padding:16px 14px 10px}.hvb .m{font-size:14px;max-width:88%;padding:8px 11px 16px;position:relative}
-.hvb time{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667781}.hvb time em{font-style:normal;color:#53BDEB}
-.hvf{padding:4px 14px 16px}.hvf span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ok);background:#E6F6F0;border-radius:99px;padding:5px 10px}.hvf svg{width:14px;height:14px}
-.cd.fe{grid-column:1/-1;flex-direction:row}.cd.fe .cv{flex:0 0 56%;aspect-ratio:auto;min-height:300px}.cd.fe .ct{padding:32px 34px;justify-content:center}.cd.fe .ct h3{font-size:clamp(24px,2.4vw,30px)}.cd.fe .ct p{font-size:16.5px}
-.cd.fe .cvc{left:28px;right:28px;bottom:28px;gap:8px}.cd.fe .m{font-size:15px;padding:9px 13px}
-@media(max-width:860px){.cd.fe{flex-direction:column}.cd.fe .cv{flex:none;aspect-ratio:16/10;min-height:0}.cd.fe .ct{padding:20px}.cd.fe .cvc{left:16px;right:16px;bottom:14px;gap:6px}.cd.fe .m{font-size:13px;padding:7px 10px}}
-@media(max-width:420px){.cv{aspect-ratio:16/10}}
 /* índice */
+.cd.fe{grid-column:1/-1;flex-direction:row}.cd.fe .cv{flex:0 0 56%;aspect-ratio:auto;min-height:300px}.cd.fe .ct{padding:32px 34px;justify-content:center}.cd.fe .ct h3{font-size:clamp(24px,2.4vw,30px)}.cd.fe .ct p{font-size:16.5px}
+@media(max-width:860px){.cd.fe{flex-direction:column}.cd.fe .cv{flex:none;aspect-ratio:16/10;min-height:0}.cd.fe .ct{padding:20px}.cd.fe .cv .sn{transform:none}}
+
 .bh{padding-block:clamp(40px,6vw,72px) 28px;background:radial-gradient(40% 70% at 10% 0,#FFE9DC 0,transparent 70%),radial-gradient(40% 70% at 95% 0,#EFEAFF 0,transparent 70%)}
 .bh h1{font-size:clamp(34px,5vw,56px);margin:12px 0 14px;max-width:16em}.bh p{font-size:clamp(17px,1.8vw,19px);color:var(--ink2);max-width:40em}
 .fl{display:flex;gap:8px;overflow-x:auto;margin-top:26px;padding-bottom:4px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
