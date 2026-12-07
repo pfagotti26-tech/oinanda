@@ -9,6 +9,7 @@ descricao: Por que o paciente some depois de perguntar o preço no WhatsApp e 6 
 lead: Você mandou o preço, apareceram os dois risquinhos azuis e depois nada. Não é necessariamente um "não". Muitas vezes, é um "ainda não sei".
 publicado: 2026-12-07
 leitura: 5
+pergunta: Quanto custa a harmonização?
 resumo:
 - O sumiço depois do preço costuma ser dúvida, não recusa. O paciente ainda não viu valor suficiente ou ficou sem um próximo passo.
 - Responda o preço com contexto e termine sempre com uma pergunta que leve ao agendamento.
