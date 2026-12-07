@@ -195,7 +195,7 @@ def scene(a):
         return (f'<div class="sn sn-q"><div class="qb">{esc(q)}</div><div class="qs">Visto às 21:04 <em>✓✓</em></div>'
                 f'<div class="qt"><span></span><span></span><span></span></div></div>')
     if r == 'clinicas':
-        rows = [('09:00', 'Avaliação · Ana', 'ok', 'Confirmado'), ('10:00', 'Limpeza de pele · Júlia', 'ok', 'Confirmado'), ('11:00', 'Horário livre', 'free', 'Encaixar'), ('14:00', 'Botox · Carla', 'wait', 'Aguardando')]
+        rows = [('09:00', 'Ana', 'ok', 'Confirmado'), ('10:00', 'Júlia', 'ok', 'Confirmado'), ('11:00', 'Livre', 'free', 'Encaixar'), ('14:00', 'Carla', 'wait', 'Aguardando'), ('15:00', 'Bia', 'ok', 'Confirmado')]
         li = ''.join(f'<li class="{c}"><time>{h}</time><span>{esc(n)}</span><em>{esc(st)}</em></li>' for h, n, c, st in rows)
         return f'<div class="sn sn-ag"><div class="pn"><b>Agenda · quinta</b><ul>{li}</ul></div></div>'
     if r == 'saloes':
@@ -220,9 +220,19 @@ def scene(a):
     return f'<div class="sn sn-nt"><div class="pn"><b>Sem resposta <small>3</small></b><ul>{li}</ul></div></div>'
 
 
+DEVICE = {'clinicas': 'ph', 'saloes': 'ph', 'studios': 'ph', 'lojas': 'ph', 'imobiliarias': 'nb', 'infoprodutos': 'nb', 'geral': 'nb'}
+
+
 def cover(a, size=''):
     cor = RAMOS[a['ramo']][2]
-    return (f'<div class="cv {size}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>{scene(a)}</div>')
+    sc = scene(a)
+    if a['tipo'] == 'guia':  # guias: a cena aparece dentro de um celular ou de um notebook
+        dev = DEVICE.get(a['ramo'], 'nb')
+        if dev == 'ph':
+            sc = f'<div class="dv dv-ph"><div class="scr"><div class="sb"><span>9:41</span><i></i></div>{sc}</div></div>'
+        else:
+            sc = f'<div class="dv dv-nb"><div class="lid"><div class="scr"><div class="tb"><i></i><i></i><i></i><span>Oi Nanda</span></div>{sc}</div></div><div class="bs"></div></div>'
+    return (f'<div class="cv {size}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>{sc}</div>')
 
 
 def meta_line(a):
@@ -432,6 +442,25 @@ td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
 .sn-mod .big{flex:none;display:flex;flex-direction:column;align-items:center;color:var(--k)}.sn-mod .big b{font-size:46px;line-height:1;letter-spacing:-.04em}.sn-mod .big span{font-size:10.5px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:4px}
 .sn-q{display:flex;flex-direction:column;align-items:flex-start;width:78%}.qb{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:17px;font-weight:800;line-height:1.3;box-shadow:0 14px 30px -14px rgba(23,33,43,.35);letter-spacing:-.01em}
 .qs{margin:6px 0 0 6px;font-size:10.5px;color:var(--ink3);font-weight:600}.qs em{font-style:normal;color:#53BDEB}.qt{display:flex;gap:4px;margin:10px 0 0 6px;opacity:.35}.qt span{width:7px;height:7px;border-radius:50%;background:var(--ink2)}
+/* aparelhos: celular e notebook em volta da cena dos guias */
+.dv{position:absolute;left:50%;top:15%;transform-origin:50% 0}
+.dv .sn{width:100%;max-width:none;margin:0}.dv .pn{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.06);border-radius:12px}
+.dv-ph{width:178px;transform:translateX(-50%) rotate(-5deg);background:#141C24;border-radius:30px;padding:8px;box-shadow:0 30px 50px -24px rgba(23,33,43,.55),inset 0 0 0 1.5px #2C3743}
+.dv-ph .scr{position:relative;background:#F5F1EC;border-radius:23px;height:330px;overflow:hidden;padding:30px 9px 10px}
+.dv-ph .scr::before{content:"";position:absolute;left:50%;top:7px;width:54px;height:15px;border-radius:99px;background:#141C24;transform:translateX(-50%)}
+.dv-ph .sb{position:absolute;left:16px;right:16px;top:8px;display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--ink)}.dv-ph .sb i{width:16px;height:8px;border-radius:2px;border:1.5px solid var(--ink)}
+.dv-ph .pn{padding:10px;font-size:11px}.dv-ph .pn>b{font-size:11.5px}
+.dv-ph .sn-ag li{grid-template-columns:30px 1fr auto;gap:4px;font-size:10px}.dv-ph .sn-ag em{font-size:8.5px;padding:2px 5px}.dv-ph .sn-ag time{font-size:9.5px}
+.dv-ph .sn-sl .gd{grid-template-columns:repeat(3,1fr)}.dv-ph .sn-sl .gd span:nth-child(n+7){display:none}
+.dv-ph .sn-lj .pn{flex-direction:column;align-items:stretch}.dv-ph .sn-lj .ph{flex:none;height:84px;width:100%}
+.dv-nb{width:340px;transform:translateX(-50%)}.dv-nb .lid{background:#141C24;border-radius:14px 14px 0 0;padding:9px 9px 0;box-shadow:0 30px 50px -24px rgba(23,33,43,.5)}
+.dv-nb .scr{position:relative;background:#F5F1EC;border-radius:6px 6px 0 0;height:205px;overflow:hidden;padding:30px 16px 12px}
+.dv-nb .tb{position:absolute;left:0;right:0;top:0;height:20px;background:#fff;border-bottom:1px solid #EEE6DF;display:flex;align-items:center;gap:4px;padding:0 9px}.dv-nb .tb i{width:6px;height:6px;border-radius:50%;background:#E2D9D1}.dv-nb .tb span{margin-left:8px;font-size:9px;font-weight:800;color:var(--ink3)}
+.dv-nb .bs{height:11px;width:116%;margin-left:-8%;background:linear-gradient(#E4E8EC,#C9CFD5);border-radius:0 0 14px 14px}
+.cd:not(.fe) .cv .dv{transform:translateX(-50%) scale(.86)}.cd:not(.fe) .cv .dv-ph{transform:translateX(-50%) rotate(-5deg) scale(.86)}
+.cd.fe .cv .dv{top:12%;transform:translateX(-50%) scale(1.25)}.cd.fe .cv .dv-ph{transform:translateX(-50%) rotate(-5deg) scale(1.2)}
+.cv.hero .dv{top:12%;transform:translateX(-50%) scale(1.02)}.cv.hero .dv-ph{transform:translateX(-50%) rotate(-5deg) scale(1.05)}
+.cd.fe .cv .dv .sn,.cv.hero .dv .sn,.cd:not(.fe) .cv .dv .sn{transform:none;margin:0}
 .cv.hero{aspect-ratio:5/4.4;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(23,33,43,.35)}.cv.hero .sn{transform:scale(1.18);margin-top:0;width:72%}.cv.hero .cvt{display:none}
 .cd.fe .cv .sn{transform:scale(1.25)}
 .cd:not(.fe) .cv{aspect-ratio:16/10}.cd:not(.fe) .cv .sn{transform:scale(.88);margin-top:22px}
