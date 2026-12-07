@@ -232,7 +232,11 @@ def cover(a, size=''):
             sc = f'<div class="dv dv-ph"><div class="scr"><div class="sb"><span>9:41</span><i></i></div>{sc}</div></div>'
         else:
             sc = f'<div class="dv dv-nb"><div class="lid"><div class="scr"><div class="tb"><i></i><i></i><i></i><span>Oi Nanda</span></div>{sc}</div></div><div class="bs"></div></div>'
-    return (f'<div class="cv {size}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>{sc}</div>')
+    foto = OUT / 'img' / f'pessoa-{a["ramo"]}.webp'
+    pp = ''
+    if a['tipo'] == 'guia' and foto.exists():  # pessoa do ramo (gerada por IA, sem fundo) ao lado do aparelho
+        pp = f'<img class="pp" src="/blog/img/{foto.name}" alt="" decoding="async">'
+    return (f'<div class="cv {size}{" wp" if pp else ""}" style="--k:{cor}" aria-hidden="true"><span class="cvt">{esc(TIPOS.get(a["tipo"], "Artigo"))}</span>{pp}{sc}</div>')
 
 
 def meta_line(a):
@@ -442,6 +446,11 @@ td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
 .sn-mod .big{flex:none;display:flex;flex-direction:column;align-items:center;color:var(--k)}.sn-mod .big b{font-size:46px;line-height:1;letter-spacing:-.04em}.sn-mod .big span{font-size:10.5px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:4px}
 .sn-q{display:flex;flex-direction:column;align-items:flex-start;width:78%}.qb{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:17px;font-weight:800;line-height:1.3;box-shadow:0 14px 30px -14px rgba(23,33,43,.35);letter-spacing:-.01em}
 .qs{margin:6px 0 0 6px;font-size:10.5px;color:var(--ink3);font-weight:600}.qs em{font-style:normal;color:#53BDEB}.qt{display:flex;gap:4px;margin:10px 0 0 6px;opacity:.35}.qt span{width:7px;height:7px;border-radius:50%;background:var(--ink2)}
+/* capa com pessoa: a pessoa à esquerda, o aparelho à direita */
+.cv.wp .pp{position:absolute;left:4%;bottom:0;height:92%;width:auto;max-width:none;z-index:1;filter:drop-shadow(0 18px 24px rgba(23,33,43,.18))}
+.cv.wp .dv{left:68%;z-index:2}.cv.wp::after{content:"";position:absolute;left:-10%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--k) 22%,#fff);z-index:0}
+.cv.wp .pp,.cv.wp .dv{z-index:2}.cv.wp .cvt{z-index:5}.cv.wp .dv-nb{width:290px;left:66%}.cv.wp .pp{left:2%}
+.cv.hero.wp .dv{left:72%;top:22%}.cv.hero.wp .dv-nb{transform:translateX(-50%) scale(.72)}.cv.hero.wp .dv-ph{transform:translateX(-50%) rotate(-5deg) scale(.9)}.cv.hero.wp .pp{left:-2%;height:96%}
 /* aparelhos: celular e notebook em volta da cena dos guias */
 .dv{position:absolute;left:50%;top:15%;transform-origin:50% 0}
 .dv .sn{width:100%;max-width:none;margin:0}.dv .pn{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.06);border-radius:12px}
@@ -496,6 +505,7 @@ footer.ft{padding-block:56px 28px;background:#fff;border-top:1px solid var(--lin
  .md{margin-left:-6px;margin-right:-6px;padding:12px 12px 16px}.bb p{font-size:16px}.cp{padding:6px 11px;font-size:13px}.md figcaption span{font-size:11.5px}.rs{padding:18px}.ah{padding-top:20px}
  table thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-top:1px solid var(--line);padding:12px 16px}tr:first-child{border-top:0}td{border:0;padding:2px 0;font-size:15px}td:first-child{font-weight:800;font-size:16px;padding-bottom:4px}td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink3)}
  .ck{left:12px;right:84px;bottom:12px;max-width:none;padding:12px 14px}.ft-g{gap:28px 18px}}
+@media(max-width:640px){.cd:not(.fe) .cv.wp .dv{left:70%}.cd:not(.fe) .cv.wp .dv-nb{transform:translateX(-50%) scale(.7)}.cd:not(.fe) .cv.wp .dv-ph{transform:translateX(-50%) rotate(-5deg) scale(.78)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cd,.btn{transition:none}}
 '''
 
@@ -530,7 +540,7 @@ def main(hoje=None):
         d = OUT / p['slug']; d.mkdir(exist_ok=True); vivos.add(p['slug'])
         (d / 'index.html').write_text(article_page(p, no_ar, tracking))
     for d in OUT.iterdir():  # artigo tirado da fila ou com data no futuro: some do site
-        if d.is_dir() and d.name not in vivos:
+        if d.is_dir() and d.name not in vivos and d.name != 'img':  # img/ guarda as fotos das capas
             for f in d.iterdir(): f.unlink()
             d.rmdir()
     (OUT / 'index.html').write_text(index_page(no_ar + [dict(e) for e in EXTRA], tracking))
