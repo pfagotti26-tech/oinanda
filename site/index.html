@@ -308,6 +308,18 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
 .f1{left:calc(50% - 190px);top:70px}.f2{right:calc(50% - 196px);top:190px}.f3{left:calc(50% - 176px);bottom:90px}
 @media(max-width:980px){.hx{grid-template-columns:1fr;text-align:center}.hx-t h1{margin:16px auto 14px}.hx-t .lead{margin:0 auto 22px}.hx-t .acts,.hx-t .own{justify-content:center}
  .hx-v{height:440px;max-width:340px;margin:8px auto 0;width:100%}.ph{width:228px;height:430px}.ph-c p{font-size:11.5px}.f1{left:6px;top:50px}.f2{right:6px;top:170px}.f3{left:14px;bottom:70px}.fl{width:44px;height:44px;border-radius:14px}.fl svg{width:26px;height:26px}.f1{left:4px;top:40px}.f2{right:4px;left:auto;top:150px}.f3{left:10px;right:auto;bottom:70px}}
+
+footer.ft{padding-block:56px 28px;background:#fff;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+footer.ft .wrap{display:block}
+.ft-g{display:grid;grid-template-columns:1.5fr 1.1fr 1fr 1.1fr .8fr;gap:32px}
+.ft-b p{margin:12px 0 14px;line-height:1.5;max-width:26em;color:var(--ink2)}
+.ft-m{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#0A7C62;background:#E6F6F0;border-radius:99px;padding:4px 10px}.ft-m svg{width:14px;height:14px}
+.ft-w{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-weight:700}.ft-w svg{width:18px;height:18px;color:#25D366}
+.ft-c{display:flex;flex-direction:column;gap:9px}.ft-c b{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.ft-c a{color:var(--ink2);font-weight:500;line-height:1.35}.ft-c a:hover,.ft-w:hover{color:var(--coral-ink)}
+.ft-l{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:980px){.ft-g{grid-template-columns:1fr 1fr}.ft-b{grid-column:1/-1}}
+@media(max-width:520px){footer.ft{padding-block:40px 24px}.ft-g{gap:28px 18px}}
 </style>
 </head>
 <body>
@@ -500,7 +512,16 @@ footer{padding-block:44px;font-size:14px;color:var(--ink3)}footer .wrap{display:
  <div class="acts"><a class="btn c" href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a></div><div class="chk"><span>Sem fidelidade</span><span>Cancele com um clique</span></div>
 </div></div></section>
 
-<footer><div class="wrap"><a class="logo" href="#"><i>oi</i><b>Nanda</b></a><span>© 2026 Oi Nanda · Fagotti Marketing Direto Ltda · CNPJ 40.864.395/0001-95</span><span><a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="/guia/">Guia grátis</a></span></div></footer>
+<footer class="ft"><div class="wrap">
+ <div class="ft-g">
+  <div class="ft-b"><a class="logo" href="/"><i>oi</i><b>Nanda</b></a><p>Atendimento com IA e CRM de vendas no WhatsApp, Instagram e Messenger. Feito no Brasil.</p><span class="ft-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.6v6.1c0 5 3.4 8.6 8 9.8 4.6-1.2 8-4.8 8-9.8V5.6z"/><path d="m9 12 2 2 4-4"/></svg>API oficial da Meta</span><a class="ft-w" href="https://wa.me/5511939425660?text=Oi%2C%20Nanda!"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg>Falar com a gente no WhatsApp</a></div>
+  <nav class="ft-c" aria-label="Para quem é"><b>Para quem é</b><a href="/clinicas/">Clínicas e estética</a><a href="/saloes/">Salões e barbearias</a><a href="/studios/">Studios e academias</a><a href="/imobiliarias/">Imobiliárias e corretores</a><a href="/lojas/">Lojas e e-commerce</a><a href="/infoprodutos/">Infoprodutores e cursos</a></nav>
+  <nav class="ft-c" aria-label="Produto"><b>Produto</b><a href="/#como">Como funciona</a><a href="/#precos">Preço</a><a href="/#perguntas">Perguntas frequentes</a><a href="https://app.oinanda.com.br/cadastro">Testar 7 dias grátis</a><a href="https://app.oinanda.com.br/">Entrar</a></nav>
+  <nav class="ft-c" aria-label="Conteúdo"><b>Conteúdo</b><a href="/guia/7-erros-whatsapp/">Guia: 7 erros que fazem perder venda no WhatsApp</a></nav>
+  <nav class="ft-c" aria-label="Legal"><b>Legal</b><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade</a></nav>
+ </div>
+ <div class="ft-l"><span>© 2026 Oi Nanda · Fagotti Marketing Direto Ltda · CNPJ 40.864.395/0001-95</span></div>
+</div></footer>
 <a class="wafl" href="https://wa.me/5511939425660?text=Oi%2C%20Nanda!" aria-label="Conversar com a Nanda no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="#fff"/></svg></a>
 
 <script>
