@@ -262,7 +262,7 @@ def leadjs(seg, slug):
   const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando...';
   try{{const r=await fetch('/api/site/lead',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{name:d.get('name').trim(),phone:d.get('phone'),segment:'{seg}',consent:true,source:'lp-{slug} '+[...ex].filter(([k])=>k.startsWith('utm')||k.endsWith('clid')).map(([k,v])=>k+'='+v).join('&'),website:d.get('website')||''}})}});
    const j=await r.json().catch(()=>({{}}));if(!r.ok)throw new Error(j.detail||'Não deu para enviar. Tente de novo.');
-   window.oiTrack&&oiTrack('generate_lead',{{lp:'{slug}',segmento:'{seg}'}});
+   window.oiTrack&&oiTrack('generate_lead',{{lp:'{slug}',segmento:'{seg}'}});window.oiFB&&oiFB('Lead',{{content_name:'{slug}',content_category:'formulario'}});
    f.outerHTML='<div class="ok">Recebido! Uma pessoa do time te chama no WhatsApp no horário comercial. Se preferir agora, <a href="https://wa.me/{WA}">chame a Nanda</a>.</div>'}}
   catch(x){{b.disabled=false;b.textContent='Quero que me chamem';er.textContent=x.message}}}}}})();
 </script>'''

@@ -4726,7 +4726,7 @@ const GERR={off:'O acesso com Google ainda não está disponível. Use o e-mail 
   mfa:'Este acesso usa senha e código do aplicativo autenticador. Entre com o e-mail e a senha.',other:'Esse e-mail já está ligado a outra conta do Google. Entre com o e-mail e a senha.'};
 const SG={step:1,email:'',password:'',name:'',company:'',segment:'',phone:'',team:'',wa_optin:true,g:null,gname:'',gemail:''};
 // de onde veio o cadastro: UTM do anúncio, página do site (lp) e ramo pré-escolhido (segmento). Guarda até o cadastro terminar.
-const ACQ=(()=>{const q=new URLSearchParams(location.search),o={};[['utm_source','source'],['utm_medium','medium'],['utm_campaign','campaign'],['utm_content','content'],['utm_term','term'],['lp','lp'],['gclid','gclid'],['fbclid','fbclid']].forEach(([k,n])=>{const v=q.get(k);if(v)o[n]=v.slice(0,200)});
+const ACQ=(()=>{const q=new URLSearchParams(location.search),o={};[['utm_source','source'],['utm_medium','medium'],['utm_campaign','campaign'],['utm_content','content'],['utm_term','term'],['lp','lp'],['gclid','gclid'],['fbclid','fbclid'],['ga','ga']].forEach(([k,n])=>{const v=q.get(k);if(v)o[n]=v.slice(0,200)});if(o.ga&&!/^\d{5,12}\.\d{9,11}$/.test(o.ga))delete o.ga;
   try{const r=document.referrer&&new URL(document.referrer);if(r&&!/oinanda\.com\.br$/.test(r.hostname))o.ref=r.hostname}catch(e){}
   const seg=q.get('segmento');
   try{if(Object.keys(o).length)localStorage.setItem('oiAcq',JSON.stringify(o));if(seg)localStorage.setItem('oiSeg',seg);return {...JSON.parse(localStorage.getItem('oiAcq')||'{}'),_seg:localStorage.getItem('oiSeg')||''}}catch(e){return {...o,_seg:seg||''}}})();
