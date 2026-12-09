@@ -55,7 +55,7 @@ def test_planos(monkeypatch):
         # troca de plano: cancela a antiga quando a nova for paga
         c.post('/api/billing/subscribe', json={'plan': 'equipe', 'cycle': 'monthly', 'email': 'db@x.com'})
         assert ('PUT', '/preapproval/sub1', {'status': 'cancelled'}) in calls
-        subs['sub2'].update(status='authorized', next_payment_date='2026-12-06T10:00:00.000-03:00')
+        subs['sub2'].update(status='authorized', next_payment_date=(now() + timedelta(days=27)).isoformat())  # sempre no futuro: data fixa vencia e quebrava o teste
         b = c.post('/api/billing/sync').json()
         assert b['plan'] == 'equipe' and b['limits']['users'] == 12 and b['billing']['amount'] == 597
         assert c.post('/api/teams', json={'name': 'Vendas', 'member_ids': []}).status_code == 200
