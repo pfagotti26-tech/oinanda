@@ -21,6 +21,10 @@
 		rewrite * /api/l/{re.curto.1}{re.curto.2}
 		reverse_proxy api:8001
 	}
+	# links curtos dos e-mails de prospecção: endereço limpo no e-mail (o Gmail desconfia de link longo com UTM), o rastreio entra aqui
+	redir /clinica /clinicas/?utm_source=email&utm_medium=prospeccao&utm_campaign=sp-dez-clinicas 302
+	redir /clinica/ /clinicas/?utm_source=email&utm_medium=prospeccao&utm_campaign=sp-dez-clinicas 302
+	redir /dicas-clinica /blog/paciente-perguntou-o-preco-e-sumiu/?utm_source=email&utm_medium=prospeccao&utm_campaign=sp-dez-clinicas&utm_content=e2 302
 	# formulário do guia grátis: só esta rota da API, no mesmo endereço do site (sem CORS)
 	handle /api/site/lead {
 		reverse_proxy api:8001
