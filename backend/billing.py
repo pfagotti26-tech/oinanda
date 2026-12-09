@@ -399,6 +399,8 @@ async def apply(company, sub):
         if cur.get('trial') and b.get('sub_id') != sub['id']:  # assinatura nova com dias grátis: a primeira mensalidade entra no fim do teste
             tu = nxt_dt or now() + timedelta(days=TRIAL_DAYS_CARD)
             upd['trial_until'] = tu; extra = {'trial_used': True, 'trial_ends_at': tu}
+        elif b.get('sub_id') != sub['id']:  # assinatura nova sem dias grátis (ex.: cancelou no teste e assinou de novo): cobrou agora, o teste antigo não vale mais
+            upd.pop('trial_until', None)
         upd.pop('pending', None); upd.pop('pending_url', None)
         await db.companies.update_one({'id': company['id']}, {'$set': {'billing': upd, 'plan': cur['plan'], **extra}, '$unset': {'courtesy': ''}})
         return True
