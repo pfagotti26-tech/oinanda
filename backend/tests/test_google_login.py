@@ -51,3 +51,14 @@ def test_cadastro_por_email_guarda_tamanho_do_time():
         c.post('/api/auth/signup', json={'name': 'Ana', 'email': 'ana-t@x.com', 'password': 'senha-forte-1', 'company': 'Salão Ana', 'segment': 'salao', 'team': '5-10'})
         from core import db
         assert c.portal.call(lambda: db.companies.find_one({'name': 'Salão Ana'}))['team_size'] == '5-10'
+
+def test_dois_logins_google_abertos_ao_mesmo_tempo(monkeypatch):
+    """Regressão: a coleção tem índice único em 'state' (Agenda e Instagram); o login com Google não pode deixar 'state' vazio,
+    senão o segundo login aberto antes do primeiro voltar dava erro 500."""
+    who = {'email': 'dois@gmail.com', 'email_verified': True, 'name': 'Dois', 'sub': 'g-2'}
+    async def fake(code): return dict(who)
+    monkeypatch.setattr(googleauth, 'profile', fake)
+    with mk() as c:
+        a = state_of(c); b = state_of(c); state_of(c, 'signup')  # três abertos, nenhum voltou ainda
+        assert c.get(f'/api/auth/google/callback?code=x&state={b}').headers['location'].startswith('/cadastro?g=')
+        assert 'gerr=' not in c.get(f'/api/auth/google/callback?code=x&state={a}').headers['location']
