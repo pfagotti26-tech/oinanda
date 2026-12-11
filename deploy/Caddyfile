@@ -1,6 +1,10 @@
 # SITE_HOSTS, APP_HOSTS, WWW_HOST e ACME_EMAIL vêm do deploy/.env
 {
 	email {$ACME_EMAIL}
+	# sem HTTP/3 (QUIC): com ele, o navegador segurava cada pedido 2 a 3 s antes de enviar e o Início levava 10 s ou mais
+	servers {
+		protocols h1 h2
+	}
 }
 
 (seguranca) {
