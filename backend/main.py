@@ -181,6 +181,8 @@ from prodres import router as prodres_router
 app.include_router(prodres_router, prefix="/api")
 from plans import router as plans_router
 app.include_router(plans_router, prefix="/api")
+from finance import router as finance_router
+app.include_router(finance_router, prefix="/api")
 app.include_router(restock_router, prefix="/api")
 app.include_router(kits_router, prefix="/api")
 app.include_router(stock_router, prefix="/api")
