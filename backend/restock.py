@@ -198,7 +198,7 @@ async def restock(user=Depends(current_user)):
         elif ap and aware(ap['start']) <= it['ends'] + timedelta(days=2):
             st = aware(ap['start']).astimezone(tz)
             import agenda
-            say, act = f'Tem sessão {agenda.WEEK[st.weekday()][:3]} {st:%d/%m %H:%M}'.replace(':00', 'h') + ' · oferecer na hora', ''
+            say, act = f'Tem horário {agenda.WEEK[st.weekday()][:3]} {st:%d/%m %H:%M}'.replace(':00', 'h') + ' · oferecer na hora', ''
         else:
             d = (it['ends'] - timedelta(days=cfg['days_before'])).astimezone(tz)
             say, act = (f'Aviso sai em {d:%d/%m}' if cfg.get('active') else 'Avisos desligados'), ''
@@ -294,7 +294,7 @@ async def skip(mid: str, request: Request, user=Depends(current_user)):
                                     {'$set': {'by': user['name'], 'at': now()}}, upsert=True)
     await db.restock_msgs.update_many({'company_id': user['company_id'], 'contact_id': m['contact_id'], 'product_id': m['product_id'], 'status': {'$in': ['pending', 'approved', 'failed']}},
                                       {'$set': {'status': 'skipped'}})
-    await audit(request, user, 'Tirou paciente da reposição', f'{m.get("contact_name")} · {m["product"]}')
+    await audit(request, user, 'Tirou da reposição', f'{m.get("contact_name")} · {m["product"]}')
     return {'ok': True}
 
 
@@ -313,7 +313,7 @@ async def on_choice(company_id, contact, kind, mid):
             await db.restock_msgs.insert_one({**{k: v for k, v in m.items() if k not in ('_id', 'reply', 'reply_at', 'sent_at', 'why', 'approved_by', 'approved_at')},
                                               'id': uid(), 'n': 2, 'status': 'pending' if (await settings(company_id)).get('approve') else 'approved',
                                               'send_at': now() + timedelta(days=SNOOZE), 'created_at': now(), 'after_have': True})
-        await note(company_id, contact['id'], f'Reposição de {m["product"]}: a paciente disse que ainda tem.')
+        await note(company_id, contact['id'], f'Reposição de {m["product"]}: disse que ainda tem.')
         await deliver(company_id, contact, 'Que bom! Daqui uns dias eu passo aqui de novo. 😊', None, who)
         return True
     o = {'id': uid(), 'company_id': company_id, 'contact_id': contact['id'], 'contact_name': contact.get('name'), 'appointment_id': None,

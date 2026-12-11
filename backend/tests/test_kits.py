@@ -68,7 +68,7 @@ def test_kit_fluxo(monkeypatch):
         assert c.get(f'/api/kits/appointment/{ap2["id"]}').json()['kit']['review'] is True
         r = c.post(f'/api/appointments/{ap2["id"]}/care', json={'product_ids': [gel, fps, agua], 'note': 'Nada de sol direto essa semana.'})
         assert r.status_code == 200 and r.json()['total'] == 249.3 and r.json()['full_kit']
-        assert 'Recado dela: Nada de sol direto' in sent[-1][1]
+        assert 'Recado: Nada de sol direto' in sent[-1][1]
         # botão do modelo chegando como texto: Agora não
         assert c.portal.call(wachoice.on_text, cid, fresh, 'Agora não') == 'resched'
         assert c.get('/api/care/orders').json() == []
