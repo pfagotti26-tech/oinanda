@@ -141,6 +141,7 @@ class SaleIn(BaseModel):
     move_won: bool = True
     promo_ids: Optional[List[str]] = Field(default=None, max_length=20)  # None = aplica sozinho as promoções automáticas
     coupon: Optional[str] = Field(default=None, max_length=30)
+    care_id: Optional[str] = Field(default=None, max_length=40)  # pedido de cuidados pós que virou esta venda
 
 def line_total(i): return round(max(0.0, i['qty'] * i['price'] - (i.get('discount') or 0)), 2)
 
@@ -217,6 +218,9 @@ async def create_sale(body: SaleIn, request: Request, user=Depends(current_user)
     await db.sales.insert_one(sale.copy())
     import stock
     sale['stock_out'] = await stock.sync_sale(user['company_id'], sale, None, who)
+    if body.care_id:
+        import kits
+        await kits.mark_sold(user['company_id'], body.care_id, sale['id'])
     if body.move_won:
         from funnel import stages_for, move_stage
         stages = await stages_for(user['company'])

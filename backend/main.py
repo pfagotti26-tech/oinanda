@@ -175,6 +175,8 @@ from voice import router as voice_router
 app.include_router(voice_router, prefix="/api")
 from returns import router as returns_router
 from stock import router as stock_router
+from kits import router as kits_router
+app.include_router(kits_router, prefix="/api")
 app.include_router(stock_router, prefix="/api")
 app.include_router(returns_router, prefix="/api")
 app.include_router(home_router, prefix="/api")
