@@ -130,7 +130,7 @@ def _message(contact, svc, pro, items, note_txt, total, full):
     for i in items:
         lines.append(f'• {i["name"]}: {brl(i["price"])}')
         if i.get('how'): lines.append(f'   {i["how"]}')
-    if note_txt: lines += ['', f'Recado {"dela" if pro else "da clínica"}: {note_txt}']
+    if note_txt: lines += ['', f'Recado: {note_txt}']
     lines += ['', f'Total: {brl(total)}' + (' (kit completo com desconto)' if full else '')]
     return '\n'.join(lines)
 
@@ -163,6 +163,7 @@ async def _send(company, order, by):
 
 async def create_order(company, appt, product_ids, note_txt, by, review=False):
     cid = company['id']
+    if (company.get('segment') or 'outro') not in KIT_SEG: raise HTTPException(400, 'Kits de cuidados pós são para clínicas e salões.')
     k = await _kit_for(cid, appt.get('service_id'))
     if not k: raise HTTPException(400, 'Este serviço não tem kit de cuidados ativo.')
     pick = [i for i in k['items'] if i['product_id'] in set(product_ids)]
@@ -182,8 +183,12 @@ async def create_order(company, appt, product_ids, note_txt, by, review=False):
     return o if review else await _send(company, o, by)
 
 
+KIT_SEG = ('clinica', 'salao')  # cuidados pós só fazem sentido nesses segmentos
+
+
 async def on_done(company, appt, by):
-    """Sessão concluída: se o kit manda sozinho (sem a profissional conferir), sai com os itens obrigatórios."""
+    """Atendimento concluído: se o kit manda sozinho (sem a profissional conferir), sai com os itens obrigatórios."""
+    if (company.get('segment') or 'outro') not in KIT_SEG: return None
     try:
         k = await _kit_for(company['id'], appt.get('service_id'))
         if not k or not k.get('send_on_done') or k.get('review'): return None
@@ -218,14 +223,14 @@ async def on_choice(company_id, contact, kind, oid):
     if kind == 'care_pick':
         await db.care_orders.update_one({'id': oid}, {'$set': {'status': 'pickup', 'answered_at': now()}})
         where = f' na recepção da unidade {o["unit_name"]}' if o.get('unit_name') else ' na recepção'
-        await note(company_id, contact['id'], 'Cuidados pós: a paciente vai retirar na recepção.')
+        await note(company_id, contact['id'], 'Cuidados pós: vai retirar na recepção.')
         await deliver(company_id, contact, f'Perfeito! Deixamos separado{where}. Você paga na hora de retirar. 😊', None, who)
     elif kind == 'care_ship':
         await db.care_orders.update_one({'id': oid}, {'$set': {'status': 'ask_addr', 'answered_at': now()}})
         await deliver(company_id, contact, 'Combinado! Me manda o endereço completo para a entrega (rua, número, bairro e complemento). A recepção confirma com você o frete e o pagamento. 😊', None, who)
     else:
         await db.care_orders.update_one({'id': oid}, {'$set': {'status': 'declined', 'answered_at': now()}})
-        await note(company_id, contact['id'], 'Cuidados pós: a paciente tocou em "Agora não".')
+        await note(company_id, contact['id'], 'Cuidados pós: tocou em "Agora não".')
         await deliver(company_id, contact, 'Tudo bem! Se mudar de ideia, é só me chamar aqui. 😊', None, who)
     return True
 

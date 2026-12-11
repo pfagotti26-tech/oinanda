@@ -47,7 +47,7 @@ def test_reposicao(monkeypatch):
         d = c.get('/api/restock').json()
         by = {r['contact_name']: r for r in d['rows']}
         assert by['Beatriz Souza']['rhythm_src'] == 'padrao' and by['Larissa Prado']['rhythm'] == 61 and by['Larissa Prado']['rhythm_src'] == 'ritmo'
-        assert 'Tem sessão' in by['Mariana Alves']['say']
+        assert 'Tem horário' in by['Mariana Alves']['say']
         assert d['queue'] == 2   # Beatriz e Larissa; Mariana não
         q = c.get('/api/restock/queue').json()
         b = next(x for x in q if x['contact_name'] == 'Beatriz Souza')
