@@ -4504,7 +4504,8 @@ button.pl-pay{width:100%;border:0;font:inherit;cursor:pointer;text-align:left}.p
 .pl-foot .pl-send{margin:0;width:auto;padding:0 22px;height:48px}.pl-foot .pl-pv{display:none;white-space:nowrap;height:48px;gap:6px}.pl-foot .pl-pv svg{width:17px;height:17px}
 .pl-auto button{margin-left:6px}
 @media(max-width:1100px){.pl-g .pl-side{display:none}.pl-g.prev .pl-side{display:block}.pl-g.prev .pl-main>:not(.pl-foot){display:none}.pl-foot .pl-pv{display:inline-flex}}
-@media(max-width:860px){.pl-foot{bottom:calc(70px + env(safe-area-inset-bottom));flex-wrap:wrap;padding:12px}.pl-foot .tt{flex:1 1 100%}.pl-foot .tt b{font-size:20px}.pl-foot .tt em{display:block;margin:2px 0 0}.pl-foot .pl-send{flex:1;padding:0 14px;font-size:14.5px}.pl-row{grid-template-columns:36px minmax(0,1fr) 80px 28px}.pl-row .pl-rep{grid-column:2/4;grid-row:2;justify-self:start}.pl-row .pl-rmx{grid-row:1/3;grid-column:4}.pl-oe{grid-column:1/-1}.pl-top h1{font-size:20px;flex:1 1 100%;order:3}.pl-sq input{width:90px}}
+.pl-cancel{text-align:center;margin:-4px 0 18px}.pl-cancel .lnk{color:var(--ink3);font-size:13px}
+@media(max-width:860px){.pl-tabs{grid-template-columns:1fr;gap:6px}.pl-tb{flex-direction:row;align-items:center;gap:10px;padding:11px 14px}.pl-tb .l{flex:none;width:94px;white-space:nowrap}.pl-tb b{flex:1;min-width:0}.pl-tb em{flex:none}.pl-tbar .pl-in.sm{flex:1 1 100%}.pl-tbar .pl-ch{flex:1;justify-content:center;height:40px}.pl-x .row{flex-direction:column;align-items:stretch}.pl-x .row .btn{width:100%;justify-content:center;height:42px}.pl-x .row .hint{text-align:center}.pl-pf img{max-width:160px}.pl-pf{flex-direction:column}.pl-pay{flex-wrap:wrap}.pl-alt{flex:1 1 100%;text-align:right}.pl-addh{flex-wrap:wrap}.pl-sq{margin-left:0;flex:1 1 100%}.pl-sq input{width:100%}.pl-foot{bottom:calc(70px + env(safe-area-inset-bottom));flex-wrap:wrap;padding:12px}.pl-foot .tt{flex:1 1 100%}.pl-foot .tt b{font-size:20px}.pl-foot .tt em{display:block;margin:2px 0 0}.pl-foot .pl-send{flex:1;padding:0 14px;font-size:14.5px}.pl-row{grid-template-columns:36px minmax(0,1fr) 80px 28px}.pl-row .pl-rep{grid-column:2/4;grid-row:2;justify-self:start}.pl-row .pl-rmx{grid-row:1/3;grid-column:4}.pl-oe{grid-column:1/-1}.pl-top h1{font-size:20px;flex:1 1 100%;order:3}.pl-sq input{width:90px}}
 @media(max-width:1100px){.pl-g{grid-template-columns:1fr}.pl-side{position:static}}
 @media(max-width:860px){.pl-fun{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-fs{border-bottom:1px solid #F3ECE6}.pl-fs+.pl-fs{padding-left:18px}.pl-pc{display:none}.pl-fs.v{grid-column:1/-1;border-radius:0 0 19px 19px}
  .pl-r{grid-template-columns:40px minmax(0,1fr) auto;gap:10px 12px;padding:14px 16px}.pl-r .pl-why,.pl-r .pl-tw{grid-column:2/-1;grid-row:2}.pl-r .val{grid-column:3;grid-row:1}.pl-r .pl-ac{grid-column:1/-1;text-align:left}
@@ -9325,12 +9326,13 @@ async function plEdit(){
     const can=done1()&&done2();
     const nb=E.nudge;
     B.innerHTML=`<div class="pl-ed"><div class="pl-top"><button type="button" class="pl-bk" id="plBk">${svg('<path d="m15 18-6-6 6-6"/>')}${plWs()}</button><h1>${ttl}</h1><span class="sp" style="flex:1"></span>
-       ${src&&!['paid','cancelled'].includes(src.status)?`<button class="btn sm" id="plCa">Cancelar ${W}</button>`:''}${!locked?`<button class="btn sm" id="plSv">${src&&src.status!=='draft'?'Salvar':'Salvar rascunho'}</button>`:''}</div>
+       ${!locked?`<button class="btn sm" id="plSv">${src&&src.status!=='draft'?'Salvar':'Salvar rascunho'}</button>`:''}</div>
       ${locked?`<p class="note" style="margin:0 0 14px">Este ${W} já foi aceito: não dá mais para mudar.</p>`:''}
       <div class="pl-g ${showPrev?'prev':''}"><div class="pl-main">${mods}
         ${!src?sec(1,done1(),'Para quem',s1):''}
         ${sec(src?1:2,done2(),'O que entra',s2,rzQ(`Monte com os itens do catálogo. Se quiser, crie até 3 opções (uma mais simples e uma mais completa, por exemplo): ela compara e escolhe na página dela.`))}
         ${sec(src?2:3,false,'Pagamento',s3)}
+        ${src&&!['paid','cancelled'].includes(src.status)?`<div class="pl-cancel"><button type="button" class="lnk" id="plCa">Cancelar este ${W}</button></div>`:''}
         <div class="pl-foot"><div class="tt"><small>${n>1?`Opção ${mainI()+1} · `:''}Total</small><b>${o.items.length?brl(c.total):'—'}</b>${o.items.length&&c.sessions>1?`<em>${plb(c.per_session)} por sessão${E.installments>1?` · ${E.installments}x de ${plb(c.installment)}`:''}</em>`:''}</div>
           <button type="button" class="btn sm pl-pv" id="plPv">${svg(showPrev?'<path d="m15 18-6-6 6-6"/>':PL_IC.eye)}${showPrev?'Editar':'Prévia'}</button>
           ${!locked?`<button class="pl-send" id="plGo" ${can&&!busy?'':'disabled'}>${svg(PL_IC.wa)}${busy?'Enviando...':src&&src.status!=='draft'?'Mandar de novo':ct?`Enviar para ${esc(plFirst(ct.name))}`:'Enviar'}</button>`:''}</div>
