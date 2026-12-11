@@ -124,6 +124,7 @@ async def on_choice(company_id, contact, choice_id, text=''):
                 except Exception: log.exception('google agenda ao remarcar')
         t = aware(a['start']).astimezone(agenda.tz_of(company))
         msg = f'Prontinho! {a["service_name"]} marcado para {agenda.WEEK[t.weekday()]}, {t:%d/%m}, às {t:%H:%M}.' + (f' Com {a["pro_name"]}.' if a.get('pro_name') else '') + ' Até lá! 😊'
+        if a.get('unit_name'): msg += f'\n📍 Unidade {a["unit_name"]}' + (f': {a["unit_address"]}\nhttps://maps.google.com/?q=' + __import__('urllib.parse').parse.quote(a['unit_address']) if a.get('unit_address') else '')
         await deliver(company_id, contact, msg, None, who)
         return True
     return False

@@ -60,7 +60,7 @@ async def context(company, contact, appt=None):
         appt = up[0] if up else None
     name = (contact.get('name') or '').strip()
     first = name.split(' ')[0] if name and not name.isdigit() else ''
-    ctx = {'primeiro_nome': first or 'tudo bem', 'nome': name if first else '', 'empresa': company['name'], 'servico': '', 'profissional': '', 'data': '', 'hora': '', 'produto': '', 'vencimento': '', 'cupom': '', 'link_pagamento': '', 'valor': '', 'tempo_sem_vir': ''}
+    ctx = {'primeiro_nome': first or 'tudo bem', 'nome': name if first else '', 'empresa': company['name'], 'servico': '', 'profissional': '', 'data': '', 'hora': '', 'produto': '', 'vencimento': '', 'cupom': '', 'link_pagamento': '', 'valor': '', 'tempo_sem_vir': '', 'unidade': '', 'endereco': ''}
     hs = [x for x in contact.get('holdings') or [] if x.get('expires_at')]
     if hs:  # o item que vence primeiro (ou o que venceu por último)
         fut = [x for x in hs if aware(x['expires_at']) >= now()]
@@ -76,6 +76,7 @@ async def context(company, contact, appt=None):
     if appt:
         t = aware(appt['start']).astimezone(tz)
         ctx.update(servico=appt.get('service_name') or '', profissional=appt.get('pro_name') or '', data=f'{agenda.WEEK[t.weekday()]} {t:%d/%m}', hora=f'{t:%H:%M}')
+        ctx.update(unidade=appt.get('unit_name') or '', endereco=appt.get('unit_address') or '')
     return ctx
 
 # ---------- modelos (templates da Meta) ----------

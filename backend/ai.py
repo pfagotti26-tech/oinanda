@@ -179,7 +179,7 @@ REGRAS QUE VOCÊ NUNCA QUEBRA:
 - Seu objetivo é ajudar e levar ao próximo passo (agendar, fechar, tirar a dúvida), sem pressionar.
 
 Responda SOMENTE com um JSON, sem nada antes ou depois (comece direto com a chave de abertura). O texto da reply é mensagem de WhatsApp: sem markdown, sem asteriscos, curto.
-{{"reply": "texto para o cliente (ou vazio)", "handoff": true|false, "reason": "motivo curto se handoff", "book": null ou {{"service_id": "id", "start": "AAAA-MM-DDTHH:MM", "pro_id": null}}, "slots": null ou {{"service_id": "id"}}, "origin": null ou "id da origem", "origin_detail": "", "marcos": [], "anotar": "", "valor": null, "valor_item": "", "etapa": null, "urgente": false, "faltou": "", "interesse": null, "interesse_motivo": ""}}
+{{"reply": "texto para o cliente (ou vazio)", "handoff": true|false, "reason": "motivo curto se handoff", "book": null ou {{"service_id": "id", "start": "AAAA-MM-DDTHH:MM", "pro_id": null, "unit_id": null}}, "slots": null ou {{"service_id": "id"}}, "origin": null ou "id da origem", "origin_detail": "", "marcos": [], "anotar": "", "valor": null, "valor_item": "", "etapa": null, "urgente": false, "faltou": "", "interesse": null, "interesse_motivo": ""}}
 "interesse": o quanto o cliente quer comprar ou marcar agora, lendo a conversa inteira: "quente" (quer marcar, pediu horário, perguntou como pagar, tem pressa), "morno" (perguntou preço ou detalhes, ainda decidindo, achou caro, vai pensar), "frio" (só curiosidade, disse que não quer, assunto que não é compra). Se ainda não dá para saber (só um "oi"), null. "interesse_motivo": o porquê em poucas palavras, sem o nome do cliente (ex.: "quer marcar para sábado", "achou caro").
 "faltou": quando o cliente perguntou algo que NÃO está no que você sabe e por isso você não respondeu ou chamou o time, escreva a dúvida como uma pergunta frequente curta e genérica, sem o nome do cliente (ex.: "Tem estacionamento?", "Atende convênio?"). Se você soube responder, ou o assunto é negociação, reclamação ou pedido de pessoa, deixe "".
 Se handoff for true, a reply deve avisar com gentileza que alguém do time vai continuar, sem inventar nome de pessoa (ex.: "Vou passar para o nosso time confirmar com você, já já te respondem por aqui.").
@@ -251,7 +251,7 @@ def parse(text):
             d = json.loads(m.group(0))
             d['reply'] = clean_reply(str(d.get('reply') or ''))
             b = d.get('book') if isinstance(d.get('book'), dict) and d['book'].get('service_id') and d['book'].get('start') else None
-            if b: b = {'service_id': str(b['service_id'])[:24], 'start': str(b['start'])[:19], 'pro_id': (str(b['pro_id'])[:24] if b.get('pro_id') else None)}
+            if b: b = {'service_id': str(b['service_id'])[:24], 'start': str(b['start'])[:19], 'pro_id': (str(b['pro_id'])[:24] if b.get('pro_id') else None), 'unit_id': (str(b['unit_id'])[:24] if b.get('unit_id') else None)}
             sl = d.get('slots') if isinstance(d.get('slots'), dict) and d['slots'].get('service_id') else None
             return {'reply': str(d.get('reply') or '').strip(), 'handoff': bool(d.get('handoff')), 'reason': str(d.get('reason') or '')[:200], 'book': b,
                     'slots': {'service_id': str(sl['service_id'])[:24]} if sl and not b else None,
@@ -550,9 +550,11 @@ async def auto_reply(company_id, contact_id, msg_id):
         if d['book']:
             company = await db.companies.find_one({'id': company_id}, {'_id': 0})
             try:
-                a = await agenda.book(company, contact, d['book']['service_id'], datetime.fromisoformat(d['book']['start']), None, s['name'] + ' (IA)', pro_id=d['book'].get('pro_id'))
+                a = await agenda.book(company, contact, d['book']['service_id'], datetime.fromisoformat(d['book']['start']), None, s['name'] + ' (IA)', pro_id=d['book'].get('pro_id'), unit_id=d['book'].get('unit_id'))
                 if a.get('pro_name') and a['pro_name'].lower() not in (d['reply'] or '').lower():
                     d['reply'] = (d['reply'] or '').rstrip() + f' Seu horário fica com {a["pro_name"]}.'
+                if a.get('unit_name') and a['unit_name'].lower() not in (d['reply'] or '').lower():
+                    d['reply'] = (d['reply'] or '').rstrip() + f' Fica na unidade {a["unit_name"]}' + (f' ({a["unit_address"]}).' if a.get('unit_address') else '.')
             except (HTTPException, ValueError):
                 d['reply'] = 'Opa, esse horário acabou de ser ocupado 😅 Quer que eu veja outra opção pra você?'
         sent_list = False
