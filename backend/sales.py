@@ -215,6 +215,8 @@ async def create_sale(body: SaleIn, request: Request, user=Depends(current_user)
     sale = {'id': uid(), 'company_id': user['company_id'], **data, 'status': 'pending' if pending else 'ok',
             'created_by': user['id'], 'created_by_name': who, 'created_at': now(), 'history': []}
     await db.sales.insert_one(sale.copy())
+    import stock
+    sale['stock_out'] = await stock.sync_sale(user['company_id'], sale, None, who)
     if body.move_won:
         from funnel import stages_for, move_stage
         stages = await stages_for(user['company'])
@@ -252,6 +254,8 @@ async def edit_sale(sid: str, body: SaleIn, request: Request, user=Depends(curre
     hist = {'at': now(), 'by': user.get('impersonated_by') or user['name'], 'what': ', '.join({'date': 'data', 'items': 'itens', 'total': 'valor', 'payment': 'pagamento', 'sellers': 'vendedores', 'notes': 'observação', 'promos': 'promoções'}[k] for k in changes) or 'sem mudanças'}
     if s.get('status') == 'pending' and upd['status'] == 'ok': hist['what'] += ' e aprovou'
     await db.sales.update_one({'id': sid}, {'$set': {**upd, 'updated_at': now()}, '$push': {'history': hist}})
+    import stock
+    upd['stock_out'] = await stock.sync_sale(user['company_id'], {**s, **upd}, s, hist['by'])
     await refresh_contact(user['company'], s['contact_id'])
     await audit(request, user, 'Editou venda', f'{s.get("contact_name")} · {hist["what"]}')
     return out({**s, **upd, 'history': (s.get('history') or []) + [hist]})
@@ -276,6 +280,8 @@ async def cancel_sale(sid: str, body: CancelIn, request: Request, user=Depends(c
     if not s or not can_edit(user, s): raise HTTPException(404, 'Venda não encontrada.')
     hist = {'at': now(), 'by': user.get('impersonated_by') or user['name'], 'what': 'cancelou' + (f': {body.reason}' if body.reason else '')}
     await db.sales.update_one({'id': sid}, {'$set': {'status': 'cancelled', 'cancelled_at': now()}, '$push': {'history': hist}})
+    import stock
+    await stock.sync_sale(user['company_id'], {**s, 'status': 'cancelled'}, s, hist['by'])
     await refresh_contact(user['company'], s['contact_id'])
     await audit(request, user, 'Cancelou venda', s.get('contact_name'))
     return {'ok': True}
@@ -287,6 +293,9 @@ async def delete_sale(sid: str, request: Request, user=Depends(current_user)):
     s = await db.sales.find_one({'id': sid, 'company_id': user['company_id']}, {'_id': 0})
     if not s: raise HTTPException(404, 'Venda não encontrada.')
     await db.sales.delete_one({'id': sid, 'company_id': user['company_id']})
+    if s.get('stock_out'):
+        import stock
+        await stock.sync_sale(user['company_id'], None, s, user['name'])
     await db.opps.update_many({'company_id': user['company_id'], 'sale_id': sid}, {'$unset': {'sale_id': 1, 'won_value': 1}})
     await refresh_contact(user['company'], s['contact_id'])
     who = user.get('impersonated_by') or user['name']

@@ -4378,6 +4378,47 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .pd-pop button{border:0;background:none;text-align:left;font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;cursor:pointer}.pd-pop button:hover{background:#F6F1EC}.pd-pop .dg{color:#B3261E}
 .pd-e{padding:28px;text-align:center;color:var(--ink2);background:#fff;border:1px dashed #E3D6CB;border-radius:16px;display:grid;gap:6px;justify-items:center}.pd-e div{display:flex;gap:10px;align-items:center;margin-top:8px}
 .pd-how{padding:10px 0;border-top:1px solid var(--line)}.pd-how b{display:block;font-size:14px}.pd-how span{color:var(--ink2);font-size:13.5px}
+/* estoque */
+.pd-hl{display:flex;flex-direction:column}.sk-sub{margin:4px 0 0;font-size:13.5px;color:var(--ink3)}.sk-sub b{color:var(--ink2)}
+.sk-tabs{display:inline-flex;gap:4px;background:#F1EAE3;border-radius:99px;padding:4px;margin:0 0 20px}.sk-tabs button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);padding:8px 20px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.sk-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.sk-tabs em{font-style:normal;background:#FBE6E3;color:#B3261E;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px}
+.sk-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:28px}
+.sk-ac{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}.sk-ah{display:flex;gap:12px;align-items:center}.sk-ah b{display:block;font-size:15px}.sk-ah small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.sk-ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;font-size:17px}.sk-ai.red{background:#FBE6E3;color:#C0392B}.sk-ai.yel{background:#FBF0D6;color:#7A5600}.sk-ai.gry{background:#F1ECE7;color:var(--ink2)}
+.sk-ac .btn.sm{height:34px;padding:0 15px;font-size:13px}
+.sk-gh{display:flex;align-items:center;gap:10px;margin:24px 2px 10px}.sk-gh:first-child{margin-top:0}.sk-gh i{width:9px;height:9px;border-radius:50%}.sk-gh b{font-size:15px}.sk-gh span{font-size:13px;color:var(--ink3)}.sk-gh .lnk{margin-left:auto}
+i.red,.sk-bar.red i{background:#C0392B}i.yel,.sk-bar.yel i{background:#D9A21B}i.grn,.sk-bar.grn i{background:#1F8A6A}i.gry,.sk-bar.gry i{background:#9AA5B1}
+.sk-l{background:#fff;border:1px solid var(--line);border-radius:18px}
+.sk-r{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 150px 210px 40px 28px;grid-template-areas:"ic nm q say plus more" "ic nm bar say plus more";column-gap:18px;row-gap:6px;align-items:center;padding:18px 20px;border-top:1px solid #F3ECE6}.sk-l>.sk-r:first-child{border-top:0}
+.sk-ic{grid-area:ic;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}.sk-ic svg{width:21px;height:21px}
+.sk-nm{grid-area:nm;min-width:0}.sk-nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sk-nm small{display:block;font-size:13px;color:var(--ink3);margin-top:3px}
+.sk-q{grid-area:q;align-self:end;display:flex;align-items:baseline;gap:3px}.sk-q b{font-size:21px;letter-spacing:-.3px}.sk-q i{font-style:normal;font-size:13px;font-weight:600;color:var(--ink3)}.sk-q.red b{color:#C0392B}.sk-q.yel b{color:#7A5600}
+.sk-bar{grid-area:bar;align-self:start;height:6px;border-radius:9px;background:#F1EAE3;position:relative;display:block}.sk-bar i{display:block;height:6px;border-radius:9px}.sk-bar u{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink2);border-radius:2px}
+.sk-say{grid-area:say;font-size:14px;font-weight:600;color:var(--ink2)}.sk-say.red{color:#C0392B}.sk-say.yel{color:#7A5600}
+.sk-plus{grid-area:plus;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--c2);font:inherit;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center}.sk-plus:hover{background:var(--tint)}.sk-plus.x{background:var(--c);border-color:var(--c);color:#fff}
+.sk-mn{grid-area:more}
+.sk-open{background:var(--tint);border-top:1px solid #F6D5C8;padding:20px 22px 22px 82px}.sk-l>.sk-open:last-child{border-radius:0 0 18px 18px}
+.sk-ent{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}.sk-lb{font-size:12.5px;font-weight:700;color:var(--ink2);margin:0 0 8px}.sk-nt{font-size:12.5px;color:var(--ink3);margin:8px 0 0}
+.sk-stp{display:flex;align-items:center;gap:10px}.sk-stp button{width:44px;height:44px;border-radius:50%;border:1px solid #DCD2C9;background:#fff;font:inherit;font-size:22px;font-weight:600;cursor:pointer;color:var(--ink)}.sk-stp input{width:64px;height:44px;text-align:center;font:inherit;font-size:22px;font-weight:800;border:0;background:none;outline:0}.sk-stp input:focus{background:#fff;border-radius:10px}
+.sk-qk,.sk-mo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sk-mo{margin-top:0}.sk-qk button,.sk-mo button{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}.sk-mo button.on{background:var(--soft);border-color:#F6D5C8;color:var(--c2)}
+.sk-in{display:flex;align-items:center;gap:6px;height:44px;border:1px solid #DCD2C9;border-radius:11px;background:#fff;padding:0 12px;font:inherit;font-size:15px;font-weight:600;width:170px;box-sizing:border-box}.sk-in input{border:0;outline:0;font:inherit;width:100%;min-width:0;background:none}.sk-in span{color:var(--ink3);font-weight:600}.sk-mi{margin-top:10px;width:180px}
+.sk-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.sk-fica{margin-left:auto;font-size:14px;color:var(--ink2)}.sk-fica b{color:var(--ink)}
+.sk-lot{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:13.5px;margin-top:8px}.sk-lot b{min-width:54px}.sk-lot span{flex:1;color:var(--ink2)}.sk-lot em{font-style:normal;font-size:12px;font-weight:700;color:#7A5600;background:#FBF0D6;border-radius:99px;padding:3px 9px}
+.sk-foot{font-size:12.5px;color:var(--ink3);margin:14px 2px 0}
+.sk-first{display:flex;gap:18px;align-items:center;background:#fff;border:1px dashed #E2D3C7;border-radius:20px;padding:24px;margin-bottom:26px}.sk-first>div{flex:1}.sk-first b{display:block;font-size:16px}.sk-first span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}.sk-fi{width:50px;height:50px;border-radius:14px;background:var(--soft);color:var(--c2);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.sk-ch{display:flex;align-items:center;margin-bottom:16px}.sk-ch b{display:block;font-size:17px}.sk-ch span{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px}
+.sk-c{display:flex;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid #F3ECE6}.sk-l>.sk-c:first-child{border-top:0}.sk-c .sk-nm{flex:1}.sk-dif{width:64px;font-size:13px}.sk-dif em{font-style:normal;font-weight:700;color:var(--ink3)}.sk-dif em.up{color:#1F8A6A}.sk-dif em.dn{color:#C0392B}.sk-dif em.nw{color:var(--c2)}
+.sk-cbar{position:sticky;bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:16px;box-shadow:0 -8px 24px -14px rgba(0,0,0,.2);font-size:14px;color:var(--ink2)}.sk-cbar b{color:var(--ink)}.sk-cbar .sp{flex:1}
+.sk-fab{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:31;height:50px;border:0;border-radius:99px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 8px 20px -8px rgba(232,96,63,.6)}
+.sk-sn{margin:8px 0 0;font-size:13px;line-height:1.45;border-radius:11px;padding:9px 12px;color:var(--ink2)}.sk-sn.ok{background:#DDF4EC}.sk-sn.ok b{color:#0A5C50}.sk-sn.warn{background:#FBF0D6}.sk-sn.warn b{color:#7A5600}
+@media(max-width:860px){.sk-tabs{display:flex}.sk-tabs button{flex:1;justify-content:center}
+ .sk-acts{grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+ .sk-l{background:none;border:0}.sk-r{grid-template-columns:44px minmax(0,1fr) 46px 24px;grid-template-areas:"ic nm plus more" "bar bar bar bar" "q say say say";row-gap:10px;column-gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}.sk-l>.sk-r:first-child{border-top:1px solid var(--line)}
+ .sk-r.op{border-radius:18px 18px 0 0;margin-bottom:0}.sk-plus{width:46px;height:46px;border:0;background:var(--soft);font-size:24px}.sk-bar{margin-top:4px}.sk-q b{font-size:18px}.sk-say{text-align:right;font-size:13.5px}
+ .sk-open{padding:18px 16px;border:1px solid #F6D5C8;border-top:0;border-radius:0 0 18px 18px;margin-bottom:10px}.sk-ent{flex-direction:column;gap:18px;align-items:stretch}.sk-stp{justify-content:space-between}.sk-in{width:100%}
+ .sk-act .btn.p{flex:1}.sk-fica{margin-left:0;width:100%;text-align:center}
+ .sk-first{flex-direction:column;align-items:flex-start;padding:18px}.sk-foot{margin-bottom:80px}
+ .sk-c{padding:14px 16px;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:8px}.sk-l>.sk-c:first-child{border-top:1px solid var(--line)}.sk-c .sk-nm{flex:1 1 calc(100% - 60px)}.sk-c .sk-nm b{white-space:normal}.sk-c .sk-stp{margin-left:56px}.sk-c .sk-dif{margin-left:auto}.sk-c .sk-stp input{width:48px}.sk-dif{width:auto}
+ .sk-cbar{bottom:calc(72px + env(safe-area-inset-bottom))}.sk-cbar .btn.p{flex:1}}
 @media(max-width:860px){.pd-tb{flex-direction:column;align-items:stretch}.pd-s{flex:none}.pd-ch{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.pd-ch::-webkit-scrollbar{display:none}.pd{max-width:100%;min-width:0}.pd-s{width:100%}.pd-ch .chip{flex:none}.pd-it{padding:12px 14px;gap:12px}.pd-th{width:38px;height:38px}.pd{padding-bottom:70px}}
 @media(max-width:860px){.ci2 .ci-kinds2{display:flex;width:100%}.ci2 .ci-kinds2 .ci-k{flex:1;justify-content:center;padding:9px 4px;font-size:12.5px;white-space:nowrap}.ci2 .ci-kinds2 .ci-k svg{display:none}
  .ci2 .ci-pr2{flex-wrap:nowrap}.ci2 .ci-pr2 .ci-money{flex:1 1 0;min-width:0}.ci2 .ci-mn input{width:92px}}
@@ -5838,7 +5879,7 @@ function bellAgo(at){if(!at)return '';const m=Math.round((Date.now()-new Date(at
 function bellBadge(n){document.querySelectorAll('.belln').forEach(e=>{e.hidden=!n;e.textContent=n>9?'9+':n})}
 async function bellPoll(){try{BELL.d=await api('/alerts');bellBadge(BELL.d.unread)}catch(e){}}
 function bellGo(to){if(!to)return;if(to.startsWith('conv:')){CV.open=to.slice(5);CV.filter='all';return go('conversas')}
-  if(to.startsWith('empresa:')){EM.tab=to.split(':')[1];return go('empresa')}if(to==='nanda')NZV.tab=null;go(to)}
+  if(to.startsWith('empresa:')){EM.tab=to.split(':')[1];return go('empresa')}if(to==='produtos:estoque'){PD.tab='stk';return go('produtos')}if(to==='nanda')NZV.tab=null;go(to)}
 async function bellOpen(){if($('#bellP')){$('#bellP').remove();return}
   const p=document.createElement('div');p.className='bellp';p.id='bellP';p.innerHTML='<div class="bp-load">Carregando avisos…</div>';document.body.append(p);
   if(innerWidth<=860)p.classList.add('sheet');
@@ -6095,6 +6136,7 @@ function pathFor(v){
   if(v==='campanhas'&&CP.sub)p+='/'+CP.sub;else if(v==='campanhas'&&CP.tab!=='wa')p+='/'+({ads:'anuncios',promo:'promocoes'}[CP.tab]||'');
   if(v==='conversas'&&CV.open)p+='/'+CV.open;
   if(v==='agenda'&&AG.tab==='config')p+='/configurar';
+  if(v==='produtos'&&PD.tab==='stk')p+='/estoque';
   if(v==='automacoes'&&AU.tab!=='lista')p+='/'+({modelos:'modelos',hist:'historico'}[AU.tab]||'');
   if(v==='vendas'&&VD.tab!=='relatorio')p+='/'+VD.tab;
   if(v==='empresa'&&EM.tab)p+='/'+EM.tab;
@@ -6121,6 +6163,7 @@ function readPath(){
   if(v==='automacoes')AU.tab={modelos:'modelos',historico:'hist'}[parts[1]]||'lista';
   if(v==='vendas'&&parts[1]==='metas'){MT.tab=['metas','desafios','premios','config'].includes(parts[2])?parts[2]:'painel';return 'metas'}
   if(v==='vendas'&&parts[1]==='produtos'){VD.tab='produtos';return 'produtos'}  // link antigo
+  if(v==='produtos')PD.tab=parts[1]==='estoque'?'stk':'cat';
   if(v==='vendas')VD.tab=['lista','registrar','promocoes','origens','retorno','comissoes'].includes(parts[1])?parts[1]:'relatorio';
   if(v==='clientes'&&parts[1]==='campanhas'){CP.sub=null;return 'campanhas'}
   if(v==='campanhas'){const t={anuncios:'ads',promocoes:'promo'}[parts[1]];CP.tab=t||'wa';CP.sub=t?null:(parts[1]||null);}
@@ -8590,7 +8633,7 @@ async function tkHome(){const box=$('#inTk');if(!box)return;const all=await api(
   box.querySelectorAll('[data-hk]').forEach(b=>b.onclick=async()=>{b.classList.add('ok');await api('/tasks/'+b.dataset.hk,{method:'PUT',body:{done:true}}).catch(()=>{});toast('Feito.');tkRefresh()});
   box.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{CV.open=b.dataset.hc;go('conversas')})}
 /* Produtos e serviços: página própria, item do menu. É de onde a Nanda tira os preços */
-const PD={q:''};
+const PD={q:'',tab:'cat'};
 const PD_IC={servico:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',produto:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   plano:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>'};
 const PD_TONE=['#8A5A44,#F6F1EC','#3F5B8C,#EEF2F8','#2E6B4F,#EDF6F1','#5A4E86,#F3F1F7','#8A6420,#FBF3E6'];
@@ -8600,15 +8643,19 @@ function pdPrice(p){if(p.price==null||p.price==='')return '<span class="pd-pc">s
 function pdSub(p){const b=[];if(p.description)b.push(esc(p.description.split(/(?<=[.!?])\s/)[0].slice(0,90).replace(/[.;]\s*$/,'')));else if(p.category&&p.category!=='Agenda')b.push(esc(p.category));
   if(p.mins)b.push(p.mins+' min');if(p.kind==='plano'||p.duration_days)b.push(p.recurring?'renova sozinha':p.duration_days?'vale '+durTxt(p.duration_days).replace(/<[^>]+>/g,''):'');return b.filter(Boolean).join(' · ')}
 async function prodPage(){VD.tab='produtos';const mob=vdMobOn(),mgr=isMgr();
-  if(!$('#pdWrap')){$('#page').innerHTML=`<div class="pd" id="pdWrap">${mob?'':`<div class="pd-hd"><h1>Produtos e serviços</h1><button type="button" class="pd-q" id="pdHow" aria-label="Como funciona">?</button><span class="sp"></span>${mgr?`<button class="btn" id="pdImp">${svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>')}Importar</button><button class="btn p" id="pdNew">+ Novo item</button>`:''}</div>`}
-    <div class="pd-tb"><label class="pd-s">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="pdQ" placeholder="Buscar" autocomplete="off" value="${esc(PD.q)}"></label><div class="pd-ch" id="pdCh"></div></div>
-    <p class="pd-sum" id="pdSum"></p><div id="pdList"><div class="vm-ld"></div></div>
-    ${mob&&mgr?`<button class="vm-fab" id="pdNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>Novo item</span></button>`:''}</div>`;
-    $('#pdQ').oninput=e=>{PD.q=e.target.value.trim();pdDraw()};
+  if(!$('#pdWrap')||$('#pdWrap').dataset.t!==PD.tab){const stk=PD.tab==='stk';$('#page').innerHTML=`<div class="pd" id="pdWrap" data-t="${PD.tab}">${mob?'':`<div class="pd-hd"><div class="pd-hl"><h1>Produtos e serviços</h1>${stk?'<p class="sk-sub" id="skSub"></p>':''}</div>${stk?'':'<button type="button" class="pd-q" id="pdHow" aria-label="Como funciona">?</button>'}<span class="sp"></span>${stk?'<button class="btn" id="skCnt">Contar estoque</button>':''}${mgr?`${stk?'':`<button class="btn" id="pdImp">${svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>')}Importar</button>`}<button class="btn p" id="pdNew">+ Novo item</button>`:''}</div>`}
+    <div class="sk-tabs" role="tablist"><button type="button" role="tab" data-pt="cat" class="${stk?'':'on'}">Catálogo</button><button type="button" role="tab" data-pt="stk" class="${stk?'on':''}">Estoque<em id="skBadge" hidden></em></button></div>
+    ${stk?'<div id="skBody"><div class="vm-ld"></div></div>':`<div class="pd-tb"><label class="pd-s">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="pdQ" placeholder="Buscar" autocomplete="off" value="${esc(PD.q)}"></label><div class="pd-ch" id="pdCh"></div></div>
+    <p class="pd-sum" id="pdSum"></p><div id="pdList"><div class="vm-ld"></div></div>`}
+    ${mob&&mgr&&!stk?`<button class="vm-fab" id="pdNew">${svg('<path d="M12 5v14M5 12h14"/>')}<span>Novo item</span></button>`:''}</div>`;
+    document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{if(PD.tab===b.dataset.pt)return;PD.tab=b.dataset.pt;SK.open=null;SK.count=null;syncUrl();prodPage()});
+    if($('#pdQ'))$('#pdQ').oninput=e=>{PD.q=e.target.value.trim();pdDraw()};
     if($('#pdHow'))$('#pdHow').onclick=()=>bSheet(`<div class="bs-hd"><div><h3>Onde estes itens aparecem</h3><p>Cadastre uma vez e use em todo o sistema.</p></div><button type="button" class="sm-x" data-bsx aria-label="Fechar">×</button></div>
       ${[['Na Nanda','Ela responde com o preço e a descrição. Item sob consulta ela não fala valor: oferece avaliação ou chama você.'],['Na venda','Você escolhe o item e o preço já vem preenchido.'],['Em Clientes','Plano com validade mostra quando vence e quem pode renovar.'],['Nas automações','Lembrete de renovação e oferta do próximo item depois da compra.']].map(f=>`<div class="pd-how"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}`);
-    if(mgr){$('#pdNew').onclick=()=>productModal(null,PD.all||[]);if($('#pdImp'))$('#pdImp').onclick=()=>catImport()}}
-  PD.all=await api('/products');pdDraw()}
+    if($('#skCnt'))$('#skCnt').onclick=()=>skCount();
+    if(mgr&&$('#pdNew')){$('#pdNew').onclick=()=>productModal(null,PD.all||[]);if($('#pdImp'))$('#pdImp').onclick=()=>catImport()}}
+  if(PD.tab==='stk')return skLoad();
+  PD.all=await api('/products');pdDraw();skBadge()}
 const pdCat=p=>p.category==='Agenda'?'':(p.category||'');
 function pdDraw(){const all=PD.all||[],mgr=isMgr(),cc={};all.forEach(p=>{const c=pdCat(p);cc[c]=(cc[c]||0)+1});
   const cl=Object.keys(cc).filter(Boolean).sort((a,b)=>cc[b]-cc[a]||a.localeCompare(b));if(VD.pcat!=null&&!(VD.pcat in cc))VD.pcat=null;
@@ -8632,6 +8679,105 @@ function pdDraw(){const all=PD.all||[],mgr=isMgr(),cc={};all.forEach(p=>{const c
     m.querySelector('[data-a="ed"]').onclick=()=>productModal(p,all);
     m.querySelector('[data-a="on"]').onclick=async()=>{try{await api('/products/'+p.id,{method:'PUT',body:{name:p.name,category:p.category||'',code:p.code||'',price:p.price??null,kind:p.kind||'servico',active:p.active===false,duration_days:p.duration_days||null,next_ids:p.next_ids||[],recurring:!!p.recurring,price_from:!!p.price_from,description:p.description||'',mins:p.mins||null}});toast(p.active===false?'Voltou para a venda.':'Tirado da venda.');prodPage()}catch(err){toast(err.message)}};
     const del=m.querySelector('[data-a="del"]');if(del)del.onclick=async()=>{if(!await sure('Apagar "'+p.name+'"? Se já foi vendido, ele só sai da venda.'))return;const r=await api('/products/'+p.id,{method:'DELETE'});toast(r.deactivated?'Já foi vendido: ficou fora da venda.':'Item apagado.');prodPage()}})}
+/* ---------- estoque (produtos de revenda) ---------- */
+const SK={d:null,open:null,mode:null,f:null,count:null};
+const SK_MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const SK_BT='<path d="M9.5 2h5v3h-5z"/><path d="M8 5h8l1.5 4v11a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9z"/><path d="M6.5 12h11"/>';
+const skN=v=>Number.isInteger(+v)?String(+v):String(+v).replace('.',',');
+const skUn=v=>skN(v)+(Math.abs(v)===1?' unidade':' unidades');
+const skYm=ym=>ym?ym.slice(5)+'/'+ym.slice(2,4):'';
+const skTone=r=>r.group==='repor'?'red':r.group==='vencendo'?'yel':r.idle_days?'gry':r.group==='new'?'gry':'grn';
+async function skBadge(){try{const d=SK.d||await api('/stock');SK.d=d;const b=$('#skBadge');if(b){b.hidden=!d.attention;b.textContent=d.attention}}catch(e){}}
+async function skLoad(){try{SK.d=await api('/stock')}catch(e){$('#skBody').innerHTML=`<p class="pd-e">${esc(e.message)}</p>`;return}skDraw()}
+function skBar(r){const mx=Math.max(r.qty,(r.min||0)*2,1),w=Math.max(0,Math.min(100,100*r.qty/mx)),m=r.min!=null?Math.min(100,100*r.min/mx):null;
+  return `<span class="sk-bar ${skTone(r)}"><i style="width:${w}%"></i>${m!=null?`<u style="left:${m}%"></u>`:''}</span>`}
+function skRow(r){const t=pdTone(r.name),op=SK.open===r.id,on=r.on,mgr=isMgr();
+  return `<div class="sk-r ${op?'op':''}" data-sk="${r.id}"><span class="sk-ic" style="color:${t[0]};background:${t[1]}">${svg(SK_BT)}</span>
+   <span class="sk-nm"><b>${esc(r.name)}</b><small>${[r.price!=null?brl(r.price):'',esc(r.size||'')].filter(Boolean).join(' · ')||'&nbsp;'}</small></span>
+   ${on?`<span class="sk-q ${skTone(r)}"><b>${skN(r.qty)}</b><i>un</i></span>${skBar(r)}`:'<span class="sk-q"></span><span class="sk-bar"></span>'}
+   <span class="sk-say ${skTone(r)}">${esc(r.say)}</span>
+   <button type="button" class="sk-plus ${op&&SK.mode==='in'?'x':''}" data-in="${r.id}" aria-label="${op&&SK.mode==='in'?'Fechar':'Dar entrada em '+esc(r.name)}">${op&&SK.mode==='in'?'×':'+'}</button>
+   <button type="button" class="pd-mn sk-mn" data-skm="${r.id}" aria-label="Opções de ${esc(r.name)}">${svg('<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>')}</button></div>
+   ${op?`<div class="sk-open">${skPanel(r)}</div>`:''}`}
+function skExpOpts(r){const base=new Date();const last=(r.lots||[]).map(x=>x.exp).filter(Boolean).sort().pop();let y,m;if(last){y=+last.slice(0,4);m=+last.slice(5)}else{y=base.getFullYear()+1;m=base.getMonth()+1}
+  const out=[];for(let k=-1;k<=2;k++){let mm=m+k,yy=y;while(mm<1){mm+=12;yy--}while(mm>12){mm-=12;yy++}out.push(`${yy}-${String(mm).padStart(2,'0')}`)}return out}
+function skPanel(r){const f=SK.f||{},mgr=isMgr();
+  if(SK.mode==='in'){const opts=skExpOpts(r);const left=r.qty+(+f.qty||0),per=r.per_day||0;
+    return `<div class="sk-ent"><div><p class="sk-lb">Quantas chegaram</p><div class="sk-stp"><button type="button" data-st="-1" aria-label="Menos">−</button><input id="skQ" inputmode="numeric" value="${f.qty||''}" aria-label="Quantidade"><button type="button" data-st="1" aria-label="Mais">+</button></div>
+      <div class="sk-qk">${[6,12,24].map(n=>`<button type="button" data-qk="${n}">+${n}</button>`).join('')}</div></div>
+     <div><p class="sk-lb">Validade</p><div class="sk-mo">${opts.map(o=>`<button type="button" data-ex="${o}" class="${f.exp===o?'on':''}">${skYm(o)}</button>`).join('')}<button type="button" data-ex="x" class="${f.exp&&!opts.includes(f.exp)&&f.exp!=='none'?'on':''}">outra</button><button type="button" data-ex="none" class="${f.exp==='none'?'on':''}">sem validade</button></div>
+      ${f.other?`<input type="month" id="skExO" class="sk-in sk-mi" value="${f.exp&&f.exp!=='none'?f.exp:''}" aria-label="Mês e ano da validade">`:''}<p class="sk-nt">Mês e ano, como vem na caixa</p></div>
+     <div><p class="sk-lb">Custo de cada uma</p><label class="sk-in sk-money"><span>R$</span><input id="skC" inputmode="decimal" value="${f.cost!=null&&f.cost!==''?fmtMoney(f.cost):''}" placeholder="0,00"></label>
+      <p class="sk-nt" id="skMg">${skMargin(r,f)}</p></div></div>
+     <div class="sk-act"><button type="button" class="btn p" id="skGo" ${(+f.qty||0)>0?'':'disabled'}>Dar entrada${(+f.qty||0)>0?' de '+skN(f.qty):''}</button><button type="button" class="btn" data-skc>Cancelar</button>
+      <span class="sk-fica">${(+f.qty||0)>0?`Fica com <b>${skUn(left)}</b>${per>0&&left>0?' · dá para uns '+Math.floor(left/per)+' dias':''}`:''}</span></div>`}
+  if(SK.mode==='adj'){return `<div class="sk-ent"><div><p class="sk-lb">Quantas tem de verdade</p><div class="sk-stp"><button type="button" data-st="-1" aria-label="Menos">−</button><input id="skQ" inputmode="numeric" value="${f.qty??''}" aria-label="Quantidade"><button type="button" data-st="1" aria-label="Mais">+</button></div><p class="sk-nt">O sistema tem ${skUn(r.qty)}</p></div>
+     <div><p class="sk-lb">Motivo</p><div class="sk-mo">${['Perda','Quebrou','Venceu','Uso interno','Contagem'].map(m=>`<button type="button" data-rs="${m}" class="${f.reason===m?'on':''}">${m}</button>`).join('')}</div><p class="sk-nt">Fica registrado quem mexeu</p></div></div>
+     <div class="sk-act"><button type="button" class="btn p" id="skAdj" ${f.qty===''||f.qty==null?'disabled':''}>Salvar ajuste</button><button type="button" class="btn" data-skc>Cancelar</button>${f.qty!==''&&f.qty!=null&&+f.qty!==r.qty?`<span class="sk-fica">${+f.qty>r.qty?'+':''}${skN(+f.qty-r.qty)} no estoque</span>`:''}</div>`}
+  if(SK.mode==='lots'){const ls=r.lots||[];return `<p class="sk-lb">Lotes em estoque</p>${ls.length?ls.map(l=>`<div class="sk-lot"><b>${skN(l.qty)} un</b><span>${l.exp?'vence '+skYm(l.exp):'sem validade'}${l.at?' · entrou em '+new Date(l.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}${l.cost!=null?' · custo '+brl2(l.cost):''}</span>${(r.soon||[]).some(x=>x.exp===l.exp)?'<em>vence primeiro</em>':''}</div>`).join(''):'<p class="sk-nt">Nenhum lote com unidades.</p>'}
+     <p class="sk-nt" style="margin-top:10px">A venda sempre tira do lote que vence primeiro.</p><div class="sk-act"><button type="button" class="btn" data-skc>Fechar</button></div>`}
+  if(SK.mode==='cfg'){return `<div class="sk-ent"><div><p class="sk-lb">Estoque mínimo</p><input id="skMin" class="sk-in" inputmode="numeric" value="${f.min??''}" placeholder="Ex.: 6"><p class="sk-nt">No mínimo ou abaixo, avisa a recepção</p></div>
+     <div><p class="sk-lb">Quanto dura na paciente</p><label class="sk-in sk-money"><input id="skLd" inputmode="numeric" value="${f.last_days??''}" placeholder="Ex.: 45"><span>dias</span></label><p class="sk-nt">Usado no aviso de recompra</p></div>
+     <div><p class="sk-lb">Tamanho</p><input id="skSz" class="sk-in" maxlength="20" value="${esc(f.size||'')}" placeholder="Ex.: 50 g"></div></div>
+     <div class="sk-act"><button type="button" class="btn p" id="skCfg">Salvar</button><button type="button" class="btn" data-skc>Cancelar</button></div>`}
+  return ''}
+function skMargin(r,f){const c=f.cost===''||f.cost==null?null:+f.cost;if(c==null||!r.price)return f.same?'Igual à última compra':'';const m=Math.round(100*(r.price-c)/r.price);return (f.same?'Igual à última compra · ':'')+'margem '+m+'%'}
+function skOpen(id,mode){const r=(SK.d.rows||[]).find(x=>x.id===id);if(!r)return;if(SK.open===id&&SK.mode===mode){SK.open=null;SK.mode=null;return skDraw()}
+  SK.open=id;SK.mode=mode;SK.f=mode==='in'?{qty:'',exp:skExpOpts(r)[1],cost:r.last_cost??'',same:r.last_cost!=null}:mode==='adj'?{qty:r.qty,reason:''}:mode==='cfg'?{min:r.min,last_days:r.last_days,size:r.size}:{};skDraw();
+  const el=document.querySelector(`[data-sk="${id}"]`);if(el&&vdMobOn())el.scrollIntoView({block:'start',behavior:'smooth'})}
+function skDraw(){const d=SK.d,w=$('#skBody');if(!w||!d)return;if(SK.count)return skCountDraw();const mgr=isMgr(),mob=vdMobOn();
+  if($('#skSub'))$('#skSub').innerHTML=d.started?`${skUn(d.total_qty)} em estoque · <b>${brl(d.total_value)}</b> pelo preço de venda`:'';
+  const b=$('#skBadge');if(b){b.hidden=!d.attention;b.textContent=d.attention}
+  if(!d.rows.length){w.innerHTML=`<div class="pd-e"><b>Nenhum produto de revenda ainda.</b><span>Cadastre no Catálogo os itens que você vende para a paciente levar para casa (protetor, gel pós, hidratante), com o tipo <b>Produto</b>. Serviços e insumos do procedimento não entram no estoque.</span>${mgr?'<div><button type="button" class="btn p" id="skNew">+ Novo produto</button></div>':''}</div>`;
+    if($('#skNew'))$('#skNew').onclick=()=>productModal(null,[],{kind:'produto'});return}
+  const G=[['repor','Precisa repor','red'],['vencendo','Vencendo','yel'],['ok','Tudo certo','grn'],['new','Ainda não contados','gry']];
+  const ACT={repor:['!','red','Dar entrada','p'],vencendo:['⏱','yel','Ver lote',''],parado:['◷','gry','Criar promoção','']};
+  w.innerHTML=`${!d.started?`<div class="sk-first"><span class="sk-fi">✓</span><div><b>Primeira vez aqui? Comece contando o que tem na prateleira.</b><span>Leva uns 5 minutos. Depois disso, cada venda já desconta sozinha.</span></div><button type="button" class="btn p" data-cnt>Contar estoque</button></div>`:''}
+   ${d.actions.length?`<div class="sk-acts">${d.actions.slice(0,mob?1:3).map((a,k)=>{const x=ACT[a.kind];if(a.kind==='parado'&&!mgr)x[2]='';return `<div class="sk-ac"><div class="sk-ah"><span class="sk-ai ${x[1]}">${x[0]}</span><div><b>${esc(a.title)}</b><small>${esc(a.sub)}${a.more?` · e mais ${a.more}`:''}</small></div></div>${x[2]?`<button type="button" class="btn sm ${x[3]}" data-ac="${k}">${x[2]}</button>`:''}</div>`}).join('')}</div>`:''}
+   ${G.map(([g,t,c])=>{const rs=d.rows.filter(r=>r.group===g);return rs.length?`<div class="sk-gh"><i class="${c}"></i><b>${t}</b><span>${rs.length}</span>${g==='new'?'<button type="button" class="lnk" data-cnt>contar agora</button>':''}</div><div class="sk-l">${rs.map(skRow).join('')}</div>`:''}).join('')}
+   <p class="sk-foot">O traço na barra é o estoque mínimo. "Acaba em" usa o ritmo de vendas dos últimos 30 dias.</p>
+   ${mob&&!SK.open?'<button type="button" class="sk-fab" data-cnt>Contar estoque</button>':''}`;
+  w.querySelectorAll('[data-cnt]').forEach(b=>b.onclick=()=>skCount());
+  w.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const a=d.actions[+b.dataset.ac];if(a.kind==='repor')skOpen(a.id,'in');else if(a.kind==='vencendo')skOpen(a.id,'lots');else{CP.tab='promo';CP.sub=null;go('campanhas').then(()=>promoModal(null))}});
+  w.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>skOpen(b.dataset.in,'in'));
+  w.querySelectorAll('[data-skc]').forEach(b=>b.onclick=()=>{SK.open=null;SK.mode=null;skDraw()});
+  w.querySelectorAll('[data-skm]').forEach(b=>b.onclick=e=>{e.stopPropagation();document.querySelectorAll('.pd-pop').forEach(x=>x.remove());const r=d.rows.find(x=>x.id===b.dataset.skm);
+    const m=document.createElement('div');m.className='pd-pop';m.innerHTML=`${r.on?'<button type="button" data-a="adj">Ajustar quantidade</button><button type="button" data-a="lots">Ver lotes</button>':''}${mgr?'<button type="button" data-a="cfg">Estoque mínimo e duração</button><button type="button" data-a="ed">Editar produto</button>':''}`;
+    if(!m.innerHTML){return}b.parentNode.appendChild(m);const close=()=>{m.remove();document.removeEventListener('click',close)};setTimeout(()=>document.addEventListener('click',close),0);
+    m.querySelectorAll('[data-a]').forEach(x=>x.onclick=async()=>{const a=x.dataset.a;if(a==='ed'){const all=await api('/products');productModal(all.find(p=>p.id===r.id),all)}else skOpen(r.id,a)})});
+  const o=w.querySelector('.sk-open');if(!o)return;const r=d.rows.find(x=>x.id===SK.open),f=SK.f;
+  const q=o.querySelector('#skQ');if(q){q.oninput=()=>{f.qty=q.value===''?'':Math.max(0,parseInt(q.value.replace(/\D/g,''))||0);skRe()};}
+  o.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{f.qty=Math.max(0,(+f.qty||0)+(+b.dataset.st));skRe(true)});
+  o.querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{f.qty=(+f.qty||0)+(+b.dataset.qk);skRe(true)});
+  o.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const v=b.dataset.ex;if(v==='x'){f.other=true;f.exp=f.exp&&!skExpOpts(r).includes(f.exp)&&f.exp!=='none'?f.exp:''}else{f.other=false;f.exp=v}skRe(true);const mi=$('#skExO');mi&&mi.focus()});
+  const eo=o.querySelector('#skExO');if(eo)eo.onchange=()=>{f.exp=eo.value||''};
+  o.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{f.reason=b.dataset.rs;skRe(true)});
+  const c=o.querySelector('#skC');if(c)c.oninput=()=>{f.cost=c.value===''?'':parseIn(c.value);f.same=false;$('#skMg').textContent=skMargin(r,f)};
+  const go1=o.querySelector('#skGo');if(go1)go1.onclick=async()=>{go1.disabled=true;try{await api('/stock/'+r.id+'/in',{method:'POST',body:{qty:+f.qty,exp:f.exp&&f.exp!=='none'?f.exp:null,cost:f.cost===''||f.cost==null?null:+f.cost}});toast(`Entrada de ${skN(f.qty)} feita.`);SK.open=null;SK.mode=null;skLoad()}catch(e){toast(e.message);go1.disabled=false}};
+  const ad=o.querySelector('#skAdj');if(ad)ad.onclick=async()=>{ad.disabled=true;try{await api('/stock/'+r.id+'/adjust',{method:'POST',body:{qty:+f.qty,reason:f.reason||''}});toast('Estoque ajustado.');SK.open=null;SK.mode=null;skLoad()}catch(e){toast(e.message);ad.disabled=false}};
+  const cf=o.querySelector('#skCfg');if(cf)cf.onclick=async()=>{const n=v=>{v=(v||'').replace(/\D/g,'');return v===''?null:+v};try{await api('/stock/'+r.id,{method:'PATCH',body:{min:n($('#skMin').value),last_days:n($('#skLd').value)||null,size:$('#skSz').value}});toast('Salvo.');SK.open=null;SK.mode=null;skLoad()}catch(e){toast(e.message)}}}
+function skRe(focusLess){const q=document.activeElement&&document.activeElement.id==='skQ';const pos=q?document.activeElement.selectionStart:null;skDraw();if(q&&!focusLess){const n=$('#skQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
+async function skCount(){if(!SK.d)SK.d=await api('/stock');SK.count={};SK.d.rows.forEach(r=>SK.count[r.id]=r.on?Math.max(0,r.qty):'');SK.open=null;if(PD.tab!=='stk'){PD.tab='stk';syncUrl();await prodPage()}skCountDraw();window.scrollTo(0,0)}
+function skCountDraw(){const d=SK.d,w=$('#skBody'),C=SK.count;if(!w)return;
+  const diffs=d.rows.filter(r=>C[r.id]!==''&&(!r.on||+C[r.id]!==r.qty));
+  w.innerHTML=`<div class="sk-ch"><div><b>Contar estoque</b><span>Conte a prateleira e ajuste com − e +. Salva tudo de uma vez.</span></div></div>
+   <div class="sk-l">${d.rows.map(r=>`<div class="sk-c"><span class="sk-ic" style="color:${pdTone(r.name)[0]};background:${pdTone(r.name)[1]}">${svg(SK_BT)}</span><span class="sk-nm"><b>${esc(r.name)}</b><small>${r.on?'sistema: '+skN(r.qty):'ainda não contado'}</small></span>
+     <span class="sk-stp"><button type="button" data-cm="${r.id}" aria-label="Menos">−</button><input data-cv="${r.id}" inputmode="numeric" value="${C[r.id]}" placeholder="?" aria-label="Quantidade de ${esc(r.name)}"><button type="button" data-cp="${r.id}" aria-label="Mais">+</button></span>
+     <span class="sk-dif" id="skd${r.id}">${skDif(r)}</span></div>`).join('')}</div>
+   <div class="sk-cbar"><span id="skCs">${skCsum()}</span><span class="sp"></span><button type="button" class="btn" id="skCx">Cancelar</button><button type="button" class="btn p" id="skCok">Salvar contagem</button></div>`;
+  const upd=id=>{const r=d.rows.find(x=>x.id===id);$('#skd'+id).innerHTML=skDif(r);$('#skCs').innerHTML=skCsum()};
+  w.querySelectorAll('[data-cv]').forEach(i=>i.oninput=()=>{const v=i.value.replace(/\D/g,'');C[i.dataset.cv]=v===''?'':+v;upd(i.dataset.cv)});
+  w.querySelectorAll('[data-cm],[data-cp]').forEach(b=>b.onclick=()=>{const id=b.dataset.cm||b.dataset.cp;C[id]=Math.max(0,(+C[id]||0)+(b.dataset.cp?1:-1));w.querySelector(`[data-cv="${id}"]`).value=C[id];upd(id)});
+  $('#skCx').onclick=()=>{SK.count=null;skDraw()};
+  $('#skCok').onclick=async()=>{const items=d.rows.filter(r=>C[r.id]!=='').map(r=>({product_id:r.id,qty:+C[r.id]}));if(!items.length){toast('Conte pelo menos um produto.');return}
+    $('#skCok').disabled=true;try{const x=await api('/stock/count',{method:'POST',body:{items}});toast(x.changed?`Contagem salva: ${x.changed} ${x.changed===1?'produto mudou':'produtos mudaram'}.`:'Contagem salva. Tudo bateu.');SK.count=null;skLoad()}catch(e){toast(e.message);$('#skCok').disabled=false}}}
+function skDif(r){const v=SK.count[r.id];if(v==='')return '';if(!r.on)return '<em class="nw">novo</em>';const x=v-r.qty;return x===0?'<em>igual</em>':`<em class="${x>0?'up':'dn'}">${x>0?'+':''}${skN(x)}</em>`}
+function skCsum(){const d=SK.d,C=SK.count;const ds=d.rows.filter(r=>r.on&&C[r.id]!==''&&+C[r.id]!==r.qty),nw=d.rows.filter(r=>!r.on&&C[r.id]!=='');
+  if(!ds.length&&!nw.length)return 'Nenhuma diferença ainda';return [ds.length?`<b>${ds.length} ${ds.length===1?'diferença':'diferenças'}</b> · `+ds.slice(0,3).map(r=>`${esc(r.name.split(' ')[0].toLowerCase())} ${+C[r.id]>r.qty?'+':''}${skN(+C[r.id]-r.qty)}`).join(', '):'',nw.length?`<b>${nw.length} ${nw.length===1?'contado pela primeira vez':'contados pela primeira vez'}</b>`:''].filter(Boolean).join(' · ')}
+function skSaleNote(ps,sale,i){const p=i.product_id&&ps.find(x=>x.id===i.product_id);if(!p||p.kind!=='produto'||!p.stock_on)return '';
+  const had=sale&&sale.status!=='cancelled'&&sale.stock_out&&sale.stock_out[p.id]?sale.stock_out[p.id].qty:0;const have=(p.stock_qty||0)+had,q=Number(i.qty)||0,left=have-q;
+  if(left<0)return `<p class="sk-sn warn"><b>Só tem ${skN(Math.max(0,have))} no estoque e a venda pede ${skN(q)}.</b> Dá para salvar mesmo assim; o estoque fica negativo até a próxima entrada.</p>`;
+  return `<p class="sk-sn ok"><b>Sai do estoque ao salvar.</b> ${left===0?'Acaba o estoque.':`Ficam ${skUn(left)}`}${left>0&&p.stock_min!=null&&left<=p.stock_min?`, ${left<p.stock_min?'abaixo do':'no'} mínimo de ${skN(p.stock_min)}.`:left>0?'.':''}</p>`}
 async function vdView(){
   if(VD.tab==='registrar'&&vdMobOn())VD.tab='relatorio';
   if(VIEW==='produtos')return prodPage();
@@ -9071,7 +9217,7 @@ async function saleModal(opt){
      <div class="sm-r2"><div class="sm-qt"><button type="button" data-qm="${k}" ${ro?'disabled':''} aria-label="Menos">−</button><input class="iq" data-i="${k}" data-f="qty" type="number" min="0.01" step="any" value="${i.qty}" ${ro?'disabled':''} aria-label="Quantidade"><button type="button" data-qp="${k}" ${ro?'disabled':''} aria-label="Mais">+</button></div>
       <label class="sm-mn"><span>R$</span><input class="ip" data-i="${k}" data-f="price" data-money inputmode="decimal" value="${i.price===''||i.price==null?'':fmtMoney(i.price)}" placeholder="0,00" ${ro?'disabled':''} aria-label="Preço de cada"></label>
       ${discOpen.has(k)?`<span class="sm-dsw"><label class="sm-mn ds"><span>− ${i.dpct!=null?'':'R$'}</span><input class="id" data-i="${k}" data-f="${i.dpct!=null?'dpct':'discount'}" ${i.dpct!=null?'':'data-money'} inputmode="decimal" value="${i.dpct!=null?(i.dpct||''):(i.discount?fmtMoney(i.discount):'')}" placeholder="${i.dpct!=null?'0':'0,00'}" ${ro?'disabled':''} aria-label="Desconto">${i.dpct!=null?'<span>%</span>':''}</label>${ro?'':`<span class="seg sm-du"><button type="button" class="${i.dpct==null?'on':''}" data-du="${k}" data-u="r">R$</button><button type="button" class="${i.dpct!=null?'on':''}" data-du="${k}" data-u="p">%</button></span>`}</span>`:ro?'':`<button type="button" class="lnk sm-dl" data-do="${k}">dar desconto</button>`}
-      <span class="t" id="smLt${k}">${brl2(lt(i))}</span></div></div>`).join('');
+      <span class="t" id="smLt${k}">${brl2(lt(i))}</span></div>${ro?'':skSaleNote(ps,sale,i)}</div>`).join('');
     $('#smI').querySelectorAll('input').forEach(x=>x.oninput=()=>{const i=items[x.dataset.i],k=x.dataset.f;i[k]=x.dataset.money!=null?(x.value===''?'':parseIn(x.value)):x.value;if(k==='dpct'){i.dpct=Math.min(100,parseIn(x.value));i.discount=Math.round((Number(i.qty)||0)*(Number(i.price)||0)*i.dpct)/100}
       if(k==='name'){const p=active.find(y=>y.name===x.value);i.product_id=p?p.id:null;i.category=p?p.category||'':'';if(p&&p.price!=null&&(i.price===''||i.price==null)){i.price=p.price;x.closest('.sm-it2').querySelector('[data-f=price]').value=fmtMoney(p.price)}}
       $('#smLt'+x.dataset.i).textContent=brl2(lt(i));total()});
