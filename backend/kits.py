@@ -292,3 +292,13 @@ async def patch_order(oid: str, body: OrderPatch, user=Depends(current_user)):
 async def mark_sold(company_id, care_id, sale_id):
     if care_id:
         await db.care_orders.update_one({'id': care_id, 'company_id': company_id}, {'$set': {'status': 'sold', 'sale_id': sale_id, 'sold_at': now()}})
+
+
+async def indicated_by(company, care_id):
+    """Usuário do time ligado à profissional que indicou (se ela tiver um)."""
+    o = await db.care_orders.find_one({'id': care_id, 'company_id': company['id']}, {'_id': 0, 'pro_id': 1})
+    if not o or not o.get('pro_id'): return None
+    import agenda
+    s = await agenda.settings_for(company)
+    p = next((x for x in s.get('pros') or [] if x.get('id') == o['pro_id']), None)
+    return (p or {}).get('user_id')
