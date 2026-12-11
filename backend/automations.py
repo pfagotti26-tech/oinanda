@@ -38,7 +38,8 @@ TRIGGERS = {'stage_enter': 'Entrou na etapa', 'no_reply': 'Sem resposta do clien
 GRACE = timedelta(hours=24)  # depois do momento certo, ainda tenta por 24 h (ex.: servidor reiniciando, fora do horário)
 QUIET = (8, 21)
 VARS = {'primeiro_nome': 'Ana', 'nome': 'Ana Souza', 'empresa': 'Studio Forma', 'servico': 'Aula experimental', 'profissional': 'Léo', 'data': '12/11', 'hora': '09:00',
-        'produto': 'Plano trimestral', 'vencimento': '20/11', 'cupom': 'VOLTA10', 'link_pagamento': 'https://pay.hotmart.com/X1', 'valor': 'R$ 997,00', 'tempo_sem_vir': '3 meses'}
+        'produto': 'Plano trimestral', 'vencimento': '20/11', 'cupom': 'VOLTA10', 'link_pagamento': 'https://pay.hotmart.com/X1', 'valor': 'R$ 997,00', 'tempo_sem_vir': '3 meses',
+        'plano': 'Laser 6 sessões', 'link': 'https://app.oinanda.com.br/p/Ab12Cd34'}
 
 # ---------- variáveis ----------
 def since_txt(d):
@@ -304,7 +305,7 @@ async def list_autos(user=Depends(managers)):
     out = []
     for a in items:
         o = auto_out(a); o.update(stats.get(a['id'], {'replied': 0, 'bought': 0, 'revenue': 0.0})); out.append(o)
-    return {'items': out, 'recipes': recipes, 'stages': stages, 'triggers': TRIGGERS, 'vars': list(VARS), 'whatsapp': has_wa,
+    return {'items': out, 'recipes': recipes, 'stages': stages, 'triggers': TRIGGERS, 'vars': [v for v in VARS if v not in ('plano', 'link')], 'whatsapp': has_wa,
             'uses_agenda': uses_agenda, 'has_validity': has_validity, 'pack': pack}
 
 @router.post('/automations/preview')
@@ -560,6 +561,10 @@ async def run_once(limit=300):
         import restock
         await restock.tick()
     except Exception: log.exception('falha na reposição')
+    try:
+        import plans
+        await plans.tick()
+    except Exception: log.exception('falha ao retomar planos')
     try:
         import returns
         await returns.notify_silent()

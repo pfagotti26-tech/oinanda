@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title><meta name="description" content="__DESC__"><meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__"><meta name="robots" content="noindex">
+<meta name="theme-color" content="__COLOR__">
+<style>
+:root{--k:__COLOR__;--ink:#1F2A2E;--ink2:#4B5563;--ink3:#6B7280;--line:#E1EAE7;--bg:#F6F8F7;--ok:#1F7A64}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.w{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.hd{background:var(--k);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 20px;border-radius:0 0 26px 26px}
+.br{display:flex;align-items:center;gap:10px}.lg{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--k);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.br b{font-size:16px}.st{margin-left:auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;white-space:nowrap}
+h1{font-size:22px;line-height:1.25;margin:16px 0 2px;letter-spacing:-.3px}.sb{font-size:14px;opacity:.88}
+.pro{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 10px;margin-top:14px;font-size:13px;line-height:1.35}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none;border:2px solid rgba(255,255,255,.6)}
+.bar{display:flex;gap:6px;margin-top:14px}.bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.35)}.bar i.f{background:#fff}
+.b{padding:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.op{width:100%;text-align:left;font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;background:#fff;display:flex;align-items:center;gap:12px;cursor:pointer}
+.op.on{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 18%,transparent)}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #C9D6D2;flex:none}.op.on .rd{border:6px solid var(--k)}
+.op .n{flex:1;min-width:0}.op .n b{font-size:14.5px}.op .n small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.op .v{text-align:right;flex:none}.op .v b{display:block;font-size:15.5px}.op .v small{font-size:12px;color:var(--ok);font-weight:700}
+.tg{font-size:10.5px;font-weight:800;background:var(--k);color:#fff;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.it{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #EEF2F0;font-size:14px}.it:first-child{border-top:0}.it small{display:block;color:var(--ink3);font-size:12.5px;margin-top:1px}
+.ok{color:var(--ok)}
+.mo{display:grid;gap:5px;margin-top:10px}.mo div{text-align:center;font-size:11.5px;font-weight:700;color:var(--ink2)}.mo i{display:block;height:6px;border-radius:9px;background:var(--k);opacity:.85;margin-bottom:5px}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.big{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#FBF0D6;color:#7A5600;white-space:nowrap}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:99px;border:0;background:var(--k);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.gh{background:#fff;color:var(--k);border:1.5px solid var(--line);min-height:46px;font-size:14.5px}
+.btn:disabled{opacity:.6}
+.lk{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--k);margin-top:14px;text-decoration:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--ink2);cursor:pointer}.tabs button.on{border-color:var(--k);color:var(--k);background:color-mix(in srgb,var(--k) 7%,#fff)}
+.qr{width:180px;margin:8px auto 10px}.qr svg{width:100%;height:auto;display:block}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;word-break:break-all;background:#F4F9F7;border:1px solid #D7E9E3;border-radius:12px;padding:10px;color:#3B5A50;line-height:1.4;margin-bottom:10px;max-height:62px;overflow:hidden}
+.tr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--ink2);margin-top:10px;text-align:center}
+.up{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed color-mix(in srgb,var(--k) 45%,#fff);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--k) 5%,#fff);color:var(--k);font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+.up small{font-weight:600;color:var(--ink3);font-size:12.5px}
+.done{text-align:center;padding:26px 16px}.done .ic{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k);display:grid;place-items:center;margin:0 auto 12px}
+.done h2{font-size:19px;margin:0 0 6px}.done p{color:var(--ink2);margin:0;line-height:1.5}
+.err{background:#FBE6E3;color:#9E2B1E;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.ft{text-align:center;font-size:11.5px;color:#9AA3A0;padding:8px 0 calc(22px + env(safe-area-inset-bottom))}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style></head>
+<body><div class="w" id="app"></div>
+<script>
+const D=__DATA__,T='__TOKEN__';let S={opt:D.chosen||D.rec||(D.options[0]||{}).id,busy:false,err:''};
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>{const s=Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return 'R$ '+(s.endsWith(',00')?s.slice(0,-3):s)};
+const ic=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const opt=()=>D.options.find(o=>o.id===S.opt)||D.options[0];
+const ini=n=>(n||'?').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+function when(o){if(!o||o.visits<2||!o.every_days)return '';const n=o.visits,ev=o.every_days,mo=Math.round(ev/30);const d=new Date();const months=[];
+  for(let i=0;i<n;i++){const x=new Date(d.getFullYear(),d.getMonth()+Math.round(i*ev/30.4),1);months.push(MES[x.getMonth()])}
+  const rate=mo===1&&ev>=26&&ev<=35?'1 visita por mês':ev%7===0&&ev<=28?`a cada ${ev/7} semana${ev>7?'s':''}`:`a cada ${ev} dias`;
+  const lbl=months[0]===months[n-1]?`${n} visitas · ${rate}`:`De ${months[0]} a ${months[n-1]} · ${rate}`;
+  const show=months.length<=8;
+  return `<div class="c"><b style="font-size:14px">${e(lbl)}</b>${show?`<div class="mo" style="grid-template-columns:repeat(${n},1fr)">${months.map(m=>`<div><i></i>${m.slice(0,3)}</div>`).join('')}</div>`:''}</div>`}
+const valid=()=>D.valid_until?new Date(D.valid_until).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';
+function head(step,h,sub,extra=''){return `<div class="hd"><div class="br"><span class="lg">${e(ini(D.company)[0]||'')}</span><b>${e(D.company)}</b>${step?`<span class="st">${step} de 3</span>`:''}</div>
+  <h1>${h}</h1>${sub?`<div class="sb">${sub}</div>`:''}${extra}${step?`<div class="bar">${[1,2,3].map(i=>`<i class="${i<=step?'f':''}"></i>`).join('')}</div>`:''}</div>`}
+const wa=()=>D.wa?`https://wa.me/${D.wa}`:'';
+function step1(){const many=D.options.length>1,o=opt();
+  const pro=D.pro&&D.pro.name?`<div class="pro"><span class="av" style="background:${e(D.pro.color||'#ffffff33')}">${e(ini(D.pro.name))}</span><div>Quem vai te atender<br><b>${e(D.pro.name)}</b></div></div>`:'';
+  const opts=many?D.options.map(x=>{const off=x.discount?` · economiza ${brl(x.discount)}`:'';return `<button type="button" class="op ${x.id===S.opt?'on':''}" data-o="${x.id}"><span class="rd"></span><span class="n"><b>${e(x.name)}${x.id===D.rec?'<span class="tg">mais escolhido</span>':''}</b><small>${x.visits>1?x.visits+' sessões':x.items.length+' item'+(x.items.length>1?'s':'')}${off}</small></span><span class="v"><b>${brl(x.total)}</b>${x.sessions>1&&x.per_session?`<small>${brl(x.per_session)}/sessão</small>`:''}</span></button>`}).join(''):'';
+  const items=`<div class="c">${o.items.map(i=>`<div class="it"><div><b>${e(i.name)}</b>${i.qty>1?`<small>${i.qty} sessões${i.every_days?` · a cada ${i.every_days} dias`:''}</small>`:''}</div><b>${brl(i.price*i.qty)}</b></div>`).join('')}${o.discount?`<div class="it ok"><span>Desconto ${String(D.discount_pct).replace('.',',')}%</span><b>− ${brl(o.discount)}</b></div>`:''}</div>`;
+  const tot=`<div class="c tot"><div><div style="font-size:13px;color:var(--ink3);font-weight:700">Total</div><div class="big">${brl(o.total)}</div>${D.installments>1?`<div style="font-size:13px;color:var(--ink2)">ou ${D.installments}x de ${brl(o.installment)} no cartão</div>`:''}</div>${valid()?`<span class="pill">até ${valid()}</span>`:''}</div>`;
+  return head(1,many?`${e(D.first)}, escolha o seu ${e(D.word)}`:`${e(D.first)}, este é o seu ${e(D.word)}`,many?'':e(D.title),pro)+`<div class="b">${S.err?`<div class="err">${e(S.err)}</div>`:''}${opts}${items}${when(o)}${tot}
+   <button class="btn" id="go" ${S.busy?'disabled':''}>${many?`Quero este · ${brl(o.total)}`:`Aceitar o ${e(D.word)}`}</button>${wa()?`<a class="lk" href="${wa()}" target="_blank" rel="noopener">Tenho uma dúvida</a>`:''}</div>`}
+function step2(){const o=opt(),dep=D.pix_value||o.deposit||o.total,card=D.pay==='card';
+  const tabs=D.pix?`<div class="tabs"><button class="${!card?'on':''}" data-p="pix">Pix agora</button><button class="${card?'on':''}" data-p="card">Cartão na clínica</button></div>`:'';
+  const body=card?`<div class="c done" style="padding:22px 16px"><div class="ic">${ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>')}</div><h2>Combinado!</h2><p>Você paga no cartão${D.installments>1?` (até ${D.installments}x)`:''} na clínica. A ${e(D.company)} vai te chamar para marcar a 1ª sessão.</p></div>`
+   :`<div class="c" style="text-align:center"><div style="font-size:13px;color:var(--ink3);font-weight:700">${o.deposit?'Sinal no Pix':'Pagamento no Pix'}</div><div class="big">${brl(dep)}</div><div class="qr">${D.pix_qr||''}</div><div class="code" id="cd">${e(D.pix_code||'')}</div>
+     <button class="btn gh" id="cp">${ic('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}<span>Copiar código Pix</span></button>
+     <div class="tr">${ic('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>')}Vai direto para ${e(D.pix_name)}</div></div>
+     <label class="up" for="pf">${ic('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>')}<span>${S.busy?'Enviando...':'Anexar o comprovante'}</span><small>foto ou print da tela</small></label><input type="file" id="pf" accept="image/*,application/pdf" hidden>
+     ${wa()?`<a class="lk" href="${wa()}" target="_blank" rel="noopener">ou enviar pelo WhatsApp</a>`:''}`;
+  return head(2,o.deposit&&!card?'Garanta com o sinal':'Como você prefere pagar?',`${e(o.name)} · ${brl(o.total)}${o.deposit&&!card?' · o restante na 1ª sessão':''}`)+`<div class="b">${S.err?`<div class="err">${e(S.err)}</div>`:''}${tabs}${body}
+   <button class="lk" id="bk" style="background:none;border:0;font:inherit;width:100%;cursor:pointer;color:var(--ink3)">Voltar e trocar a opção</button></div>`}
+function step3(){const paid=D.status==='paid';
+  return head(paid?0:3,paid?'Tudo certo!':'Comprovante enviado!',paid?'Pagamento confirmado pela clínica':'A clínica confere e confirma')+`<div class="b"><div class="c done"><div class="ic">${ic('<path d="m5 12 5 5 9-10"/>')}</div><h2>${paid?'Seu '+e(D.word)+' está garantido':'Recebemos, '+e(D.first)+'!'}</h2><p>${e(D.company)} vai te chamar no WhatsApp para marcar a 1ª sessão.</p></div>${wa()?`<a class="btn gh" href="${wa()}" target="_blank" rel="noopener">Falar com a clínica</a>`:''}</div>`}
+function gone(){return head(0,'Este '+e(D.word)+' venceu',`Era válido até ${valid()}`)+`<div class="b"><div class="c done"><p>Fale com a ${e(D.company)} para receber um novo, com os valores de hoje.</p></div>${wa()?`<a class="btn" href="${wa()}" target="_blank" rel="noopener">Falar com a clínica</a>`:''}</div>`}
+async function call(path,opts){S.busy=true;S.err='';draw();try{const r=await fetch('/api/pub/p/'+T+path,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Não deu certo. Tente de novo.');Object.assign(D,j)}catch(x){S.err=x.message}S.busy=false;draw()}
+let LAST='';
+function draw(){const st=D.status;let h,k;
+  if(st==='expired'){h=gone();k='x'}else if(st==='proof'||st==='paid'){h=step3();k='3'}else if(st==='accepted'&&!S.back){h=step2();k='2'}else{h=step1();k='1'}
+  $('#app').innerHTML=h+`<div class="ft">Enviado por ${e(D.company)} pelo Oi Nanda</div>`;
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.opt=b.dataset.o;draw()});
+  const go=$('#go');if(go)go.onclick=()=>{S.back=false;call('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option_id:S.opt,pay:D.pix?'pix':'card'})})};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.p===(D.pay==='card'?'card':'pix'))return;call('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option_id:D.chosen||S.opt,pay:b.dataset.p})})});
+  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(D.pix_code);cp.querySelector('span').textContent='Código copiado!'}catch(x){const r=document.createRange();r.selectNodeContents($('#cd'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.querySelector('span').textContent='Selecionado: copie'}};
+  const pf=$('#pf');if(pf)pf.onchange=()=>{const f=pf.files[0];if(!f)return;const fd=new FormData();fd.append('file',f);call('/proof',{method:'POST',body:fd})};
+  const bk=$('#bk');if(bk)bk.onclick=()=>{S.back=true;S.opt=D.chosen||S.opt;draw()};
+  if(k!==LAST){scrollTo(0,0);LAST=k}}
+draw();
+try{fetch('/api/pub/p/'+T+'/view',{method:'POST'})}catch(x){}
+</script></body></html>
