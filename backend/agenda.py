@@ -92,8 +92,16 @@ def res_ok(s, sv, t, dur, used):
     fr = free_rooms(s, sv, t, dur, used)
     return (fr is None or bool(fr)) and devices_ok(s, sv, t, dur, used)
 
-async def pick_room(company, s, sv, start, skip_id=None, strict=True):
-    """Sala para o atendimento: a livre que serve, a menos usada no dia. Sem salas cadastradas: None."""
+def pref_room(pro, start):
+    """Sala preferida da profissional no turno que cobre este horário (escala da semana)."""
+    day = ((pro or {}).get('sched') or {}).get(str(start.weekday())) or {}
+    hm = f'{start:%H:%M}'
+    for t in day.get('turns') or []:
+        if t.get('room') and (t.get('a') or '') <= hm < (t.get('b') or ''): return t['room']
+    return None
+
+async def pick_room(company, s, sv, start, skip_id=None, strict=True, pro=None):
+    """Sala para o atendimento: a preferida da profissional se estiver livre; senão a livre que serve, a menos usada no dia. Sem salas cadastradas: None."""
     if not s.get('rooms'): return None
     dur = timedelta(minutes=sv['duration'])
     day0 = datetime.combine(start.date(), dtime(0), start.tzinfo).astimezone(ZoneInfo('UTC'))
@@ -102,6 +110,8 @@ async def pick_room(company, s, sv, start, skip_id=None, strict=True):
     if not fr:
         if strict: raise HTTPException(409, 'Nenhuma sala livre para esse serviço nesse horário.')
         return None
+    pr = pref_room(pro, start)
+    if pr and any(r['id'] == pr for r in fr): return next(r for r in fr if r['id'] == pr)
     return min(fr, key=lambda r: sum(1 for x in used if x[2] == r['id']))
 
 # ---------- profissionais (opcional) ----------
@@ -217,7 +227,7 @@ async def book(company, contact, service_id, start_local, by_id, by_name, notes=
             raise HTTPException(409, f'{p["name"]} não está livre nesse horário.' if p else 'Esse horário não está livre.')
         pro = await pick_pro(company, s, sv, start, pro_id)
     elif pro_id: pro = pro_of(s, pro_id)
-    room = await pick_room(company, s, sv, start, strict=check)
+    room = await pick_room(company, s, sv, start, strict=check, pro=pro)
     a = {'id': uid(), 'company_id': company['id'], 'contact_id': contact['id'], 'contact_name': contact.get('name'), 'contact_phone': contact.get('wa_id'),
          'service_id': sv['id'], 'service_name': sv['name'], 'start': start.astimezone(ZoneInfo('UTC')), 'end': end.astimezone(ZoneInfo('UTC')),
          'pro_id': pro['id'] if pro else None, 'pro_name': pro['name'] if pro else None,
@@ -338,6 +348,7 @@ class ProIn(BaseModel):
     color: Optional[str] = Field(default=None, pattern=r'^#[0-9a-fA-F]{6}$')
     services: List[str] = Field(default_factory=list, max_length=20)  # vazio = todos
     hours: Optional[Dict[str, List[List[str]]]] = None               # None = horário da empresa
+    sched: Optional[Dict[str, Dict[str, List[Dict[str, Optional[str]]]]]] = None  # escala do dia: turnos (com sala preferida) e pausas; 'hours' é o resultado
     active: bool = True
 
 class SettingsIn(BaseModel):
@@ -484,7 +495,7 @@ async def patch(appt_id: str, body: ApptPatch, request: Request, user=Depends(cu
             raise HTTPException(409, 'Esse horário não está livre.')
         upd.update(start=start.astimezone(ZoneInfo('UTC')), end=(start + timedelta(minutes=sv['duration'])).astimezone(ZoneInfo('UTC')))
         if s.get('rooms'):
-            rm = await pick_room(user['company'], s, sv, start, skip_id=a['id'], strict=user['role'] not in ('owner', 'manager'))
+            rm = await pick_room(user['company'], s, sv, start, skip_id=a['id'], strict=user['role'] not in ('owner', 'manager'), pro=pro_of(s, pid) if pid else None)
             upd.update(room_id=rm['id'] if rm else a.get('room_id'), room_name=rm['name'] if rm else a.get('room_name'))
         await note(user['company_id'], c['id'], f'{who} remarcou {a["service_name"]} para {WEEK[start.weekday()]} {start:%d/%m às %H:%M}')
     if body.room_id is not None and body.room_id != (a.get('room_id') or ''):
@@ -534,12 +545,14 @@ class BlockIn(BaseModel):
     start_time: Optional[str] = Field(default=None, pattern=r'^\d{2}:\d{2}$')   # vazio = dia todo
     end_time: Optional[str] = Field(default=None, pattern=r'^\d{2}:\d{2}$')
     reason: str = Field(default='', max_length=60)
+    kind: Optional[Literal['off', 'only', 'holiday']] = None  # only: a pessoa atende só entre start_time e end_time nesses dias
 
 def block_out(b, tz, s):
     st, en = aware(b['start']).astimezone(tz), aware(b['end']).astimezone(tz)
     p = pro_of(s, b.get('pro_id')) if b.get('pro_id') else None
     return {'id': b['id'], 'pro_id': b.get('pro_id'), 'pro_name': p and p['name'], 'start': st.isoformat(), 'end': en.isoformat(),
-            'all_day': b.get('all_day', False), 'reason': b.get('reason') or '', 'by': b.get('by')}
+            'all_day': b.get('all_day', False), 'reason': b.get('reason') or '', 'by': b.get('by'), 'group': b.get('group'), 'kind': b.get('kind'),
+            'only': b.get('only')}
 
 @router.get('/agenda/blocks')
 async def list_blocks(start: str, end: str, user=Depends(current_user)):
@@ -549,6 +562,57 @@ async def list_blocks(start: str, end: str, user=Depends(current_user)):
     rows = await db.agenda_blocks.find({'company_id': user['company_id'], 'start': {'$lt': b.astimezone(ZoneInfo('UTC'))}, 'end': {'$gt': a.astimezone(ZoneInfo('UTC'))}}, {'_id': 0}).sort('start', 1).to_list(500)
     return [block_out(r, tz, s) for r in rows]
 
+def only_ranges(body, tz):
+    """'Só um período': bloqueia o resto do dia, fora da janela em que a pessoa atende."""
+    d0 = datetime.fromisoformat(body.date).date(); d1 = datetime.fromisoformat(body.until).date() if body.until else d0
+    a, b = dtime.fromisoformat(body.start_time), dtime.fromisoformat(body.end_time)
+    if b <= a: raise HTTPException(400, 'O fim precisa ser depois do início.')
+    out = []
+    for i in range((d1 - d0).days + 1):
+        d = d0 + timedelta(days=i); z = datetime.combine(d, dtime(0), tz)
+        out += [(z, datetime.combine(d, a, tz)), (datetime.combine(d, b, tz), z + timedelta(days=1))]
+    return out
+
+def block_period(body, tz):
+    d0 = datetime.fromisoformat(body.date).date(); d1 = datetime.fromisoformat(body.until).date() if body.until else d0
+    if d1 < d0: raise HTTPException(400, 'O último dia vem antes do primeiro.')
+    if (d1 - d0).days > 366: raise HTTPException(400, 'Bloqueie no máximo um ano de cada vez.')
+    if body.kind == 'only': return only_ranges(body, tz)
+    if body.start_time and body.end_time:
+        return [(datetime.combine(d0 + timedelta(days=i), dtime.fromisoformat(body.start_time), tz), datetime.combine(d0 + timedelta(days=i), dtime.fromisoformat(body.end_time), tz)) for i in range((d1 - d0).days + 1)]
+    return [(datetime.combine(d0, dtime(0), tz), datetime.combine(d1, dtime(0), tz) + timedelta(days=1))]
+
+async def clash_list(user, ranges, pro_id):
+    tz = tz_of(user['company']); seen = {}
+    for st, en in ranges:
+        q = {'company_id': user['company_id'], 'status': {'$in': OCCUPY}, 'start': {'$lt': en.astimezone(ZoneInfo('UTC'))}, 'end': {'$gt': st.astimezone(ZoneInfo('UTC'))}}
+        if pro_id: q['pro_id'] = pro_id
+        for a in await db.appointments.find(q, {'_id': 0}).to_list(500): seen[a['id']] = appt_out(a, tz)
+    return sorted(seen.values(), key=lambda a: a['start'])
+
+@router.post('/agenda/blocks/preview')
+async def preview_block(body: BlockIn, user=Depends(managers)):
+    """Quem já está marcado no período, antes de salvar a folga (continua marcado; o time remarca)."""
+    tz = tz_of(user['company'])
+    return {'items': await clash_list(user, block_period(body, tz), body.pro_id)}
+
+@router.get('/agenda/exceptions')
+async def exceptions(user=Depends(current_user)):
+    """Folgas, férias e feriados que ainda vão acontecer, um item por bloqueio (ou grupo de dias), com quantas pacientes remarcar."""
+    tz = tz_of(user['company']); s = await settings_for(user['company'])
+    rows = await db.agenda_blocks.find({'company_id': user['company_id'], 'end': {'$gt': now()}}, {'_id': 0}).sort('start', 1).to_list(1000)
+    grp = {}
+    for r in rows:
+        k = r.get('group') or r['id']
+        g = grp.setdefault(k, {**block_out(r, tz, s), 'ranges': []})
+        g['ranges'].append((aware(r['start']), aware(r['end'])))
+        g['end'] = max(g['end'], aware(r['end']).astimezone(tz).isoformat())
+    out = []
+    for g in grp.values():
+        g['conflicts'] = len(await clash_list(user, [(a, b) for a, b in g.pop('ranges')], g.get('pro_id')))
+        out.append(g)
+    return sorted(out, key=lambda g: g['start'])
+
 @router.post('/agenda/blocks')
 async def add_block(body: BlockIn, request: Request, user=Depends(managers)):
     tz = tz_of(user['company']); s = await settings_for(user['company'])
@@ -556,6 +620,14 @@ async def add_block(body: BlockIn, request: Request, user=Depends(managers)):
     d0 = datetime.fromisoformat(body.date).date(); d1 = datetime.fromisoformat(body.until).date() if body.until else d0
     if d1 < d0: raise HTTPException(400, 'O último dia vem antes do primeiro.')
     if (d1 - d0).days > 366: raise HTTPException(400, 'Bloqueie no máximo um ano de cada vez.')
+    if body.kind == 'only':
+        if not (body.start_time and body.end_time): raise HTTPException(400, 'Diga das que horas a que horas a pessoa atende.')
+        gid = uid(); who = user.get('impersonated_by') or user['name']; rows = only_ranges(body, tz)
+        for a, b in rows:
+            await db.agenda_blocks.insert_one({'id': uid(), 'group': gid, 'company_id': user['company_id'], 'pro_id': body.pro_id or None, 'start': a.astimezone(ZoneInfo('UTC')), 'end': b.astimezone(ZoneInfo('UTC')),
+                                               'all_day': False, 'kind': 'only', 'only': [body.start_time, body.end_time], 'reason': body.reason.strip() or f'só das {body.start_time} às {body.end_time}', 'by': who, 'created_at': now()})
+        await audit(request, user, 'Bloqueou horários na agenda', f'só das {body.start_time} às {body.end_time}')
+        return {'ok': True, 'blocks': len(rows), 'conflicts': len(await clash_list(user, rows, body.pro_id))}
     all_day = not (body.start_time and body.end_time)
     if all_day: st, en = datetime.combine(d0, dtime(0), tz), datetime.combine(d1, dtime(0), tz) + timedelta(days=1)
     else:
@@ -573,7 +645,7 @@ async def add_block(body: BlockIn, request: Request, user=Depends(managers)):
             return await clash(user, rows[0][0], rows[-1][1], body.pro_id, len(rows))
         if en <= st: raise HTTPException(400, 'O fim precisa ser depois do início.')
     await db.agenda_blocks.insert_one({'id': uid(), 'company_id': user['company_id'], 'pro_id': body.pro_id or None, 'start': st.astimezone(ZoneInfo('UTC')), 'end': en.astimezone(ZoneInfo('UTC')),
-                                       'all_day': all_day, 'reason': body.reason.strip(), 'by': user.get('impersonated_by') or user['name'], 'created_at': now()})
+                                       'all_day': all_day, 'kind': body.kind, 'reason': body.reason.strip(), 'by': user.get('impersonated_by') or user['name'], 'created_at': now()})
     await audit(request, user, 'Bloqueou horários na agenda', body.reason or 'bloqueio')
     return await clash(user, st, en, body.pro_id, 1)
 
