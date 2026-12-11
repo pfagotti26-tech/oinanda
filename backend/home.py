@@ -159,7 +159,7 @@ async def pulse(user=Depends(current_user)):
         out['unassigned'] = unas
         out['away'] = await db.users.count_documents({'company_id': cid, 'active': True, 'away': True})
     # próximo horário de hoje (atendente: só os da agenda dela)
-    aq = {'company_id': cid, 'status': {'$in': ['scheduled', 'confirmed']}, 'start': {'$gte': t - timedelta(minutes=30), '$lt': day1}}
+    aq = {'company_id': cid, 'status': {'$in': ['scheduled', 'confirmed', 'arrived', 'in_service']}, 'start': {'$gte': t - timedelta(minutes=30), '$lt': day1}}
     if mine:
         s = await db.agenda_settings.find_one({'company_id': cid}, {'_id': 0, 'pros': 1}) or {}
         pids = [p['id'] for p in s.get('pros') or [] if p.get('user_id') == user['id']]

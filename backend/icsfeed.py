@@ -142,7 +142,7 @@ async def feed(tok: str):
     co = link and await db.companies.find_one({'id': link['company_id']}, {'_id': 0, 'id': 1, 'name': 1})
     if not co: raise HTTPException(404)
     t0 = now() - timedelta(days=30)
-    rows = await db.appointments.find({'company_id': co['id'], 'status': {'$in': ['scheduled', 'confirmed']}, 'start': {'$gte': t0}}, {'_id': 0}).sort('start', 1).to_list(3000)
+    rows = await db.appointments.find({'company_id': co['id'], 'status': {'$in': ['scheduled', 'confirmed', 'arrived', 'in_service']}, 'start': {'$gte': t0}}, {'_id': 0}).sort('start', 1).to_list(3000)
     names = {}
     for a in rows:
         cid = a.get('contact_id')

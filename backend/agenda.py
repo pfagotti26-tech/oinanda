@@ -16,8 +16,10 @@ import gcal
 
 router = APIRouter()
 WEEK = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
-STATUS = {'scheduled': 'Agendado', 'confirmed': 'Confirmado', 'done': 'Compareceu', 'no_show': 'Faltou', 'canceled': 'Cancelado'}
-ACTIVE = ['scheduled', 'confirmed']
+STATUS = {'scheduled': 'Agendado', 'confirmed': 'Confirmado', 'arrived': 'Chegou', 'in_service': 'Em atendimento', 'done': 'Compareceu', 'no_show': 'Faltou', 'canceled': 'Cancelado'}
+ACTIVE = ['scheduled', 'confirmed']            # ainda vai acontecer: lembrete, "já marcou", remarcar
+OCCUPY = ACTIVE + ['arrived', 'in_service']   # ocupa o horário (a paciente já está na clínica)
+STAMP = {'confirmed': 'confirmed_at', 'arrived': 'arrived_at', 'in_service': 'started_at', 'done': 'done_at', 'canceled': 'canceled_at', 'no_show': 'no_show_at'}
 
 def default_settings(segment):
     from niches import niche
@@ -47,7 +49,7 @@ def tz_of(company): return ZoneInfo(company.get('timezone') or 'America/Sao_Paul
 def overlaps(a0, a1, b0, b1): return a0 < b1 and b0 < a1
 
 async def taken(company_id, start, end, skip_id=None):
-    q = {'company_id': company_id, 'status': {'$in': ACTIVE}, 'start': {'$lt': end}, 'end': {'$gt': start}}
+    q = {'company_id': company_id, 'status': {'$in': OCCUPY}, 'start': {'$lt': end}, 'end': {'$gt': start}}
     rows = await db.appointments.find(q, {'_id': 0, 'id': 1, 'start': 1, 'end': 1, 'pro_id': 1}).to_list(2000)
     out = [(aware(r['start']), aware(r['end']), r.get('pro_id')) for r in rows if r['id'] != skip_id]
     for b in await db.agenda_blocks.find({'company_id': company_id, 'start': {'$lt': end}, 'end': {'$gt': start}}, {'_id': 0}).to_list(500):
@@ -340,6 +342,17 @@ async def appointments(start: str, end: str, user=Depends(current_user)):
         mine = [c['id'] for c in await db.contacts.find({'company_id': user['company_id'], 'assigned_to': {'$in': [None, user['id']]}}, {'_id': 0, 'id': 1}).to_list(5000)]
         q['contact_id'] = {'$in': mine}
     rows = await db.appointments.find(q, {'_id': 0}).sort('start', 1).to_list(2000)
+    # sessão: quantas vezes a pessoa já fez o mesmo serviço até este horário (2ª sessão em diante aparece no cartão)
+    pairs = {(r.get('contact_id'), r.get('service_id')) for r in rows if r.get('status') not in ('canceled', 'no_show') and r.get('contact_id') and r.get('service_id')}
+    if pairs:
+        cids = list({p[0] for p in pairs}); hist = {}
+        for h in await db.appointments.find({'company_id': user['company_id'], 'contact_id': {'$in': cids}, 'status': {'$nin': ['canceled', 'no_show']}},
+                                            {'_id': 0, 'id': 1, 'contact_id': 1, 'service_id': 1, 'start': 1}).to_list(20000):
+            hist.setdefault((h['contact_id'], h['service_id']), []).append((aware(h['start']), h['id']))
+        for r in rows:
+            hs = sorted(hist.get((r.get('contact_id'), r.get('service_id')), []))
+            ids = [x[1] for x in hs]
+            if r['id'] in ids and len(ids) > 1: r['session_n'] = ids.index(r['id']) + 1
     return [appt_out(r, tz) for r in rows]
 
 @router.get('/contacts/{contact_id}/appointments')
@@ -367,7 +380,7 @@ async def create(body: BookIn, request: Request, user=Depends(current_user)):
     return appt_out(a, tz_of(user['company']))
 
 class ApptPatch(BaseModel):
-    status: Optional[Literal['scheduled', 'confirmed', 'done', 'no_show', 'canceled']] = None
+    status: Optional[Literal['scheduled', 'confirmed', 'arrived', 'in_service', 'done', 'no_show', 'canceled']] = None
     notes: Optional[str] = Field(default=None, max_length=2000)
     date: Optional[str] = None
     time: Optional[str] = Field(default=None, pattern=r'^\d{2}:\d{2}$')
@@ -404,6 +417,7 @@ async def patch(appt_id: str, body: ApptPatch, request: Request, user=Depends(cu
         await note(user['company_id'], c['id'], f'{who} remarcou {a["service_name"]} para {WEEK[start.weekday()]} {start:%d/%m às %H:%M}')
     if body.status and body.status != a.get('status'):
         upd['status'] = body.status
+        if STAMP.get(body.status): upd[STAMP[body.status]] = now()
         await note(user['company_id'], c['id'], f'{who} marcou {a["service_name"]} como {STATUS[body.status].lower()}')
     if body.notes is not None: upd['notes'] = body.notes
     if upd:
@@ -489,7 +503,7 @@ async def add_block(body: BlockIn, request: Request, user=Depends(managers)):
 
 async def clash(user, st, en, pro_id, n):
     """Avisa quantos horários já marcados caem dentro do bloqueio (eles continuam marcados; o dono decide)."""
-    q = {'company_id': user['company_id'], 'status': {'$in': ACTIVE}, 'start': {'$lt': en.astimezone(ZoneInfo('UTC'))}, 'end': {'$gt': st.astimezone(ZoneInfo('UTC'))}}
+    q = {'company_id': user['company_id'], 'status': {'$in': OCCUPY}, 'start': {'$lt': en.astimezone(ZoneInfo('UTC'))}, 'end': {'$gt': st.astimezone(ZoneInfo('UTC'))}}
     if pro_id: q['pro_id'] = pro_id
     return {'ok': True, 'blocks': n, 'conflicts': await db.appointments.count_documents(q)}
 
