@@ -45,6 +45,12 @@
 # sistema (app.oinanda.com.br): painel + API
 {$APP_HOSTS:http://app.invalid} {
 	encode zstd gzip
+	# página do plano/orçamento que a cliente abre: app.oinanda.com.br/p/AbC123xyz
+	@plano path_regexp plano ^/p/([A-Za-z0-9_-]{8,24})$
+	handle @plano {
+		rewrite * /api/pub/p/{re.plano.1}
+		reverse_proxy api:8001
+	}
 	handle /api/* {
 		reverse_proxy api:8001
 	}

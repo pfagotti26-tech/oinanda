@@ -50,6 +50,16 @@ async def build(user):
         items.append({'key': 'stk:' + ','.join(sorted(f'{x["id"]}:{x.get("stock_qty")}' for x in low)), 'tone': 'warn',
                       'title': (f'{r["name"]} acabou' if q <= 0 else f'{r["name"]} ficou abaixo do mínimo') + (f' (e mais {len(low) - 1})' if len(low) > 1 else ''),
                       'sub': f'{stock._n(q)} unidade' + ('' if q == 1 else 's') + ' no estoque', 'to': 'produtos:estoque', 'cta': 'Dar entrada', 'at': None})
+    # planos esperando o time: comprovante do sinal ou cliente que vai pagar na clínica
+    import plans as pl
+    pr = await pl.bell(user)
+    if pr:
+        x = sorted(pr, key=lambda r: r['status'] != 'proof')[0]
+        n = len(pr); w = pl.word(user['company'])
+        items.append({'key': 'pl:' + ','.join(sorted(r['id'] + r['status'] for r in pr)), 'tone': 'warn',
+                      'title': (f'{first(x.get("contact_name"))} mandou o comprovante do sinal' if x['status'] == 'proof' else f'{first(x.get("contact_name"))} aceitou o {w}')
+                               + (f' (e mais {n - 1})' if n > 1 else ''), 'sub': x.get('title') or '', 'to': 'vendas:planos', 'cta': 'Conferir',
+                      'at': iso(x.get('proof_at') or x.get('accepted_at'))})
     # clientes que pediram uma pessoa
     q = {'company_id': cid, 'needs_human': True, 'internal': {'$ne': True}}
     if user['role'] == 'agent': q['assigned_to'] = {'$in': [None, uid_]}
