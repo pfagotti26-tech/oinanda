@@ -105,6 +105,15 @@ async def pulse(user=Depends(current_user)):
         nq = {'company_id': cid, 'created_at': {'$gte': day0}, 'source': {'$ne': 'importado'}, 'internal': {'$ne': True}}
         out['new'] = await db.contacts.count_documents(nq)
         out['new_ad'] = await db.contacts.count_documents({**nq, '$or': [{'source': 'anuncio'}, {'ad': {'$exists': True}}]})
+        # no mês: contatos novos (e o mesmo ponto do mês passado) e horários marcados
+        mq = {**nq, 'created_at': {'$gte': m0, '$lt': day1}}
+        out['new_month'] = await db.contacts.count_documents(mq)
+        out['new_month_ad'] = await db.contacts.count_documents({**mq, '$or': [{'source': 'anuncio'}, {'ad': {'$exists': True}}]})
+        pnm = await db.contacts.count_documents({**nq, 'created_at': {'$gte': pm0, '$lt': pm_same}})
+        out['new_month_delta'] = round(100 * (out['new_month'] - pnm) / pnm) if pnm else None
+        aq_m = {'company_id': cid, 'created_at': {'$gte': m0, '$lt': day1}, 'status': {'$ne': 'canceled'}}
+        out['appts_month'] = await db.appointments.count_documents(aq_m)
+        out['appts_month_nanda'] = await db.appointments.count_documents({**aq_m, 'by': {'$regex': r'\(IA\)$'}})
     # vendas: hoje, mês e o mesmo ponto do mês passado
     sq = {'company_id': cid, 'status': 'ok', 'imported': {'$ne': True}, **({'sellers.user_id': user['id']} if mine else {})}
     async def tot(a, b):

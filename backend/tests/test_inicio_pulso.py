@@ -32,6 +32,13 @@ def test_pulso_do_inicio_dono_e_atendente():
         assert p['sales_today'] == 90 and p['sales_month'] == 90
         assert p['open_n'] == 2 and p['open_value'] == 800 and p['stale_n'] == 1 and p['stale_value'] == 500
         assert p['pay_n'] == 1 and p['pay_value'] == 120
+        # números do mês no Início novo: contatos novos (com os de anúncio) e horários marcados (quantos pela Nanda)
+        assert p['new_month'] >= 5 and p['new_month_ad'] == 1 and p['new_month_delta'] is None
+        c.portal.call(lambda: db.appointments.insert_many([{'id': uid(), 'company_id': cid, 'start': now() + timedelta(days=1), 'status': 'scheduled', 'created_at': now(), 'by': 'Nanda (IA)'},
+                                                           {'id': uid(), 'company_id': cid, 'start': now() + timedelta(days=2), 'status': 'scheduled', 'created_at': now(), 'by': 'Dona Rosa'},
+                                                           {'id': uid(), 'company_id': cid, 'start': now() + timedelta(days=3), 'status': 'canceled', 'created_at': now(), 'by': 'Dona Rosa'}]))
+        p = c.get('/api/home/pulse').json()
+        assert p['appts_month'] == 2 and p['appts_month_nanda'] == 1
         c.post('/api/auth/logout'); c.cookies.clear()
         if True:
             a = c
