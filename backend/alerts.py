@@ -42,6 +42,14 @@ async def build(user):
             if bad:
                 items.append({'key': 'tpl:' + ','.join(sorted(a['template_id'] for a in bad)), 'tone': 'bad', 'title': f'A Meta recusou a mensagem de "{bad[0]["name"]}"',
                               'sub': 'Ajuste o texto e peça de novo.', 'to': 'automacoes', 'cta': 'Ajustar', 'at': None})
+    # estoque no mínimo ou acabou (recepção e gestores)
+    import stock
+    low = await stock.low_alerts(cid)
+    if low:
+        r = low[0]; q = r.get('stock_qty') or 0
+        items.append({'key': 'stk:' + ','.join(sorted(f'{x["id"]}:{x.get("stock_qty")}' for x in low)), 'tone': 'warn',
+                      'title': (f'{r["name"]} acabou' if q <= 0 else f'{r["name"]} ficou abaixo do mínimo') + (f' (e mais {len(low) - 1})' if len(low) > 1 else ''),
+                      'sub': f'{stock._n(q)} unidade' + ('' if q == 1 else 's') + ' no estoque', 'to': 'produtos:estoque', 'cta': 'Dar entrada', 'at': None})
     # clientes que pediram uma pessoa
     q = {'company_id': cid, 'needs_human': True, 'internal': {'$ne': True}}
     if user['role'] == 'agent': q['assigned_to'] = {'$in': [None, uid_]}
