@@ -56,6 +56,54 @@ async def taken(company_id, start, end, skip_id=None):
         out.append((aware(b['start']), aware(b['end']), b.get('pro_id') or '*'))  # bloqueio: folga, férias, almoço, feriado
     return out
 
+# ---------- salas e aparelhos (opcional) ----------
+# A sala diz quais serviços acontecem nela (vazio = qualquer um); o aparelho diz quais serviços o usam e quantos existem.
+# Horário livre = profissional livre + uma sala que serve livre + aparelho com unidade livre, contando a limpeza da sala.
+def rooms_for(s, service_id):
+    return [r for r in (s.get('rooms') or []) if not r.get('services') or service_id in r['services']]
+
+def devices_for(s, service_id):
+    return [d for d in (s.get('devices') or []) if service_id in (d.get('services') or [])]
+
+def cleanup_of(s, service_id):
+    sv = next((x for x in s.get('services') or [] if x['id'] == service_id), None)
+    return timedelta(minutes=(sv or {}).get('cleanup') or 0)
+
+async def res_taken(company_id, s, start, end, skip_id=None):
+    """Uso de salas e aparelhos no período: [(início, fim + limpeza, sala, serviço, fim)]. A limpeza prende a sala, não o aparelho."""
+    if not s.get('rooms') and not s.get('devices'): return []
+    q = {'company_id': company_id, 'status': {'$in': OCCUPY}, 'start': {'$lt': end}, 'end': {'$gt': start - timedelta(hours=3)}}
+    rows = await db.appointments.find(q, {'_id': 0, 'id': 1, 'start': 1, 'end': 1, 'room_id': 1, 'service_id': 1}).to_list(3000)
+    return [(aware(r['start']), aware(r['end']) + cleanup_of(s, r.get('service_id')), r.get('room_id'), r.get('service_id'), aware(r['end'])) for r in rows if r['id'] != skip_id]
+
+def free_rooms(s, sv, t, dur, used):
+    """Salas que servem para o serviço e estão livres em [t, t+dur+limpeza). None = clínica sem salas cadastradas."""
+    if not s.get('rooms'): return None
+    span = t + dur + timedelta(minutes=sv.get('cleanup') or 0)
+    return [r for r in rooms_for(s, sv['id']) if not any(x[2] == r['id'] and overlaps(t, span, x[0], x[1]) for x in used)]
+
+def devices_ok(s, sv, t, dur, used):
+    for d in devices_for(s, sv['id']):
+        n = sum(1 for x in used if x[3] in (d.get('services') or []) and overlaps(t, t + dur, x[0], x[4]))
+        if n >= (d.get('qty') or 1): return False
+    return True
+
+def res_ok(s, sv, t, dur, used):
+    fr = free_rooms(s, sv, t, dur, used)
+    return (fr is None or bool(fr)) and devices_ok(s, sv, t, dur, used)
+
+async def pick_room(company, s, sv, start, skip_id=None, strict=True):
+    """Sala para o atendimento: a livre que serve, a menos usada no dia. Sem salas cadastradas: None."""
+    if not s.get('rooms'): return None
+    dur = timedelta(minutes=sv['duration'])
+    day0 = datetime.combine(start.date(), dtime(0), start.tzinfo).astimezone(ZoneInfo('UTC'))
+    used = await res_taken(company['id'], s, day0, day0 + timedelta(days=1), skip_id)
+    fr = free_rooms(s, sv, start, dur, used)
+    if not fr:
+        if strict: raise HTTPException(409, 'Nenhuma sala livre para esse serviço nesse horário.')
+        return None
+    return min(fr, key=lambda r: sum(1 for x in used if x[2] == r['id']))
+
 # ---------- profissionais (opcional) ----------
 def pros_for(s, service_id):
     """Profissionais ativos que fazem este serviço. Lista vazia = a agenda funciona por vagas, como sempre."""
@@ -93,6 +141,7 @@ async def free_slots(company, service, day_from, days, limit_per_day=None, pro_i
     pros = pros_for(s, service['id'])
     if pro_id: pros = [p for p in pros if p['id'] == pro_id]
     if pro_id and not pros: return {}
+    used = await res_taken(company['id'], s, start_utc, end_utc)
     out = {}
     for i in range(days):
         d = day_from + timedelta(days=i)
@@ -102,6 +151,7 @@ async def free_slots(company, service, day_from, days, limit_per_day=None, pro_i
                 if t >= earliest and not any(overlaps(t, t + dur, x[0], x[1]) for x in gbusy):
                     if pros: ok = bool(pros_free_at(s, pros, t, dur, booked))
                     else: ok = not any(x[2] is not None for x in booked if overlaps(t, t + dur, x[0], x[1])) and sum(1 for x in booked if x[2] is None and overlaps(t, t + dur, x[0], x[1])) < (service.get('capacity') or 1)
+                    if ok and used and not res_ok(s, service, t, dur, used): ok = False
                     if ok: out.setdefault(d.isoformat(), []).append(t)
                 t += step
         if limit_per_day and d.isoformat() in out: out[d.isoformat()] = spread(out[d.isoformat()], limit_per_day)
@@ -167,9 +217,11 @@ async def book(company, contact, service_id, start_local, by_id, by_name, notes=
             raise HTTPException(409, f'{p["name"]} não está livre nesse horário.' if p else 'Esse horário não está livre.')
         pro = await pick_pro(company, s, sv, start, pro_id)
     elif pro_id: pro = pro_of(s, pro_id)
+    room = await pick_room(company, s, sv, start, strict=check)
     a = {'id': uid(), 'company_id': company['id'], 'contact_id': contact['id'], 'contact_name': contact.get('name'), 'contact_phone': contact.get('wa_id'),
          'service_id': sv['id'], 'service_name': sv['name'], 'start': start.astimezone(ZoneInfo('UTC')), 'end': end.astimezone(ZoneInfo('UTC')),
          'pro_id': pro['id'] if pro else None, 'pro_name': pro['name'] if pro else None,
+         'room_id': room['id'] if room else None, 'room_name': room['name'] if room else None,
          'status': 'scheduled', 'notes': notes, 'by_id': by_id, 'by': by_name, 'created_at': now()}
     await db.appointments.insert_one(a.copy())
     when = start
@@ -266,6 +318,18 @@ class ServiceIn(BaseModel):
     capacity: int = Field(default=1, ge=1, le=200)
     price: Optional[float] = Field(default=None, ge=0)
     return_days: Optional[int] = Field(default=None, ge=0, le=730)  # retorno: o cliente volta em X dias (0 ou vazio = sem retorno)
+    cleanup: Optional[int] = Field(default=None, ge=0, le=120)      # minutos de limpeza da sala depois do atendimento
+
+class RoomIn(BaseModel):
+    id: Optional[str] = None
+    name: str = Field(min_length=1, max_length=40)
+    services: List[str] = Field(default_factory=list, max_length=40)  # vazio = qualquer serviço
+
+class DeviceIn(BaseModel):
+    id: Optional[str] = None
+    name: str = Field(min_length=1, max_length=40)
+    qty: int = Field(default=1, ge=1, le=50)
+    services: List[str] = Field(default_factory=list, max_length=40)
 
 class ProIn(BaseModel):
     id: Optional[str] = None
@@ -279,6 +343,8 @@ class ProIn(BaseModel):
 class SettingsIn(BaseModel):
     services: Optional[List[ServiceIn]] = Field(default=None, max_length=20)
     pros: Optional[List[ProIn]] = Field(default=None, max_length=50)
+    rooms: Optional[List[RoomIn]] = Field(default=None, max_length=30)
+    devices: Optional[List[DeviceIn]] = Field(default=None, max_length=30)
     hours: Optional[Dict[str, List[List[str]]]] = None
     step: Optional[int] = Field(default=None, ge=5, le=240)
     min_notice_hours: Optional[int] = Field(default=None, ge=0, le=168)
@@ -298,6 +364,8 @@ async def put_settings(body: SettingsIn, request: Request, user=Depends(managers
     upd = body.model_dump(exclude_none=True)
     if 'services' in upd:
         upd['services'] = [{**sv, 'id': sv.get('id') or uid()[:8], 'name': sv['name'].strip()} for sv in upd['services']]
+    for k in ('rooms', 'devices'):
+        if k in upd: upd[k] = [{**x, 'id': x.get('id') or uid()[:8], 'name': x['name'].strip()} for x in upd[k]]
     def check_hours(h):
         for k, ranges in h.items():
             if k not in [str(i) for i in range(7)]: raise HTTPException(400, 'Dia da semana inválido.')
@@ -385,6 +453,7 @@ class ApptPatch(BaseModel):
     date: Optional[str] = None
     time: Optional[str] = Field(default=None, pattern=r'^\d{2}:\d{2}$')
     pro_id: Optional[str] = None  # trocar o profissional ('' = tirar)
+    room_id: Optional[str] = None  # trocar a sala
 
 @router.patch('/appointments/{appt_id}')
 async def patch(appt_id: str, body: ApptPatch, request: Request, user=Depends(current_user)):
@@ -414,7 +483,14 @@ async def patch(appt_id: str, body: ApptPatch, request: Request, user=Depends(cu
         if not livre and not (len(others) < (sv.get('capacity') or 1) and user['role'] in ('owner', 'manager')):
             raise HTTPException(409, 'Esse horário não está livre.')
         upd.update(start=start.astimezone(ZoneInfo('UTC')), end=(start + timedelta(minutes=sv['duration'])).astimezone(ZoneInfo('UTC')))
+        if s.get('rooms'):
+            rm = await pick_room(user['company'], s, sv, start, skip_id=a['id'], strict=user['role'] not in ('owner', 'manager'))
+            upd.update(room_id=rm['id'] if rm else a.get('room_id'), room_name=rm['name'] if rm else a.get('room_name'))
         await note(user['company_id'], c['id'], f'{who} remarcou {a["service_name"]} para {WEEK[start.weekday()]} {start:%d/%m às %H:%M}')
+    if body.room_id is not None and body.room_id != (a.get('room_id') or ''):
+        rm = next((r for r in s.get('rooms') or [] if r['id'] == body.room_id), None)
+        if body.room_id and not rm: raise HTTPException(400, 'Sala não encontrada.')
+        upd.update(room_id=rm['id'] if rm else None, room_name=rm['name'] if rm else None)
     if body.status and body.status != a.get('status'):
         upd['status'] = body.status
         if STAMP.get(body.status): upd[STAMP[body.status]] = now()
