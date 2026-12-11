@@ -114,6 +114,12 @@ async def pulse(user=Depends(current_user)):
         aq_m = {'company_id': cid, 'created_at': {'$gte': m0, '$lt': day1}, 'status': {'$ne': 'canceled'}}
         out['appts_month'] = await db.appointments.count_documents(aq_m)
         out['appts_month_nanda'] = await db.appointments.count_documents({**aq_m, 'by': {'$regex': r'\(IA\)$'}})
+        # retornos do procedimento vencendo (sem horário marcado)
+        try:
+            import returns
+            out['returns_week'], out['returns_value'] = returns.week_summary(await returns.compute(co))
+        except Exception:
+            out['returns_week'], out['returns_value'] = 0, 0
     # vendas: hoje, mês e o mesmo ponto do mês passado
     sq = {'company_id': cid, 'status': 'ok', 'imported': {'$ne': True}, **({'sellers.user_id': user['id']} if mine else {})}
     async def tot(a, b):
