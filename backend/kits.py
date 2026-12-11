@@ -141,7 +141,16 @@ async def _send(company, order, by):
     if not c: return order
     body = _message(c, order['service_name'], order.get('pro_name'), order['items'], order.get('note'), order['total'], order.get('full_kit'))
     try:
-        await wachoice.send_choices(company['id'], c, body, await wachoice.nanda_name(company['id']), buttons=[(f'care_pick:{order["id"]}', PICK), (f'care_ship:{order["id"]}', SHIP), (f'care_no:{order["id"]}', NOPE)])
+        who = await wachoice.nanda_name(company['id'])
+        import restock
+        tpl = None if wachoice.in_window(c) else await restock.care_template(company['id'])
+        if tpl:  # fora das 24 h: modelo aprovado pela Meta, com respostas rápidas (chegam como texto)
+            import automations
+            first = ((c.get('name') or '').split(' ') or [''])[0] or 'tudo bem'
+            await automations.send_template(company['id'], c, tpl, {'primeiro_nome': first, 'servico': order['service_name'].lower(),
+                                                                    'produto': ', '.join(i['name'] for i in order['items']), 'valor': brl(order['total'])}, who)
+        else:
+            await wachoice.send_choices(company['id'], c, body, who, buttons=[(f'care_pick:{order["id"]}', PICK), (f'care_ship:{order["id"]}', SHIP), (f'care_no:{order["id"]}', NOPE)])
         upd = {'status': 'sent', 'sent_at': now(), 'why': None}
     except HTTPException as e:
         upd = {'status': 'unsent', 'why': e.detail}
