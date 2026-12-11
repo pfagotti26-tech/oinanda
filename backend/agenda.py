@@ -578,7 +578,13 @@ async def patch(appt_id: str, body: ApptPatch, request: Request, user=Depends(cu
         if upd.get('status') == 'done' and c.get('won_pending'):
             from funnel import settle_won
             await settle_won(user['company'], contact_id=c['id'])
-    return appt_out(a, tz)
+    care = None
+    if upd.get('status') == 'done':
+        import kits
+        care = await kits.on_done(user['company'], a, who)
+    out = appt_out(a, tz)
+    if care: out['care'] = {'status': care['status'], 'why': care.get('why')}
+    return out
 
 # ---------- cliente confirma o horário respondendo o lembrete ----------
 import re as _re

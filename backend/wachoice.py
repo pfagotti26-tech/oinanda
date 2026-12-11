@@ -82,6 +82,9 @@ async def on_choice(company_id, contact, choice_id, text=''):
     company = await db.companies.find_one({'id': company_id}, {'_id': 0})
     who = await nanda_name(company_id)
     kind, _, rest = (choice_id or '').partition(':')
+    if kind in ('care_pick', 'care_ship', 'care_no'):
+        import kits
+        return await kits.on_choice(company_id, contact, kind, rest)
     if kind == 'ap_ok':
         a = await db.appointments.find_one({'id': rest, 'company_id': company_id, 'contact_id': contact['id']}, {'_id': 0})
         if not a or a['status'] not in agenda.ACTIVE: return False
@@ -131,7 +134,8 @@ async def on_choice(company_id, contact, choice_id, text=''):
 
 async def on_text(company_id, contact, text):
     """Resposta escrita a um lembrete enviado por modelo (botão de resposta rápida chega como texto)."""
-    import agenda
+    import agenda, kits
+    if await kits.on_text(company_id, contact, text): return 'resched'
     if text and text.strip().lower() in (SEE_BTN.lower(), NOT_NOW_BTN.lower()):  # botão do modelo de retorno (chega como texto)
         run = await db.automation_runs.find_one({'company_id': company_id, 'contact_id': contact['id'], 'status': 'sent', 'service_id': {'$exists': True},
                                                  'reply': {'$exists': False}, 'at': {'$gte': now() - timedelta(days=7)}}, {'_id': 0}, sort=[('at', -1)])
