@@ -27,7 +27,8 @@ async def ready(): return {'on': configured()}
 async def start(mode: str = 'login'):
     if not configured(): return back('/cadastro' if mode == 'signup' else '/', gerr='off')
     state = secrets.token_urlsafe(24)
-    await db.oauth_states.insert_one({'hash': digest(state), 'mode': 'signup' if mode == 'signup' else 'login', 'expires_at': now() + timedelta(minutes=10)})
+    # 'state' preenchido: a coleção tem índice único em 'state' (Agenda e Instagram); sem ele, dois logins abertos ao mesmo tempo davam erro 500
+    await db.oauth_states.insert_one({'hash': digest(state), 'state': 'g:' + digest(state), 'mode': 'signup' if mode == 'signup' else 'login', 'expires_at': now() + timedelta(minutes=10)})
     q = {'client_id': os.environ['GOOGLE_CLIENT_ID'], 'redirect_uri': redirect_uri(), 'response_type': 'code', 'scope': 'openid email profile',
          'state': state, 'prompt': 'select_account', 'access_type': 'online'}
     return RedirectResponse('https://accounts.google.com/o/oauth2/v2/auth?' + urlencode(q), status_code=303)
