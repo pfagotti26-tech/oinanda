@@ -263,6 +263,7 @@ class ServiceIn(BaseModel):
     duration: int = Field(ge=10, le=600)
     capacity: int = Field(default=1, ge=1, le=200)
     price: Optional[float] = Field(default=None, ge=0)
+    return_days: Optional[int] = Field(default=None, ge=0, le=730)  # retorno: o cliente volta em X dias (0 ou vazio = sem retorno)
 
 class ProIn(BaseModel):
     id: Optional[str] = None

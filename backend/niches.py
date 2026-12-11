@@ -25,6 +25,9 @@ AGENDA_RECIPES = [
     R('faltou', 'Faltou: oferecer novo horário', 'appt_no_show', 2,
       'Oi, {primeiro_nome}! Sentimos sua falta hoje. Quer que eu veja um novo horário para você?',
       why='Quando o horário é marcado como "Faltou", chama para remarcar.'),
+    R('retorno_proc', 'Retorno do procedimento', 'return_due', 0,
+      'Oi, {primeiro_nome}! Seu {servico} foi em {data} e a data do retorno chegou. Quer que eu veja um horário para você?', category='UTILITY',
+      why='Sai no dia do retorno de cada serviço (configure os dias em Agenda › Serviços). Quem já tem horário marcado não recebe.'),
 ]
 FOLLOWUP = [
     R('esfriou_1', 'Sem resposta no mesmo dia', 'no_reply', 20,

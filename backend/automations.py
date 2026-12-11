@@ -19,7 +19,7 @@ Cada disparo tem uma chave única (automação + contato + momento), então nada
 Só envia entre 8h e 21h no fuso da empresa. Cliente que pede para parar não recebe mais nada automático.
 """
 import os, re, asyncio, logging, secrets
-from datetime import timedelta
+from datetime import timedelta, datetime
 from typing import Optional, List, Literal
 from fastapi import APIRouter, Request, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -32,7 +32,7 @@ import agenda
 log = logging.getLogger('oinanda.auto')
 router = APIRouter()
 TRIGGERS = {'stage_enter': 'Entrou na etapa', 'no_reply': 'Sem resposta do cliente', 'before_appt': 'Antes do horário marcado',
-            'appt_no_show': 'Depois de uma falta', 'appt_done': 'Depois do atendimento', 'before_expiry': 'Antes de vencer',
+            'appt_no_show': 'Depois de uma falta', 'appt_done': 'Depois do atendimento', 'return_due': 'Retorno do procedimento', 'before_expiry': 'Antes de vencer',
             'after_expiry': 'Depois de vencer sem renovar', 'after_purchase': 'Depois de uma compra', 'after_milestone': 'Depois de atingir um marco da jornada',
             'checkout_pending': 'Boleto ou Pix sem pagar', 'checkout_abandoned': 'Carrinho abandonado'}
 GRACE = timedelta(hours=24)  # depois do momento certo, ainda tenta por 24 h (ex.: servidor reiniciando, fora do horário)
@@ -231,7 +231,7 @@ def stage_by_hint(stages, hint):
 class AutoIn(BaseModel):
     recipe: Optional[str] = Field(default=None, max_length=40)
     name: Optional[str] = Field(default=None, min_length=2, max_length=60)
-    trigger: Optional[Literal['stage_enter', 'no_reply', 'before_appt', 'appt_no_show', 'appt_done', 'before_expiry', 'after_expiry', 'after_purchase', 'after_milestone', 'checkout_pending', 'checkout_abandoned']] = None
+    trigger: Optional[Literal['stage_enter', 'no_reply', 'before_appt', 'appt_no_show', 'appt_done', 'return_due', 'before_expiry', 'after_expiry', 'after_purchase', 'after_milestone', 'checkout_pending', 'checkout_abandoned']] = None
     milestone_id: Optional[str] = Field(default=None, max_length=12)
     unless_id: Optional[str] = Field(default=None, max_length=12)
     product_id: Optional[str] = None
@@ -445,6 +445,16 @@ async def candidates(a, company, stages):
             val = f'R$ {float(ev["value"]):,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.') if ev.get('value') else ''
             out.append((f"{a['id']}:{ev['id']}", c, {'_extra': {'produto': ev.get('product') or 'produto', 'valor': val,
                         'link_pagamento': ev.get('url') or 'é só me responder que eu te mando o link'}}))
+    elif t == 'return_due':
+        # retorno do procedimento: sai no dia do retorno (ou X horas antes); tenta por 3 dias; quem já marcou horário não recebe
+        import returns
+        for r in await returns.compute(company, ahead=h):
+            if r['status'] == 'marcou' or r['opt_out']: continue
+            at = aware(datetime.fromisoformat(r['due_at'])) - h
+            if not (now() - timedelta(days=3) < at <= now()): continue
+            c = await db.contacts.find_one({'id': r['contact_id']}, {'_id': 0})
+            ap = await db.appointments.find_one({'id': r['appt_id']}, {'_id': 0})
+            if c and ap: out.append((f"{a['id']}:{ap['id']}", c, ap))
     elif t == 'after_purchase':
         q = {'company_id': cid, 'status': 'ok', 'date': {'$lte': cut, '$gt': oldest}}
         if a.get('product_id'): q['items.product_id'] = a['product_id']
