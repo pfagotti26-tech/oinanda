@@ -242,6 +242,9 @@ class AutoIn(BaseModel):
     template_id: Optional[str] = None
     move_to: Optional[str] = None
     active: Optional[bool] = None
+    buttons: Optional[bool] = None          # lembrete: Confirmo/Preciso remarcar · retorno: Ver horários/Agora não
+    notify_no_reply: Optional[bool] = None  # retorno: sem resposta em notify_days dias vira tarefa para a recepção
+    notify_days: Optional[int] = Field(default=None, ge=1, le=14)
 
 async def check_refs(user, a):
     from funnel import stages_for
@@ -376,6 +379,9 @@ async def auto_template(aid: str, request: Request, user=Depends(managers)):
     if a.get('trigger') == 'before_appt':  # lembrete: botões "Confirmo" e "Preciso remarcar" também quando sai por modelo
         import wachoice
         quick = [wachoice.CONFIRM_BTN, wachoice.RESCHED_BTN]
+    if a.get('trigger') == 'return_due' and a.get('buttons', True):  # retorno: "Ver horários" abre a lista de horários livres
+        import wachoice
+        quick = [wachoice.SEE_BTN, wachoice.NOT_NOW_BTN]
     t = await create_template(user['company_id'], a['name'], a['message'], a.get('category') or 'MARKETING', quick)
     await db.automations.update_one({'id': aid}, {'$set': {'template_id': t['id']}})
     await audit(request, user, 'Enviou modelo para aprovação da Meta', t['label'])
@@ -453,8 +459,9 @@ async def candidates(a, company, stages):
             at = aware(datetime.fromisoformat(r['due_at'])) - h
             if not (now() - timedelta(days=3) < at <= now()): continue
             c = await db.contacts.find_one({'id': r['contact_id']}, {'_id': 0})
-            ap = await db.appointments.find_one({'id': r['appt_id']}, {'_id': 0})
-            if c and ap: out.append((f"{a['id']}:{ap['id']}", c, ap))
+            ap = await db.appointments.find_one({'id': r['appt_id']}, {'_id': 0}) if not r.get('from_sale') else \
+                {'id': r['appt_id'], 'service_id': r['service_id'], 'service_name': r['service'], 'start': datetime.fromisoformat(r['done_at'])}
+            if c and ap: out.append((f"{a['id']}:{ap['id']}", c, {**ap, '_ret': {'service_id': r['service_id'], 'service': r['service'], 'price': r.get('price')}}))
     elif t == 'after_purchase':
         q = {'company_id': cid, 'status': 'ok', 'date': {'$lte': cut, '$gt': oldest}}
         if a.get('product_id'): q['items.product_id'] = a['product_id']
@@ -476,6 +483,8 @@ async def fire(a, company, stages, key, contact, appt):
     from funnel import move_stage
     run = {'key': key, 'company_id': company['id'], 'automation_id': a['id'], 'automation': a['name'], 'contact_id': contact['id'], 'status': 'sending',
            'at': now(), 'expires_at': now() + timedelta(days=180)}
+    ret = (appt or {}).pop('_ret', None) if appt else None
+    if ret: run.update(ret)
     try: await db.automation_runs.insert_one(run.copy())
     except Exception: return None  # já disparou (chave única)
     by = f'Automação · {a["name"]}'
@@ -494,6 +503,10 @@ async def fire(a, company, stages, key, contact, appt):
                 import wachoice
                 await wachoice.send_choices(company['id'], contact, render(a['message'], ctx), by,
                                             buttons=[('ap_ok:' + appt['id'], wachoice.CONFIRM_BTN), ('ap_re:' + appt['id'], wachoice.RESCHED_BTN)])
+            elif a['trigger'] == 'return_due' and ret and a.get('buttons', True) and ch == 'whatsapp':  # retorno: ver horários livres
+                import wachoice
+                await wachoice.send_choices(company['id'], contact, render(a['message'], ctx), by,
+                                            buttons=[(f"rt_see:{ret['service_id']}:{appt['id']}", wachoice.SEE_BTN), (f"rt_no:{appt['id']}", wachoice.NOT_NOW_BTN)])
             else: await deliver(company['id'], contact, render(a['message'], ctx), None, by)
             status = 'sent'
         elif ch != 'whatsapp':
@@ -542,6 +555,10 @@ async def run_once(limit=300):
             if await db.automation_runs.find_one({'key': key}, {'_id': 1}): continue
             if await fire(a, company, stages, key, c, ap): done += 1
             if done >= limit: return done
+    try:
+        import returns
+        await returns.notify_silent()
+    except Exception: log.exception('falha no aviso de retorno sem resposta')
     return done
 
 async def sync_pending():

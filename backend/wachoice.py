@@ -6,7 +6,8 @@
 
 Botão e lista só existem no WhatsApp e dentro da janela de 24 h (fora dela vale o modelo aprovado, com botões de resposta
 rápida, e a resposta chega como texto: "Confirmo" ou "Preciso remarcar"). Em outros canais, a mesma coisa vai como texto.
-Os ids que voltam do WhatsApp dizem o que fazer: ap_ok:<id>, ap_re:<id>, slot:<serviço>:<AAAA-MM-DDTHH:MM>[:<id a remarcar>].
+Os ids que voltam do WhatsApp dizem o que fazer: ap_ok:<id>, ap_re:<id>, slot:<serviço>:<AAAA-MM-DDTHH:MM>[:<id a remarcar>],
+rt_see:<serviço>:<atendimento> e rt_no:<atendimento> (retorno do procedimento).
 """
 import re, logging
 from datetime import datetime, timedelta
@@ -15,6 +16,7 @@ from whatsapp import graph, decrypt, note, aware, WINDOW, has_wa, wa_to
 
 log = logging.getLogger('wachoice')
 CONFIRM_BTN, RESCHED_BTN = 'Confirmo', 'Preciso remarcar'
+SEE_BTN, NOT_NOW_BTN = 'Ver horários', 'Agora não'  # retorno do procedimento
 RESCHED = re.compile(r'^\s*(preciso remarcar|quero remarcar|remarcar|preciso mudar( o hor[aá]rio)?|n[aã]o vou conseguir( ir)?|n[aã]o posso( ir)?)[\s!.,😕😔🙏]*$', re.I)
 
 def in_window(contact):
@@ -93,6 +95,18 @@ async def on_choice(company_id, contact, choice_id, text=''):
         if not a or a['status'] not in agenda.ACTIVE: return False
         await note(company_id, contact['id'], f'O cliente pediu para remarcar {a.get("service_name")}. Os horários livres foram enviados para ele escolher.')
         return await offer_slots(company, contact, a['service_id'], 'Sem problema! Escolha um novo horário na lista abaixo. O anterior fica liberado assim que você escolher. 😊', who, resched_id=a['id']) or True
+    if kind in ('rt_see', 'rt_no'):
+        sid, _, anchor = rest.partition(':') if kind == 'rt_see' else ('', '', rest)
+        run = await db.automation_runs.find_one({'company_id': company_id, 'contact_id': contact['id'], 'key': {'$regex': ':' + re.escape(anchor) + '$'}}, {'_id': 0}, sort=[('at', -1)])
+        if run: await db.automation_runs.update_one({'key': run['key']}, {'$set': {'reply': 'see' if kind == 'rt_see' else 'no', 'reply_at': now()}})
+        svc = (run or {}).get('service') or 'procedimento'
+        if kind == 'rt_no':
+            await note(company_id, contact['id'], f'Retorno de {svc}: a cliente tocou em "Agora não".')
+            await deliver(company_id, contact, 'Tudo bem! Quando quiser marcar o retorno, é só me chamar aqui. 😊', None, who)
+            return True
+        await note(company_id, contact['id'], f'Retorno de {svc}: a cliente pediu para ver os horários livres.')
+        return await offer_slots(company, contact, sid or (run or {}).get('service_id'),
+                                 'Separei os próximos horários para o retorno. Toque e escolha o melhor, ou me escreva se preferir outro dia. 😊', who) or True
     if kind == 'slot':
         parts = rest.split(':')
         if len(parts) < 3: return False
@@ -117,6 +131,14 @@ async def on_choice(company_id, contact, choice_id, text=''):
 async def on_text(company_id, contact, text):
     """Resposta escrita a um lembrete enviado por modelo (botão de resposta rápida chega como texto)."""
     import agenda
+    if text and text.strip().lower() in (SEE_BTN.lower(), NOT_NOW_BTN.lower()):  # botão do modelo de retorno (chega como texto)
+        run = await db.automation_runs.find_one({'company_id': company_id, 'contact_id': contact['id'], 'status': 'sent', 'service_id': {'$exists': True},
+                                                 'reply': {'$exists': False}, 'at': {'$gte': now() - timedelta(days=7)}}, {'_id': 0}, sort=[('at', -1)])
+        if run:
+            anchor = run['key'].split(':', 1)[1]
+            see = text.strip().lower() == SEE_BTN.lower()
+            await on_choice(company_id, contact, f"rt_see:{run['service_id']}:{anchor}" if see else f'rt_no:{anchor}')
+            return 'resched'
     if await agenda.confirm_by_reply(company_id, contact['id'], text): return 'confirmed'
     if not text or len(text) > 60 or not RESCHED.match(text): return None
     ap = await db.appointments.find_one({'company_id': company_id, 'contact_id': contact['id'], 'status': {'$in': agenda.ACTIVE}, 'start': {'$gt': now(), '$lte': now() + timedelta(hours=72)}},
