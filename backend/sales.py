@@ -157,6 +157,10 @@ def local_day(company, dt):
 async def clean_sale(user, body: SaleIn, contact, skip_sale=None):
     users = {u['id']: u for u in await db.users.find({'company_id': user['company_id']}, {'_id': 0, 'id': 1, 'name': 1}).to_list(500)}
     sellers = [s.model_dump() for s in body.sellers] if body.sellers is not None else [{'user_id': contact.get('assigned_to') or user['id'], 'pct': 100}]
+    if body.sellers is None and getattr(body, 'care_id', None):  # venda que nasce da indicação conta para quem indicou
+        import kits
+        who = await kits.indicated_by(user['company'], body.care_id)
+        if who and who in users: sellers = [{'user_id': who, 'pct': 100}]
     if any(s['user_id'] not in users for s in sellers): raise HTTPException(400, 'Vendedor não encontrado.')
     if len({s['user_id'] for s in sellers}) != len(sellers): raise HTTPException(400, 'O mesmo vendedor aparece duas vezes.')
     if sellers and abs(sum(s['pct'] for s in sellers) - 100) > 0.01: raise HTTPException(400, 'A divisão entre vendedores precisa somar 100%.')
@@ -221,6 +225,7 @@ async def create_sale(body: SaleIn, request: Request, user=Depends(current_user)
     if body.care_id:
         import kits
         await kits.mark_sold(user['company_id'], body.care_id, sale['id'])
+        await db.sales.update_one({'id': sale['id']}, {'$set': {'care_id': body.care_id}})
     if body.move_won:
         from funnel import stages_for, move_stage
         stages = await stages_for(user['company'])

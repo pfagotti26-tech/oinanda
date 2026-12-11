@@ -177,6 +177,8 @@ from returns import router as returns_router
 from stock import router as stock_router
 from kits import router as kits_router
 from restock import router as restock_router
+from prodres import router as prodres_router
+app.include_router(prodres_router, prefix="/api")
 app.include_router(restock_router, prefix="/api")
 app.include_router(kits_router, prefix="/api")
 app.include_router(stock_router, prefix="/api")
