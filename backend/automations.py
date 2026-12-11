@@ -557,6 +557,10 @@ async def run_once(limit=300):
             if await fire(a, company, stages, key, c, ap): done += 1
             if done >= limit: return done
     try:
+        import restock
+        await restock.tick()
+    except Exception: log.exception('falha na reposição')
+    try:
         import returns
         await returns.notify_silent()
     except Exception: log.exception('falha no aviso de retorno sem resposta')
