@@ -1679,7 +1679,7 @@ ul.li{padding-left:18px;font-size:13.5px;color:var(--ink2)}
 
 /* profissionais da agenda */
 .ag-pf{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.ag-pf button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.ag-pf button i{width:9px;height:9px;border-radius:50%;background:var(--pc,#999)}.ag-pf button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ag-pf button i{width:9px;height:9px;border-radius:50%;background:var(--pc,#999)}.ag-pf button.on{background:var(--soft);color:var(--c2);border-color:#F6D5C8}
 .cal-hd .dh.ph{cursor:default;gap:3px}.cal-hd .dh.ph i{width:10px;height:10px;border-radius:50%;background:var(--pc)}.cal-hd .dh.ph .pn{font-size:14px;width:auto;height:auto;border-radius:0;font-weight:700}
 .pro-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:#fff}.pro-h{display:grid;grid-template-columns:12px 1fr 1fr auto auto;gap:8px;align-items:center}
 .pro-h .dot{width:12px;height:12px;border-radius:50%;background:var(--pc)}.pro-h input,.pro-h select{border:1px solid #DCD2C9;border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;min-width:0}
@@ -3635,6 +3635,32 @@ li.ok .su-gi,.su-g.ok .su-gi{background:var(--oksoft);color:var(--ok)}li.now .su
 .rg summary .rg-v{display:none}@media (max-width:560px){.rg-names{display:none}}.rg-l{display:flex;flex-direction:column;gap:6px}.rg-r{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
 .rg-r .av{width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none}.rg-t{flex:1;min-width:0;display:flex;flex-direction:column}.rg-t b{font-size:14.5px;font-weight:700}.rg-t small{font-size:12.5px;color:var(--ink3);margin-top:1px}.rg-t small.late{color:#B4382A}
 .rg-r .btn,.rg-r .rt-b{flex:none}
+.ev .evs,.agm-c .evs,.ag-pop .evs{display:block;font-size:11.5px;font-weight:700;color:var(--evc,var(--ink2));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.scheduled,.agm-c.ev-scheduled{--evc:#8A6100;background:#FFF5DC;border:0;border-left:4px solid #E9A23B}.ev.confirmed,.agm-c.ev-confirmed{--evc:#1F7A58;background:#E3F4EC;border-left-color:#2F8F6B}
+.ev.arrived,.agm-c.ev-arrived{--evc:#2457B8;background:#E5EDFB;border-left-color:#3A6FD8}.ev.in_service,.agm-c.ev-in_service{--evc:#6B3FB8;background:#EFE8FA;border-left-color:#8A5CD6}
+.ev.done,.agm-c.ev-done{--evc:#6B7280;background:#F1EFEC;border-left-color:#A3A8AE}.ev.no_show,.agm-c.ev-no_show{--evc:#B4382A;background:#FBE3DF;border-left-color:#D2513F}
+.ev.canceled,.agm-c.ev-canceled{--evc:var(--ink3);background:transparent;border:1.5px dashed #D9CEC4;box-shadow:none;text-decoration:none;opacity:1}.ev.canceled span{color:var(--ink3)}
+.ag-flt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 12px;font-size:13px;color:var(--ink2)}.ag-flt label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.ag-flt select,.ag-flt #agFq{border:1px solid #DCD2C9;border-radius:10px;padding:6px 9px;font:inherit;background:#fff;color:var(--ink)}.ag-flt #agFq{width:170px}
+.ag-lg{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:12px;color:var(--ink3)}.ag-lg span{display:inline-flex;align-items:center;gap:5px}.ag-lg i{width:9px;height:9px;border-radius:3px}
+.ag-lg i.scheduled{background:#E9A23B}.ag-lg i.confirmed{background:#2F8F6B}.ag-lg i.arrived{background:#3A6FD8}.ag-lg i.in_service{background:#8A5CD6}.ag-lg i.done{background:#A3A8AE}.ag-lg i.no_show{background:#D2513F}
+.ag-pop{position:fixed;z-index:60;width:280px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 40px -18px rgba(23,33,43,.35);display:flex;flex-direction:column;gap:4px}
+.ag-pop .evs.scheduled{--evc:#8A6100}.ag-pop .evs.confirmed{--evc:#1F7A58}.ag-pop .evs.arrived{--evc:#2457B8}.ag-pop .evs.in_service{--evc:#6B3FB8}.ag-pop b{font-size:14.5px}.ag-pop>span{font-size:12.5px;color:var(--ink3)}
+.ag-pb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.ag-pb button,.agm-b button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.ag-pb .ok,.agm-b .ok{background:#E3F4EC;border-color:#E3F4EC;color:#1F7A58}.ag-pb .ar,.agm-b .ar{background:#E5EDFB;border-color:#E5EDFB;color:#2457B8}.ag-pb .in,.agm-b .in{background:#EFE8FA;border-color:#EFE8FA;color:#6B3FB8}
+.ag-pb .dn,.agm-b .dn{background:#F1EFEC;border-color:#F1EFEC;color:#4B5563}.ag-pb .ns,.agm-b .ns{background:#FBE3DF;border-color:#FBE3DF;color:#B4382A}.ag-pb .wa,.agm-b .wa{background:#E7F8EE;border-color:#CDEFD9;color:#1B7F4B}
+.ag-pop .lnk{align-self:flex-start;font-size:12.5px}
+.ag-ch{display:flex;gap:6px;flex-wrap:wrap}.ag-ch button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2)}
+.ag-ch button.on{background:var(--soft);border-color:#F6D5C8;color:var(--c2)}.ag-ch button.wa:not(.on){background:#FFF5DC;border-color:#F7E3B0;color:#8A6100}.ag-ch button.fr:not(.on){color:var(--c2)}
+.agm{display:flex;flex-direction:column;gap:8px}.agm-c{border-radius:14px;padding:11px 13px;border-left:4px solid;cursor:pointer}.agm-c b{display:block;font-size:15px;margin-top:2px}.agm-c b span{font-weight:500;color:var(--ink2)}
+.agm-b button{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 4px}.agm-p{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}.agm-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.agm-free{display:flex;align-items:center;gap:10px;border:1.5px dashed #F1B9A6;background:var(--tint);border-radius:14px;padding:10px 12px}.agm-free span{flex:1;min-width:0}.agm-free b{display:block;color:var(--c2);font-size:14.5px}.agm-free small{font-size:12.5px;color:var(--ink2)}
+.agm-now{display:flex;align-items:center;gap:8px;margin:2px 0}.agm-now b{font-size:12px;color:var(--c2)}.agm-now i{flex:1;height:2px;background:var(--c);border-radius:2px}
+.cal.one .ev{padding:8px 12px;line-height:1.4;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.cal.one .ev .evs{margin-bottom:2px}.cal.one .ev b{margin-bottom:1px}.cal.one .ev b i{font-style:normal;font-weight:500;color:var(--ink2)}
+.cal.one .ev.short{padding:6px 12px}.cal.one .nowl{z-index:1;height:2px;opacity:.85}.cal .ev{z-index:2}
+.ag-pop{padding:16px 16px 14px;gap:6px;width:296px}.ag-pb{gap:8px;margin:10px 0 6px}.ag-pb button{padding:10px 8px}
+@media (max-width:860px){.agm{gap:12px}.agm-c{padding:14px 15px;border-radius:16px}.agm-c b{margin-top:4px;line-height:1.35}.agm-p{margin-top:4px}
+ .agm-b{gap:8px;margin-top:12px}.agm-b button{height:40px;padding:0 4px}.agm-free{padding:13px 15px;border-radius:16px}.agm-free small{display:block;margin-top:2px}.agm-now{margin:6px 0}.ag-flt{margin-bottom:14px}}
 .sv-ts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.sv-t{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 8px;border-radius:99px;background:#F6EFE9;color:var(--ink2);font-size:12px;white-space:nowrap}.sv-t b{color:var(--ink);font-weight:600;font-size:12.5px}.sv-t svg{width:13px;height:13px;color:var(--c2);flex:none}.sv-t.miss{background:transparent;border:1px dashed #D9CEC4;color:var(--ink3)}.sv-t.miss svg{color:var(--ink3);opacity:.7}
 .sv-l{display:flex;flex-direction:column;gap:6px}.sv-i{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 14px;font:inherit;text-align:left;cursor:pointer;width:100%}.sv-i:hover{border-color:var(--c)}.sv-i>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.sv-i b{font-size:14.5px;font-weight:700}.sv-i small{font-size:12.5px;color:var(--ink2);line-height:1.4}.sv-i small i{font-style:normal;color:var(--ink3);opacity:.8}.sv-i em{font-style:normal;font-size:13px;font-weight:600;color:var(--c2);flex:none}
 .sv-e{border:1px solid #F6D5C8;background:var(--tint);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;align-items:start}.sv-f{display:flex;flex-direction:column;gap:5px;min-width:0}.sv-f>span{font-size:12.5px;font-weight:600;color:var(--ink2)}.sv-f small{font-size:12px;color:var(--ink3);line-height:1.35}.sv-w,.sv-e .sv-f:nth-child(5),.sv-a{grid-column:1/-1}
@@ -7307,7 +7333,7 @@ async function blockModal(pre,after){
     try{const r=await api('/agenda/blocks',{method:'POST',body});o.remove();toast(r.conflicts?`Bloqueado. Atenção: ${r.conflicts} ${r.conflicts===1?'horário já marcado continua':'horários já marcados continuam'} nesse período, veja na agenda.`:'Horário bloqueado.');after&&after(false)}catch(e){$('#blE2').textContent=e.message}};
 }
 function apptModal(a,after){
-  const st=[['scheduled','Agendado'],['confirmed','Confirmado'],['done','Compareceu'],['no_show','Faltou'],['canceled','Cancelado']];
+  const st=[['scheduled','Aguardando'],['confirmed','Confirmado'],['arrived','Chegou'],['in_service','Em atendimento'],['done','Concluído'],['no_show','Faltou'],['canceled','Desmarcado']];
   const d=new Date(a.start);
   const o=overlay(`<div class="modal"><div class="row"><h2 style="font-size:20px">${esc(a.contact_name)}</h2><button class="x">×</button></div>
    <p style="color:var(--ink2);margin-top:-6px">${esc(a.service_name)} · ${WEEKD[(d.getDay()+6)%7]} ${d.toLocaleDateString('pt-BR')} às ${a.start.slice(11,16)}${a.pro_name?' · com '+esc(a.pro_name):''} · agendado por ${esc(a.by||'')}</p>
@@ -7323,7 +7349,7 @@ function apptModal(a,after){
   if(o.querySelector('#apPro'))o.querySelector('#apPro').onchange=e=>go2({pro_id:e.target.value});
   o.querySelector('#apC').onclick=()=>{o.remove();CV.open=a.contact_id;go('conversas')};
 }
-const HH=52;
+let HH=52;
 const WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>';
 const MGI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.3 2 2 6.2 2 11.8c0 3.2 1.4 6 3.7 7.8V23l3.4-1.9c.9.3 1.9.4 2.9.4 5.7 0 10-4.2 10-9.7S17.7 2 12 2zm1 13.1l-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg>';
 const TGI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.3 2.9 10.6c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.1c.2-.9-.7-1.6-1.7-1.3zM9.6 14.3l-.3 3.3-1.2-3.9 9.2-5.9-7.7 6.5z"/></svg>';
@@ -7337,10 +7363,65 @@ const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart
 function lanes(items){const ev=items.map(a=>({a,s:toMin(a.start.slice(11,16)),e:toMin(a.end.slice(11,16))||1440})).sort((x,y)=>x.s-y.s);
   let group=[],end=-1;const out=[];const flush=()=>{const cols=[];group.forEach(g=>{let i=cols.findIndex(c=>c<=g.s);if(i<0){i=cols.length;cols.push(0)}cols[i]=g.e;g.lane=i});group.forEach(g=>g.n=cols.length);out.push(...group);group=[]};
   ev.forEach(x=>{if(x.s>=end&&group.length)flush();group.push(x);end=Math.max(end,x.e)});if(group.length)flush();return out}
+const hmT=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const AGST=[['scheduled','Aguardando'],['confirmed','Confirmado'],['arrived','Chegou'],['in_service','Em atendimento'],['done','Concluído'],['no_show','Faltou']];
+const stTxt=a=>a.status==='arrived'&&a.arrived_at?'Chegou '+hmT(a.arrived_at):(Object.fromEntries(AGST)[a.status]||a.status_label||'');
+function agFilters(cfg,nWait,all){const b=$('#agFlt');if(!b)return;const svs=cfg.services||[];
+  const leg=`<span class="ag-lg">${AGST.map(([k,t])=>`<span><i class="${k}"></i>${t}</span>`).join('')}</span>`;
+  b.innerHTML=innerWidth<860?`<div class="ag-ch"><button class="${!AG.st&&!AG.free?'on':''}" data-fs="">Tudo</button><button class="wa ${AG.st==='scheduled'?'on':''}" data-fs="scheduled">Aguardando · ${nWait}</button><button class="fr ${AG.free?'on':''}" data-fs="free">Livres</button></div>`
+   :`<label>Situação<select id="agFs"><option value="">Todas</option>${AGST.map(([k,t])=>`<option value="${k}" ${AG.st===k?'selected':''}>${k==='scheduled'?`Aguardando confirmação (${nWait})`:t}</option>`).join('')}</select></label>
+    <label>Serviço<select id="agFv"><option value="">Todos</option>${svs.map(v=>`<option value="${v.id}" ${AG.sv===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+    <input id="agFq" placeholder="Buscar paciente" value="${esc(AG.q||'')}"><label class="ckl" style="margin:0"><input type="checkbox" id="agFx" ${AG.cx?'checked':''}> Mostrar desmarcados</label>${leg}`;
+  b.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{const v=x.dataset.fs;AG.free=v==='free'?!AG.free:false;AG.st=v==='free'?'':(AG.st===v?'':v);drawWeek(false)});
+  if($('#agFs'))$('#agFs').onchange=e=>{AG.st=e.target.value;drawWeek(false)};
+  if($('#agFv'))$('#agFv').onchange=e=>{AG.sv=e.target.value;drawWeek(false)};
+  if($('#agFx'))$('#agFx').onchange=e=>{AG.cx=e.target.checked;drawWeek(false)};
+  if($('#agFq')){let t;$('#agFq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{AG.q=e.target.value;drawWeek(false).then(()=>{const i=$('#agFq');if(i){i.focus();i.selectionStart=i.selectionEnd=i.value.length}})},300)}}}
+function agActs(a){const past=new Date(a.start)<new Date(),s=a.status,o=[];
+  if(s==='scheduled')o.push(['confirmed','Confirmar','ok']);
+  if(['scheduled','confirmed'].includes(s))o.push(['arrived','Chegou','ar']);
+  if(s==='arrived')o.push(['in_service','Iniciar','in']);
+  if(['arrived','in_service'].includes(s))o.push(['done','Concluído','dn']);
+  if(['scheduled','confirmed'].includes(s)&&past)o.push(['no_show','Faltou','ns']);
+  if(['scheduled','confirmed'].includes(s))o.push(['re','Remarcar','']);
+  o.push(['wa','WhatsApp','wa']);return o}
+async function agDo(a,k,after){if(k==='re')return apptModal(a,after||drawWeek);if(k==='wa'){CV.open=a.contact_id;return go('conversas')}
+  try{await api('/appointments/'+a.id,{method:'PATCH',body:{status:k}});toast(`${a.contact_name}: ${Object.fromEntries(AGST)[k]||'atualizado'}.`);(after||drawWeek)()}catch(e){toast(e.message)}}
+function agPop(el,a){document.querySelectorAll('.ag-pop').forEach(x=>x.remove());if(!a)return;
+  const p=document.createElement('div');p.className='ag-pop';
+  p.innerHTML=`<small class="evs ${a.status}">${a.start.slice(11,16)}–${a.end.slice(11,16)} · ${stTxt(a)}</small><b>${esc(a.contact_name)} · ${esc(a.service_name)}</b>${a.pro_name?`<span>com ${esc(a.pro_name)}</span>`:''}
+   <div class="ag-pb">${a.status==='canceled'?'':agActs(a).map(([k,t,c])=>`<button type="button" class="${c}" data-k="${k}">${t}</button>`).join('')}</div><button type="button" class="lnk" data-k="more">Mais opções</button>`;
+  document.body.append(p);const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let x=r.right+8,y=r.top;if(x+w>innerWidth-12)x=Math.max(12,r.left-w-8);if(y+h>innerHeight-12)y=Math.max(12,innerHeight-h-12);p.style.left=x+'px';p.style.top=y+'px';
+  p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{p.remove();b.dataset.k==='more'?apptModal(a,drawWeek):agDo(a,b.dataset.k)});
+  setTimeout(()=>{const off=e=>{if(!p.contains(e.target)){p.remove();document.removeEventListener('pointerdown',off)}};document.addEventListener('pointerdown',off)},0)}
+function agGaps(cfg,PR,all,day){const k=ymd(day),wd=(day.getDay()+6)%7,now=new Date(),nowM=k===ymd(now)?now.getHours()*60+now.getMinutes():-1;
+  const step=cfg.step||30,minLen=Math.min(...((cfg.services||[]).map(v=>v.duration||30)),60);
+  const who=AG.pro?PR.filter(p=>p.id===AG.pro):PR.length?PR:[{id:null,name:'',hours:null}];const out=[];
+  who.forEach(p=>{const open=(p.hours||cfg.hours)[String(wd)]||[];const busy=all.filter(a=>a.start.slice(0,10)===k&&!['canceled','no_show'].includes(a.status)&&(!p.id||a.pro_id===p.id||!a.pro_id)).map(a=>[toMin(a.start.slice(11,16)),toMin(a.end.slice(11,16))||1440]);
+    (AG.blocks||[]).filter(b=>b.start.slice(0,10)<=k&&b.end.slice(0,10)>=k&&(!b.pro_id||b.pro_id===p.id)).forEach(b=>busy.push([b.start.slice(0,10)<k?0:toMin(b.start.slice(11,16)),b.end.slice(0,10)>k?1440:toMin(b.end.slice(11,16))]));
+    open.forEach(([x,y])=>{let t=Math.max(toMin(x),nowM>0?Math.ceil(nowM/step)*step:0);const e=toMin(y);
+      busy.filter(b=>b[1]>t&&b[0]<e).sort((u,v)=>u[0]-v[0]).forEach(b=>{if(b[0]-t>=minLen)out.push({s:t,e:b[0],p});t=Math.max(t,b[1])});if(e-t>=minLen)out.push({s:t,e,p})})});
+  return out.sort((u,v)=>u.s-v.s)}
+function agDayM(list,cfg,PR,all){const box=$('#agBody'),d=new Date(AG.day),k=ymd(d),now=new Date();
+  const items=AG.free?[]:list.filter(a=>a.start.slice(0,10)===k).map(a=>({t:toMin(a.start.slice(11,16)),a}));
+  const gm={};(AG.st?[]:agGaps(cfg,PR,all,d)).forEach(g=>{const x=gm[g.s]||(gm[g.s]={s:g.s,e:g.e,ps:[]});x.e=Math.max(x.e,g.e);x.ps.push(g.p)});
+  const gaps=Object.values(gm).map(g=>({t:g.s,g:{s:g.s,e:g.e,p:g.ps.length===1?g.ps[0]:{id:'',name:g.ps.length>2?g.ps.slice(0,-1).map(x=>x.name).join(', ')+' e '+g.ps.at(-1).name:g.ps.map(x=>x.name).join(' e ')}}}));
+  const nowM=k===ymd(now)?now.getHours()*60+now.getMinutes():null;
+  const rows=[...items,...gaps].sort((u,v)=>u.t-v.t||(u.g?1:-1));let nowDone=nowM==null;
+  const len=m=>m>=60?(m%60?`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`:`${m/60}h`):`${m} min`;
+  box.innerHTML=rows.length?`<div class="agm">${rows.map(r=>{let pre='';if(!nowDone&&r.t>=nowM){nowDone=true;pre=`<div class="agm-now"><b>${hhmm(nowM)}</b><i></i></div>`}
+    if(r.g){const g=r.g;return pre+`<div class="agm-free"><span><b>${hhmm(g.s)} livre</b><small>${g.p.name?esc(g.p.name)+' · ':''}cabe ${len(g.e-g.s)}</small></span><button type="button" class="btn sm p" data-fit="${hhmm(g.s)}" data-fp="${g.p.id||''}">Encaixar</button></div>`}
+    const a=r.a,acts=['scheduled','confirmed','arrived','in_service'].includes(a.status)?agActs(a).filter(x=>x[0]!=='re').slice(0,3):[];
+    return pre+`<div class="agm-c ev-${a.status}" data-a="${a.id}"><small class="evs">${a.start.slice(11,16)}–${a.end.slice(11,16)} · ${a.status==='canceled'?'desmarcado':stTxt(a)}</small><b>${esc(a.contact_name)} <span>· ${esc(a.service_name)}${a.session_n?' · '+a.session_n+'ª sessão':''}</span></b>${a.pro_name?`<small class="agm-p">${esc(a.pro_name)}</small>`:''}
+      ${acts.length?`<div class="agm-b">${acts.map(([q,t,c])=>`<button type="button" class="${c}" data-q="${q}">${t}</button>`).join('')}</div>`:''}</div>`}).join('')}${!nowDone?`<div class="agm-now"><b>${hhmm(nowM)}</b><i></i></div>`:''}</div>`
+   :`<div class="cal-empty"><b>${AG.free?'Nenhum horário livre':'Nada marcado neste dia'}</b><p>Toque no + para marcar.</p></div>`;
+  box.querySelectorAll('.agm-c').forEach(c=>c.onclick=e=>{const a=list.find(x=>x.id===c.dataset.a);const q=e.target.closest('[data-q]');if(q){e.stopPropagation();return agDo(a,q.dataset.q)}apptModal(a,drawWeek)});
+  box.querySelectorAll('[data-fit]').forEach(b=>b.onclick=()=>bookModal({date:k,time:b.dataset.fit,pro_id:b.dataset.fp||AG.pro||null},drawWeek))}
 function agList(list,cfg,PC){const box=$('#agBody');const now=new Date();
   let rows=list.filter(a=>a.status!=='canceled');if(AG.f==='confirm')rows=rows.filter(a=>a.status==='scheduled'&&new Date(a.start)>now);
   rows.sort((x,y)=>x.start<y.start?-1:1);const g={};rows.forEach(a=>{(g[a.start.slice(0,10)]=g[a.start.slice(0,10)]||[]).push(a)});
-  const ST={scheduled:['A confirmar','wa'],confirmed:['Confirmado','ok'],done:['Compareceu','ok'],no_show:['Faltou','bad']};
+  const ST={scheduled:['A confirmar','wa'],confirmed:['Confirmado','ok'],arrived:['Chegou','ok'],in_service:['Em atendimento','ok'],done:['Concluído','ok'],no_show:['Faltou','bad']};
   const dl=k=>{const d=new Date(k+'T12:00'),t=ymd(new Date());return (k===t?'Hoje · ':'')+(x=>x[0].toUpperCase()+x.slice(1))(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))};
   box.innerHTML=`${AG.f==='confirm'?`<div class="ag-lf"><b>Só quem falta confirmar</b><button class="lnk" id="agLfx">Ver todos</button></div>`:''}${rows.length?Object.keys(g).map(k=>`<div class="ag-ld">${dl(k)}</div><div class="ag-ll">${g[k].map(a=>{const s=ST[a.status]||[a.status_label||'',''];return `<button type="button" class="ag-li" data-a="${a.id}" style="--pc:${PC[a.pro_id]||'var(--c)'}"><time>${a.start.slice(11,16)}</time><span class="ag-lt"><b>${esc(a.contact_name)}</b><small>${esc(a.service_name)}${a.pro_name?' · com '+esc(a.pro_name):''}${a.contact_phone?' · '+esc(fmtPhone(a.contact_phone)):''}</small></span>${a.by&&/IA/.test(a.by)?'<em class="ag-nz">Nanda</em>':''}<span class="ag-st2 ${s[1]}">${s[0]}</span></button>`}).join('')}</div>`).join('')
     :`<div class="cal-empty"><b>${AG.f==='confirm'?'Ninguém para confirmar':'Nada marcado nesta semana'}</b><p>${AG.f==='confirm'?'Todos os próximos horários já estão confirmados.':'Os horários marcados pelo time ou pela Nanda aparecem aqui.'}</p></div>`}`;
@@ -7357,7 +7438,11 @@ async function drawWeek(scroll){
   const [all,BL]=await Promise.all([api(`/appointments?start=${ymd(qa)}&end=${ymd(qb)}`),api(`/agenda/blocks?start=${ymd(qa)}&end=${ymd(qb)}`).catch(()=>[])]);AG.blocks=BL;
   const PR=(cfg.pros||[]).filter(p=>p.active!==false);const PC=Object.fromEntries((cfg.pros||[]).map(p=>[p.id,p.color||'#999']));
   if(AG.pro&&!PR.some(p=>p.id===AG.pro))AG.pro=null;
-  const list=AG.pro?all.filter(a=>a.pro_id===AG.pro):all;
+  const byP=AG.pro?all.filter(a=>a.pro_id===AG.pro):all;
+  const nWait=byP.filter(a=>a.status==='scheduled'&&new Date(a.start)>new Date()).length;
+  const fq=(AG.q||'').trim().toLowerCase();
+  const list=byP.filter(a=>(AG.cx||a.status!=='canceled')&&(!AG.st||a.status===AG.st)&&(!AG.sv||a.service_id===AG.sv)&&(!fq||(a.contact_name||'').toLowerCase().includes(fq)));
+  agFilters(cfg,nWait,byP);
   const pf=$('#agPf');if(pf){pf.classList.toggle('hide',!PR.length);pf.innerHTML=PR.length?`<button class="${!AG.pro?'on':''}" data-pro="">Todos</button>`+PR.map(p=>`<button class="${AG.pro===p.id?'on':''}" data-pro="${p.id}" style="--pc:${p.color}"><i></i>${esc(p.name)}</button>`).join(''):'';
     pf.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>{AG.pro=b.dataset.pro||null;drawWeek(false)})}
   const todayK=ymd(new Date());
@@ -7378,11 +7463,13 @@ async function drawWeek(scroll){
   if($('#agSum')){$('#agSum').innerHTML=`<button type="button" class="ag-k" data-agk="today"><b>${todays.length}</b> hoje</button><button type="button" class="ag-k ${toConfirm?'warn':''} ${AG.f==='confirm'?'on':''}" data-agk="confirm"><b>${toConfirm}</b> a confirmar</button><span class="ag-k ${ns?'bad':''}"><b>${ns}</b> ${ns===1?'falta':'faltas'}${dn+ns?` · ${Math.round(100*dn/(dn+ns))}% vieram`:''}</span>${nzN?`<span class="ag-k nz"><b>${nzN}</b> pela Nanda</span>`:''}`;
     $('#agSum').querySelectorAll('[data-agk]').forEach(b=>b.onclick=()=>{const k=b.dataset.agk;if(k==='today'){AG.day=new Date();AG.week=monday(AG.day);AG.f=null;if(AG.view==='semana')AG.view='dia';document.querySelectorAll('[data-vw]').forEach(x=>x.classList.toggle('on',x.dataset.vw===AG.view));return drawWeek(true)}AG.f=AG.f==='confirm'?null:'confirm';if(AG.f){AG.view='lista';document.querySelectorAll('[data-vw]').forEach(x=>x.classList.toggle('on',x.dataset.vw==='lista'))}drawWeek(true)})}
   if(AG.view==='lista')return agList(list,cfg,PC);
+  if(AG.view==='dia'&&innerWidth<860)return agDayM(list,cfg,PR,byP);
   // faixa de horas
   const shown=list.filter(a=>days.some(d=>ymd(d)===a.start.slice(0,10)));
   let lo=24*60,hi=0;days.forEach(d=>(cfg.hours[String((d.getDay()+6)%7)]||[]).forEach(([x,y])=>{lo=Math.min(lo,toMin(x));hi=Math.max(hi,toMin(y))}));
   shown.forEach(a=>{lo=Math.min(lo,toMin(a.start.slice(11,16)));hi=Math.max(hi,toMin(a.end.slice(11,16))||1440)});
   if(lo>=hi){lo=8*60;hi=20*60}lo=Math.floor(lo/60)*60;hi=Math.min(24*60,Math.ceil(hi/60)*60);
+  HH=week?52:(innerWidth>=860?140:72);
   const H=(hi-lo)/60*HH,px=m=>(m-lo)/60*HH;
   const byPro=!week&&PR.length>1&&!AG.pro&&innerWidth>=860;
   const cols=byPro?(()=>{const d=days[0],k=ymd(d),wd=(d.getDay()+6)%7;const base=cfg.hours[String(wd)]||[];const items=shown.filter(a=>a.start.slice(0,10)===k);
@@ -7390,9 +7477,12 @@ async function drawWeek(scroll){
       const rest=items.filter(a=>!PR.some(p=>p.id===a.pro_id));if(rest.length)pc.push({d,k,wd,open:base,items:rest,pro:{name:'Sem profissional',color:'#999',id:''},closed:false,past:k<todayK,today:k===todayK});return pc})()
     :days.map(d=>{const k=ymd(d),wd=(d.getDay()+6)%7,ph=AG.pro&&(PR.find(p=>p.id===AG.pro)||{}).hours,open=(ph||cfg.hours)[String(wd)]||[];const items=shown.filter(a=>a.start.slice(0,10)===k);return {d,k,wd,open,items,closed:!open.length&&!items.length,past:k<todayK,today:k===todayK}});
   const tmpl='56px '+cols.map(c=>c.closed&&week?'64px':'minmax(0,1fr)').join(' ');
-  const card=g=>{const a=g.a,top=px(g.s),h=Math.max(22,px(g.e)-top-2),w=100/g.n;
-    return `<button class="ev ${a.status} ${h<40?'sm':''}" data-a="${a.id}" style="top:${top}px;height:${h}px;left:calc(${g.lane*w}% + 3px);width:calc(${w}% - 6px)${a.pro_id&&PC[a.pro_id]?`;--pc:${PC[a.pro_id]}`:''}" title="${esc(a.start.slice(11,16)+' '+a.contact_name+' · '+a.service_name+(a.pro_name?' · com '+a.pro_name:'')+' · '+a.status_label)}">
-      <b>${a.start.slice(11,16)} ${esc(a.contact_name)}</b><span>${esc(a.service_name)}${a.pro_name&&!byPro?' · '+esc(a.pro_name):''}${!week?' · '+esc(a.status_label||'')+(a.contact_phone?' · '+esc(fmtPhone(a.contact_phone)):''):''}</span>${!week&&a.notes?`<span>${esc(a.notes)}</span>`:''}${a.by&&/IA/.test(a.by)?'<em>Nanda</em>':''}</button>`};
+  const card=g=>{const a=g.a,gap=week?1:3,top=px(g.s)+gap,h=Math.max(22,px(g.e)-px(g.s)-gap*2),w=100/g.n,short=!week&&g.e-g.s<=30;
+    return `<button class="ev ${a.status} ${h<40?'sm':''} ${short?'short':''}" data-a="${a.id}" style="top:${top}px;height:${h}px;left:calc(${g.lane*w}% + 3px);width:calc(${w}% - 6px)${a.pro_id&&PC[a.pro_id]?`;--pc:${PC[a.pro_id]}`:''}" title="${esc(a.start.slice(11,16)+' '+a.contact_name+' · '+a.service_name+(a.pro_name?' · com '+a.pro_name:'')+' · '+a.status_label)}">
+      ${a.status==='canceled'?`<small class="evs">${a.start.slice(11,16)} · livre (desmarcado${a.canceled_at?' às '+hmT(a.canceled_at):''})</small><span>${esc(a.contact_name)} · ${esc(a.service_name)}</span>`
+       :week?`<b>${a.start.slice(11,16)} ${esc(a.contact_name)}</b><span>${esc(a.service_name)}${a.pro_name&&!byPro?' · '+esc(a.pro_name):''}</span>`
+       :short?`<small class="evs">${a.start.slice(11,16)}–${a.end.slice(11,16)} · ${stTxt(a)}</small><b>${esc(a.contact_name)} <i>· ${esc(a.service_name)}${a.session_n?' · '+a.session_n+'ª sessão':''}</i></b>`
+       :`<small class="evs">${a.start.slice(11,16)}–${a.end.slice(11,16)} · ${stTxt(a)}</small><b>${esc(a.contact_name)}</b><span>${esc(a.service_name)}${a.session_n?' · '+a.session_n+'ª sessão':''}${a.pro_name&&!byPro?' · '+esc(a.pro_name):''}</span>`}${a.by&&/IA/.test(a.by)?'<em>Nanda</em>':''}</button>`};
   box.innerHTML=`<div class="cal ${week?'cw':'one'} ${byPro?'bypro':''}"><div class="cal-hd" style="grid-template-columns:${tmpl}"><span></span>${cols.map(c=>byPro?`<div class="dh ph" style="--pc:${c.pro.color}"><i></i><b class="pn">${esc(c.pro.name)}</b>${c.closed?'<small>folga</small>':c.items.length?`<small>${(n=>n+(n===1?' marcado':' marcados'))(c.items.filter(a=>a.status!=='canceled').length)}</small>`:'<small>livre</small>'}</div>`
     :`<button class="dh ${c.today?'today':''} ${c.past?'past':''}" data-day="${c.k}" title="Ver o dia"><span>${WEEKD[c.wd]}</span><b>${c.d.getDate()}</b>${c.closed?'<small>fechado</small>':c.items.length?`<small>${(n=>n+(n===1?' marcado':' marcados'))(c.items.filter(a=>a.status!=='canceled').length)}</small>`:'<small>&nbsp;</small>'}</button>`).join('')}</div>
    <div class="cal-sc" id="calSc"><div class="cal-gr" style="grid-template-columns:${tmpl};height:${H}px">
@@ -7409,7 +7499,7 @@ async function drawWeek(scroll){
   if(scroll){const first=shown.filter(a=>a.status!=='canceled').map(a=>toMin(a.start.slice(11,16))).sort((x,y)=>x-y)[0];const nm=now.getHours()*60+now.getMinutes();
     const target=cols.some(c=>c.today)&&nm>lo&&nm<hi?nm-60:first!=null?first-30:lo;sc.scrollTop=Math.max(0,px(target))}
   if($('#agE'))$('#agE').onclick=()=>bookModal({date:week?ymd(cols.find(c=>!c.past&&!c.closed)?.d||days[0]):ymd(w)},drawWeek);
-  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{if(b.dataset.dragged){delete b.dataset.dragged;return}e.stopPropagation();apptModal(list.find(a=>a.id===b.dataset.a),drawWeek)});
+  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{if(b.dataset.dragged){delete b.dataset.dragged;return}e.stopPropagation();agPop(b,list.find(a=>a.id===b.dataset.a))});
   // arrastar para remarcar (com desfazer)
   box.querySelectorAll('.ev[data-a]').forEach(b=>{const a=list.find(x=>x.id===b.dataset.a);if(!a||!['scheduled','confirmed'].includes(a.status))return;
     b.onpointerdown=e=>{if(e.button!==0)return;const sy=e.clientY,sx=e.clientX,top0=b.offsetTop;let moved=false,tgt=null,min=null;const stp=cfg.step||30;
@@ -10798,7 +10888,7 @@ const VIEWS={
    <div class="ag-bar"><div class="seg"><button class="${AG.view==='dia'?'on':''}" data-vw="dia">Dia</button><button class="${AG.view==='semana'?'on':''}" data-vw="semana">Semana</button><button class="${AG.view==='lista'?'on':''}" data-vw="lista">Lista</button></div>
     <button class="btn sm nav" id="agP" aria-label="Anterior">‹</button><button class="btn sm nav" id="agN" aria-label="Próximo">›</button><b id="agRange"></b><button class="btn sm" id="agT">Hoje</button>
     <div class="ag-kpi" id="agSum"></div></div>
-   <div class="ag-pf hide" id="agPf"></div><div class="wstrip" id="wstrip"></div>`:''}<div id="agBody"></div>${AG.tab==='semana'?'<div class="ag-leg2"><span><i class="scheduled"></i>agendado</span><span><i class="confirmed"></i>confirmado</span><span><i class="done"></i>compareceu</span><span><i class="no_show"></i>faltou</span><span class="nz">Nanda = marcado pela Nanda</span></div>':''}`;
+   <div class="ag-flt" id="agFlt"></div><div class="ag-pf hide" id="agPf"></div><div class="wstrip" id="wstrip"></div>`:''}<div id="agBody"></div>`;
   if($('#agFab'))$('#agFab').onclick=()=>bookModal({date:ymd(AG.view==='dia'?AG.day:new Date())},drawWeek);
   if($('#agCfgB'))$('#agCfgB').onclick=()=>{AG.tab=AG.tab==='config'?'semana':'config';syncUrl();VIEWS.agenda()};
   if($('#agSvB'))$('#agSvB').onclick=()=>{AG.tab='config';syncUrl();VIEWS.agenda()};
