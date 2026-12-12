@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="__COLOR__">
+<style>
+:root{--k:__COLOR__;--ink:#1F2A2E;--ink2:#4B5563;--ink3:#6B7280;--line:#E1EAE7;--bg:#F6F8F7;--ok:#1F7A64}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.w{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.hd{background:var(--k);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 20px;border-radius:0 0 26px 26px}
+.br{display:flex;align-items:center;gap:10px}.lg{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--k);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.br b{font-size:16px}.stp{margin-left:auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;white-space:nowrap}
+h1{font-size:22px;line-height:1.25;margin:16px 0 2px;letter-spacing:-.3px}.sb{font-size:14px;opacity:.9;line-height:1.45}
+.bar{display:flex;gap:6px;margin-top:14px}.bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.35)}.bar i.f{background:#fff}
+.b{padding:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.q{font-weight:700;line-height:1.4;margin:0 0 10px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
+.yn button.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 9%,#fff);color:var(--k)}
+.q.miss{color:#9E2B1E}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;margin-top:10px}
+textarea{resize:vertical;min-height:84px;margin-top:0}
+input:focus,textarea:focus{outline:none;border-color:var(--k)}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #EEF2F0;cursor:pointer}.ck:first-of-type{border-top:0;padding-top:2px}
+.ck input{width:22px;height:22px;accent-color:var(--k);flex:none;margin:1px 0 0}
+.ck b{display:block;font-size:14.5px}.ck small{display:block;color:var(--ink3);font-size:13px;line-height:1.45;margin-top:2px}
+.ck.off{opacity:.45;pointer-events:none}
+.tm{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.tm summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.tm summary::-webkit-details-marker{display:none}
+.tm summary span{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--k)}
+.tm div{padding:0 14px 14px;font-size:13.5px;line-height:1.55;color:var(--ink2);white-space:pre-wrap;max-height:300px;overflow:auto}
+.sg{position:relative;border:1.5px dashed color-mix(in srgb,var(--k) 45%,#fff);border-radius:14px;background:color-mix(in srgb,var(--k) 4%,#fff);height:210px;touch-action:none}
+.sg canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;touch-action:none}.sg{user-select:none;-webkit-user-select:none}
+.sg .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:14px;pointer-events:none}
+.sg button{position:absolute;right:8px;bottom:8px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
+.lb{font-size:13px;font-weight:800;color:var(--ink2);margin:0 0 6px}
+.hint{font-size:12.5px;color:var(--ink3);line-height:1.45;margin-top:8px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:99px;border:0;background:var(--k);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.gh{background:#fff;color:var(--k);border:1.5px solid var(--line);min-height:46px;font-size:14.5px;margin-top:10px}
+.btn:disabled{opacity:.6}
+.cnt{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink3);margin:0 0 8px}.cnt b{color:var(--k)}
+.nav .ag{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;cursor:pointer;font-size:13.5px;line-height:1.4}.nav .ag input{width:22px;height:22px;accent-color:var(--k);flex:none;margin:0}.nav .ag b{display:block}.nav .ag small{color:var(--ink3)}
+.nav{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 24%);padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.done{text-align:center;padding:26px 16px 10px}.done .ic{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k);display:grid;place-items:center;margin:0 auto 12px}
+.done h2{font-size:19px;margin:0 0 6px}.done p{color:var(--ink2);margin:0;line-height:1.5}
+.ls{list-style:none;padding:0;margin:0}.ls li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #EEF2F0;font-size:14px}.ls li:first-child{border-top:0}
+.ls .y{color:var(--ok)}.ls .n{color:#9AA3A0}
+.err{background:#FBE6E3;color:#9E2B1E;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink3);line-height:1.45;padding:0 4px}
+.ft{text-align:center;font-size:11.5px;color:#9AA3A0;padding:8px 0 calc(22px + env(safe-area-inset-bottom))}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style></head>
+<body><div class="w" id="app"></div>
+<script>
+const D=__DATA__,T='__TOKEN__';
+const A={};D.questions.forEach(q=>A[q.id]={value:'',detail:''});
+let S={step:D.status==='signed'?4:1,img:{prontuario:true,paciente:true,divulgacao:false},name:D.name||'',agree:false,busy:false,err:'',miss:null,signed:false};
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const ini=n=>(n||'?').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const IMG=[['prontuario','Fotos no meu prontuário','Para a clínica acompanhar a evolução do tratamento. Só os profissionais que te atendem veem.'],
+  ['paciente','Receber as minhas fotos','A clínica te manda as suas fotos por um link só seu, que vence em 7 dias.'],
+  ['divulgacao','Divulgação nas redes da clínica','A clínica pode usar as fotos nos materiais e redes dela, nas condições do termo abaixo.']];
+function head(){const tt=['','Sua saúde','Suas fotos','Assinar','Pronto'][S.step];
+  return `<div class="hd"><div class="br"><span class="lg">${e(ini(D.company))}</span><b>${e(D.company)}</b>${S.step<4?`<span class="stp">Etapa ${S.step} de 3</span>`:''}</div>
+   <h1>${S.step===4?'Ficha enviada':S.step===1?`Oi, ${e(D.first||'tudo bem')}! Antes do atendimento`:tt}</h1>
+   <div class="sb">${S.step===1?'Responda com calma. Essas respostas ajudam a clínica a te atender com segurança.':S.step===2?'Escolha o que a clínica pode fazer com as fotos dos seus procedimentos.':S.step===3?'Leia os termos, escreva o seu nome e assine com o dedo.':'Obrigada! A clínica já recebeu.'}</div>
+   ${S.step<4?`<div class="bar">${[1,2,3].map(i=>`<i class="${i<=S.step?'f':''}"></i>`).join('')}</div>`:''}</div>`}
+function step1(){return D.questions.map(q=>{const a=A[q.id];
+  if(q.kind==='text')return `<div class="c" id="q_${q.id}"><p class="q">${e(q.text)}</p><textarea data-t="${q.id}" maxlength="1000" placeholder="Escreva aqui (opcional)">${e(a.value)}</textarea></div>`;
+  return `<div class="c" id="q_${q.id}"><p class="q ${S.miss===q.id?'miss':''}">${e(q.text)}</p><div class="yn"><button type="button" data-yn="${q.id}" data-v="sim" class="${a.value==='sim'?'on':''}">Sim</button><button type="button" data-yn="${q.id}" data-v="nao" class="${a.value==='nao'?'on':''}">Não</button></div>
+    ${a.value==='sim'&&q.detail?`<input type="text" data-d="${q.id}" maxlength="300" placeholder="${e(q.detail)}" value="${e(a.detail)}">`:''}</div>`}).join('')}
+function step2(){return `<div class="c">${IMG.map(([k,t,s])=>`<label class="ck ${k==='divulgacao'&&!S.img.prontuario?'off':''}"><input type="checkbox" data-im="${k}" ${S.img[k]?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</div>
+  <div class="lock">${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}<span>Você pode mudar isso quando quiser, pelo link das fotos ou falando com a clínica. Nada aqui é obrigatório para ser atendida.</span></div>`}
+function step3(){return `<details class="tm" open><summary>${ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>')}Consentimento dos seus dados de saúde<span>ler</span></summary><div>${e(D.term_ficha)}</div></details>
+  <details class="tm"><summary>${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/>')}Autorização de uso de imagem<span>ler</span></summary><div>${e(D.term_img)}</div></details>
+  <div class="c"><p class="lb">Você autorizou</p><ul class="ls">${IMG.map(([k,t])=>`<li><span class="${S.img[k]?'y':'n'}">${ic(S.img[k]?'<path d="m5 12 5 5 9-10"/>':'<path d="M6 6l12 12M18 6 6 18"/>')}</span>${t}</li>`).join('')}</ul></div>
+  <div class="c"><p class="lb">Seu nome completo</p><input type="text" id="nm" maxlength="100" autocomplete="name" value="${e(S.name)}" style="margin-top:0">
+   <p class="lb" style="margin-top:14px">Assine com o dedo</p><div class="sg"><canvas id="cv"></canvas><div class="ph" id="ph">Assine aqui</div><button type="button" id="cl">Limpar</button></div>
+   <p class="hint">A assinatura fica registrada com a data, a hora e este aparelho.</p></div>`}
+function done(){const im=D.img||S.img;return `<div class="done"><div class="ic">${ic('<path d="m5 12 5 5 9-10"/>').replace('class="i"','class="i" style="width:30px;height:30px"')}</div><h2>Tudo certo${D.first?', '+e(D.first):''}!</h2><p>A sua ficha foi assinada${D.signed_at?' em '+new Date(D.signed_at).toLocaleDateString('pt-BR'):''}. A clínica já pode ver.</p></div>
+  <div class="c"><p class="lb">O que você autorizou</p><ul class="ls">${IMG.map(([k,t])=>`<li><span class="${im[k]?'y':'n'}">${ic(im[k]?'<path d="m5 12 5 5 9-10"/>':'<path d="M6 6l12 12M18 6 6 18"/>')}</span>${t}</li>`).join('')}</ul><p class="hint">Quer mudar alguma coisa? É só falar com a clínica.</p></div>
+  ${D.wa?`<a class="btn gh" href="https://wa.me/${D.wa}">Falar com a clínica no WhatsApp</a>`:''}`}
+function render(){
+  const body=S.step===1?step1():S.step===2?step2():S.step===3?step3():done();
+  $('#app').innerHTML=head()+`<div class="b">${S.err?`<div class="err">${e(S.err)}</div>`:''}${body}</div>`+(S.step<4?`<div class="nav">${S.step===1?(()=>{const yn=D.questions.filter(q=>q.kind==='yn'),n=yn.filter(q=>A[q.id].value).length;return `<p class="cnt"><b>${n}</b> de ${yn.length} respondidas</p>`})():''}${S.step===3?`<label class="ag"><input type="checkbox" id="ag" ${S.agree?'checked':''}><span><b>Li e concordo com os termos</b><small>As respostas que dei são verdadeiras.</small></span></label>`:''}<button class="btn" id="go" ${S.busy?'disabled':''}>${S.step===3?(S.busy?'Enviando...':'Enviar ficha assinada'):'Continuar'}</button>${S.step>1?'<button class="btn gh" id="bk">Voltar</button>':''}</div>`:'')+'<div class="ft">Seus dados ficam guardados com segurança e só a clínica vê.</div>';
+  bind()}
+let pad=null;
+function bind(){
+  document.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const id=b.dataset.yn,was=A[id].value;A[id].value=b.dataset.v;if(S.miss===id)S.miss=null;S.err='';const y=scrollY;render();scrollTo(0,y);
+    const q=D.questions.find(x=>x.id===id),d=document.querySelector(`[data-d="${id}"]`);if(d&&b.dataset.v==='sim'){d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(was)return;const i=D.questions.indexOf(q),nx=D.questions.slice(i+1).find(x=>x.kind!=='yn'||!A[x.id].value);const el=nx&&(document.getElementById('q_'+nx.id)||document.querySelector(`[data-t="${nx.id}"]`));
+    if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),120);else setTimeout(()=>$('#go').scrollIntoView({behavior:'smooth',block:'end'}),120)});
+  document.querySelectorAll('[data-d]').forEach(i=>i.oninput=()=>A[i.dataset.d].detail=i.value);
+  document.querySelectorAll('[data-t]').forEach(i=>i.oninput=()=>A[i.dataset.t].value=i.value);
+  document.querySelectorAll('[data-im]').forEach(i=>i.onchange=()=>{S.img[i.dataset.im]=i.checked;if(!S.img.prontuario)S.img.divulgacao=false;render()});
+  if($('#nm'))$('#nm').oninput=ev=>S.name=ev.target.value;
+  if($('#ag'))$('#ag').onchange=ev=>S.agree=ev.target.checked;
+  if($('#cv'))sign();
+  if($('#bk'))$('#bk').onclick=()=>{S.step--;S.err='';render();scrollTo(0,0)};
+  if($('#go'))$('#go').onclick=next}
+function sign(){const cv=$('#cv'),r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=r.width*dp;cv.height=r.height*dp;const x=cv.getContext('2d');x.scale(dp,dp);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1F2A2E';
+  if(pad&&pad.img){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=pad.img;$('#ph').style.display='none'}
+  let on=false,last=null;pad=pad||{len:0};
+  const pt=ev=>{const b=cv.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top]};
+  cv.onpointerdown=ev=>{ev.preventDefault();on=true;last=pt(ev);cv.setPointerCapture(ev.pointerId);$('#ph').style.display='none'};
+  cv.onpointermove=ev=>{if(!on)return;const p=pt(ev);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();pad.len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
+  cv.onpointerup=cv.onpointercancel=()=>{if(on){on=false;pad.img=cv.toDataURL('image/png')}};
+  $('#cl').onclick=()=>{x.clearRect(0,0,cv.width,cv.height);pad={len:0};$('#ph').style.display=''}}
+async function next(){S.err='';
+  if(S.step===1){const m=D.questions.find(q=>q.kind==='yn'&&!A[q.id].value);if(m){S.miss=m.id;S.err='Falta responder uma pergunta.';render();const el=$('#q_'+m.id);if(el)el.scrollIntoView({block:'center'});return}
+    S.step=2;render();scrollTo(0,0);return}
+  if(S.step===2){S.step=3;render();scrollTo(0,0);return}
+  if((S.name||'').trim().split(/\s+/).length<2){S.err='Escreva o seu nome completo.';render();return}
+  if(!pad||pad.len<40||!pad.img){S.err='Assine no quadro antes de enviar.';render();return}
+  if(!S.agree){S.err='Marque que leu e concorda com os termos.';render();return}
+  S.busy=true;render();
+  try{const r=await fetch(`/api/pub/f/${T}/sign`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:D.questions.map(q=>({id:q.id,value:A[q.id].value,detail:A[q.id].detail})),img:S.img,full_name:S.name.trim(),agree:true,signature:pad.img})});
+    const j=await r.json();if(!r.ok)throw new Error(j.detail||'Não deu certo. Tente de novo.');Object.assign(D,j);S.step=4;S.busy=false;render();scrollTo(0,0)}
+  catch(x){S.busy=false;S.err=x.message;render()}}
+render();
+if(D.status!=='signed')fetch(`/api/pub/f/${T}/view`,{method:'POST'}).catch(()=>{});
+</script></body></html>
