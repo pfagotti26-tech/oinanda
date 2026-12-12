@@ -206,8 +206,11 @@ async def get_clinical(contact_id: str, request: Request, user=Depends(pro_user)
     acc = []
     if user['role'] in ('owner', 'manager'):
         acc = await db.clinical_access.find({'company_id': cid, 'contact_id': c['id']}, {'_id': 0, 'user': 1, 'what': 1, 'at': 1}).sort('at', -1).to_list(40)
-    import wachoice
-    return {'contact': {'id': c['id'], 'name': c.get('name') or '', 'window': wachoice.in_window(c)}, 'ready': s['reviewed'], 'version': s['version'],
+    import wachoice, agenda
+    tz = agenda.tz_of(user['company']); d0 = now().astimezone(tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    ap = await db.appointments.find_one({'company_id': cid, 'contact_id': c['id'], 'start': {'$gte': d0, '$lt': d0 + timedelta(days=1)}, 'status': {'$nin': ['canceled']}},
+                                        {'_id': 0, 'service_name': 1}, sort=[('start', 1)])
+    return {'contact': {'id': c['id'], 'name': c.get('name') or '', 'window': wachoice.in_window(c)}, 'today_service': (ap or {}).get('service_name'), 'ready': s['reviewed'], 'version': s['version'],
             'active': rec_out(act, True) if act else None, 'pending': rec_out(pend) if pend else None,
             'history': [rec_out(r) for r in recs if r['status'] == 'signed'][1:],
             'procedures': [{'name': k, 'photos': v} for k, v in sorted(procs.items(), key=lambda kv: kv[1][-1]['day'], reverse=True)],
@@ -222,6 +225,16 @@ async def _proc_names(cid):
     for n in list(used) + [x['name'] for x in names]:
         if n and n.lower() not in seen: seen.add(n.lower()); out.append(n)
     return out[:300]
+
+
+@router.get('/clinical/alerts')
+async def alerts(contact_id: str, user=Depends(current_user)):
+    """Os pontos de atenção da ficha, para aparecer na agenda e na conversa (só para quem pode ver a ficha)."""
+    if (user['company'].get('segment') or '') not in SEGS: return {'alerts': [], 'signed': False}
+    try: await can_see(user)
+    except HTTPException: return {'alerts': [], 'signed': False, 'hidden': True}
+    r = await active(user['company_id'], contact_id)
+    return {'alerts': alerts_of(r) if r else [], 'signed': bool(r), 'signed_at': (r or {}).get('signed_at')}
 
 
 def _ev(what, by=None):

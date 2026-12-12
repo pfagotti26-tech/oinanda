@@ -29,7 +29,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--k)}
 .tm summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.tm summary::-webkit-details-marker{display:none}
 .tm summary span{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--k)}
 .tm div{padding:0 14px 14px;font-size:13.5px;line-height:1.55;color:var(--ink2);white-space:pre-wrap;max-height:300px;overflow:auto}
-.sg{position:relative;border:1.5px dashed color-mix(in srgb,var(--k) 45%,#fff);border-radius:14px;background:color-mix(in srgb,var(--k) 4%,#fff);height:160px;touch-action:none}
+.sg{position:relative;border:1.5px dashed color-mix(in srgb,var(--k) 45%,#fff);border-radius:14px;background:color-mix(in srgb,var(--k) 4%,#fff);height:210px;touch-action:none}
 .sg canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;touch-action:none}.sg{user-select:none;-webkit-user-select:none}
 .sg .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:14px;pointer-events:none}
 .sg button{position:absolute;right:8px;bottom:8px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
@@ -38,6 +38,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--k)}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:99px;border:0;background:var(--k);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none}
 .btn.gh{background:#fff;color:var(--k);border:1.5px solid var(--line);min-height:46px;font-size:14.5px;margin-top:10px}
 .btn:disabled{opacity:.6}
+.cnt{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink3);margin:0 0 8px}.cnt b{color:var(--k)}
+.nav .ag{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;cursor:pointer;font-size:13.5px;line-height:1.4}.nav .ag input{width:22px;height:22px;accent-color:var(--k);flex:none;margin:0}.nav .ag b{display:block}.nav .ag small{color:var(--ink3)}
 .nav{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 24%);padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
 .done{text-align:center;padding:26px 16px 10px}.done .ic{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k);display:grid;place-items:center;margin:0 auto 12px}
 .done h2{font-size:19px;margin:0 0 6px}.done p{color:var(--ink2);margin:0;line-height:1.5}
@@ -66,7 +68,7 @@ function head(){const tt=['','Sua saúde','Suas fotos','Assinar','Pronto'][S.ste
    <div class="sb">${S.step===1?'Responda com calma. Essas respostas ajudam a clínica a te atender com segurança.':S.step===2?'Escolha o que a clínica pode fazer com as fotos dos seus procedimentos.':S.step===3?'Leia os termos, escreva o seu nome e assine com o dedo.':'Obrigada! A clínica já recebeu.'}</div>
    ${S.step<4?`<div class="bar">${[1,2,3].map(i=>`<i class="${i<=S.step?'f':''}"></i>`).join('')}</div>`:''}</div>`}
 function step1(){return D.questions.map(q=>{const a=A[q.id];
-  if(q.kind==='text')return `<div class="c"><p class="q">${e(q.text)}</p><textarea data-t="${q.id}" maxlength="1000" placeholder="Escreva aqui (opcional)">${e(a.value)}</textarea></div>`;
+  if(q.kind==='text')return `<div class="c" id="q_${q.id}"><p class="q">${e(q.text)}</p><textarea data-t="${q.id}" maxlength="1000" placeholder="Escreva aqui (opcional)">${e(a.value)}</textarea></div>`;
   return `<div class="c" id="q_${q.id}"><p class="q ${S.miss===q.id?'miss':''}">${e(q.text)}</p><div class="yn"><button type="button" data-yn="${q.id}" data-v="sim" class="${a.value==='sim'?'on':''}">Sim</button><button type="button" data-yn="${q.id}" data-v="nao" class="${a.value==='nao'?'on':''}">Não</button></div>
     ${a.value==='sim'&&q.detail?`<input type="text" data-d="${q.id}" maxlength="300" placeholder="${e(q.detail)}" value="${e(a.detail)}">`:''}</div>`}).join('')}
 function step2(){return `<div class="c">${IMG.map(([k,t,s])=>`<label class="ck ${k==='divulgacao'&&!S.img.prontuario?'off':''}"><input type="checkbox" data-im="${k}" ${S.img[k]?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</div>
@@ -76,18 +78,20 @@ function step3(){return `<details class="tm" open><summary>${ic('<path d="M7 3h7
   <div class="c"><p class="lb">Você autorizou</p><ul class="ls">${IMG.map(([k,t])=>`<li><span class="${S.img[k]?'y':'n'}">${ic(S.img[k]?'<path d="m5 12 5 5 9-10"/>':'<path d="M6 6l12 12M18 6 6 18"/>')}</span>${t}</li>`).join('')}</ul></div>
   <div class="c"><p class="lb">Seu nome completo</p><input type="text" id="nm" maxlength="100" autocomplete="name" value="${e(S.name)}" style="margin-top:0">
    <p class="lb" style="margin-top:14px">Assine com o dedo</p><div class="sg"><canvas id="cv"></canvas><div class="ph" id="ph">Assine aqui</div><button type="button" id="cl">Limpar</button></div>
-   <p class="hint">A assinatura fica registrada com a data, a hora e este aparelho.</p>
-   <label class="ck" style="border-top:0;padding-bottom:0"><input type="checkbox" id="ag" ${S.agree?'checked':''}><span><b>Li e concordo com os termos acima</b><small>As respostas que dei são verdadeiras.</small></span></label></div>`}
+   <p class="hint">A assinatura fica registrada com a data, a hora e este aparelho.</p></div>`}
 function done(){const im=D.img||S.img;return `<div class="done"><div class="ic">${ic('<path d="m5 12 5 5 9-10"/>').replace('class="i"','class="i" style="width:30px;height:30px"')}</div><h2>Tudo certo${D.first?', '+e(D.first):''}!</h2><p>A sua ficha foi assinada${D.signed_at?' em '+new Date(D.signed_at).toLocaleDateString('pt-BR'):''}. A clínica já pode ver.</p></div>
   <div class="c"><p class="lb">O que você autorizou</p><ul class="ls">${IMG.map(([k,t])=>`<li><span class="${im[k]?'y':'n'}">${ic(im[k]?'<path d="m5 12 5 5 9-10"/>':'<path d="M6 6l12 12M18 6 6 18"/>')}</span>${t}</li>`).join('')}</ul><p class="hint">Quer mudar alguma coisa? É só falar com a clínica.</p></div>
   ${D.wa?`<a class="btn gh" href="https://wa.me/${D.wa}">Falar com a clínica no WhatsApp</a>`:''}`}
 function render(){
   const body=S.step===1?step1():S.step===2?step2():S.step===3?step3():done();
-  $('#app').innerHTML=head()+`<div class="b">${S.err?`<div class="err">${e(S.err)}</div>`:''}${body}</div>`+(S.step<4?`<div class="nav"><button class="btn" id="go" ${S.busy?'disabled':''}>${S.step===3?(S.busy?'Enviando...':'Enviar ficha assinada'):'Continuar'}</button>${S.step>1?'<button class="btn gh" id="bk">Voltar</button>':''}</div>`:'')+'<div class="ft">Seus dados ficam guardados com segurança e só a clínica vê.</div>';
+  $('#app').innerHTML=head()+`<div class="b">${S.err?`<div class="err">${e(S.err)}</div>`:''}${body}</div>`+(S.step<4?`<div class="nav">${S.step===1?(()=>{const yn=D.questions.filter(q=>q.kind==='yn'),n=yn.filter(q=>A[q.id].value).length;return `<p class="cnt"><b>${n}</b> de ${yn.length} respondidas</p>`})():''}${S.step===3?`<label class="ag"><input type="checkbox" id="ag" ${S.agree?'checked':''}><span><b>Li e concordo com os termos</b><small>As respostas que dei são verdadeiras.</small></span></label>`:''}<button class="btn" id="go" ${S.busy?'disabled':''}>${S.step===3?(S.busy?'Enviando...':'Enviar ficha assinada'):'Continuar'}</button>${S.step>1?'<button class="btn gh" id="bk">Voltar</button>':''}</div>`:'')+'<div class="ft">Seus dados ficam guardados com segurança e só a clínica vê.</div>';
   bind()}
 let pad=null;
 function bind(){
-  document.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{A[b.dataset.yn].value=b.dataset.v;if(S.miss===b.dataset.yn)S.miss=null;S.err='';const y=scrollY;render();scrollTo(0,y);const d=document.querySelector(`[data-d="${b.dataset.yn}"]`);if(d&&b.dataset.v==='sim')d.focus({preventScroll:true})});
+  document.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const id=b.dataset.yn,was=A[id].value;A[id].value=b.dataset.v;if(S.miss===id)S.miss=null;S.err='';const y=scrollY;render();scrollTo(0,y);
+    const q=D.questions.find(x=>x.id===id),d=document.querySelector(`[data-d="${id}"]`);if(d&&b.dataset.v==='sim'){d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(was)return;const i=D.questions.indexOf(q),nx=D.questions.slice(i+1).find(x=>x.kind!=='yn'||!A[x.id].value);const el=nx&&(document.getElementById('q_'+nx.id)||document.querySelector(`[data-t="${nx.id}"]`));
+    if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),120);else setTimeout(()=>$('#go').scrollIntoView({behavior:'smooth',block:'end'}),120)});
   document.querySelectorAll('[data-d]').forEach(i=>i.oninput=()=>A[i.dataset.d].detail=i.value);
   document.querySelectorAll('[data-t]').forEach(i=>i.oninput=()=>A[i.dataset.t].value=i.value);
   document.querySelectorAll('[data-im]').forEach(i=>i.onchange=()=>{S.img[i.dataset.im]=i.checked;if(!S.img.prontuario)S.img.divulgacao=false;render()});
