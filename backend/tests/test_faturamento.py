@@ -17,6 +17,9 @@ def test_taxas():
     assert finance.fee_of({'total': 100, 'payment': 'cartao_credito', 'installments': 10}, f) == 8
     assert finance.fee_of({'total': 100, 'payment': 'boleto'}, f) == 3
     assert finance.fee_of({'total': 100, 'payment': ''}, f) == 0
+    f2 = {**f, 'parc': {**finance._parc(f), '3': 6.1}}
+    assert finance.fee_of({'total': 100, 'payment': 'cartao_credito', 'installments': 3}, f2) == 6.1
+    assert finance.fee_of({'total': 100, 'payment': 'cartao_credito', 'installments': 2}, f2) == 5
 
 
 def test_liquido():
@@ -32,6 +35,8 @@ def test_liquido():
             r = c.post('/api/sales', json={'contact_id': ct['id'], 'items': [{'product_id': p, 'name': 'Botox', 'qty': 1, 'price': 1000}], 'payment': pay, 'installments': inst,
                                            'sellers': [{'user_id': uidme, 'pct': 100}], 'promo_ids': []})
             assert r.status_code == 200, r.text
+        g = c.get('/api/finance/fees').json(); assert g['parc']['5'] == 5 and g['parc']['10'] == 8
+        r = c.put('/api/finance/fees', json={**{k: g[k] for k in finance.DEF}, 'parc': {**g['parc'], '5': 5}}); assert r.json()['parc']['5'] == 5
         d = c.get('/api/finance/net').json()
         assert d['sold'] == 3000 and d['fees'] == 70 and d['commissions'] == 300 and d['net'] == 2630
         assert {x['id']: x['fee'] for x in d['by_pay']} == {'debito': 20, 'parcelado': 50, 'pix': 0}

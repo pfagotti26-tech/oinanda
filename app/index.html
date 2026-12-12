@@ -4577,12 +4577,29 @@ button.pl-pay{width:100%;border:0;font:inherit;cursor:pointer;text-align:left}.p
 .ft-pl b{font-size:14.5px}.ft-pl .ft-v{font-weight:800;font-size:14.5px;text-align:right}.ft-pl .ft-pc{font-size:13px;color:var(--ink3);font-weight:700;text-align:right}.ft-pl .ft-fee{font-size:13px;font-weight:700;color:#B3261E;text-align:right}.ft-pl .ft-fee.z{color:var(--ok)}
 .ft-none{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--warnsoft);border-radius:14px;padding:12px 14px}.ft-none .ic{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--warn);display:grid;place-items:center;flex:none}.ft-none .ic svg{width:17px;height:17px}
 .ft-none div{flex:1;min-width:0}.ft-none b{display:block;font-size:14px;color:var(--warn)}.ft-none small{font-size:12.5px;color:var(--warn)}
+.ft-fees .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.ft-ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.ft-ph b{font-size:14px}.ft-pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}.ft-pg label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2)}.ft-pg .ft-in{height:40px}
+.ft-fw{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;align-items:start}
+.ft-rows{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ft-fees label.ft-r{flex-direction:row}.ft-fees label.ft-exv,.ft-fees label.ft-exn{flex-direction:row;align-items:center}.ft-ok[hidden]{display:none}.ft-r{display:flex;align-items:center;gap:12px;padding:9px 12px;border-top:1px solid #F3ECE6;cursor:text}.ft-r:first-child{border-top:0}
+.ft-r .ic{width:32px;height:32px;border-radius:10px;background:#F6F1EC;color:var(--ink2);display:grid;place-items:center;flex:none}.ft-r .ic svg{width:16px;height:16px}
+.ft-r .l{flex:1;text-align:left;color:var(--ink);font-size:14px;font-weight:700}.ft-in.sm{height:38px;width:110px;flex:none}.ft-in.sm input{text-align:right;font-size:14.5px}
+.ft-bars{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;height:74px;align-items:end;margin:4px 0 12px}.ft-bars div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}.ft-bars i{display:block;width:100%;max-width:22px;border-radius:5px 5px 0 0}.ft-bars span{font-size:10.5px;color:var(--ink3);font-weight:700}
+.ft-pg .ft-in.sm{width:auto}
+.ft-ex{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px}
+.ft-exh{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.ft-exv,.ft-exn{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink2)}.ft-exv .ft-in.sm{width:130px}.ft-exv .ft-in.sm span{margin-right:2px}
+.ft-exn select{height:36px;border:1px solid #DCD2C9;border-radius:10px;padding:0 8px;font:inherit;font-weight:700;background:#fff}
+#ftExR{margin-top:12px;border-top:1px solid #F3ECE6;padding-top:10px}.ft-exl{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--ink2)}.ft-exl b{color:var(--ink)}.ft-exl.neg b{color:#B3261E}
+.ft-exl.res{margin-top:6px;background:#E9F6F0;border-radius:12px;padding:10px 12px;color:#0A5C50;font-weight:800}.ft-exl.res b{color:#0A5C50;font-size:18px}
+.ft-ok{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--ok)}.ft-ok svg{width:15px;height:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.ft-sum{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}.ft-sum span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;background:#F6F1EC;font-size:12.5px;font-weight:700;color:var(--ink2)}.ft-sum svg{width:14px;height:14px}.ft-sum b{color:var(--ink)}.ft-sum .avg{background:none;color:var(--ink3)}
 #ftPay .ft-fees{border:0;padding:0;margin:0 0 16px;background:#FBF8F5;border-radius:16px;padding:16px}
 @media(max-width:1000px){.ft-eq{flex-wrap:wrap}.ft-res{flex:1 1 100%}.ft-eq>.ft-op:nth-of-type(3){display:none}}
 @media(max-width:700px){.ft-eq{display:flex;flex-direction:column;gap:2px;padding:14px}.ft-eq .ft-op{display:none!important}.ft-mn{display:inline;color:#B3261E}.ft-b{flex-direction:row;align-items:center;gap:10px;padding:8px 4px}.ft-b .ic{margin:0;width:34px;height:34px}.ft-b small{flex:1}.ft-b b{font-size:16px}
  .ft-res{margin-top:8px}.ft-res b{font-size:28px}
  .ft-pl>div{grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px}.ft-pl .ic{display:none}.ft-pl b{grid-column:2}.ft-pl .ft-v{grid-column:3}.ft-pl .ft-pc{grid-column:2;text-align:left}.ft-pl .ft-fee{grid-column:3}.ft-pl .ft-pc,.ft-pl .ft-fee{grid-row:2}
- .ft-ch{height:160px}.ft-c .hd .ft-chip{order:5}.ft-none{flex-wrap:wrap}.ft-none .btn{width:100%;justify-content:center}}
+ .ft-ch{height:160px}.ft-c .hd .ft-chip{order:5}.ft-none{flex-wrap:wrap}.ft-none .btn{width:100%;justify-content:center}.ft-fw{grid-template-columns:1fr}.ft-ex{position:static}.ft-ph #ftMode{flex-basis:100%;text-align:left;margin-top:2px!important}.ft-ph .sp{display:none}.ft-r{gap:10px;padding:8px 10px}.ft-r .ic{width:28px;height:28px}.ft-pg{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-in.sm{width:86px}.ft-ph .hint{flex:1 1 100%}}
 /* resultados dos produtos */
 .rz-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.rz-per{display:inline-flex;background:#F1EAE3;border-radius:99px;padding:4px}.rz-per button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);padding:7px 14px;border-radius:99px;cursor:pointer}.rz-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .rz-acts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.rz-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}.rz-act svg{width:15px;height:15px}.rz-act.hot{border-color:#F6D5C8;background:var(--tint);color:var(--c2)}
@@ -9538,13 +9555,26 @@ async function ftLoad(){
     <div class="ft-ax"><span>dia 1</span><span>dia ${Math.round(N/2)}</span><span>dia ${N}</span></div></div>`;
   const rank=`<div class="ft-c"><div class="hd"><h3>O que mais deu dinheiro de verdade</h3>${rzQ('Por item vendido, já sem a taxa e a comissão de cada venda. A porcentagem é a fatia de cada um no que entrou.')}</div>
      <div class="ft-rk">${d.products.map((p,i)=>`<div><span class="n">${i+1}</span><b title="${esc(p.name)}">${esc(p.name)}</b><em>${brl(p.net)}<small>${p.share}%</small></em><span class="ft-tr"><i style="width:${Math.max(3,p.share/Math.max(1,d.products[0].share)*100)}%"></i></span></div>`).join('')}${d.others?`<div><span class="n"></span><b style="color:var(--ink3);font-weight:600">Outros</b><em style="color:var(--ink3)">${brl(d.others)}</em></div>`:''}</div></div>`;
-  const f=d.fees_cfg,pv=k2=>String(f[k2]||0).replace('.',',');
-  const fin=(k2,l,suf)=>`<label>${l}<span class="ft-in"><input id="ftf_${k2}" inputmode="decimal" value="${pv(k2)}"><span>${suf}</span></span></label>`;
-  const feeForm=FT.fees?`<div class="ft-fees"><div class="hint" style="margin-bottom:12px">Veja no app da sua maquininha ou no contrato. Vale também para as vendas já registradas.</div>
-     <div class="grid">${fin('debito_pct','Débito','%')}${fin('credito_pct','Crédito à vista','%')}${fin('pix_pct','Pix','%')}${fin('parc_2_6_pct','Parcelado em 2 a 6x','%')}${fin('parc_7_12_pct','Parcelado em 7 a 12x','%')}${fin('boleto_fixed','Boleto (por boleto)','R$')}</div>
-     <div class="row" style="gap:10px;margin-top:14px"><button class="btn sm p" id="ftSv">Salvar taxas</button>${d.fees_set?'<button class="btn sm" id="ftCx">Fechar</button>':''}<span class="err" id="ftEr"></span></div></div>`:'';
+  const f=d.fees_cfg,fmtp=v=>String(+v||0).replace('.',',');
+  const FD=FT.fd=FT.fees?(FT.fd||{debito_pct:+f.debito_pct||0,credito_pct:+f.credito_pct||0,pix_pct:+f.pix_pct||0,boleto_fixed:+f.boleto_fixed||0,parc:Object.fromEntries([2,3,4,5,6,7,8,9,10,11,12].map(n=>[n,+((f.parc||{})[n])||0]))}):null;
+  if(FT.fees&&!FT.mode){const p=FD.parc,eq=(a,z)=>{for(let n=a+1;n<=z;n++)if(p[n]!==p[a])return false;return true};FT.mode=eq(2,6)&&eq(7,12)?'faixa':'parcela'}
+  const EXP={debito:'Débito',credito:'Crédito à vista',pix:'Pix',parc:'Parcelado'};FT.ex=FT.ex||{pay:'parc',n:5,v:1000};
+  const frow=(ic,l,key,suf)=>`<label class="ft-r"><span class="ic">${svg(FT_IC[ic])}</span><span class="l">${l}</span><span class="ft-in sm"><input data-fk="${key}" inputmode="decimal" value="${fmtp(FD[key])}" aria-label="${l}"><span>${suf}</span></span></label>`;
+  const feeForm=FT.fees?`<div class="ft-fees"><div class="ft-fw"><div class="ft-fl">
+      <div class="hint" style="margin-bottom:6px">Veja no app da sua maquininha, em Taxas. Vale também para as vendas já registradas.</div>
+      <div class="ft-rows">${frow('card','Débito','debito_pct','%')}${frow('card','Crédito à vista','credito_pct','%')}${frow('pix','Pix','pix_pct','%')}${frow('doc','Boleto (valor fixo)','boleto_fixed','R$')}</div>
+      <div class="ft-ph"><b>Parcelado</b><span class="sp" style="flex:1"></span><button type="button" class="pl-lnk" id="ftMode" style="margin:0">${FT.mode==='faixa'?'Minha maquininha cobra uma taxa por parcela':'Usar só duas faixas'}</button></div>
+      ${FT.mode==='faixa'?`<div class="ft-rows"><label class="ft-r"><span class="ic">${svg(FT_IC.card)}</span><span class="l">2 a 6 parcelas</span><span class="ft-in sm"><input data-fb="2:6" inputmode="decimal" value="${fmtp(FD.parc[2])}" aria-label="De 2 a 6 parcelas"><span>%</span></span></label>
+         <label class="ft-r"><span class="ic">${svg(FT_IC.card)}</span><span class="l">7 a 12 parcelas</span><span class="ft-in sm"><input data-fb="7:12" inputmode="decimal" value="${fmtp(FD.parc[7])}" aria-label="De 7 a 12 parcelas"><span>%</span></span></label></div>`
+       :`<div class="ft-bars" id="ftBars"></div><div class="ft-pg">${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<label>${n}x<span class="ft-in sm"><input data-fp="${n}" inputmode="decimal" value="${fmtp(FD.parc[n])}" aria-label="${n} parcelas"><span>%</span></span></label>`).join('')}</div>`}
+      <div class="row" style="gap:10px;margin-top:16px;align-items:center"><button class="btn sm p" id="ftSv" ${FT.dirty?'':'disabled'}>Salvar taxas</button>${d.fees_set?'<button class="btn sm" id="ftCx">Fechar</button>':''}<span class="ft-ok" id="ftOk" hidden>${svg('<path d="m5 12 5 5 9-10"/>')}Salvo</span><span class="err" id="ftEr"></span></div></div>
+     <aside class="ft-ex"><span class="ft-exh">Exemplo</span><label class="ft-exv">Venda de<span class="ft-in sm"><span>R$</span><input id="ftExV" inputmode="decimal" value="${FT.ex.v}"></span></label>
+      <div class="pl-chs" style="margin:10px 0">${Object.entries(EXP).map(([kk,l])=>`<button type="button" class="pl-ch ${FT.ex.pay===kk?'on':''}" data-exp="${kk}">${l}</button>`).join('')}</div>
+      ${FT.ex.pay==='parc'?`<label class="ft-exn">em <select id="ftExN">${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}" ${n===FT.ex.n?'selected':''}>${n}x</option>`).join('')}</select></label>`:''}
+      <div id="ftExR"></div></aside></div></div>`:'';
   const pays=d.by_pay.filter(p=>p.id!=='none'),none=d.by_pay.find(p=>p.id==='none');
-  const payC=`<div class="ft-c" id="ftPay"><div class="hd"><h3>Por forma de pagamento</h3>${d.fees_set?`<span class="ft-chip">${d.avg_fee.toLocaleString('pt-BR')}% de taxa em média</span>`:''}<span class="sp" style="flex:1"></span>${!FT.fees?`<button class="btn sm" id="ftFe">${svg(FT_IC.cog)}Editar taxas</button>`:''}</div>
+  const payC=`<div class="ft-c" id="ftPay"><div class="hd"><h3>Por forma de pagamento</h3><span class="sp" style="flex:1"></span>${!FT.fees?`<button class="btn sm" id="ftFe">${svg(FT_IC.cog)}Editar taxas</button>`:''}</div>
+     ${d.fees_set&&!FT.fees?(()=>{const pv=Object.values(f.parc||{}).map(Number),mn=Math.min(...pv),mx=Math.max(...pv),p=v=>String(+v||0).replace('.',',')+'%';return `<div class="ft-sum"><span>${svg(FT_IC.card)}Débito <b>${p(f.debito_pct)}</b></span><span>${svg(FT_IC.card)}Crédito <b>${p(f.credito_pct)}</b></span><span>${svg(FT_IC.card)}Parcelado <b>${mn===mx?p(mn):p(mn)+' a '+p(mx)}</b></span><span>${svg(FT_IC.pix)}Pix <b>${p(f.pix_pct)}</b></span>${+f.boleto_fixed?`<span>${svg(FT_IC.doc)}Boleto <b>${brl2(+f.boleto_fixed)}</b></span>`:''}<span class="avg">média ${d.avg_fee.toLocaleString('pt-BR')}%</span></div>`})():''}
      ${feeForm}
      ${d.sold?`<div class="ft-sb" role="img" aria-label="Divisão das vendas por forma de pagamento">${d.by_pay.map(p=>`<i style="width:${100*p.value/d.sold}%;background:${PC[p.id]}" title="${esc(p.name)} ${p.pct}%"></i>`).join('')}</div>`:''}
      <div class="ft-pl">${pays.map(p=>`<div><u style="background:${PC[p.id]}"></u><span class="ic">${svg(FT_IC[FT_PIC[p.id]])}</span><b>${esc(p.name)}</b><span class="ft-v">${brl(p.value)}</span><span class="ft-pc">${p.pct}%</span><span class="ft-fee ${p.fee?'':'z'}">${p.fee?'− '+brl2(p.fee):'sem taxa'}</span></div>`).join('')}</div>
@@ -9556,11 +9586,25 @@ async function ftLoad(){
      <div class="ft-g">${pace}${rank}</div>${payC}`
    :`<div class="pl-emp" style="grid-template-columns:1fr"><div><span class="vd-eb">Faturamento</span><h2>Nenhuma venda confirmada ${FT.per==='month'?'este mês':'no período'}</h2><p>Quando as vendas entrarem, aqui aparece quanto sobrou de verdade depois das taxas da maquininha e das comissões.</p></div></div>`}`;
   B.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{FT.per=b.dataset.per;ftLoad()});
-  const openFees=()=>{FT.fees=true;ftLoad().then(()=>{const p=$('#ftPay');p&&p.scrollIntoView({behavior:'smooth',block:'start'})})};
-  if($('#ftFe'))$('#ftFe').onclick=openFees;if($('#ftGo'))$('#ftGo').onclick=openFees;if($('#ftCx'))$('#ftCx').onclick=()=>{FT.fees=false;ftLoad()};
+  const openFees=()=>{FT.fees=true;FT.fd=null;FT.mode=null;FT.dirty=false;ftLoad().then(()=>{const p=$('#ftPay');p&&p.scrollIntoView({behavior:'smooth',block:'start'})})};
+  if($('#ftFe'))$('#ftFe').onclick=openFees;if($('#ftGo'))$('#ftGo').onclick=openFees;if($('#ftCx'))$('#ftCx').onclick=()=>{FT.fees=false;FT.fd=null;FT.mode=null;FT.dirty=false;ftLoad()};
   if($('#ftFix'))$('#ftFix').onclick=()=>{VD.p.payment='_none';VD.p.preset={month:'mes',last:'mes_ant','90':'90d'}[FT.per];VD.tab='lista';vdView()};
-  if($('#ftSv'))$('#ftSv').onclick=async()=>{const body={};for(const kk of ['debito_pct','credito_pct','pix_pct','parc_2_6_pct','parc_7_12_pct','boleto_fixed']){const v=parseFloat(($('#ftf_'+kk).value||'0').replace(',','.'));if(isNaN(v)||v<0){$('#ftEr').textContent='Confira os valores.';return}body[kk]=v}
-    try{await api('/finance/fees',{method:'PUT',body});FT.fees=false;toast('Taxas salvas.');ftLoad()}catch(e){$('#ftEr').textContent=e.message}};
+  if(FT.fees){const num=x=>{const v=parseFloat(String(x||'0').replace(/\./g,'').replace(',','.'));return isNaN(v)?NaN:v};
+    const exUp=()=>{const R=$('#ftExR');if(!R)return;const v=num(FT.ex.v)||0,pct=FT.ex.pay==='parc'?FD.parc[FT.ex.n]:FT.ex.pay==='debito'?FD.debito_pct:FT.ex.pay==='credito'?FD.credito_pct:FD.pix_pct,fee=Math.round(v*(+pct||0))/100;
+      R.innerHTML=`<div class="ft-exl"><span>Venda</span><b>${brl2(v)}</b></div><div class="ft-exl neg"><span>Taxa de ${String(+pct||0).replace('.',',')}%</span><b>− ${brl2(fee)}</b></div><div class="ft-exl res"><span>Você recebe</span><b>${brl2(v-fee)}</b></div>`};
+    const barsUp=()=>{const Bb=$('#ftBars');if(!Bb)return;const vals=[2,3,4,5,6,7,8,9,10,11,12].map(n=>+FD.parc[n]||0),mx=Math.max(1,...vals);
+      Bb.innerHTML=vals.map((v,i)=>{const jump=i>0&&v>vals[i-1]*2.5&&v>3;return `<div><i style="height:${Math.round(Math.max(4,54*v/mx))}px;background:${jump?'#B3261E':'#E8603F'}" title="${i+2}x: ${String(v).replace('.',',')}%"></i><span>${i+2}x</span></div>`}).join('')};
+    const dirty=()=>{FT.dirty=true;const b=$('#ftSv');if(b)b.disabled=false;const o=$('#ftOk');if(o)o.hidden=true};
+    B.querySelectorAll('[data-fk]').forEach(x=>x.oninput=()=>{const v=num(x.value);if(!isNaN(v))FD[x.dataset.fk]=v;dirty();exUp()});
+    B.querySelectorAll('[data-fb]').forEach(x=>x.oninput=()=>{const v=num(x.value);const [a,z]=x.dataset.fb.split(':').map(Number);if(!isNaN(v))for(let n=a;n<=z;n++)FD.parc[n]=v;dirty();exUp()});
+    B.querySelectorAll('[data-fp]').forEach(x=>x.oninput=()=>{const v=num(x.value);if(!isNaN(v))FD.parc[+x.dataset.fp]=v;dirty();exUp();barsUp()});
+    $('#ftMode').onclick=()=>{FT.mode=FT.mode==='faixa'?'parcela':'faixa';if(FT.mode==='faixa'){for(let n=3;n<=6;n++)FD.parc[n]=FD.parc[2];for(let n=8;n<=12;n++)FD.parc[n]=FD.parc[7];dirty()}ftLoad()};
+    $('#ftExV').oninput=e=>{FT.ex.v=e.target.value;exUp()};B.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{FT.ex.pay=b.dataset.exp;ftLoad()});if($('#ftExN'))$('#ftExN').onchange=e=>{FT.ex.n=+e.target.value;exUp()};
+    exUp();barsUp();
+    $('#ftSv').onclick=async()=>{const body={debito_pct:FD.debito_pct,credito_pct:FD.credito_pct,pix_pct:FD.pix_pct,boleto_fixed:FD.boleto_fixed,parc:{...FD.parc},parc_2_6_pct:FD.parc[2],parc_7_12_pct:FD.parc[7]};
+      for(const [kk,v] of Object.entries(body))if(kk!=='parc'&&(v<0||v>(kk==='boleto_fixed'?100:30))){$('#ftEr').textContent='Confira os valores.';return}
+      for(const [n,v] of Object.entries(body.parc))if(v<0||v>40){$('#ftEr').textContent=`Confira a taxa de ${n}x.`;return}
+      const b=$('#ftSv');b.disabled=true;try{await api('/finance/fees',{method:'PUT',body});FT.dirty=false;$('#ftEr').textContent='';$('#ftOk').hidden=false;const keep=FT.fees;const dd=await api('/finance/net?per='+FT.per);Object.assign(d,dd)}catch(e){b.disabled=false;$('#ftEr').textContent=e.message}};}
 }
 
 /* ---------- resultados dos produtos ---------- */
