@@ -600,7 +600,22 @@ async def lead():
     except DuplicateKeyError:
         return False
 
+STEPS = [  # (módulo, função, o que diz no log se falhar)
+    ('automations', 'run_once', 'falha no ciclo das automações'), ('teams', 'check_sla', 'falha no alerta de fila das equipes'),
+    ('campaigns', 'tick', 'falha no envio das campanhas'), ('later', 'tick', 'falha no envio das mensagens agendadas'),
+    ('goals', 'tick', 'falha nas metas'), ('billing', 'tick', 'falha na conferência das assinaturas'),
+    ('tasks', 'tick', 'falha nos lembretes de tarefas'), ('opps', 'tick', 'falha na renovação automática do pós-venda'),
+    ('notices', 'tick', 'falha nos avisos automáticos'), ('owneralerts', 'tick', 'falha nos avisos para o admin'),
+    ('instagram', 'refresh_tokens', 'falha ao renovar o acesso do Instagram'), ('capi', 'tick', 'falha ao avisar vendas para a Meta'),
+    ('automations', 'sync_pending', 'falha ao conferir os modelos na Meta'), ('wahealth', 'tick', 'falha ao conferir a saúde dos números'),
+    ('push', 'late_tick', 'falha no aviso de espera'),
+]
+
+
 async def loop():
+    """Ciclo das tarefas de fundo. Em produção roda num processo só dele (worker.py), separado de quem atende as telas:
+    assim um ciclo pesado nunca deixa o sistema lento para quem está usando."""
+    import importlib, time
     every = float(os.environ.get('AUTOMATIONS_EVERY', '60'))
     await asyncio.sleep(10)
     while True:
@@ -608,60 +623,13 @@ async def loop():
             if not await lead():
                 await asyncio.sleep(every); continue
         except Exception: log.exception('falha ao decidir quem roda o ciclo')
-        try: await run_once()
-        except Exception: log.exception('falha no ciclo das automações')
-        try:
-            from teams import check_sla
-            await check_sla()
-        except Exception: log.exception('falha no alerta de fila das equipes')
-        try:
-            from campaigns import tick
-            await tick()
-        except Exception: log.exception('falha no envio das campanhas')
-        try:
-            from later import tick as later_tick
-            await later_tick()
-        except Exception: log.exception('falha no envio das mensagens agendadas')
-        try:
-            from goals import tick as goals_tick
-            await goals_tick()
-        except Exception: log.exception('falha nas metas')
-        try:
-            from billing import tick as billing_tick
-            await billing_tick()
-        except Exception: log.exception('falha na conferência das assinaturas')
-        try:
-            from tasks import tick as tasks_tick
-            await tasks_tick()
-        except Exception: log.exception('falha nos lembretes de tarefas')
-        try:
-            from opps import tick as opps_tick
-            await opps_tick()
-        except Exception: log.exception('falha na renovação automática do pós-venda')
-        try:
-            from notices import tick as notices_tick
-            await notices_tick()
-        except Exception: log.exception('falha nos avisos automáticos')
-        try:
-            from owneralerts import tick as owner_tick
-            await owner_tick()
-        except Exception: log.exception('falha nos avisos para o admin')
-        try:
-            from instagram import refresh_tokens
-            await refresh_tokens()
-        except Exception: log.exception('falha ao renovar o acesso do Instagram')
-        try:
-            from capi import tick as capi_tick
-            await capi_tick()
-        except Exception: log.exception('falha ao avisar vendas para a Meta')
-        try: await sync_pending()
-        except Exception: log.exception('falha ao conferir os modelos na Meta')
-        try:
-            from wahealth import tick as wa_tick
-            await wa_tick()
-        except Exception: log.exception('falha ao conferir a saúde dos números')
-        try:
-            from push import late_tick
-            await late_tick()
-        except Exception: log.exception('falha no aviso de espera')
+        t_all = time.monotonic(); slow = []
+        for mod, fn, err in STEPS:
+            t = time.monotonic()
+            try: await getattr(importlib.import_module(mod), fn)()
+            except Exception: log.exception(err)
+            d = time.monotonic() - t
+            if d > 2: slow.append(f'{mod}.{fn} {d:.1f}s')
+        total = time.monotonic() - t_all
+        if slow or total > 10: log.warning('ciclo das automações levou %.1fs (lentos: %s)', total, ', '.join(slow) or 'nenhum sozinho')
         await asyncio.sleep(every)
