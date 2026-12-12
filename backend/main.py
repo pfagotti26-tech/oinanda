@@ -183,6 +183,8 @@ from plans import router as plans_router
 app.include_router(plans_router, prefix="/api")
 from finance import router as finance_router
 app.include_router(finance_router, prefix="/api")
+from clinical import router as clinical_router
+app.include_router(clinical_router, prefix="/api")
 app.include_router(restock_router, prefix="/api")
 app.include_router(kits_router, prefix="/api")
 app.include_router(stock_router, prefix="/api")

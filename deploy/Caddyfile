@@ -51,6 +51,17 @@
 		rewrite * /api/pub/p/{re.plano.1}
 		reverse_proxy api:8001
 	}
+	# ficha clínica (app.oinanda.com.br/f/...) e fotos da paciente (app.oinanda.com.br/g/...)
+	@ficha path_regexp ficha ^/f/([A-Za-z0-9_-]{12,24})$
+	handle @ficha {
+		rewrite * /api/pub/f/{re.ficha.1}
+		reverse_proxy api:8001
+	}
+	@galeria path_regexp galeria ^/g/([A-Za-z0-9_-]{12,24})$
+	handle @galeria {
+		rewrite * /api/pub/g/{re.galeria.1}
+		reverse_proxy api:8001
+	}
 	handle /api/* {
 		reverse_proxy api:8001
 	}
