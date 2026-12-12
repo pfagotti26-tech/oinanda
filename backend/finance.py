@@ -7,7 +7,7 @@ Comissão: a do módulo de comissão (commissions._calc), no mesmo período.
 Só venda confirmada (status ok). Só gestores veem.
 """
 from datetime import timedelta
-from typing import Literal
+from typing import Literal, Dict
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from core import db, now, audit, managers
@@ -27,11 +27,20 @@ class FeesIn(BaseModel):
     parc_2_6_pct: float = Field(default=0, ge=0, le=40)
     parc_7_12_pct: float = Field(default=0, ge=0, le=40)
     boleto_fixed: float = Field(default=0, ge=0, le=100)
+    parc: Dict[str, float] = Field(default_factory=dict)  # taxa por número de parcelas: {'2': 5.2, ..., '12': 9.9}
+
+
+def _parc(f):
+    """Taxa de 2x a 12x. Sem a tabela (cadastro antigo), usa as faixas de 2 a 6x e de 7 a 12x."""
+    p = f.get('parc') or {}
+    return {str(n): float(p[str(n)]) if str(n) in p else float(f['parc_2_6_pct'] if n <= 6 else f['parc_7_12_pct']) for n in range(2, 13)}
 
 
 async def fees_of(cid):
-    f = await db.fee_settings.find_one({'company_id': cid}, {'_id': 0, 'company_id': 0}) or {}
-    return {**DEF, **f}
+    f = await db.fee_settings.find_one({'company_id': cid}, {'_id': 0, 'company_id': 0, 'updated_at': 0}) or {}
+    f = {**DEF, **f}
+    f['parc'] = _parc(f)
+    return f
 
 
 def group_of(s):
@@ -50,7 +59,10 @@ def fee_of(s, f):
     if g == 'pix': return v * f['pix_pct'] / 100
     if g == 'debito': return v * f['debito_pct'] / 100
     if g == 'credito': return v * f['credito_pct'] / 100
-    if g == 'parcelado': return v * (f['parc_2_6_pct'] if (s.get('installments') or 2) <= 6 else f['parc_7_12_pct']) / 100
+    if g == 'parcelado':
+        n = min(12, max(2, int(s.get('installments') or 2)))
+        p = f.get('parc') or _parc(f)
+        return v * p[str(n)] / 100
     if g == 'boleto': return min(v, f['boleto_fixed'])
     return 0.0
 
@@ -62,7 +74,13 @@ async def get_fees(user=Depends(managers)):
 
 @router.put('/finance/fees')
 async def put_fees(body: FeesIn, request: Request, user=Depends(managers)):
-    await db.fee_settings.update_one({'company_id': user['company_id']}, {'$set': {'company_id': user['company_id'], **body.model_dump(), 'updated_at': now()}}, upsert=True)
+    d = body.model_dump()
+    p = {str(n): float(d['parc'][str(n)]) for n in range(2, 13) if str(n) in d['parc'] and 0 <= float(d['parc'][str(n)]) <= 40}
+    if p:
+        d['parc'] = {**_parc(d | {'parc': {}}), **p}
+        d['parc_2_6_pct'] = d['parc']['2']; d['parc_7_12_pct'] = d['parc']['7']
+    else: d.pop('parc')
+    await db.fee_settings.update_one({'company_id': user['company_id']}, {'$set': {'company_id': user['company_id'], **d, 'updated_at': now()}}, upsert=True)
     await audit(request, user, 'Ajustou as taxas da maquininha', '')
     return await fees_of(user['company_id'])
 
@@ -140,4 +158,4 @@ async def net(per: Literal['month', 'last', '90'] = 'month', user=Depends(manage
             'by_pay': by_pay, 'pace': {'cur': cur, 'prev': prev, 'same': round(same, 2), 'today': n_cur, 'prev_label': pm, 'cur_total': cur[-1] if cur else 0},
             'cmp_label': cmp_label, 'diff': round(netv - pnet, 2),
             'avg_fee': round(100 * fees / (sold - pay['none']['value']), 2) if sold - pay['none']['value'] > 0 else 0, 'products': products[:8], 'others': round(sum(p['net'] for p in products[8:]), 2),
-            'no_pay': {'count': none['count'], 'value': round(none['value'], 2)}, 'fees_set': any(f[k] for k in DEF), 'fees_cfg': f}
+            'no_pay': {'count': none['count'], 'value': round(none['value'], 2)}, 'fees_set': any(f[k] for k in DEF) or any((f.get('parc') or {}).values()), 'fees_cfg': f}

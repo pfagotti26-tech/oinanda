@@ -4577,12 +4577,13 @@ button.pl-pay{width:100%;border:0;font:inherit;cursor:pointer;text-align:left}.p
 .ft-pl b{font-size:14.5px}.ft-pl .ft-v{font-weight:800;font-size:14.5px;text-align:right}.ft-pl .ft-pc{font-size:13px;color:var(--ink3);font-weight:700;text-align:right}.ft-pl .ft-fee{font-size:13px;font-weight:700;color:#B3261E;text-align:right}.ft-pl .ft-fee.z{color:var(--ok)}
 .ft-none{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--warnsoft);border-radius:14px;padding:12px 14px}.ft-none .ic{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--warn);display:grid;place-items:center;flex:none}.ft-none .ic svg{width:17px;height:17px}
 .ft-none div{flex:1;min-width:0}.ft-none b{display:block;font-size:14px;color:var(--warn)}.ft-none small{font-size:12.5px;color:var(--warn)}
+.ft-fees .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.ft-ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.ft-ph b{font-size:14px}.ft-pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}.ft-pg label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2)}.ft-pg .ft-in{height:40px}
 #ftPay .ft-fees{border:0;padding:0;margin:0 0 16px;background:#FBF8F5;border-radius:16px;padding:16px}
 @media(max-width:1000px){.ft-eq{flex-wrap:wrap}.ft-res{flex:1 1 100%}.ft-eq>.ft-op:nth-of-type(3){display:none}}
 @media(max-width:700px){.ft-eq{display:flex;flex-direction:column;gap:2px;padding:14px}.ft-eq .ft-op{display:none!important}.ft-mn{display:inline;color:#B3261E}.ft-b{flex-direction:row;align-items:center;gap:10px;padding:8px 4px}.ft-b .ic{margin:0;width:34px;height:34px}.ft-b small{flex:1}.ft-b b{font-size:16px}
  .ft-res{margin-top:8px}.ft-res b{font-size:28px}
  .ft-pl>div{grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px}.ft-pl .ic{display:none}.ft-pl b{grid-column:2}.ft-pl .ft-v{grid-column:3}.ft-pl .ft-pc{grid-column:2;text-align:left}.ft-pl .ft-fee{grid-column:3}.ft-pl .ft-pc,.ft-pl .ft-fee{grid-row:2}
- .ft-ch{height:160px}.ft-c .hd .ft-chip{order:5}.ft-none{flex-wrap:wrap}.ft-none .btn{width:100%;justify-content:center}}
+ .ft-ch{height:160px}.ft-c .hd .ft-chip{order:5}.ft-none{flex-wrap:wrap}.ft-none .btn{width:100%;justify-content:center}.ft-fees .grid.g4{grid-template-columns:1fr 1fr}.ft-pg{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-ph .hint{flex:1 1 100%}}
 /* resultados dos produtos */
 .rz-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.rz-per{display:inline-flex;background:#F1EAE3;border-radius:99px;padding:4px}.rz-per button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);padding:7px 14px;border-radius:99px;cursor:pointer}.rz-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .rz-acts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.rz-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}.rz-act svg{width:15px;height:15px}.rz-act.hot{border-color:#F6D5C8;background:var(--tint);color:var(--c2)}
@@ -9541,7 +9542,9 @@ async function ftLoad(){
   const f=d.fees_cfg,pv=k2=>String(f[k2]||0).replace('.',',');
   const fin=(k2,l,suf)=>`<label>${l}<span class="ft-in"><input id="ftf_${k2}" inputmode="decimal" value="${pv(k2)}"><span>${suf}</span></span></label>`;
   const feeForm=FT.fees?`<div class="ft-fees"><div class="hint" style="margin-bottom:12px">Veja no app da sua maquininha ou no contrato. Vale também para as vendas já registradas.</div>
-     <div class="grid">${fin('debito_pct','Débito','%')}${fin('credito_pct','Crédito à vista','%')}${fin('pix_pct','Pix','%')}${fin('parc_2_6_pct','Parcelado em 2 a 6x','%')}${fin('parc_7_12_pct','Parcelado em 7 a 12x','%')}${fin('boleto_fixed','Boleto (por boleto)','R$')}</div>
+     <div class="grid g4">${fin('debito_pct','Débito','%')}${fin('credito_pct','Crédito à vista','%')}${fin('pix_pct','Pix','%')}${fin('boleto_fixed','Boleto (por boleto)','R$')}</div>
+     <div class="ft-ph"><b>Parcelado</b><span class="hint">A taxa de cada número de parcelas, como está na sua maquininha.</span><span class="sp" style="flex:1"></span><button type="button" class="pl-lnk" data-cpy="2:6" style="margin:0">Mesma taxa de 2 a 6x</button><button type="button" class="pl-lnk" data-cpy="7:12" style="margin:0">Mesma de 7 a 12x</button></div>
+     <div class="ft-pg">${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<label>${n}x<span class="ft-in"><input id="ftp_${n}" inputmode="decimal" value="${String((f.parc||{})[n]||0).replace('.',',')}"><span>%</span></span></label>`).join('')}</div>
      <div class="row" style="gap:10px;margin-top:14px"><button class="btn sm p" id="ftSv">Salvar taxas</button>${d.fees_set?'<button class="btn sm" id="ftCx">Fechar</button>':''}<span class="err" id="ftEr"></span></div></div>`:'';
   const pays=d.by_pay.filter(p=>p.id!=='none'),none=d.by_pay.find(p=>p.id==='none');
   const payC=`<div class="ft-c" id="ftPay"><div class="hd"><h3>Por forma de pagamento</h3>${d.fees_set?`<span class="ft-chip">${d.avg_fee.toLocaleString('pt-BR')}% de taxa em média</span>`:''}<span class="sp" style="flex:1"></span>${!FT.fees?`<button class="btn sm" id="ftFe">${svg(FT_IC.cog)}Editar taxas</button>`:''}</div>
@@ -9559,7 +9562,9 @@ async function ftLoad(){
   const openFees=()=>{FT.fees=true;ftLoad().then(()=>{const p=$('#ftPay');p&&p.scrollIntoView({behavior:'smooth',block:'start'})})};
   if($('#ftFe'))$('#ftFe').onclick=openFees;if($('#ftGo'))$('#ftGo').onclick=openFees;if($('#ftCx'))$('#ftCx').onclick=()=>{FT.fees=false;ftLoad()};
   if($('#ftFix'))$('#ftFix').onclick=()=>{VD.p.payment='_none';VD.p.preset={month:'mes',last:'mes_ant','90':'90d'}[FT.per];VD.tab='lista';vdView()};
-  if($('#ftSv'))$('#ftSv').onclick=async()=>{const body={};for(const kk of ['debito_pct','credito_pct','pix_pct','parc_2_6_pct','parc_7_12_pct','boleto_fixed']){const v=parseFloat(($('#ftf_'+kk).value||'0').replace(',','.'));if(isNaN(v)||v<0){$('#ftEr').textContent='Confira os valores.';return}body[kk]=v}
+  B.querySelectorAll('[data-cpy]').forEach(b=>b.onclick=()=>{const [a,z]=b.dataset.cpy.split(':').map(Number);const v=$('#ftp_'+a).value;for(let n=a+1;n<=z;n++)$('#ftp_'+n).value=v;toast(`Taxa de ${a}x copiada até ${z}x.`)});
+  if($('#ftSv'))$('#ftSv').onclick=async()=>{const num=x=>parseFloat((x||'0').replace(',','.'));const body={parc:{}};for(const kk of ['debito_pct','credito_pct','pix_pct','boleto_fixed']){const v=num($('#ftf_'+kk).value);if(isNaN(v)||v<0){$('#ftEr').textContent='Confira os valores.';return}body[kk]=v}
+    for(let n=2;n<=12;n++){const v=num($('#ftp_'+n).value);if(isNaN(v)||v<0||v>40){$('#ftEr').textContent=`Confira a taxa de ${n}x.`;return}body.parc[n]=v}body.parc_2_6_pct=body.parc[2];body.parc_7_12_pct=body.parc[7];
     try{await api('/finance/fees',{method:'PUT',body});FT.fees=false;toast('Taxas salvas.');ftLoad()}catch(e){$('#ftEr').textContent=e.message}};
 }
 
