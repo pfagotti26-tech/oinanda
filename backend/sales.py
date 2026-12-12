@@ -381,7 +381,8 @@ async def fetch(user, f: Filters, t0, t1):
     elif f.promo: q['promos.promo_id'] = f.promo
     if user['role'] not in MGR: q['$or'] = [{'sellers.user_id': user['id']}, {'created_by': user['id']}]
     if f.team: q['team_id'] = f.team
-    if f.payment: q['payment'] = f.payment
+    if f.payment == '_none': q['payment'] = {'$in': ['', None]}
+    elif f.payment: q['payment'] = f.payment
     if f.seller and f.seller != 'none': q['sellers.user_id'] = f.seller
     rows = await db.sales.find(q, {'_id': 0}).sort('date', -1).to_list(20000)
     # origem atual do cliente (correções feitas depois valem para trás) e se foi a primeira compra dele
@@ -518,7 +519,7 @@ async def report(start: Optional[str] = None, end: Optional[str] = None, group: 
             'rows': out_rows, 'series': ser,
             'options': {'sellers': [{'id': k, 'name': v} for k, v in names.items()], 'teams': [{'id': t['id'], 'name': t['name']} for t in teams.values()],
                         'products': [{'id': p['id'], 'name': p['name']} for p in sorted(cat, key=lambda p: p['name'])] + [{'id': 'avulso:' + n, 'name': n + ' (avulso)'} for n in avulsos],
-                        'categories': cats, 'payments': [{'id': k, 'name': v} for k, v in PAYMENTS.items()], 'sources': [{'id': k, 'name': v} for k, v in onames.items()],
+                        'categories': cats, 'payments': [{'id': k, 'name': v} for k, v in PAYMENTS.items()] + [{'id': '_none', 'name': 'Sem forma de pagamento'}], 'sources': [{'id': k, 'name': v} for k, v in onames.items()],
                         'promos': [{'id': p['id'], 'name': p['name']} for p in await db.promos.find({'company_id': user['company_id']}, {'_id': 0, 'id': 1, 'name': 1}).to_list(500)] + [{'id': 'none', 'name': 'Sem promoção'}]},
             'mine_only': user['role'] not in MGR,
             'pending': await db.sales.count_documents({'company_id': user['company_id'], 'status': 'pending', **({} if user['role'] in MGR else {'sellers.user_id': user['id']})})}

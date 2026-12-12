@@ -91,17 +91,30 @@ async def net(per: Literal['month', 'last', '90'] = 'month', user=Depends(manage
     pay = {k: {'id': k, 'name': n, 'value': 0.0, 'fee': 0.0, 'count': 0} for k, n in PAYG}
     for x in sales:
         g = pay[group_of(x)]; g['value'] += x.get('total') or 0; g['fee'] += fee_of(x, f); g['count'] += 1
-    by_pay = [{**v, 'value': round(v['value'], 2), 'fee': round(v['fee'], 2)} for v in pay.values() if v['count']]
-    # por semana (do começo do período), com o mesmo pedaço do período anterior
-    days = max(1, (e - s).days + (1 if (e - s).seconds else 0))
-    nb = min(13, max(1, (days + 6) // 7))
-    weeks = [{'label': f'{(s + timedelta(days=7 * i)).astimezone(tz):%d/%m}', 'cur': 0.0, 'prev': 0.0} for i in range(nb)]
+    by_pay = [{**v, 'value': round(v['value'], 2), 'fee': round(v['fee'], 2), 'pct': round(100 * v['value'] / sold) if sold else 0} for v in pay.values() if v['count']]
+    # ritmo: acumulado dia a dia, este período contra o anterior (o anterior inteiro, para ver até onde ele foi)
+    ld = lambda d: aware(d).astimezone(tz).date()
+    n_cur = max(1, (ld(e - timedelta(seconds=1)) - ld(s)).days + 1)
+    n_prev = max(1, (ld(pe - timedelta(seconds=1)) - ld(ps)).days + 1)
+    if per == 'month':  # mês passado inteiro
+        import calendar
+        n_prev = calendar.monthrange(ps.astimezone(tz).year, ps.astimezone(tz).month)[1]
+        pe_full = ps + timedelta(days=n_prev)
+    else:
+        pe_full = pe
+    cur = [0.0] * n_cur; prev = [0.0] * n_prev
     for x in sales:
-        i = min(nb - 1, max(0, (aware(x['date']) - s).days // 7)); weeks[i]['cur'] += x.get('total') or 0
-    for x in await db.sales.find({'company_id': cid, 'status': 'ok', 'date': {'$gte': ps, '$lt': pe}}, {'_id': 0, 'date': 1, 'total': 1}).to_list(50000):
-        i = (aware(x['date']) - ps).days // 7
-        if 0 <= i < nb: weeks[i]['prev'] += x.get('total') or 0
-    for w in weeks: w['cur'] = round(w['cur'], 2); w['prev'] = round(w['prev'], 2)
+        i = (ld(x['date']) - ld(s)).days
+        if 0 <= i < n_cur: cur[i] += x.get('total') or 0
+    for x in await db.sales.find({'company_id': cid, 'status': 'ok', 'date': {'$gte': ps, '$lt': pe_full}}, {'_id': 0, 'date': 1, 'total': 1}).to_list(50000):
+        i = (ld(x['date']) - ld(ps)).days
+        if 0 <= i < n_prev: prev[i] += x.get('total') or 0
+    acc = lambda l: [round(sum(l[:i + 1]), 2) for i in range(len(l))]
+    cur, prev = acc(cur), acc(prev)
+    same = prev[min(len(prev), n_cur) - 1] if prev else 0
+    import prodres
+    pm = prodres.MES[ps.astimezone(tz).month - 1]
+    cmp_label = (f'até {(ps + timedelta(days=n_cur - 1)).astimezone(tz).day} de {pm}' if per == 'month' else (pm if per == 'last' else 'os 90 dias anteriores'))
     # o que mais deu dinheiro de verdade (por item vendido)
     comm_item = {}
     for l in lines:
@@ -119,9 +132,12 @@ async def net(per: Literal['month', 'last', '90'] = 'month', user=Depends(manage
             p = prods.setdefault(k, {'name': it.get('name') or 'Item', 'sold': 0.0, 'net': 0.0, 'qty': 0})
             c = comm_item.get((x['id'], it.get('name') or ''), 0)
             p['sold'] += paid; p['net'] += paid - fee * share - c; p['qty'] += it.get('qty') or 1
-    products = sorted(({**v, 'sold': round(v['sold'], 2), 'net': round(v['net'], 2)} for v in prods.values()), key=lambda v: -v['net'])
+    tn = sum(max(0, v['net']) for v in prods.values()) or 1
+    products = sorted(({**v, 'sold': round(v['sold'], 2), 'net': round(v['net'], 2), 'share': round(100 * max(0, v['net']) / tn)} for v in prods.values()), key=lambda v: -v['net'])
     none = pay.get('none')
     return {'label': label, 'per': per, 'sold': sold, 'fees': fees, 'commissions': comm, 'net': netv, 'prev_net': pnet,
             'growth': round(100 * (netv - pnet) / pnet) if pnet > 0 else None, 'count': len(sales),
-            'by_pay': by_pay, 'weeks': weeks, 'products': products[:8], 'others': round(sum(p['net'] for p in products[8:]), 2),
+            'by_pay': by_pay, 'pace': {'cur': cur, 'prev': prev, 'same': round(same, 2), 'today': n_cur, 'prev_label': pm, 'cur_total': cur[-1] if cur else 0},
+            'cmp_label': cmp_label, 'diff': round(netv - pnet, 2),
+            'avg_fee': round(100 * fees / (sold - pay['none']['value']), 2) if sold - pay['none']['value'] > 0 else 0, 'products': products[:8], 'others': round(sum(p['net'] for p in products[8:]), 2),
             'no_pay': {'count': none['count'], 'value': round(none['value'], 2)}, 'fees_set': any(f[k] for k in DEF), 'fees_cfg': f}
